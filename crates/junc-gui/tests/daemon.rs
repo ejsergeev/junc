@@ -30,9 +30,32 @@ fn juncd() -> PathBuf {
     path
 }
 
+/// A session bus that can start nothing.
+const BUS_CONF: &str = r#"<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig>
+  <type>session</type>
+  <listen>unix:tmpdir=/tmp</listen>
+  <auth>EXTERNAL</auth>
+  <policy context="default">
+    <allow send_destination="*" eavesdrop="true"/>
+    <allow eavesdrop="true"/>
+    <allow own="*"/>
+  </policy>
+</busconfig>
+"#;
+
 fn private_bus() -> Option<(Kill, String)> {
+    // No service directories: with JUNC installed, the standard ones let
+    // the bus start /usr/bin/juncd, on the user's PipeWire and config,
+    // in place of the daemon under test.
+    static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let n = N.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let conf = std::env::temp_dir().join(format!("junc-test-bus-{}-{n}.conf", std::process::id()));
+    std::fs::write(&conf, BUS_CONF).ok()?;
     let mut child = Command::new("dbus-daemon")
-        .args(["--session", "--nofork", "--nopidfile", "--print-address=1"])
+        .arg(format!("--config-file={}", conf.display()))
+        .args(["--nofork", "--nopidfile", "--print-address=1"])
         .stdout(Stdio::piped())
         .spawn()
         .ok()?;
@@ -40,6 +63,8 @@ fn private_bus() -> Option<(Kill, String)> {
     BufReader::new(child.stdout.take()?)
         .read_line(&mut line)
         .ok()?;
+    // Read at start; the bus no longer needs it.
+    let _ = std::fs::remove_file(&conf);
     Some((Kill(child), line.trim().to_owned()))
 }
 
