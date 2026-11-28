@@ -82,8 +82,8 @@ application name='junc-gui' states=[]
       label name='2 (R)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
       slider name='HDMI Output volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..150] step=1
-    button name='Spotify channel 1' desc='linked' states=[focusable,enabled,sensitive,showing,visible] actions=click
-    button name='Spotify channel 2' desc='linked' states=[focusable,enabled,sensitive,showing,visible] actions=click
+    button name='Spotify channel 1' desc='waiting' states=[focusable,enabled,sensitive,showing,visible] actions=click
+    button name='Spotify channel 2' desc='waiting' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Soundux channel 1' desc='linked' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Soundux channel 2' desc='linked' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='USB Microphone channel 1' desc='linked' states=[focusable,enabled,sensitive,showing,visible] actions=click

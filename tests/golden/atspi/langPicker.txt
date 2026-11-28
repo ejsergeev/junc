@@ -2,7 +2,7 @@ application name='junc-gui' states=[]
   frame name='JUNC' states=[focusable,enabled,sensitive,showing,visible]
     label name='Junctions' states=[enabled,sensitive,showing,visible]
     button name='Settings' desc='Ctrl+,' states=[focusable,enabled,sensitive,showing,visible] actions=click
-    list item name='Virtual Mic for Zoom' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
+    list item name='Virtual Mic for Zoom' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       toggle button name='Virtual Mic for Zoom' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='Spotify, Soundux, USB Microphone' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
@@ -55,13 +55,13 @@ application name='junc-gui' states=[]
     panel name='Language' states=[enabled,sensitive,showing,visible]
       entry name='Search languages' states=[focusable,enabled,sensitive,editable,showing,visible]
       label name='CURRENT' states=[enabled,sensitive,showing,visible]
-      list item name='English' desc='current' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
+      list item name='English' desc='current' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       label name='ALL LANGUAGES' states=[enabled,sensitive,showing,visible]
       list item name='Български' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='বাংলা' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Català' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Čeština' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-      list item name='Dansk' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='Dansk' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
       list item name='Deutsch' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Ελληνικά' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Español (México)' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click

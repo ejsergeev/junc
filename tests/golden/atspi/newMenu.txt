@@ -117,11 +117,16 @@ application name='junc-gui' states=[]
       label name='F2' states=[enabled,sensitive,showing,visible]
     label name='rename' states=[enabled,sensitive,showing,visible]
     toggle button name='Show Listen' states=[focusable,pressed,enabled,sensitive,showing,visible] actions=click
+    list box name='New' states=[enabled,sensitive,showing,visible]
+      list item name='Junction' desc='Mix apps and mics into one input' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='Cable' desc='Send one app straight into another' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='From template…' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
+      list item name='Import preset…' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
     panel name='From template…' states=[enabled,sensitive,showing,visible]
       entry name='Search templates and presets' states=[focusable,enabled,sensitive,editable,showing,visible]
       label name='BUILT-IN' states=[enabled,sensitive,showing,visible]
-      list item name='Cable' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
-      list item name='Mic + App' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='Cable' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='Mic + App' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
       list item name='Combine Inputs' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Separate tracks' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Stream mix' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click

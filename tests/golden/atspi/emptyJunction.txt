@@ -38,7 +38,9 @@ application name='junc-gui' states=[]
       label name='Ch 2 (R)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
     button name='Bus channel 1 in' states=[focusable,enabled,sensitive,showing,visible] actions=click
+    button name='Bus channel 1 out' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Bus channel 2 in' states=[focusable,enabled,sensitive,showing,visible] actions=click
+    button name='Bus channel 2 out' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Delete' desc='Ctrl+Delete' states=[focusable,enabled,sensitive,showing,visible] actions=click
     unknown name='' states=[enabled,sensitive,showing,visible]
       label name='Tab' states=[enabled,sensitive,showing,visible]

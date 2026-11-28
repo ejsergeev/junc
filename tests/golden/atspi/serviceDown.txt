@@ -18,10 +18,10 @@ application name='junc-gui' states=[]
     label name="Can't reach the audio service" states=[enabled,sensitive,showing,visible]
     label name='Your Junctions are saved. Nothing is routed until PipeWire answers again.' states=[enabled,sensitive,showing,visible]
     list box name='Audio service' states=[enabled,sensitive,showing,visible]
-      list item name='PipeWire' desc='not running: pipewire.service is not running' states=[focusable,enabled,sensitive,showing,visible]
+      list item name='PipeWire' desc='not responding: pipewire.service is not running' states=[focusable,enabled,sensitive,showing,visible]
         label name='systemctl --user restart pipewire wireplumber' states=[enabled,sensitive,showing,visible]
         button name='Copy' states=[focusable,enabled,sensitive,showing,visible] actions=click
-      list item name='WirePlumber' desc='not running: Stopped with PipeWire' states=[focusable,enabled,sensitive,showing,visible]
+      list item name='WirePlumber' desc='not responding: Stopped with PipeWire' states=[focusable,enabled,sensitive,showing,visible]
       list item name='junc daemon' desc='waiting: Running · waiting for PipeWire' states=[focusable,enabled,sensitive,showing,visible]
     button name='Retry' desc='Enter' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Open logs' desc='L' states=[focusable,enabled,sensitive,showing,visible] actions=click

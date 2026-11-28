@@ -2,7 +2,7 @@ application name='junc-gui' states=[]
   frame name='JUNC' states=[focusable,enabled,sensitive,showing,visible]
     label name='Junctions' states=[enabled,sensitive,showing,visible]
     button name='Settings' desc='Ctrl+,' states=[focusable,enabled,sensitive,showing,visible] actions=click
-    list item name='Virtual Mic for Zoom' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
+    list item name='Virtual Mic for Zoom' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       toggle button name='Virtual Mic for Zoom' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='Spotify, Soundux, USB Microphone' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
@@ -57,11 +57,12 @@ application name='junc-gui' states=[]
       label name='Paste it into an issue. JUNC sends nothing by itself.' states=[enabled,sensitive,showing,visible]
       list item name='Versions' desc='JUNC, PipeWire, WirePlumber, kernel' states=[focusable,enabled,sensitive,showing,visible]
       list item name='Junction graph' desc='Junctions, Cables, Links, sample rate, quantum' states=[focusable,enabled,sensitive,showing,visible]
-      list item name='Recent logs' desc="juncd's recent log" states=[focusable,enabled,sensitive,showing,visible]
+      list item name='Recent logs' desc='Last 200 lines of journalctl --user -u juncd' states=[focusable,enabled,sensitive,showing,visible]
       list item name='Audio' desc='Never included' states=[focusable,enabled,sensitive,showing,visible]
       list item name='Personal data' desc='User name and home paths replaced with ~' states=[focusable,enabled,sensitive,showing,visible]
       label name='junc 0.1.0 · juncd 0.1.0 · PipeWire 1.6.9 · WirePlumber 0.5.18 · kernel 7.2 (aarch64)\ngraph: 1 Junction, 1 Cable · 12 links · 48000 Hz · quantum 1024\nconfig: ~/.config/junc/junctions.toml (valid)\n… 200 log lines' states=[enabled,sensitive,showing,visible]
-      label name='Same report in a terminal: junc doctor --bug-report' states=[enabled,sensitive,showing,visible]
+      label name='Same report in a terminal:' states=[enabled,sensitive,showing,visible]
+      label name='junc doctor --bug-report' states=[enabled,sensitive,showing,visible]
       button name='Cancel' desc='Esc' states=[focusable,enabled,sensitive,showing,visible] actions=click
       button name='Save to file…' states=[focusable,enabled,sensitive,showing,visible] actions=click
       button name='Copy' desc='Enter' states=[focusable,enabled,sensitive,showing,visible] actions=click
