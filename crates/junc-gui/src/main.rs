@@ -6,7 +6,7 @@
 #![forbid(unsafe_code)]
 
 use junc_gui::actions::{Actions, Command, Dbus};
-use junc_gui::{app, daemon, meter_service, onboarding, theme, theme_service, tray, ui};
+use junc_gui::{app, daemon, instance, meter_service, onboarding, theme, theme_service, tray, ui};
 use slint::ComponentHandle;
 use std::rc::Rc;
 use std::sync::Arc;
@@ -19,6 +19,15 @@ fn main() -> Result<(), slint::PlatformError> {
         return scenario(&name, &args);
     }
     junc_gui::perf::init();
+    // One window per session: another junc-gui shows that one and ends.
+    // Without a session bus this one runs alone.
+    let _instance = match instance::claim(None, || {
+        let _ = slint::invoke_from_event_loop(|| app::tray_current(&tray::Event::Open));
+    }) {
+        Ok(instance::Claim::Running) => return Ok(()),
+        Ok(instance::Claim::First(i)) => Some(i),
+        Err(_) => None,
+    };
     let window = ui::AppWindow::new()?;
     junc_gui::perf::mark("window");
     // The Wayland app_id / X11 class: launchers and the compositor match
