@@ -520,6 +520,8 @@ struct MockState {
     report_asked: bool,
     /// Where the window saved the bug report.
     saved: Option<String>,
+    /// How many Rename requests came.
+    renames: usize,
 }
 
 impl std::fmt::Debug for Mock {
@@ -553,6 +555,7 @@ impl Mock {
                 doctor_asked: false,
                 report_asked: false,
                 saved: None,
+                renames: 0,
             })),
         }
     }
@@ -657,6 +660,12 @@ impl Mock {
     }
 
     /// The config as the mock holds it now.
+    /// How many Rename requests the window sent (each one recreates the
+    /// Junction's nodes in juncd).
+    pub fn renames(&self) -> usize {
+        self.inner.borrow().renames
+    }
+
     pub fn config(&self) -> Option<Config> {
         self.inner.borrow().config.clone()
     }
@@ -669,6 +678,7 @@ impl Actions for Mock {
             let s = &mut *guard;
             match &command {
                 Command::Check => s.checking = true,
+                Command::Rename { .. } => s.renames += 1,
                 Command::Copy(text) => s.copied = Some(text.clone()),
                 Command::OpenLogs => s.logs_opened = true,
                 Command::Open(what) => s.opened = Some(what.clone()),
