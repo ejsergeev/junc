@@ -37,6 +37,9 @@ export component JSelect inherits Rectangle {
     }
 
     focus := FocusScope {
+        // The pointer's own handler focuses it; taking the press here
+        // made the first click only focus the control.
+        focus-on-click: false;
         key-pressed(e) => {
             if root.open {
                 if e.text == Key.DownArrow { root.cursor = min(root.cursor + 1, root.options.length - 1); return accept; }

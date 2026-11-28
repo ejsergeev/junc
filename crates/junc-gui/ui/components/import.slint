@@ -54,6 +54,9 @@ component ImportRow inherits Rectangle {
         background: Tokens.line-divider;
     }
     focus := FocusScope {
+        // The pointer's own handler focuses it; taking the press here
+        // made the first click only focus the control.
+        focus-on-click: false;
         key-pressed(e) => {
             if e.text == " " { root.toggle(); return accept; }
             if e.text == "j" || e.text == "J" { root.set-cable(false); return accept; }

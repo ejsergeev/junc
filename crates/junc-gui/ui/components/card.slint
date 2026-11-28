@@ -64,6 +64,9 @@ export component JCard inherits Rectangle {
     // A click focuses the card, so Space toggles it next.
     touch := TouchArea { clicked => { focus.focus(); } }
     focus := FocusScope {
+        // The pointer's own handler focuses it; taking the press here
+        // made the first click only focus the control.
+        focus-on-click: false;
         key-pressed(e) => {
             if e.text == " " && root.switchable {
                 root.on = !root.on;

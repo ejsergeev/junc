@@ -259,3 +259,49 @@ fn status_components_announce_themselves() {
     follow.invoke_accessible_default_action();
     assert_eq!(select.accessible_enabled(), Some(true));
 }
+
+/// One press and release of the left button in the middle of `e`.
+fn click(w: &GalleryWindow, e: &ElementHandle) {
+    use slint::LogicalPosition;
+    use slint::platform::PointerEventButton;
+    let (p, s) = (e.absolute_position(), e.size());
+    let position = LogicalPosition::new(p.x + s.width / 2.0, p.y + s.height / 2.0);
+    w.window()
+        .dispatch_event(WindowEvent::PointerMoved { position });
+    w.window().dispatch_event(WindowEvent::PointerPressed {
+        position,
+        button: PointerEventButton::Left,
+    });
+    w.window().dispatch_event(WindowEvent::PointerReleased {
+        position,
+        button: PointerEventButton::Left,
+    });
+}
+
+/// A single click acts at once: no control spends it on taking the focus
+/// (Slint's FocusScope takes a press by default; the owner found the
+/// slot picker's button and the selects needed two clicks).
+#[test]
+fn one_click_acts_on_every_control() {
+    i_slint_backend_testing::init_no_event_loop();
+    let w = GalleryWindow::new().expect("gallery");
+    junc_gui::ui::set_language("en");
+    w.show().expect("show");
+
+    let obs = one(&w, "OBS Mix");
+    assert_eq!(obs.accessible_checked(), Some(false));
+    click(&w, &obs);
+    assert_eq!(obs.accessible_checked(), Some(true), "switch");
+
+    let show = one(&w, "Show Listen");
+    assert_eq!(show.accessible_checked(), Some(true));
+    click(&w, &show);
+    assert_eq!(show.accessible_checked(), Some(false), "button");
+
+    let select = ElementHandle::find_by_accessible_label(&w, "Channel 1 feeds")
+        .find(|e| e.accessible_role() == Some(i_slint_backend_testing::AccessibleRole::Combobox))
+        .expect("select");
+    assert_eq!(select.accessible_expanded(), Some(false));
+    click(&w, &select);
+    assert_eq!(select.accessible_expanded(), Some(true), "select");
+}
