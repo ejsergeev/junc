@@ -98,6 +98,9 @@ export component JSlider inherits Rectangle {
         clicked => { root.set(self.at(self.mouse-x)); }
     }
     focus := FocusScope {
+        // The pointer's own handler focuses it; taking the press here
+        // made the first click only focus the control.
+        focus-on-click: false;
         enabled: root.enabled;
         key-pressed(e) => {
             let step = e.modifiers.shift ? 10 : 1;
