@@ -64,6 +64,9 @@ export component JSwitch inherits Rectangle {
         }
     }
     focus := FocusScope {
+        // The pointer's own handler focuses it; taking the press here
+        // made the first click only focus the control.
+        focus-on-click: false;
         enabled: root.enabled;
         key-pressed(e) => {
             if e.text == " " {
