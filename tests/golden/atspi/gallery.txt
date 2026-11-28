@@ -51,11 +51,9 @@ application name='junc-gui' states=[]
     unknown name='' states=[enabled,sensitive,showing,visible]
     unknown name='' states=[enabled,sensitive,showing,visible]
     list item name='In 9–16' desc='8 ch' states=[focusable,enabled,sensitive,showing,visible]
-      label name='\U000f0142' states=[enabled,sensitive,showing,visible]
       label name='In 9–16' states=[enabled,sensitive,showing,visible]
       label name='8 ch' states=[enabled,sensitive,showing,visible]
     list item name='In 1–2' desc='2 of 2 linked' states=[focusable,enabled,sensitive,showing,visible]
-      label name='\U000f0140' states=[enabled,sensitive,showing,visible]
       label name='In 1–2' states=[enabled,sensitive,showing,visible]
       label name='2 of 2 linked' states=[enabled,sensitive,showing,visible]
       label name='In 1' states=[enabled,sensitive,showing,visible]
@@ -130,4 +128,4 @@ application name='junc-gui' states=[]
     label name='Current: Deutsch' states=[enabled,sensitive,showing,visible]
     toggle button name='Follow Omarchy (Setup > Language)' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
     label name='Language' states=[enabled,sensitive,showing,visible]
-    button name='Deutsch  \U000f0140' states=[focusable,showing,visible] actions=click
+    button name='Deutsch' states=[focusable,showing,visible] actions=click
