@@ -6,6 +6,7 @@
 // arrows choose, Enter creates, Esc goes back.
 
 import { Tokens } from "../tokens.slint";
+import { JIcon, Icons } from "../components/icon.slint";
 import { JButton } from "../components/button.slint";
 import { JCheckRow } from "../components/check-row.slint";
 import { JKbd } from "../components/kbd.slint";
@@ -117,7 +118,7 @@ export component OnboardingCheck inherits Rectangle {
             spacing: Tokens.space-row-gap;
             JButton {
                 text: @tr("Re-check");
-                icon: "\u{f0450}";
+                icon: Icons.retry;
                 shortcut: "R";
                 show-key: true;
                 primary: !root.passed;
@@ -126,7 +127,7 @@ export component OnboardingCheck inherits Rectangle {
             }
             JButton {
                 text: @tr("Continue");
-                icon: "\u{f0142}";
+                icon: Icons.chevR;
                 shortcut: "Enter";
                 show-key: true;
                 primary: root.passed;
@@ -182,11 +183,12 @@ component TemplateCard inherits Rectangle {
             height: 40px * Tokens.scale;
             border-width: Tokens.border;
             border-color: Tokens.line-divider;
-            Text {
-                text: root.item.icon;
-                font-size: Tokens.type-heading;
+            JIcon {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                d: root.item.icon;
+                size: 20px * Tokens.scale;
                 color: root.current ? Tokens.accent : Tokens.text-default;
-                accessible-role: none;
             }
         }
         VerticalLayout {
@@ -225,22 +227,22 @@ export component OnboardingTemplates inherits Rectangle {
 
     // The built-in templates (templates/*.toml), worded for this screen.
     property <[Template]> templates: [
-        { id: "cable", icon: "\u{f0054}", title: @tr("Cable"),
+        { id: "cable", icon: Icons.thru, title: @tr("Cable"),
           text: @tr("Send one app's sound straight into another app."),
           example: @tr("e.g. {0}", "Firefox → OBS") },
-        { id: "mic-plus-app", icon: "\u{f036c}", title: @tr("Mic + App"),
+        { id: "mic-plus-app", icon: Icons.mic, title: @tr("Mic + App"),
           text: @tr("Your mic and one app mixed into one input."),
           example: @tr("e.g. {0}", "USB Microphone + Spotify") },
-        { id: "combine-inputs", icon: "\u{f00f8}", title: @tr("Combine Inputs"),
+        { id: "combine-inputs", icon: Icons.combine, title: @tr("Combine Inputs"),
           text: @tr("Two or more hardware inputs as one device."),
           example: @tr("e.g. {0}", "USB Microphone + Built-in Audio") },
-        { id: "separate-tracks", icon: "\u{f066a}", title: @tr("Separate tracks"),
+        { id: "separate-tracks", icon: Icons.tracks, title: @tr("Separate tracks"),
           text: @tr("Mic and one app on separate Bus channels, for editing later."),
           example: @tr("e.g. {0}", "USB Microphone → Ch 1–2, OBS → Ch 3–4") },
-        { id: "stream-mix", icon: "\u{f0430}", title: @tr("Stream mix"),
+        { id: "stream-mix", icon: Icons.wave, title: @tr("Stream mix"),
           text: @tr("Mic, game and voice chat mixed into one input for streaming."),
           example: @tr("e.g. {0}", "USB Microphone + Steam game + Discord") },
-        { id: "start-empty", icon: "\u{f0415}", title: @tr("Start empty"),
+        { id: "start-empty", icon: Icons.plus, title: @tr("Start empty"),
           text: @tr("A blank Junction. Add inputs yourself."),
           example: @tr("Bus Ch 1–2, nothing linked") },
     ];
@@ -414,7 +416,9 @@ export component OnboardingSlots inherits Rectangle {
                             y: (parent.height - self.height) / 2;
                             width: 300px * Tokens.scale;
                             text: s.value != "" ? s.value : s.app ? @tr("Choose an app") : @tr("Choose");
-                            icon: "\u{f0140}";
+                            icon: s.icon;
+                            trailing-icon: Icons.chevD;
+                            spread: true;
                             clicked => {
                                 root.picking = i;
                                 root.pick(i);
@@ -452,7 +456,7 @@ export component OnboardingSlots inherits Rectangle {
             height: self.preferred-height;
             title: @tr("Choose");
             placeholder: @tr("Search");
-            search-icon: "\u{f0349}";
+            search-icon: Icons.search;
             hints: true;
             pick-word: @tr("pick");
             max-list-height: 300px * Tokens.scale;

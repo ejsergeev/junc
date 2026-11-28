@@ -13,6 +13,7 @@ import { ControlState } from "state.slint";
 import { JSwitch } from "switch.slint";
 import { JSlider } from "slider.slint";
 import { JButton } from "button.slint";
+import { JIcon, Icons } from "icon.slint";
 
 export component JCard inherits Rectangle {
     forward-focus: focus;
@@ -84,11 +85,11 @@ export component JCard inherits Rectangle {
                 padding-left: 10px * Tokens.scale;
                 padding-right: 10px * Tokens.scale;
                 spacing: Tokens.space-row-gap;
-                if root.glyph != "": Text {
-                    text: root.glyph;
-                    vertical-alignment: center;
+                if root.glyph != "": JIcon {
+                    y: (parent.height - self.height) / 2;
+                    d: root.glyph;
+                    size: 14px * Tokens.scale;
                     color: root.state == "offline" ? Tokens.status-urgent : Tokens.text-default;
-                    accessible-role: none;
                 }
                 Text {
                     text: root.title;
@@ -165,14 +166,15 @@ export component JCard inherits Rectangle {
                 padding-left: 10px * Tokens.scale;
                 padding-right: 10px * Tokens.scale;
                 spacing: Tokens.space-row-gap;
-                if root.state == "ok" && !root.options: Text {
-                    text: "\u{f057e}";
+                if root.state == "ok" && !root.options: JIcon {
+                    y: (parent.height - self.height) / 2;
+                    d: Icons.vol;
+                    size: 14px * Tokens.scale;
                     color: Tokens.text-subtle;
-                    vertical-alignment: center;
-                    accessible-role: none;
                 }
                 if root.state == "ok" && root.options: JButton {
-                    icon: root.options-open ? "\u{f0140}" : "\u{f0142}";
+                    icon: root.options-open ? Icons.chevD : Icons.chevR;
+                    icon-size: 12px * Tokens.scale;
                     text: @tr("Options");
                     checkable: true;
                     controlled: true;

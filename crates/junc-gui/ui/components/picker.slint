@@ -11,6 +11,7 @@
 // what to do when the one sought is missing (board 17).
 
 import { Tokens } from "../tokens.slint";
+import { JIcon, Icons } from "icon.slint";
 import { JButton } from "button.slint";
 import { ControlState } from "state.slint";
 
@@ -20,7 +21,7 @@ export struct PickerItem {
     text: string,
     detail: string,
     added: bool,
-    // A Nerd Font glyph before the text; "" for none.
+    // An icon before the text, one of `Icons` (icon.slint); "" for none.
     icon: string,
     // Shown under the row while the cursor is on it (boards 35, 40); a
     // warning holds Enter, so the row needs its alternative.
@@ -36,7 +37,7 @@ export component JPicker inherits Rectangle {
     in property <string> title;
     in property <string> placeholder;
     in property <[PickerItem]> items;
-    // A Nerd Font glyph in the search field; "" for none.
+    // An icon in the search field, one of `Icons`; "" for none.
     in property <string> search-icon;
     // The footer naming ↑↓, Enter and Esc.
     in property <bool> hints;
@@ -83,14 +84,12 @@ export component JPicker inherits Rectangle {
             background: Tokens.control-focus-fill;
             border-width: Tokens.border;
             border-color: Tokens.control-focus-border;
-            if root.search-icon != "": Text {
+            if root.search-icon != "": JIcon {
                 x: Tokens.space-control-pad-x;
-                width: 16px * Tokens.scale;
-                height: parent.height;
-                vertical-alignment: center;
-                text: root.search-icon;
+                y: (parent.height - self.height) / 2;
+                d: root.search-icon;
+                size: 14px * Tokens.scale;
                 color: Tokens.text-subtle;
-                accessible-role: none;
             }
             property <length> text-x: Tokens.space-control-pad-x + (root.search-icon != "" ? 22px * Tokens.scale : 0);
             field := TextInput {
@@ -183,11 +182,11 @@ export component JPicker inherits Rectangle {
                     padding-left: Tokens.space-row-pad-x;
                     padding-right: Tokens.space-row-pad-x;
                     spacing: Tokens.space-row-gap;
-                    if item.icon != "": Text {
-                        text: item.icon;
-                        vertical-alignment: center;
+                    if item.icon != "": JIcon {
+                        y: (parent.height - self.height) / 2;
+                        d: item.icon;
+                        size: 14px * Tokens.scale;
                         color: item.added ? Tokens.text-subtle : i == root.cursor ? Tokens.accent : Tokens.text-default;
-                        accessible-role: none;
                     }
                     Text {
                         text: item.text;
@@ -216,11 +215,11 @@ export component JPicker inherits Rectangle {
                     spacing: 8px * Tokens.scale;
                     HorizontalLayout {
                         spacing: 6px;
-                        if item.warn: Text {
-                            text: "\u{f0026}";
+                        if item.warn: JIcon {
+                            y: 1px;
+                            d: Icons.alert;
+                            size: 12px * Tokens.scale;
                             color: Tokens.status-warn;
-                            font-size: Tokens.type-body-small;
-                            accessible-role: none;
                         }
                         Text {
                             text: item.note;

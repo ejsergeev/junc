@@ -5,6 +5,7 @@
 // (L: juncd's journal in a terminal). The config is untouched.
 
 import { Tokens } from "../tokens.slint";
+import { JIcon, Icons } from "../components/icon.slint";
 import { JButton } from "../components/button.slint";
 import { JCheckRow } from "../components/check-row.slint";
 import { CheckItem } from "../view.slint";
@@ -49,11 +50,12 @@ export component ServiceDown inherits Rectangle {
                 height: 40px * Tokens.scale;
                 border-width: Tokens.border;
                 border-color: Tokens.status-urgent;
-                Text {
-                    text: "\u{f002a}";
+                JIcon {
+                    x: (parent.width - self.width) / 2;
+                    y: (parent.height - self.height) / 2;
+                    d: Icons.alert;
+                    size: 20px * Tokens.scale;
                     color: Tokens.status-urgent;
-                    font-size: Tokens.type-heading;
-                    accessible-role: none;
                 }
             }
             Text {
@@ -112,7 +114,7 @@ export component ServiceDown inherits Rectangle {
             spacing: Tokens.space-row-gap;
             JButton {
                 text: @tr("Retry");
-                icon: "\u{f0450}";
+                icon: Icons.retry;
                 shortcut: "Enter";
                 show-key: true;
                 primary: true;
@@ -121,7 +123,7 @@ export component ServiceDown inherits Rectangle {
             }
             JButton {
                 text: @tr("Open logs");
-                icon: "\u{f0219}";
+                icon: Icons.log;
                 shortcut: "L";
                 show-key: true;
                 clicked => { root.open-logs(); }

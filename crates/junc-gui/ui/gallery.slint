@@ -4,6 +4,7 @@
 // dump. `junc-gui --scenario gallery` opens it.
 
 import { Tokens } from "tokens.slint";
+import { JIcon, Icons } from "components/icon.slint";
 import { JButton, JIconButton } from "components/button.slint";
 import { JSwitch } from "components/switch.slint";
 import { JSlider } from "components/slider.slint";
@@ -61,9 +62,9 @@ export component GalleryWindow inherits Window {
             name: "Button";
             JButton { text: "Delete"; destructive: true; }
             JButton { text: "Show Listen"; checkable: true; checked: true; }
-            JButton { text: "Add input"; icon: "\u{f0415}"; shortcut: "Ctrl+N"; primary: true; }
+            JButton { text: "Add input"; icon: Icons.plus; shortcut: "Ctrl+N"; primary: true; }
             JButton { text: "Disabled"; enabled: false; }
-            JIconButton { icon: "\u{f0415}"; tooltip: "Add input"; shortcut: "Ctrl+N"; }
+            JIconButton { icon: Icons.plus; tooltip: "Add input"; shortcut: "Ctrl+N"; }
         }
         Row {
             name: "Toggle";
@@ -92,7 +93,7 @@ export component GalleryWindow inherits Window {
             JCard {
                 width: 230px;
                 title: "Spotify";
-                glyph: "\u{f075a}";
+                glyph: Icons.music;
                 exclusive: true;
                 volume: 70;
                 Text { text: "Ch 1   L"; color: Tokens.text-default; }
@@ -101,14 +102,14 @@ export component GalleryWindow inherits Window {
             JCard {
                 width: 230px;
                 title: "USB Microphone";
-                glyph: "\u{f036c}";
+                glyph: Icons.mic;
                 state: "offline";
                 Text { text: "Ch 1"; color: Tokens.text-default; }
             }
             JCard {
                 width: 230px;
                 title: "Firefox";
-                glyph: "\u{f075a}";
+                glyph: Icons.globe;
                 state: "not-running";
                 app: "Firefox";
                 Text { text: "Ch 1   L"; color: Tokens.text-default; }

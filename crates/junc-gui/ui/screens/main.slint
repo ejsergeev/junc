@@ -6,6 +6,7 @@
 // UI language.
 
 import { Tokens } from "../tokens.slint";
+import { JIcon, Icons } from "../components/icon.slint";
 import { JCard } from "../components/card.slint";
 import { JPort } from "../components/port.slint";
 import { JLink } from "../components/link.slint";
@@ -53,7 +54,7 @@ export struct CardItem {
     index: int,
     id: string,
     title: string,
-    // A Nerd Font glyph.
+    // One of `Icons` (icon.slint).
     icon: string,
     on: bool,
     // "ok", "offline", "not-running"
@@ -178,7 +179,7 @@ component ColumnHeading inherits Rectangle {
     JIconButton {
         x: root.width - self.width;
         y: 2px;
-        icon: "\u{f0415}";
+        icon: Icons.plus;
         tooltip: root.add-tip;
         shortcut: root.add-key;
         clicked => { root.add(); }
@@ -336,7 +337,7 @@ component InputOptions inherits Rectangle {
                     accessible-role: none;
                 }
                 Text {
-                    text: "\u{f0054}";
+                    text: "→";
                     height: Tokens.size-control;
                     color: Tokens.text-subtle;
                     vertical-alignment: center;
@@ -356,7 +357,7 @@ component InputOptions inherits Rectangle {
             }
             JButton {
                 text: @tr("Remove input");
-                icon: "\u{f0a7a}";
+                icon: Icons.trash;
                 shortcut: "Del";
                 show-key: true;
                 destructive: true;
@@ -425,11 +426,12 @@ component DefaultMenu inherits Rectangle {
                     border-width: Tokens.border;
                     border-color: row.on ? Tokens.accent : Tokens.line-divider;
                     background: row.on ? Tokens.accent.with-alpha(0.25) : transparent;
-                    if row.on: Text {
-                        text: "\u{f012c}";
+                    if row.on: JIcon {
+                        x: (parent.width - self.width) / 2;
+                        y: (parent.height - self.height) / 2;
+                        d: Icons.check;
+                        size: 10px * Tokens.scale;
                         color: Tokens.accent;
-                        font-size: Tokens.type-caption;
-                        accessible-role: none;
                     }
                 }
                 Text {
@@ -632,7 +634,7 @@ export component MainScreen inherits Rectangle {
                 }
                 if !root.renaming: JIconButton {
                     y: (parent.height - self.height) / 2;
-                    icon: "\u{f03eb}";
+                    icon: Icons.pencil;
                     tooltip: @tr("Rename");
                     shortcut: "F2";
                     clicked => { root.renaming = true; }
@@ -659,7 +661,7 @@ export component MainScreen inherits Rectangle {
                     y: (parent.height - self.height) / 2;
                     text: root.default-role == "input" ? @tr("Default input")
                         : root.default-role == "output" ? @tr("Default output") : @tr("Default");
-                    icon: "\u{f0140}";
+                    trailing-icon: Icons.chevD;
                     controlled: true;
                     checked: root.default-role != "none";
                     clicked => { root.defaults-open = true; }
@@ -869,13 +871,11 @@ export component MainScreen inherits Rectangle {
                         }
                         if row.group: HorizontalLayout {
                             spacing: 6px;
-                            Text {
-                                width: 12px * Tokens.scale;
-                                text: row.expanded ? "\u{f0140}" : "\u{f0142}";
+                            JIcon {
+                                y: (parent.height - self.height) / 2;
+                                d: row.expanded ? Icons.chevD : Icons.chevR;
+                                size: 12px * Tokens.scale;
                                 color: Tokens.text-subtle;
-                                font-size: Tokens.type-body-small;
-                                vertical-alignment: center;
-                                accessible-role: none;
                             }
                             Text {
                                 width: 72px * Tokens.scale;
@@ -936,11 +936,12 @@ export component MainScreen inherits Rectangle {
                         y: (parent.height - self.height) / 2;
                         border-width: Tokens.border;
                         border-color: c.state == "offline" ? Tokens.status-urgent : Tokens.line-divider;
-                        Text {
-                            text: c.icon;
-                            font-size: Tokens.type-heading;
+                        JIcon {
+                            x: (parent.width - self.width) / 2;
+                            y: (parent.height - self.height) / 2;
+                            d: c.icon;
+                            size: 20px * Tokens.scale;
                             color: c.state == "offline" ? Tokens.status-urgent : Tokens.text-default;
-                            accessible-role: none;
                         }
                     }
                     VerticalLayout {
@@ -1038,7 +1039,7 @@ export component MainScreen inherits Rectangle {
                 JButton {
                     y: (parent.height - self.height) / 2;
                     text: @tr("Delete");
-                    icon: "\u{f0a7a}";
+                    icon: Icons.trash;
                     shortcut: "Ctrl+Delete";
                     clicked => { root.confirming = true; }
                 }
@@ -1075,7 +1076,7 @@ export component MainScreen inherits Rectangle {
                 if root.listen-count > 0: JButton {
                     y: (parent.height - self.height) / 2;
                     text: @tr("Show Listen");
-                    icon: "\u{f06d0}";
+                    icon: Icons.eye;
                     checkable: true;
                     checked <=> root.show-listen;
                 }
@@ -1095,7 +1096,7 @@ export component MainScreen inherits Rectangle {
             title: root.picker-listen ? @tr("Add listen output") : @tr("Add input");
             placeholder: root.picker-listen ? @tr("Search output devices") : @tr("Search apps, inputs, system audio");
             note: root.picker-listen ? @tr("Plug in headphones or a USB device to see it here.") : "";
-            search-icon: "\u{f0349}";
+            search-icon: Icons.search;
             hints: true;
             items: root.picker-items;
             search <=> root.picker-search;
@@ -1164,7 +1165,7 @@ export component MainScreen inherits Rectangle {
             consequences: root.delete-lines;
             note: root.delete-note;
             confirm-text: @tr("Delete Junction");
-            confirm-icon: "\u{f0a7a}";
+            confirm-icon: Icons.trash;
             init => { self.open(); }
             confirmed => {
                 root.confirming = false;

@@ -249,7 +249,7 @@ fn status_components_announce_themselves() {
     assert_eq!(w.get_last_event(), "empty action");
 
     // Language: the select is disabled while following Omarchy.
-    let select = ElementHandle::find_by_accessible_label(&w, "Deutsch  \u{f0140}")
+    let select = ElementHandle::find_by_accessible_label(&w, "Deutsch")
         .next()
         .expect("language select");
     assert_eq!(select.accessible_enabled(), Some(false));

@@ -94,14 +94,14 @@ pub struct App {
     dismissed_error: Option<String>,
 }
 
-/// The built-in templates in board 48's order, with their glyphs.
+/// The built-in templates in board 48's order, with their icons.
 const TEMPLATES: [(&str, &str); 6] = [
-    ("cable", "\u{f0054}"),
-    ("mic-plus-app", "\u{f036c}"),
-    ("combine-inputs", "\u{f00f8}"),
-    ("separate-tracks", "\u{f066a}"),
-    ("stream-mix", "\u{f0430}"),
-    ("start-empty", "\u{f0415}"),
+    ("cable", ui::paths::THRU),
+    ("mic-plus-app", ui::paths::MIC),
+    ("combine-inputs", ui::paths::COMBINE),
+    ("separate-tracks", ui::paths::TRACKS),
+    ("stream-mix", ui::paths::WAVE),
+    ("start-empty", ui::paths::PLUS),
 ];
 
 /// A row of board 48's picker.
@@ -149,6 +149,22 @@ fn slot_label(id: &str) -> String {
         .unwrap_or_default()
 }
 
+/// The icon of a slot of `kind` filled with `value` (a binary or a node
+/// name; `label` an app's name), or of the empty slot.
+fn slot_icon(kind: junc_core::preset::SlotKind, value: Option<&str>, label: &str) -> Icon {
+    use junc_core::preset::SlotKind;
+    match (kind, value) {
+        (SlotKind::App, Some(b)) => main_view::app_icon(b, label),
+        (SlotKind::App, None) => Icon::Browser,
+        (SlotKind::HardwareInput, v) => main_view::device_icon(v.unwrap_or("")),
+        (SlotKind::Monitor, _) => Icon::Monitor,
+        (SlotKind::Output, Some(n)) if ["hdmi", "displayport"].iter().any(|s| n.contains(s)) => {
+            Icon::Screen
+        }
+        (SlotKind::Output, _) => Icon::Speaker,
+    }
+}
+
 /// What can fill a slot of `kind`, from juncd's candidates: (value, name,
 /// icon). Apps by binary, devices and outputs by node name.
 fn slot_choices(d: &Describe, kind: junc_core::preset::SlotKind) -> Vec<(String, String, Icon)> {
@@ -161,19 +177,18 @@ fn slot_choices(d: &Describe, kind: junc_core::preset::SlotKind) -> Vec<(String,
         let row = match (kind, c.kind.as_str()) {
             (SlotKind::App, "app_playback") => c.binary.clone().map(|b| {
                 let name = c.app.clone().unwrap_or_else(|| b.clone());
-                (b, name, Icon::App)
+                let icon = main_view::app_icon(&b, &name);
+                (b, name, icon)
             }),
-            (SlotKind::HardwareInput, "source") => {
-                Some((c.node.clone(), c.description.clone(), Icon::Mic))
-            }
+            (SlotKind::HardwareInput, "source") => Some((
+                c.node.clone(),
+                c.description.clone(),
+                main_view::device_icon(&c.node),
+            )),
             (SlotKind::Output | SlotKind::Monitor, "sink") => Some((
                 c.node.clone(),
                 c.description.clone(),
-                if kind == SlotKind::Monitor {
-                    Icon::Monitor
-                } else {
-                    Icon::Speaker
-                },
+                slot_icon(kind, Some(&c.node), ""),
             )),
             _ => None,
         };
@@ -929,7 +944,7 @@ impl App {
                     },
                     icon: match r {
                         TplRow::Builtin(_, glyph) => (*glyph).into(),
-                        TplRow::Preset(_) => "\u{f01da}".into(),
+                        TplRow::Preset(_) => ui::paths::IMP.into(),
                     },
                     ..ui::PickerItem::default()
                 }
@@ -1006,6 +1021,12 @@ impl App {
                     .unwrap_or_default()
                     .into(),
                 app: s.kind == junc_core::preset::SlotKind::App,
+                icon: ui::glyph(slot_icon(
+                    s.kind,
+                    fill.as_ref().map(|(value, _)| value.as_str()),
+                    fill.as_ref().map_or("", |(_, label)| label.as_str()),
+                ))
+                .into(),
             })
             .collect();
         let view = w.global::<View>();
@@ -2274,6 +2295,7 @@ impl App {
         view.set_cable_exclusive(from.is_some_and(|c| c.exclusive));
         view.set_cable_to(to.name.as_str().into());
         view.set_cable_to_running(to.running);
+        view.set_cable_to_icon(ui::glyph(to.icon).into());
         view.set_cable_volume(i32::from(to.volume));
         view.set_cable_listen(listen.is_some_and(|l| l.enabled));
         view.set_cable_listen_index(i32::try_from(index).unwrap_or(0));
@@ -2551,7 +2573,7 @@ impl App {
         options.extend((1..=bus).map(|ch| words.invoke_bus_channel(i32::from(ch))));
         update(view.get_bus_options(), options, |m| view.set_bus_options(m));
         view.set_options_title(card.title.as_str().into());
-        view.set_options_app(matches!(card.icon, Icon::Music | Icon::App));
+        view.set_options_app(card.icon.is_app());
         view.set_options_exclusive(card.exclusive);
         update(
             view.get_options_channels(),

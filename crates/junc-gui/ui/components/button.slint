@@ -9,12 +9,18 @@
 import { Tokens } from "../tokens.slint";
 import { ControlState } from "state.slint";
 import { JTooltip } from "tooltip.slint";
+import { JIcon } from "icon.slint";
 
 export component JButton inherits Rectangle {
     forward-focus: focus;
     in property <string> text;
-    // A Nerd Font glyph, e.g. "\u{f0415}" (nf-md-plus).
+    // An icon before the text, one of `Icons` (icon.slint), 14 px.
     in property <string> icon;
+    in property <length> icon-size: 14px * Tokens.scale;
+    // A select-like button: text at the start, trailing icon at the end.
+    in property <bool> spread;
+    // An icon after the text (a menu's or a list's chevron), 12 px.
+    in property <string> trailing-icon;
     in property <string> tooltip;
     in property <string> shortcut;
     in property <bool> enabled: true;
@@ -105,13 +111,14 @@ export component JButton inherits Rectangle {
         padding-left: Tokens.space-control-pad-x;
         padding-right: Tokens.space-control-pad-x;
         spacing: 8px * Tokens.scale;
-        alignment: center;
-        if root.icon != "": Text {
-            text: root.icon;
-            font-size: 14px * Tokens.scale;
-            vertical-alignment: center;
+        // A wide button (a select) puts the text at the start and the
+        // trailing icon at the end.
+        alignment: root.spread ? LayoutAlignment.stretch : LayoutAlignment.center;
+        if root.icon != "": JIcon {
+            y: (parent.height - self.height) / 2;
+            d: root.icon;
+            size: root.icon-size;
             color: label.color;
-            accessible-role: none;
         }
         label := Text {
             text: root.text;
@@ -121,6 +128,12 @@ export component JButton inherits Rectangle {
                 : root.primary || focus.has-focus ? Tokens.accent
                 : root.checked ? Tokens.text-strong : Tokens.text-default;
             accessible-role: none;
+        }
+        if root.trailing-icon != "": JIcon {
+            y: (parent.height - self.height) / 2;
+            d: root.trailing-icon;
+            size: 12px * Tokens.scale;
+            color: label.color;
         }
         // A key chip drawn in place (a JKbd would add a node to the
         // accessible tree; the shortcut is the button's description).

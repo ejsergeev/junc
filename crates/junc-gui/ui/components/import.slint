@@ -5,6 +5,7 @@
 // in focus, J and C choose what it becomes, Enter imports, Esc cancels.
 
 import { Tokens } from "../tokens.slint";
+import { JIcon, Icons } from "icon.slint";
 import { JButton } from "button.slint";
 
 export struct ImportItem {
@@ -72,11 +73,12 @@ component ImportRow inherits Rectangle {
             border-width: Tokens.border;
             border-color: root.item.checked ? Tokens.accent : Tokens.line-divider;
             background: root.item.checked ? Tokens.accent.with-alpha(0.25) : transparent;
-            if root.item.checked: Text {
-                text: "\u{f012c}";
+            if root.item.checked: JIcon {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                d: Icons.check;
+                size: 12px * Tokens.scale;
                 color: Tokens.accent;
-                font-size: Tokens.type-body-small;
-                accessible-role: none;
             }
         }
         VerticalLayout {

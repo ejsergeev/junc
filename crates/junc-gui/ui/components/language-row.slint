@@ -5,6 +5,7 @@
 // searchable picker.
 
 import { Tokens } from "../tokens.slint";
+import { JIcon, Icons } from "icon.slint";
 import { JSwitch } from "switch.slint";
 import { JButton } from "button.slint";
 
@@ -56,7 +57,8 @@ export component JLanguageRow inherits VerticalLayout {
             }
             JButton {
                 y: (parent.height - self.height) / 2;
-                text: root.current + "  \u{f0140}";
+                text: root.current;
+                trailing-icon: Icons.chevD;
                 tooltip: @tr("Language");
                 enabled: !root.follow;
                 clicked => { root.choose(); }

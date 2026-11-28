@@ -4,6 +4,7 @@
 // sidebar 300 px (240 px when the tile is narrower than 1100 px).
 
 import { Tokens } from "tokens.slint";
+import { JIcon, Icons } from "components/icon.slint";
 import { JMenu } from "components/menu.slint";
 import { JBadge } from "components/badge.slint";
 import { JToast } from "components/toast.slint";
@@ -88,11 +89,20 @@ component SidebarRow inherits Rectangle {
                 text: root.item.default-role == "input" ? @tr("Default input") : @tr("Default output");
                 kind: "state";
             }
-            if root.item.cable || root.item.icons != "": Text {
-                text: root.item.cable ? "\u{f0054}" : root.item.icons;
+            if root.item.cable: JIcon {
+                y: (parent.height - self.height) / 2;
+                d: Icons.thru;
+                size: 12px * Tokens.scale;
                 color: Tokens.text-subtle;
-                font-size: Tokens.type-body-small;
-                accessible-role: none;
+            }
+            if !root.item.cable && root.item.icons.length > 0: HorizontalLayout {
+                spacing: 4px * Tokens.scale;
+                for icon in root.item.icons: JIcon {
+                    y: (parent.height - self.height) / 2;
+                    d: icon;
+                    size: 12px * Tokens.scale;
+                    color: Tokens.text-subtle;
+                }
             }
             Text {
                 text: !root.item.enabled ? @tr("Off · apps see silence")
@@ -121,11 +131,11 @@ component SidebarRow inherits Rectangle {
         }
         HorizontalLayout {
             spacing: Tokens.space-row-gap;
-            Text {
-                text: "\u{f057e}";
+            JIcon {
+                y: (parent.height - self.height) / 2;
+                d: Icons.vol;
+                size: 14px * Tokens.scale;
                 color: Tokens.text-subtle;
-                vertical-alignment: center;
-                accessible-role: none;
             }
             JSlider {
                 horizontal-stretch: 1;
@@ -346,7 +356,7 @@ export component AppWindow inherits Window {
                         Rectangle { horizontal-stretch: 1; }
                         JIconButton {
                             y: (parent.height - self.height) / 2;
-                            icon: "\u{f08bb}";
+                            icon: Icons.gear;
                             tooltip: @tr("Settings");
                             shortcut: "Ctrl+,";
                             clicked => { View.open-settings(); }
@@ -434,7 +444,8 @@ export component AppWindow inherits Window {
                         JButton {
                             y: (parent.height - self.height) / 2;
                             text: @tr("New");
-                            icon: "\u{f0415}";
+                            icon: Icons.plus;
+                            trailing-icon: Icons.chevU;
                             clicked => { root.new-menu = true; }
                         }
                     }
@@ -500,6 +511,7 @@ export component AppWindow inherits Window {
             from-running: View.cable-from-running;
             to: View.cable-to;
             to-running: View.cable-to-running;
+            to-icon: View.cable-to-icon;
             volume: View.cable-volume;
             exclusive: View.cable-exclusive;
             listen: View.cable-listen;
@@ -693,10 +705,10 @@ export component AppWindow inherits Window {
             height: self.preferred-height;
             title: @tr("New");
             items: [
-                { text: @tr("Junction"), detail: @tr("A virtual mic and speaker"), shortcut: "Ctrl+Shift+J", enabled: true },
-                { text: @tr("Cable"), detail: @tr("One app straight into another"), shortcut: "Ctrl+Shift+K", enabled: true },
-                { text: @tr("From template…"), shortcut: "›", enabled: true, separator: true },
-                { text: @tr("Import preset…"), shortcut: "Ctrl+I", enabled: true },
+                { text: @tr("Junction"), detail: @tr("A virtual mic and speaker"), shortcut: "Ctrl+Shift+J", enabled: true, icon: Icons.loop },
+                { text: @tr("Cable"), detail: @tr("One app straight into another"), shortcut: "Ctrl+Shift+K", enabled: true, icon: Icons.thru },
+                { text: @tr("From template…"), shortcut: "›", enabled: true, separator: true, icon: Icons.pad },
+                { text: @tr("Import preset…"), shortcut: "Ctrl+I", enabled: true, icon: Icons.imp },
             ];
             init => { self.open(); }
             activated(i) => {
@@ -736,7 +748,7 @@ export component AppWindow inherits Window {
         y: root.height - 45px * Tokens.scale - self.height - 10px;
         width: min(500px * Tokens.scale, root.width - root.sidebar-width - 2 * Tokens.space-panel-pad);
         text: View.toast;
-        glyph: "\u{f012c}";
+        glyph: Icons.check;
         action: View.toast-undo ? @tr("Undo") : View.toast-news != "" ? @tr("What's new") : "";
         activated => {
             if View.toast-undo { View.undo-default(); } else { View.open-news(); }
@@ -772,7 +784,7 @@ export component AppWindow inherits Window {
             height: self.preferred-height;
             title: @tr("From template…");
             placeholder: @tr("Search templates and presets");
-            search-icon: "\u{f0349}";
+            search-icon: Icons.search;
             hints: true;
             pick-word: @tr("use");
             max-list-height: 360px * Tokens.scale;

@@ -13,6 +13,8 @@ export struct SlotItem {
     detail: string,
     value: string,
     app: bool,
+    // The slot kind's icon (or the chosen one's), one of `Icons`.
+    icon: string,
 }
 
 // What a preset holds (board 46), and whether it is tied to this
@@ -155,8 +157,9 @@ export struct JunctionItem {
     // PipeWire node.name of its source.
     node: string,
     cable: bool,
-    // Glyphs of its Inputs' kinds and their names, for the second line.
-    icons: string,
+    // Icons of its Inputs' kinds (one of `Icons` each) and their names,
+    // for the second line.
+    icons: [string],
     inputs: string,
     // Inputs waiting for their device.
     offline: int,
@@ -192,6 +195,7 @@ export global View {
     in-out property <bool> cable-from-running;
     in-out property <string> cable-to;
     in-out property <bool> cable-to-running;
+    in-out property <string> cable-to-icon;
     in-out property <int> cable-volume;
     in-out property <bool> cable-exclusive;
     in-out property <bool> cable-listen;

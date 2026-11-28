@@ -5,6 +5,7 @@
 // ~/junc-bug-report.md, Esc cancels. JUNC sends nothing itself.
 
 import { Tokens } from "../tokens.slint";
+import { JIcon, Icons } from "icon.slint";
 import { JButton } from "button.slint";
 
 export component JReport inherits Rectangle {
@@ -74,11 +75,12 @@ export component JReport inherits Rectangle {
                             y: (parent.height - self.height) / 2;
                             border-width: Tokens.border;
                             border-color: r.on ? Tokens.status-ok : Tokens.text-subtle;
-                            Text {
-                                text: r.on ? "\u{f012c}" : "\u{f0156}";
+                            JIcon {
+                                x: (parent.width - self.width) / 2;
+                                y: (parent.height - self.height) / 2;
+                                d: r.on ? Icons.check : Icons.x;
+                                size: 10px * Tokens.scale;
                                 color: r.on ? Tokens.status-ok : Tokens.text-subtle;
-                                font-size: Tokens.type-body-small;
-                                accessible-role: none;
                             }
                         }
                         Text {

@@ -6,6 +6,7 @@
 // a Copy button.
 
 import { Tokens } from "../tokens.slint";
+import { JIcon, Icons } from "icon.slint";
 import { JButton } from "button.slint";
 
 export component JCheckRow inherits Rectangle {
@@ -39,11 +40,14 @@ export component JCheckRow inherits Rectangle {
                 border-width: Tokens.border;
                 border-color: root.state == "ok" ? Tokens.meter-safe
                     : root.state == "missing" || root.state == "down" ? Tokens.meter-clip : Tokens.meter-hot;
-                Text {
-                    text: root.state == "ok" ? "\u{f012c}" : root.state == "missing" || root.state == "down" ? "\u{f0156}" : "!";
+                JIcon {
+                    x: (parent.width - self.width) / 2;
+                    y: (parent.height - self.height) / 2;
+                    d: root.state == "ok" ? Icons.check
+                        : root.state == "missing" || root.state == "down" ? Icons.x
+                        : root.state == "waiting" ? Icons.dash : Icons.bang;
+                    size: 12px;
                     color: parent.border-color;
-                    font-size: Tokens.type-body-small;
-                    accessible-role: none;
                 }
             }
             Text {
@@ -89,7 +93,7 @@ export component JCheckRow inherits Rectangle {
             }
             JButton {
                 text: @tr("Copy");
-                icon: "\u{f018f}";
+                icon: Icons.copy;
                 clicked => { root.copy(root.code); }
             }
         }

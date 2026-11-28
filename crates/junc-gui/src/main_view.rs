@@ -15,14 +15,24 @@ use junc_ipc::view::{Describe, InputView, JunctionView, ListenView, State};
 pub enum Icon {
     /// A music or media player.
     Music,
+    /// A web browser.
+    Browser,
+    /// A chat or call app.
+    Chat,
+    /// A recorder or streaming app (OBS).
+    Recorder,
     /// Any other app.
     App,
     /// A hardware input.
     Mic,
+    /// A Bluetooth headset's mic.
+    Headset,
     /// What a sink plays.
     Monitor,
     /// Another Junction.
     Junction,
+    /// Another Junction that is a Cable.
+    Cable,
     /// An output device.
     Speaker,
     /// A screen's output (HDMI, DisplayPort).
@@ -33,13 +43,26 @@ impl Icon {
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Music => "music",
+            Self::Browser => "browser",
+            Self::Chat => "chat",
+            Self::Recorder => "recorder",
             Self::App => "app",
             Self::Mic => "mic",
+            Self::Headset => "headset",
             Self::Monitor => "monitor",
             Self::Junction => "junction",
+            Self::Cable => "cable",
             Self::Speaker => "speaker",
             Self::Screen => "screen",
         }
+    }
+
+    /// An app's icon: its card has app Options (board 15).
+    pub fn is_app(self) -> bool {
+        matches!(
+            self,
+            Self::Music | Self::Browser | Self::Chat | Self::Recorder | Self::App
+        )
     }
 }
 
@@ -193,7 +216,7 @@ fn position(n: u8, ch: u8) -> &'static str {
     }
 }
 
-/// Apps whose card shows a note instead of the generic app glyph.
+/// Music and media players: a note.
 const MEDIA: &[&str] = &[
     "spotify",
     "rhythmbox",
@@ -208,28 +231,112 @@ const MEDIA: &[&str] = &[
     "cmus",
     "ncspot",
     "tidal-hifi",
+    "deadbeef",
+    "quodlibet",
+    "cider",
+    "youtube-music",
+];
+
+/// Web browsers: a globe.
+const BROWSERS: &[&str] = &[
+    "firefox",
+    "chromium",
+    "chrome",
+    "google-chrome",
+    "google chrome",
+    "brave",
+    "brave-browser",
+    "zen",
+    "zen-browser",
+    "librewolf",
+    "vivaldi",
+    "epiphany",
+    "web",
+];
+
+/// Chat and call apps: a speech bubble.
+const CHAT: &[&str] = &[
+    "discord",
+    "vesktop",
+    "webcord",
+    "zoom",
+    "slack",
+    "telegram",
+    "telegram-desktop",
+    "signal",
+    "signal-desktop",
+    "teams",
+    "teams-for-linux",
+    "element",
+    "element-desktop",
+    "skype",
+    "mumble",
+];
+
+/// Recorders and streaming apps: a record button.
+const RECORDERS: &[&str] = &[
+    "obs",
+    "obs-studio",
+    "audacity",
+    "kooha",
+    "gpu-screen-recorder",
+    "simplescreenrecorder",
 ];
 
 fn input_icon(i: &InputView) -> Icon {
     match_icon(&i.matcher)
 }
 
+/// The icon of an app by its binary or name, either may be empty; case
+/// does not matter, and a suffix after "-", "_", "." or " " is ignored
+/// ("firefox-bin", "obs-studio").
+pub fn app_icon(binary: &str, app: &str) -> Icon {
+    let names = [binary.to_lowercase(), app.to_lowercase()];
+    let is = |list: &[&str]| {
+        names.iter().filter(|n| !n.is_empty()).any(|n| {
+            list.iter().any(|x| {
+                n == x
+                    || n.strip_prefix(x)
+                        .is_some_and(|rest| rest.starts_with(['-', '_', '.', ' ']))
+            })
+        })
+    };
+    if is(MEDIA) {
+        Icon::Music
+    } else if is(BROWSERS) {
+        Icon::Browser
+    } else if is(CHAT) {
+        Icon::Chat
+    } else if is(RECORDERS) {
+        Icon::Recorder
+    } else {
+        Icon::App
+    }
+}
+
+/// The icon of a hardware input by its node name: a Bluetooth headset's
+/// mic is a headset.
+pub fn device_icon(node: &str) -> Icon {
+    if node.starts_with("bluez_") {
+        Icon::Headset
+    } else {
+        Icon::Mic
+    }
+}
+
 /// The icon of what `m` takes audio from.
 pub fn match_icon(m: &Match) -> Icon {
-    if m.device.is_some() {
-        Icon::Mic
+    if let Some(node) = &m.device {
+        device_icon(node)
     } else if m.monitor.is_some() {
         Icon::Monitor
     } else if m.junction.is_some() {
         Icon::Junction
     } else {
-        let binary = m.binary.as_deref().unwrap_or("").to_lowercase();
-        let app = m.app.as_deref().unwrap_or("").to_lowercase();
-        if MEDIA.iter().any(|x| *x == binary || *x == app) {
-            Icon::Music
-        } else {
-            Icon::App
-        }
+        app_icon(
+            m.binary.as_deref().unwrap_or(""),
+            m.app.as_deref().unwrap_or(""),
+        )
     }
 }
 
@@ -439,10 +546,7 @@ pub fn main(d: &Describe, id: &str) -> Option<Main> {
             });
         }
     }
-    let apps = inputs
-        .iter()
-        .filter(|c| matches!(c.icon, Icon::Music | Icon::App))
-        .count();
+    let apps = inputs.iter().filter(|c| c.icon.is_app()).count();
     Some(Main {
         id: j.id.clone(),
         name: j.name.clone(),
@@ -476,6 +580,8 @@ pub struct CableTo {
     /// The app is running and hears the Cable.
     pub running: bool,
     pub volume: u16,
+    /// The app's kind.
+    pub icon: Icon,
 }
 
 /// An app's name from its binary while it is not running (board 23:
@@ -507,10 +613,12 @@ pub fn cable_to(d: &Describe, id: &str) -> Option<CableTo> {
                 .or_else(|| to.binary.as_deref().map(app_word))
         })
         .unwrap_or_default();
+    let icon = j.cable_to.as_ref().map_or(Icon::App, match_icon);
     Some(CableTo {
         name,
         running: j.cable_target == Some(State::Active),
         volume: j.volume,
+        icon,
     })
 }
 
@@ -725,5 +833,31 @@ mod tests {
             "its Inputs keep their switches"
         );
         assert!(m.links.is_empty(), "apps see silence: nothing is linked");
+    }
+
+    #[test]
+    fn apps_get_the_icon_of_their_kind() {
+        let cases = [
+            ("firefox", "", Icon::Browser),
+            ("firefox-bin", "Firefox", Icon::Browser),
+            ("", "Google Chrome", Icon::Browser),
+            ("zen-bin", "", Icon::Browser),
+            ("Discord", "", Icon::Chat),
+            ("", "Vesktop", Icon::Chat),
+            ("telegram-desktop", "", Icon::Chat),
+            ("obs", "OBS", Icon::Recorder),
+            ("obs-studio", "", Icon::Recorder),
+            ("spotify", "Spotify", Icon::Music),
+            ("MPV", "", Icon::Music),
+            ("soundux", "", Icon::App),
+            ("zenity", "", Icon::App),
+            ("obsidian", "", Icon::App),
+            ("", "", Icon::App),
+        ];
+        for (binary, app, icon) in cases {
+            assert_eq!(app_icon(binary, app), icon, "{binary:?} / {app:?}");
+        }
+        assert_eq!(device_icon("bluez_input.AA_BB.0"), Icon::Headset);
+        assert_eq!(device_icon("alsa_input.usb-mic"), Icon::Mic);
     }
 }

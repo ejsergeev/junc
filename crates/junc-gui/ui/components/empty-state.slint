@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Empty state (Spec): a dashed 1px line.divider box, as tall as its row so
 // every column shares its edges: title (type.title), one line in
-// text.subtle, one primary button with its shortcut. The button is the
+// text.subtle, one primary button with a plus and its shortcut. The button is the
 // first Tab stop of its column.
 
 import { Tokens } from "../tokens.slint";
+import { Icons } from "icon.slint";
 import { JButton } from "button.slint";
 import { JDashedBox } from "dashed.slint";
 
@@ -38,6 +39,7 @@ export component JEmptyState inherits JDashedBox {
             alignment: center;
             button := JButton {
                 text: root.action;
+                icon: Icons.plus;
                 shortcut: root.shortcut;
                 show-key: true;
                 primary: true;

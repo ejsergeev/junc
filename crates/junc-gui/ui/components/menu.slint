@@ -4,6 +4,7 @@
 // shortcut. ↑ ↓ move, Enter runs, Esc closes.
 
 import { Tokens } from "../tokens.slint";
+import { JIcon } from "icon.slint";
 import { JKbd } from "kbd.slint";
 
 export struct MenuItem {
@@ -15,6 +16,8 @@ export struct MenuItem {
     separator: bool,
     // Deletes something: in the urgent colour.
     destructive: bool,
+    // An icon before the text, one of `Icons` (icon.slint); "" for none.
+    icon: string,
 }
 
 export component JMenu inherits Rectangle {
@@ -81,6 +84,12 @@ export component JMenu inherits Rectangle {
                     padding-left: Tokens.space-row-pad-x;
                     padding-right: Tokens.space-row-pad-x;
                     spacing: Tokens.space-row-gap;
+                    if item.icon != "": JIcon {
+                        y: (parent.height - self.height) / 2;
+                        d: item.icon;
+                        size: 14px * Tokens.scale;
+                        color: item.destructive ? Tokens.status-urgent : i == root.cursor ? Tokens.accent : Tokens.text-default;
+                    }
                     VerticalLayout {
                         alignment: center;
                         horizontal-stretch: 1;

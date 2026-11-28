@@ -117,16 +117,43 @@ fn list(names: &[String]) -> String {
     names.join(if cjk { "、" } else { ", " })
 }
 
-/// The Nerd Font glyph of a card or sidebar icon.
+/// The design's icon paths (24 × 24, outline), the same as `Icons` in
+/// ui/components/icon.slint, for icons chosen here.
+pub mod paths {
+    pub const MUSIC: &str =
+        "M9 18V5l12-2v13 M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0z M21 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0z";
+    pub const PAD: &str = "M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z";
+    pub const MIC: &str =
+        "M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0z M5 11a7 7 0 0 0 14 0 M12 18v3 M8 21h8";
+    pub const TV: &str = "M3 5h18v12H3z M8 21h8 M12 17v4";
+    pub const SPEAKER: &str = "M11 5L6 9H2v6h4l5 4z M15.5 8.5a5 5 0 0 1 0 7 M19 5a10 10 0 0 1 0 14";
+    pub const PLUS: &str = "M12 5v14 M5 12h14";
+    pub const GLOBE: &str = "M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0z M3 12h18 M12 3c3 3.5 3 14.5 0 18 M12 3c-3 3.5-3 14.5 0 18";
+    pub const CHAT: &str = "M4 5h16v11H9l-5 4z";
+    pub const REC: &str =
+        "M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0z M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0z";
+    pub const THRU: &str = "M3 12h16 M13 6l6 6-6 6";
+    pub const IMP: &str = "M12 3v12 M7 10l5 5 5-5 M4 21h16";
+    pub const COMBINE: &str = "M4 6h6l4 6h6 M4 18h6l4-6";
+    pub const TRACKS: &str = "M4 8h16 M4 16h16 M8 5v6 M15 13v6";
+    pub const WAVE: &str = "M3 12h4l3-7 4 14 3-7h4";
+    pub const HEAD: &str = "M4 15v-3a8 8 0 0 1 16 0v3 M4 14h4v7H4z M16 14h4v7h-4z";
+}
+
+/// The icon path of a card, sidebar or picker icon.
 pub fn glyph(icon: Icon) -> &'static str {
     match icon {
-        Icon::Music => "\u{f075a}",
-        Icon::App => "\u{f11d9}",
-        Icon::Mic => "\u{f036c}",
-        Icon::Monitor => "\u{f0f5f}",
-        Icon::Junction => "\u{f062d}",
-        Icon::Speaker => "\u{f04c3}",
-        Icon::Screen => "\u{f0379}",
+        Icon::Music => paths::MUSIC,
+        Icon::Browser => paths::GLOBE,
+        Icon::Chat => paths::CHAT,
+        Icon::Recorder => paths::REC,
+        Icon::App => paths::PAD,
+        Icon::Mic => paths::MIC,
+        Icon::Headset => paths::HEAD,
+        Icon::Monitor | Icon::Screen => paths::TV,
+        Icon::Junction => paths::COMBINE,
+        Icon::Cable => paths::THRU,
+        Icon::Speaker => paths::SPEAKER,
     }
 }
 
@@ -241,13 +268,12 @@ pub fn sidebar(rows: &[Row], selected: Option<&str>) -> Vec<JunctionItem> {
             status: r.status.as_str().into(),
             node: r.node.as_str().into(),
             cable: r.cable,
-            icons: r
-                .icons
-                .iter()
-                .map(|i| glyph(*i))
-                .collect::<Vec<_>>()
-                .join(" ")
-                .into(),
+            icons: ModelRc::new(VecModel::from(
+                r.icons
+                    .iter()
+                    .map(|i| SharedString::from(glyph(*i)))
+                    .collect::<Vec<_>>(),
+            )),
             inputs: list(&r.inputs).into(),
             offline: i32::try_from(r.offline).unwrap_or(i32::MAX),
             waiting: i32::try_from(r.waiting).unwrap_or(i32::MAX),

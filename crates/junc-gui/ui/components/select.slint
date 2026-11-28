@@ -7,6 +7,7 @@
 // `selected` from what it then holds.
 
 import { Tokens } from "../tokens.slint";
+import { JIcon, Icons } from "icon.slint";
 import { ControlState } from "state.slint";
 
 export component JSelect inherits Rectangle {
@@ -75,11 +76,11 @@ export component JSelect inherits Rectangle {
                     overflow: elide;
                     accessible-role: none;
                 }
-                Text {
-                    text: root.open ? "\u{f0143}" : "\u{f0140}";
+                JIcon {
+                    y: (parent.height - self.height) / 2;
+                    d: root.open ? Icons.chevU : Icons.chevD;
+                    size: 12px * Tokens.scale;
                     color: Tokens.text-subtle;
-                    vertical-alignment: center;
-                    accessible-role: none;
                 }
             }
         }

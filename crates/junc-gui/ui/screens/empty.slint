@@ -4,6 +4,7 @@
 // New Cable and Import come alive with their boards (B19).
 
 import { Tokens } from "../tokens.slint";
+import { Icons } from "../components/icon.slint";
 import { JButton } from "../components/button.slint";
 import { JLogo } from "../components/logo.slint";
 
@@ -39,7 +40,7 @@ export component EmptyNone inherits Rectangle {
             spacing: Tokens.space-row-gap;
             first := JButton {
                 text: @tr("New Junction");
-                icon: "\u{f0415}";
+                icon: Icons.plus;
                 shortcut: "Ctrl+Shift+J";
                 show-key: true;
                 primary: true;
@@ -47,7 +48,7 @@ export component EmptyNone inherits Rectangle {
             }
             JButton {
                 text: @tr("New Cable");
-                icon: "\u{f0415}";
+                icon: Icons.plus;
                 shortcut: "Ctrl+Shift+K";
                 show-key: true;
             }
@@ -62,7 +63,7 @@ export component EmptyNone inherits Rectangle {
             alignment: center;
             JButton {
                 text: @tr("Import existing setups…");
-                icon: "\u{f01da}";
+                icon: Icons.imp;
                 flat: true;
             }
         }

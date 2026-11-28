@@ -5,6 +5,7 @@
 // (Esc).
 
 import { Tokens } from "../tokens.slint";
+import { Icons } from "../components/icon.slint";
 import { JButton } from "../components/button.slint";
 import { JCheckRow } from "../components/check-row.slint";
 import { FindingItem } from "../view.slint";
@@ -90,7 +91,7 @@ export component DoctorScreen inherits Rectangle {
             alignment: start;
             JButton {
                 text: @tr("Run again");
-                icon: "\u{f0450}";
+                icon: Icons.retry;
                 shortcut: "R";
                 show-key: true;
                 enabled: !root.checking;
@@ -98,14 +99,14 @@ export component DoctorScreen inherits Rectangle {
             }
             JButton {
                 text: @tr("Copy bug report");
-                icon: "\u{f018f}";
+                icon: Icons.copy;
                 shortcut: "Ctrl+Shift+C";
                 show-key: true;
                 clicked => { root.report(); }
             }
             JButton {
                 text: @tr("Back to Settings");
-                icon: "\u{f0142}";
+                icon: Icons.chevR;
                 shortcut: "Esc";
                 show-key: true;
                 clicked => { root.back(); }

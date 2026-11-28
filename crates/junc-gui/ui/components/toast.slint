@@ -1,16 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Toast (Spec): bottom-end of the main pane, surface.window at 97 %, 1px
-// text.default border, accent glyph, one line in text.strong, one action
+// text.default border, accent icon, one line in text.strong, one action
 // and a dismiss button. Quiet confirmations only (default restored,
 // updated). Hides after 8 s, but not while hovered or focused; Ctrl+Z runs
 // Undo. Announced politely.
 
 import { Tokens } from "../tokens.slint";
+import { JIcon, Icons } from "icon.slint";
 import { JButton, JIconButton } from "button.slint";
 
 export component JToast inherits Rectangle {
     in property <string> text;
-    in property <string> glyph: "\u{f05e0}";
+    // One of `Icons` (icon.slint).
+    in property <string> glyph: Icons.check;
     in property <string> action;
     in-out property <bool> visible-now: true;
     callback activated();
@@ -48,11 +50,11 @@ export component JToast inherits Rectangle {
         padding-left: Tokens.space-row-pad-x;
         padding-right: 6px;
         spacing: Tokens.space-row-gap;
-        Text {
-            text: root.glyph;
+        JIcon {
+            y: (parent.height - self.height) / 2;
+            d: root.glyph;
+            size: 14px * Tokens.scale;
             color: Tokens.accent;
-            vertical-alignment: center;
-            accessible-role: none;
         }
         Text {
             text: root.text;
@@ -69,7 +71,7 @@ export component JToast inherits Rectangle {
         }
         JIconButton {
             y: (parent.height - self.height) / 2;
-            icon: "\u{f0156}";
+            icon: Icons.x;
             tooltip: @tr("Dismiss");
             clicked => {
                 root.visible-now = false;

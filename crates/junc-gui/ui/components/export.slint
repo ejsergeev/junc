@@ -5,6 +5,7 @@
 // Enter exports, Esc cancels.
 
 import { Tokens } from "../tokens.slint";
+import { JIcon, Icons } from "icon.slint";
 import { JButton } from "button.slint";
 import { JBadge } from "badge.slint";
 import { ExportRow } from "../view.slint";
@@ -111,11 +112,12 @@ export component JExport inherits Rectangle {
                             border-width: Tokens.border;
                             border-color: Tokens.accent;
                             background: Tokens.accent.with-alpha(0.25);
-                            Text {
-                                text: "\u{f012c}";
+                            JIcon {
+                                x: (parent.width - self.width) / 2;
+                                y: (parent.height - self.height) / 2;
+                                d: Icons.check;
+                                size: 12px * Tokens.scale;
                                 color: Tokens.accent;
-                                font-size: Tokens.type-body-small;
-                                accessible-role: none;
                             }
                         }
                         Text {

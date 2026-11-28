@@ -162,7 +162,7 @@ pub fn entries(d: &Describe, junction: &str) -> Vec<Entry> {
             group,
             label,
             icon: if group == Group::Junctions {
-                Icon::Junction
+                if cable { Icon::Cable } else { Icon::Junction }
             } else {
                 match_icon(&matcher)
             },

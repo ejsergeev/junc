@@ -7,6 +7,7 @@
 // the Main model's: the Input card (From) and the Bus (To).
 
 import { Tokens } from "../tokens.slint";
+import { JIcon, Icons } from "../components/icon.slint";
 import { JCard } from "../components/card.slint";
 import { JPort } from "../components/port.slint";
 import { JButton, JIconButton } from "../components/button.slint";
@@ -38,7 +39,7 @@ component Side inherits VerticalLayout {
     }
 }
 
-// An app's card: name and role, glyph, channel rows, Change app….
+// An app's card: name and role, icon, channel rows, Change app….
 component AppCard inherits VerticalLayout {
     in property <string> title;
     // "output" or "input": which way the audio goes for the app.
@@ -64,11 +65,12 @@ component AppCard inherits VerticalLayout {
                 y: (parent.height - self.height) / 2;
                 border-width: Tokens.border;
                 border-color: Tokens.line-divider;
-                Text {
-                    text: root.glyph;
-                    font-size: Tokens.type-heading;
+                JIcon {
+                    x: (parent.width - self.width) / 2;
+                    y: (parent.height - self.height) / 2;
+                    d: root.glyph;
+                    size: 20px * Tokens.scale;
                     color: Tokens.text-default;
-                    accessible-role: none;
                 }
             }
             VerticalLayout {
@@ -94,7 +96,8 @@ component AppCard inherits VerticalLayout {
             JButton {
                 y: (parent.height - self.height) / 2;
                 flat: true;
-                icon: "\u{f0142}";
+                icon: Icons.chevR;
+                icon-size: 12px * Tokens.scale;
                 text: @tr("Change app…");
                 clicked => { root.change(); }
             }
@@ -119,6 +122,7 @@ export component CableScreen inherits Rectangle {
     in property <bool> from-running;
     in property <string> to;
     in property <bool> to-running;
+    in property <string> to-icon;
     in property <int> volume;
     in property <bool> exclusive;
     in property <bool> listen;
@@ -181,7 +185,7 @@ export component CableScreen inherits Rectangle {
                 }
                 if !root.renaming: JIconButton {
                     y: (parent.height - self.height) / 2;
-                    icon: "\u{f03eb}";
+                    icon: Icons.pencil;
                     tooltip: @tr("Rename");
                     shortcut: "F2";
                     clicked => { root.renaming = true; }
@@ -286,7 +290,7 @@ export component CableScreen inherits Rectangle {
                 width: root.card-w;
                 title: root.to;
                 role: @tr("input");
-                glyph: "\u{f0ec3}";
+                glyph: root.to-icon;
                 running: root.to-running;
                 channels: root.to-card.channels;
                 levels: root.levels;
@@ -407,7 +411,7 @@ export component CableScreen inherits Rectangle {
                 JButton {
                     y: (parent.height - self.height) / 2;
                     text: @tr("Delete");
-                    icon: "\u{f0a7a}";
+                    icon: Icons.trash;
                     shortcut: "Ctrl+Delete";
                     clicked => { root.confirming = true; }
                 }
@@ -445,7 +449,7 @@ export component CableScreen inherits Rectangle {
             title: root.picker-cable == 2 ? @tr("App that hears the Cable") : @tr("App the Cable takes from");
             placeholder: @tr("Search apps");
             note: @tr("Only apps that are playing or have played this session.");
-            search-icon: "\u{f0349}";
+            search-icon: Icons.search;
             hints: true;
             pick-word: @tr("pick");
             items: root.picker-items;
@@ -469,7 +473,7 @@ export component CableScreen inherits Rectangle {
             title: @tr("Delete “{0}”?", root.title);
             consequences: [@tr("{0} goes back to its own input.", root.to)];
             confirm-text: @tr("Delete Cable");
-            confirm-icon: "\u{f0a7a}";
+            confirm-icon: Icons.trash;
             init => { self.open(); }
             confirmed => {
                 root.confirming = false;

@@ -5,6 +5,7 @@
 // and the checks, B22; a default sample rate) show greyed.
 
 import { Tokens } from "../tokens.slint";
+import { JIcon, Icons } from "../components/icon.slint";
 import { JButton } from "../components/button.slint";
 import { JSwitch } from "../components/switch.slint";
 import { JPicker, PickerItem } from "../components/picker.slint";
@@ -60,12 +61,12 @@ component Fixed inherits Rectangle {
         color: Tokens.text-default;
         vertical-alignment: center;
     }
-    Text {
+    JIcon {
         x: parent.width - self.width - Tokens.space-control-pad-x;
-        text: "\u{f0140}";
+        y: (parent.height - self.height) / 2;
+        d: Icons.chevD;
+        size: 12px * Tokens.scale;
         color: Tokens.text-subtle;
-        vertical-alignment: center;
-        accessible-role: none;
     }
 }
 
@@ -306,7 +307,7 @@ export component SettingsScreen inherits Rectangle {
             height: self.preferred-height;
             title: @tr("Language");
             placeholder: @tr("Search languages");
-            search-icon: "\u{f0349}";
+            search-icon: Icons.search;
             hints: true;
             pick-word: @tr("choose");
             max-list-height: 300px * Tokens.scale;
