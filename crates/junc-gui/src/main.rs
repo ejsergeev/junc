@@ -156,7 +156,7 @@ fn arg<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
 }
 
 /// `--scenario NAME [--theme light|dark] [--size WxH] [--lang L]
-/// [--snapshot OUT.png] [--meters]` (architecture §7.5, §11.3): the window fed by a scenario
+/// [--snapshot OUT.png] [--scale N] [--meters]` (architecture §7.5, §11.3): the window fed by a scenario
 /// fixture through the mock IPC, or the component gallery (`gallery`). With
 /// `--snapshot` it renders once offscreen with the bundled font and
 /// writes a PNG; otherwise it opens a normal window (AT-SPI checks).
@@ -182,8 +182,24 @@ fn scenario(name: &str, args: &[String]) -> Result<(), slint::PlatformError> {
         .unwrap_or(size);
     let light = arg(args, "--theme").unwrap_or(&theme_name) == "light";
     let shot = arg(args, "--snapshot").map(std::path::PathBuf::from);
+    // `--scale 2`: a HiDPI snapshot, `--size` logical pixels at that
+    // scale factor.
+    let scale: u32 = arg(args, "--scale")
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(1)
+        .max(1);
+    let pixels = (size.0 * scale, size.1 * scale);
     let offscreen = match &shot {
-        Some(_) => Some(snapshot::install(size.0, size.1)?),
+        Some(_) => {
+            let o = snapshot::install(pixels.0, pixels.1)?;
+            if scale > 1 {
+                #[allow(clippy::cast_precision_loss)]
+                o.dispatch_event(slint::platform::WindowEvent::ScaleFactorChanged {
+                    scale_factor: scale as f32,
+                });
+            }
+            Some(o)
+        }
         None => None,
     };
     let lang = arg(args, "--lang").unwrap_or("en");
@@ -204,7 +220,7 @@ fn scenario(name: &str, args: &[String]) -> Result<(), slint::PlatformError> {
         let (app, mock) = scenario::open(s, &w, meters.clone(), levels);
         w.show()?;
         if let Some(o) = &offscreen {
-            snapshot::settle(o, size.0, size.1);
+            snapshot::settle(o, pixels.0, pixels.1);
             if !scenario::hover(s, &app) {
                 return Err(fail(format!("{name}: hover {:?} is not a link", s.hover)));
             }
@@ -228,8 +244,8 @@ fn scenario(name: &str, args: &[String]) -> Result<(), slint::PlatformError> {
     }
     match (offscreen, shot) {
         (Some(window), Some(path)) => {
-            let rgb = snapshot::render(&window, size.0, size.1);
-            snapshot::write_png(&path, size.0, size.1, &rgb).map_err(fail)?;
+            let rgb = snapshot::render(&window, pixels.0, pixels.1);
+            snapshot::write_png(&path, pixels.0, pixels.1, &rgb).map_err(fail)?;
             drop((gallery, window, controller, meters));
             Ok(())
         }
