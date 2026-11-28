@@ -110,24 +110,16 @@ msgid "Junction"
 msgstr "Junction"
 
 #: crates/junc-gui/ui/app.slint
-msgid "A virtual mic and speaker"
-msgstr "Ein virtuelles Mikrofon und ein Lautsprecher"
+msgid "Mix apps and mics into one input"
+msgstr "Apps und Mikros zu einem Eingang mischen"
 
 #: crates/junc-gui/ui/app.slint
-msgid "One app straight into another"
-msgstr "Eine App direkt in eine andere"
+msgid "Send one app straight into another"
+msgstr "Eine App direkt in eine andere schicken"
 
 #: crates/junc-gui/ui/app.slint
 msgid "From template…"
 msgstr "Aus Vorlage…"
-
-#: crates/junc-gui/ui/app.slint
-msgid "Undo"
-msgstr "Rückgängig"
-
-#: crates/junc-gui/ui/app.slint
-msgid "What's new"
-msgstr "Was ist neu"
 
 #: crates/junc-gui/ui/app.slint
 msgid "Search templates and presets"
@@ -136,6 +128,14 @@ msgstr "Vorlagen und Presets suchen"
 #: crates/junc-gui/ui/app.slint
 msgid "use"
 msgstr "nutzen"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "Rückgängig"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "Was ist neu"
 
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
@@ -182,20 +182,36 @@ msgid "{0} of {1} linked"
 msgstr "{0} von {1} verbunden"
 
 #: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "Audioserver"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "Sitzungsmanager"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "PulseAudio-Apps sehen Junctions"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "JACK-Apps sehen Junctions"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "läuft nicht"
+
+#: crates/junc-gui/ui/components/check-row.slint
 msgid "ok"
 msgstr "ok"
 
-#: crates/junc-gui/ui/components/check-row.slint
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
 msgid "waiting"
 msgstr "wartet"
 
 #: crates/junc-gui/ui/components/check-row.slint
 msgid "missing"
 msgstr "fehlt"
-
-#: crates/junc-gui/ui/components/check-row.slint
-msgid "not running"
-msgstr "läuft nicht"
 
 #: crates/junc-gui/ui/components/check-row.slint
 msgid "mismatch"
@@ -312,6 +328,10 @@ msgid "move"
 msgstr "bewegen"
 
 #: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "{0} Kanäle hinzufügen"
+
+#: crates/junc-gui/ui/components/picker.slint
 msgid "close"
 msgstr "schließen"
 
@@ -352,8 +372,8 @@ msgid "Recent logs"
 msgstr "Aktuelle Logs"
 
 #: crates/junc-gui/ui/components/report.slint
-msgid "juncd's recent log"
-msgstr "Das aktuelle Log von juncd"
+msgid "Last {0} lines of {1}"
+msgstr "Die letzten {0} Zeilen von {1}"
 
 #: crates/junc-gui/ui/components/report.slint
 msgid "Audio"
@@ -376,8 +396,8 @@ msgid "Collecting…"
 msgstr "Wird gesammelt…"
 
 #: crates/junc-gui/ui/components/report.slint
-msgid "Same report in a terminal: {0}"
-msgstr "Derselbe Bericht im Terminal: {0}"
+msgid "Same report in a terminal:"
+msgstr "Derselbe Bericht im Terminal:"
 
 #: crates/junc-gui/ui/components/report.slint
 msgid "Save to file…"
@@ -534,6 +554,10 @@ msgstr[0] "{n} Problem gefunden."
 msgstr[1] "{n} Probleme gefunden."
 
 #: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "Audio funktioniert, aber das kostet Qualität und etwas Latenz."
+
+#: crates/junc-gui/ui/screens/doctor.slint
 msgid "Quantum"
 msgstr "Quantum"
 
@@ -548,6 +572,14 @@ msgstr "Lautsprecher"
 #: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
 msgid "junc daemon"
 msgstr "junc-Daemon"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "läuft"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{0} bei {1} kHz · etwa {2} ms pro Puffer"
 
 #: crates/junc-gui/ui/screens/doctor.slint
 msgid "Run again"
@@ -852,22 +884,6 @@ msgid "Delete Junction"
 msgstr "Junction löschen"
 
 #: crates/junc-gui/ui/screens/onboarding.slint
-msgid "Audio server"
-msgstr "Audioserver"
-
-#: crates/junc-gui/ui/screens/onboarding.slint
-msgid "Session manager"
-msgstr "Sitzungsmanager"
-
-#: crates/junc-gui/ui/screens/onboarding.slint
-msgid "PulseAudio apps can see Junctions"
-msgstr "PulseAudio-Apps sehen Junctions"
-
-#: crates/junc-gui/ui/screens/onboarding.slint
-msgid "JACK apps can see Junctions"
-msgstr "JACK-Apps sehen Junctions"
-
-#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "Step {0} of {1}"
 msgstr "Schritt {0} von {1}"
 
@@ -878,10 +894,6 @@ msgstr "Willkommen bei JUNC"
 #: crates/junc-gui/ui/screens/onboarding.slint
 msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
 msgstr "JUNC baut auf PipeWire auf. Prüfe, ob die nötigen Teile installiert sind und laufen."
-
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
-msgid "running"
-msgstr "läuft"
 
 #: crates/junc-gui/ui/screens/onboarding.slint
 msgid "junc doctor did not answer."
@@ -976,6 +988,10 @@ msgid "Create {0}"
 msgstr "{0} erstellen"
 
 #: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "Wähle das Mikro und die App. Du kannst beides später ändern."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "Pick what the template needs. You can change everything later."
 msgstr "Wähle, was die Vorlage braucht. Du kannst alles später ändern."
 
@@ -984,8 +1000,16 @@ msgid "Choose"
 msgstr "Wählen"
 
 #: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "Erstellt eine Junction mit beiden auf Bus Kanal 1–2 und ohne Abhörausgang."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "Create Junction"
 msgstr "Junction erstellen"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "Laufende Apps suchen"
 
 #: crates/junc-gui/ui/screens/onboarding.slint
 msgid "Search"
@@ -1010,6 +1034,10 @@ msgstr "Mit PipeWire gestoppt"
 #: crates/junc-gui/ui/screens/service-down.slint
 msgid "{0} is not running"
 msgstr "{0} läuft nicht"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "antwortet nicht"
 
 #: crates/junc-gui/ui/screens/service-down.slint
 msgid "Running · waiting for PipeWire"

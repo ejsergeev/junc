@@ -110,24 +110,16 @@ msgid "Junction"
 msgstr "ジャンクション"
 
 #: crates/junc-gui/ui/app.slint
-msgid "A virtual mic and speaker"
-msgstr "仮想マイクと仮想スピーカー"
+msgid "Mix apps and mics into one input"
+msgstr "アプリとマイクを 1 つの入力にミックス"
 
 #: crates/junc-gui/ui/app.slint
-msgid "One app straight into another"
-msgstr "あるアプリの音を別のアプリへ直接"
+msgid "Send one app straight into another"
+msgstr "あるアプリの音を別のアプリへ直接送る"
 
 #: crates/junc-gui/ui/app.slint
 msgid "From template…"
 msgstr "テンプレートから…"
-
-#: crates/junc-gui/ui/app.slint
-msgid "Undo"
-msgstr "元に戻す"
-
-#: crates/junc-gui/ui/app.slint
-msgid "What's new"
-msgstr "新機能"
 
 #: crates/junc-gui/ui/app.slint
 msgid "Search templates and presets"
@@ -136,6 +128,14 @@ msgstr "テンプレートとプリセットを検索"
 #: crates/junc-gui/ui/app.slint
 msgid "use"
 msgstr "使う"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "元に戻す"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "新機能"
 
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
@@ -182,20 +182,36 @@ msgid "{0} of {1} linked"
 msgstr "{1} 中 {0} をリンク"
 
 #: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "オーディオサーバー"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "セッションマネージャー"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "PulseAudio アプリからジャンクションが見える"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "JACK アプリからジャンクションが見える"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "未実行"
+
+#: crates/junc-gui/ui/components/check-row.slint
 msgid "ok"
 msgstr "OK"
 
-#: crates/junc-gui/ui/components/check-row.slint
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
 msgid "waiting"
 msgstr "待機中"
 
 #: crates/junc-gui/ui/components/check-row.slint
 msgid "missing"
 msgstr "なし"
-
-#: crates/junc-gui/ui/components/check-row.slint
-msgid "not running"
-msgstr "未実行"
 
 #: crates/junc-gui/ui/components/check-row.slint
 msgid "mismatch"
@@ -311,6 +327,10 @@ msgid "move"
 msgstr "移動"
 
 #: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "{0} ch を追加"
+
+#: crates/junc-gui/ui/components/picker.slint
 msgid "close"
 msgstr "閉じる"
 
@@ -351,8 +371,8 @@ msgid "Recent logs"
 msgstr "最近のログ"
 
 #: crates/junc-gui/ui/components/report.slint
-msgid "juncd's recent log"
-msgstr "juncd の最近のログ"
+msgid "Last {0} lines of {1}"
+msgstr "{1} の最後の {0} 行"
 
 #: crates/junc-gui/ui/components/report.slint
 msgid "Audio"
@@ -375,8 +395,8 @@ msgid "Collecting…"
 msgstr "収集中…"
 
 #: crates/junc-gui/ui/components/report.slint
-msgid "Same report in a terminal: {0}"
-msgstr "ターミナルで同じ報告: {0}"
+msgid "Same report in a terminal:"
+msgstr "ターミナルで同じ報告:"
 
 #: crates/junc-gui/ui/components/report.slint
 msgid "Save to file…"
@@ -532,6 +552,10 @@ msgid_plural "{n} issues found."
 msgstr[0] "{n} 件の問題があります。"
 
 #: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "音は出ますが、これは音質と少しの遅延を犠牲にしています。"
+
+#: crates/junc-gui/ui/screens/doctor.slint
 msgid "Quantum"
 msgstr "クォンタム"
 
@@ -546,6 +570,14 @@ msgstr "スピーカー"
 #: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
 msgid "junc daemon"
 msgstr "junc デーモン"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "実行中"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{1} kHz で {0} · 1 バッファ約 {2} ms"
 
 #: crates/junc-gui/ui/screens/doctor.slint
 msgid "Run again"
@@ -847,22 +879,6 @@ msgid "Delete Junction"
 msgstr "ジャンクションを削除"
 
 #: crates/junc-gui/ui/screens/onboarding.slint
-msgid "Audio server"
-msgstr "オーディオサーバー"
-
-#: crates/junc-gui/ui/screens/onboarding.slint
-msgid "Session manager"
-msgstr "セッションマネージャー"
-
-#: crates/junc-gui/ui/screens/onboarding.slint
-msgid "PulseAudio apps can see Junctions"
-msgstr "PulseAudio アプリからジャンクションが見える"
-
-#: crates/junc-gui/ui/screens/onboarding.slint
-msgid "JACK apps can see Junctions"
-msgstr "JACK アプリからジャンクションが見える"
-
-#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "Step {0} of {1}"
 msgstr "ステップ {0}/{1}"
 
@@ -873,10 +889,6 @@ msgstr "JUNC へようこそ"
 #: crates/junc-gui/ui/screens/onboarding.slint
 msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
 msgstr "JUNC は PipeWire の上で動きます。必要な部品がインストールされ動いているか確認しています。"
-
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
-msgid "running"
-msgstr "実行中"
 
 #: crates/junc-gui/ui/screens/onboarding.slint
 msgid "junc doctor did not answer."
@@ -971,6 +983,10 @@ msgid "Create {0}"
 msgstr "{0} を作成"
 
 #: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "マイクとアプリを選んでください。どちらもあとで変更できます。"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "Pick what the template needs. You can change everything later."
 msgstr "テンプレートに必要なものを選んでください。あとですべて変更できます。"
 
@@ -979,8 +995,16 @@ msgid "Choose"
 msgstr "選択"
 
 #: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "両方をバス Ch 1–2 に入れ、試聴出力なしでジャンクションを作成します。"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "Create Junction"
 msgstr "ジャンクションを作成"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "実行中のアプリを検索"
 
 #: crates/junc-gui/ui/screens/onboarding.slint
 msgid "Search"
@@ -1005,6 +1029,10 @@ msgstr "PipeWire とともに停止"
 #: crates/junc-gui/ui/screens/service-down.slint
 msgid "{0} is not running"
 msgstr "{0} は実行されていません"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "応答なし"
 
 #: crates/junc-gui/ui/screens/service-down.slint
 msgid "Running · waiting for PipeWire"
