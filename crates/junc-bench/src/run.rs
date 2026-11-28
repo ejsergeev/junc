@@ -102,18 +102,10 @@ pub(crate) fn wait_for(
     None
 }
 
-pub(crate) fn private_bus() -> Result<(Kill, String), String> {
-    bus(&["--session"])
-}
-
 /// A bus from the dbus-daemon configuration file `config`.
 pub(crate) fn private_bus_with(config: &Path) -> Result<(Kill, String), String> {
-    bus(&[&format!("--config-file={}", config.display())])
-}
-
-fn bus(how: &[&str]) -> Result<(Kill, String), String> {
     let mut child = Command::new("dbus-daemon")
-        .args(how)
+        .arg(format!("--config-file={}", config.display()))
         .args(["--nofork", "--nopidfile", "--print-address=1"])
         .stdout(Stdio::piped())
         .spawn()
@@ -435,7 +427,9 @@ pub fn run(o: &Opts) -> Result<Metrics, String> {
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let cfg = dir.join("junctions.toml");
     std::fs::write(&cfg, config()).map_err(|e| e.to_string())?;
-    let (_bus, address) = private_bus()?;
+    // No service directories: with JUNC installed, the standard ones let
+    // the bus start /usr/bin/juncd in place of the one measured.
+    let (_bus, address) = private_bus_with(&crate::gui::bus_config(&dir)?)?;
 
     let (tx, rx) = channel();
     let _observer = PwBackend::spawn(move |e| {
