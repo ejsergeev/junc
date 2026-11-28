@@ -16,8 +16,12 @@ export component JInlineField inherits HorizontalLayout {
     callback accepted(string);
     callback cancelled();
     spacing: Tokens.space-row-gap;
+    // Answered already: Enter or Esc closes the field, which then loses
+    // the focus; that must not save a second time.
+    property <bool> done;
 
     public function edit() {
+        root.done = false;
         root.text = root.original;
         input.focus();
         input.select-all();
@@ -42,15 +46,24 @@ export component JInlineField inherits HorizontalLayout {
             accessible-label: root.label;
             key-pressed(e) => {
                 if e.text == Key.Escape {
+                    root.done = true;
                     root.text = root.original;
                     root.cancelled();
                     return accept;
                 }
                 reject
             }
-            accepted => { root.accepted(self.text); }
+            accepted => {
+                if !root.done {
+                    root.done = true;
+                    root.accepted(self.text);
+                }
+            }
             changed has-focus => {
-                if !self.has-focus && root.text != root.original { root.accepted(root.text); }
+                if !self.has-focus && !root.done && root.text != root.original {
+                    root.done = true;
+                    root.accepted(root.text);
+                }
             }
         }
     }
