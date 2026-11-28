@@ -164,3 +164,24 @@ fn candidates_list_the_device_side_of_loopbacks_and_filter_chains() {
         assert!(!names.iter().any(|n| n == hidden), "{hidden} listed");
     }
 }
+
+/// The GUI's meter stream records from Junctions but is JUNC's own: no
+/// picker offers it, while an app that records stays offered.
+#[test]
+fn junc_helper_streams_are_not_candidates() {
+    let node = |id: u32, name: &str, extra: &str| {
+        format!(
+            r#"{{"id": {id}, "type": "PipeWire:Interface:Node", "info": {{"props": {{
+                "node.name": "{name}", "node.description": "{name}",
+                "media.class": "Stream/Input/Audio", "application.name": "{name}"{extra}}}}}}}"#
+        )
+    };
+    let dump = format!(
+        "[{}, {}]",
+        node(40, "junc-gui.meter", r#", "junc.role": "meter""#),
+        node(41, "obs", "")
+    );
+    let g = Graph::from_pw_dump(&dump).expect("graph");
+    let names: Vec<String> = view::candidates(&g).into_iter().map(|c| c.node).collect();
+    assert_eq!(names, ["obs"]);
+}

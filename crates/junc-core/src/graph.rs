@@ -136,9 +136,11 @@ impl Node {
     }
 
     /// One half of a filter chain or loopback (`node.link-group` set), such as
-    /// the Asahi DSP streams: plumbing, never an app the user would pick.
+    /// the Asahi DSP streams, or a helper stream of JUNC's own (`junc.role`,
+    /// such as the GUI's meters): plumbing, never an app the user would
+    /// pick, route or see as recording.
     pub fn is_plumbing(&self) -> bool {
-        self.props.get("node.link-group").is_some()
+        self.props.get("node.link-group").is_some() || self.props.get("junc.role").is_some()
     }
 
     /// An app stream a user would recognise: playback or capture, not JUNC's

@@ -232,6 +232,9 @@ struct Daemon {
     graph: Option<Graph>,
     /// Status of every config entry from the last plan.
     statuses: Vec<EntityStatus>,
+    /// What `Describe` last showed of the graph itself (devices, the
+    /// candidates for Inputs and Listen outputs, the defaults), as JSON.
+    shown: String,
     /// `starting`, `connected` or `waiting_for_pipewire`.
     phase: &'static str,
     server: Option<Server>,
@@ -289,11 +292,22 @@ fn shared_of(
     }
 }
 
+/// The part of `Describe` that comes from the graph alone.
+fn graph_shown(graph: &Graph) -> String {
+    json(&(
+        view::devices(graph),
+        view::candidates(graph),
+        &graph.defaults.source,
+        &graph.defaults.sink,
+    ))
+}
+
 impl Daemon {
     /// Reconciles and publishes; returns the plan that ran, if any.
     fn reconcile(&mut self, backend: &PwBackend) -> Option<Plan> {
         let graph = self.graph.as_ref()?;
         let mut step = self.reconciler.on_graph(self.store.config(), graph);
+        let shown = graph_shown(graph);
         for n in &step.notices {
             log_notice(n);
             let (kind, body) = notice_json(n);
@@ -311,8 +325,14 @@ impl Daemon {
         let new_config = step.config.take();
         let status_changed = step.plan.status != self.statuses;
         self.statuses.clone_from(&step.plan.status);
+        // Clients re-read Describe on GraphChanged: a device or an app that
+        // comes or goes changes what they offer even when no Junction's
+        // status moves (with no Junctions at all, nothing else would tell
+        // them that PipeWire's devices are there).
+        let shown_changed = shown != self.shown;
+        self.shown = shown;
         self.publish();
-        if status_changed {
+        if status_changed || shown_changed {
             self.signal(Server::graph_changed);
         }
         if step.actions.is_empty() {
@@ -741,6 +761,7 @@ fn main() -> ExitCode {
         last_good,
         graph: None,
         statuses: Vec::new(),
+        shown: String::new(),
         phase: "starting",
         server,
         notifier: notify::Notifier::from_env(),
@@ -772,6 +793,7 @@ fn main() -> ExitCode {
                 d.reconciler = Reconciler::with_defaults(d.reconciler.defaults().clone());
                 d.graph = None;
                 d.statuses.clear();
+                d.shown.clear();
                 d.phase = "waiting_for_pipewire";
                 d.converged = false;
                 d.notifier.status("waiting for PipeWire");

@@ -69,7 +69,7 @@ fn routed(g: &Graph) -> bool {
 /// A session bus with no service directories: nothing can be activated
 /// on it (with the standard ones, the desktop portal of the user's
 /// session was started once and crashed when the bus went away).
-fn bus_config(dir: &Path) -> Result<PathBuf, String> {
+pub(crate) fn bus_config(dir: &Path) -> Result<PathBuf, String> {
     let file = dir.join("bus.conf");
     let text = format!(
         "<!DOCTYPE busconfig PUBLIC \"-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN\"\n \
