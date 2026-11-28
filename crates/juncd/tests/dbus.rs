@@ -432,6 +432,88 @@ fn live_statuses_and_graph_changed() {
     });
 }
 
+/// `f`, or a failure naming `what` after 5 s (a missing signal would
+/// otherwise hang the test).
+async fn within<T>(f: impl Future<Output = T>, what: &str) -> T {
+    use futures_util::future::{Either, select};
+    use std::task::Poll;
+    let end = Instant::now() + Duration::from_secs(5);
+    let timer = std::future::poll_fn(move |cx| {
+        if Instant::now() >= end {
+            return Poll::Ready(());
+        }
+        let w = cx.waker().clone();
+        std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(50));
+            w.wake();
+        });
+        Poll::Pending
+    });
+    match select(std::pin::pin!(f), std::pin::pin!(timer)).await {
+        Either::Left((v, _)) => v,
+        Either::Right(_) => panic!("timed out waiting for {what}"),
+    }
+}
+
+/// Hardware layer 2: an app that starts or stops playing changes what
+/// `Describe` offers, and `GraphChanged` says so even though no Junction's
+/// status moves (the config's one Junction has no Inputs). Without it the
+/// GUI kept the snapshot from juncd's start, before PipeWire's devices
+/// were seen, and its pickers offered nothing.
+#[test]
+fn live_graph_changed_when_the_offer_changes() {
+    if std::env::var("JUNC_LIVE_PIPEWIRE").as_deref() != Ok("1") {
+        eprintln!("skipped: run scripts/ci/live-pipewire.sh");
+        return;
+    }
+    let Some(env) = start_with("offer", juncd_on_pipewire) else {
+        return;
+    };
+    let offered = |desc: &str| {
+        let desc: Describe = serde_json::from_str(desc).expect("JSON");
+        desc.candidates.iter().any(|c| c.node == "offer-probe")
+    };
+    zbus::block_on(async {
+        let (_conn, d) = connect(&env).await;
+        wait(|| async { d.state().await.expect("D-Bus call") == "connected" }).await;
+        let mut changed = d.receive_graph_changed().await.expect("D-Bus call");
+        let mut app = Kill(
+            Command::new("pw-cat")
+                .args([
+                    "-p",
+                    "--raw",
+                    "--format",
+                    "s16",
+                    "--rate",
+                    "48000",
+                    "--channels",
+                    "2",
+                ])
+                .args([
+                    "-P",
+                    "{ node.name=offer-probe application.name=offer-probe }",
+                ])
+                .arg("/dev/zero")
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .spawn()
+                .expect("pw-cat"),
+        );
+        let t = Instant::now();
+        within(changed.next(), "GraphChanged when the app came")
+            .await
+            .expect("signal");
+        eprintln!("GraphChanged {:?} after the app started", t.elapsed());
+        wait(|| async { offered(&d.describe().await.expect("D-Bus call")) }).await;
+        let _ = app.0.kill();
+        let _ = app.0.wait();
+        within(changed.next(), "GraphChanged when the app left")
+            .await
+            .expect("signal");
+        wait(|| async { !offered(&d.describe().await.expect("D-Bus call")) }).await;
+    });
+}
+
 /// Our interface's element from an introspection document.
 fn interface_xml(doc: &str, name: &str) -> String {
     let start = doc
