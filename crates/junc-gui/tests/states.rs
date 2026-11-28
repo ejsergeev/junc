@@ -489,6 +489,10 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     settle();
     assert!(!view.get_renaming());
     assert_eq!(name(&mock), "Zoom Mic");
+    // Once: the field leaving focus as it closes must not save again (a
+    // second Rename recreated the nodes twice in a few ms, and Omarchy's
+    // shell crashed on the node that came and went).
+    assert_eq!(mock.renames(), 1);
     key(&w, Key::F2);
     settle();
     key(&w, "x");
