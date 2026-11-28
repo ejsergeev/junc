@@ -69,11 +69,7 @@ application name='junc-gui' states=[]
       list item name='USB Microphone' desc='2 ch' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
     list box name='New' states=[enabled,sensitive,showing,visible]
       list item name='Junction' desc='A virtual mic and speaker' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
-        unknown name='' states=[enabled,sensitive,showing,visible]
-          label name='Ctrl+Shift+J' states=[enabled,sensitive,showing,visible]
       list item name='Cable' desc='One app straight into another' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-        unknown name='' states=[enabled,sensitive,showing,visible]
-          label name='Ctrl+Shift+K' states=[enabled,sensitive,showing,visible]
       list item name='From template…' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Import preset…' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
     panel name='Add Bus channels' states=[enabled,sensitive,showing,visible]
@@ -121,7 +117,7 @@ application name='junc-gui' states=[]
       button name='Details' states=[focusable,enabled,sensitive,showing,visible] actions=click
     label name='Toast' states=[enabled,sensitive,showing,visible]
     label name='Default input restored.' states=[enabled,sensitive,showing,visible]
-      button name='Undo' desc='Ctrl+Z' states=[focusable,enabled,sensitive,showing,visible] actions=click
+      button name='Undo' states=[focusable,enabled,sensitive,showing,visible] actions=click
       button name='Dismiss' states=[focusable,enabled,sensitive,showing,visible] actions=click
     label name='Language' states=[enabled,sensitive,showing,visible]
     label name='Follow Omarchy (Setup > Language)' states=[enabled,sensitive,showing,visible]
