@@ -1087,6 +1087,13 @@ junc-gui
   62 MB PSS, but 6.4 % CPU with 7 Hz meters because every tick repaints the
   whole window (see `docs/hardware-matrix.md`); §7.6 must limit repaints to
   the meter regions.
+- One window per session (as built, after the owner's first install, where
+  the launcher opened a second and third JUNC beside the one hidden in the
+  tray): junc-gui owns `io.github.ejsergeev.JuncGui` on the session bus
+  and serves `org.freedesktop.Application` at `/io/github/ejsergeev/JuncGui`;
+  a junc-gui that finds the name taken calls `Activate` there, which shows
+  the existing window, and ends. Without a session bus each runs alone.
+  Scenarios (`--scenario`) never claim the name.
 - The window has no title bar (tiled by Hyprland); sizes follow the design:
   sidebar 300 px (240 px when the tile is < 1100 px), main pane three columns
   ≥ 780 px, Listen stacked below 780 px (design `Narrow`).
