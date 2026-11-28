@@ -24,6 +24,9 @@ export component JMenu inherits Rectangle {
     in property <string> title;
     in property <[MenuItem]> items;
     in-out property <int> cursor: 0;
+    // The row that opens a flyout beside the menu (New › From template…):
+    // → opens it as Enter does.
+    in property <int> flyout: -1;
     callback activated(int);
     callback closed();
 
@@ -45,6 +48,10 @@ export component JMenu inherits Rectangle {
             if e.text == Key.UpArrow { root.cursor = max(root.cursor - 1, 0); return accept; }
             if e.text == "\n" { root.run(root.cursor); return accept; }
             if e.text == Key.Escape { root.closed(); return accept; }
+            if root.flyout >= 0 && e.text == Key.RightArrow {
+                if root.cursor == root.flyout { root.run(root.cursor); }
+                return accept;
+            }
             reject
         }
     }

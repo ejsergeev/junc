@@ -252,6 +252,11 @@ pub fn picker(words: &Words<'_>, entries: &[Entry], shown: &[usize]) -> Vec<Pick
                 warn,
                 alt,
                 back,
+                // Board 35: Enter adds the channels the profile has now.
+                channels: match &e.offer {
+                    Offer::ProAudio { now, .. } => i32::try_from(*now).unwrap_or(0),
+                    _ => 0,
+                },
             }
         })
         .collect()
@@ -380,6 +385,7 @@ pub fn canvas(m: &Main, l: &Layout, hovered: Option<usize>, meter_base: usize) -
                 ch: i32::from(ch),
                 side,
                 owner: owner.into(),
+                ..PortItem::default()
             });
         };
     for (i, (c, r)) in m.inputs.iter().zip(&l.inputs).enumerate() {
@@ -396,8 +402,12 @@ pub fn canvas(m: &Main, l: &Layout, hovered: Option<usize>, meter_base: usize) -
                 Some(g) => g.first..=g.last,
                 None => ch.number..=ch.number,
             };
+            // Board 23: an app that is not running waits as a device
+            // offline does, its ports hollow.
             let state = if c.state == CardState::Offline {
                 "offline"
+            } else if c.state == CardState::NotRunning {
+                "waiting"
             } else if c.enabled
                 && members
                     .clone()
@@ -433,7 +443,7 @@ pub fn canvas(m: &Main, l: &Layout, hovered: Option<usize>, meter_base: usize) -
                 0,
                 "",
             );
-            if !l.stacked && !l.listens.is_empty() {
+            if l.bus_outs() {
                 port(
                     r.x + r.w,
                     y,
@@ -474,6 +484,15 @@ pub fn canvas(m: &Main, l: &Layout, hovered: Option<usize>, meter_base: usize) -
         }
     }
 
+    // Board 6: the hovered link's two ports, enlarged.
+    if let Some(link) = hovered.and_then(|i| m.links.get(i)) {
+        for p in &mut out.ports {
+            let end = port_end(p.column, p.card, p.ch, p.side);
+            if end == Some(link.from) || end == Some(link.to) {
+                p.state = "hot".into();
+            }
+        }
+    }
     for (i, (link, curve)) in m.links.iter().zip(&l.curves).enumerate() {
         let Some(c) = curve else { continue };
         out.links

@@ -7,13 +7,15 @@
 import { Tokens } from "../tokens.slint";
 import { Icons } from "../components/icon.slint";
 import { JButton } from "../components/button.slint";
-import { JCheckRow } from "../components/check-row.slint";
+import { JCheckRow, CheckWords } from "../components/check-row.slint";
 import { FindingItem } from "../view.slint";
 
 export component DoctorScreen inherits Rectangle {
     in property <[FindingItem]> items;
     in property <bool> checking;
     in property <int> issues;
+    // The one issue is a device resampled: say what it costs.
+    in property <bool> resampled;
     callback again();
     callback report();
     callback back();
@@ -32,7 +34,8 @@ export component DoctorScreen inherits Rectangle {
 
     VerticalLayout {
         x: (parent.width - self.width) / 2;
-        y: max(24px, (parent.height - self.preferred-height) / 2.6);
+        // 120 px down (design), higher when the window is short.
+        y: max(24px, min(120px * Tokens.scale, (parent.height - self.preferred-height) / 2.6));
         width: min(680px * Tokens.scale, parent.width - 48px);
         height: self.preferred-height;
         spacing: Tokens.space-panel-gap;
@@ -51,7 +54,8 @@ export component DoctorScreen inherits Rectangle {
         Text {
             text: root.checking ? @tr("Checking…")
                 : root.issues == 0 ? @tr("Everything checks out.")
-                : @tr("{n} issue found." | "{n} issues found." % root.issues);
+                : @tr("{n} issue found." | "{n} issues found." % root.issues)
+                    + (root.resampled ? " " + @tr("Audio works, but this one costs quality and a little latency.") : "");
             color: Tokens.text-default;
             font-size: Tokens.type-lede;
             line-height-factor: Tokens.line-lede;
@@ -71,16 +75,19 @@ export component DoctorScreen inherits Rectangle {
                         height: Tokens.border;
                         background: Tokens.line-divider;
                     }
+                    words := CheckWords { id: c.id; }
+                    // The onboarding checks in its words, the clock in
+                    // numbers (board 42); the others as doctor said them.
                     JCheckRow {
-                        name: c.id == "pipewire" ? "PipeWire"
-                            : c.id == "wireplumber" ? "WirePlumber"
-                            : c.id == "jack" ? "pipewire-jack"
+                        name: words.known ? words.name
                             : c.id == "clock" ? @tr("Quantum")
                             : c.id == "rates" ? @tr("Sample rate")
                             : c.id == "asahi" ? @tr("Speakers")
                             : c.id == "juncd" ? @tr("junc daemon") : c.id;
                         name-width: 170px * Tokens.scale;
-                        detail: c.detail;
+                        detail: words.known && c.state == "ok" ? (words.service ? words.role + " · " + @tr("running") : words.role)
+                            : c.id == "clock" && c.quantum > 0 ? @tr("{0} at {1} kHz · about {2} ms per buffer", c.quantum, c.khz, c.ms)
+                            : c.detail;
                         state: c.state;
                         code: c.state == "ok" ? "" : c.fix;
                         copy(t) => { root.copy(t); }
@@ -95,6 +102,7 @@ export component DoctorScreen inherits Rectangle {
             JButton {
                 text: @tr("Run again");
                 icon: Icons.retry;
+                primary: true;
                 shortcut: "R";
                 show-key: true;
                 enabled: !root.checking;

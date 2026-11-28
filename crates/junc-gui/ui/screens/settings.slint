@@ -17,6 +17,8 @@ component Row inherits Rectangle {
     in property <bool> first;
     // Greyed: a later stage builds it.
     in property <bool> later;
+    // Its picker is open: the title in the accent (board 31).
+    in property <bool> active;
     // Design: at least 52 px, padding 8 × 14, 14 between its parts.
     min-height: 52px * Tokens.scale;
     accessible-role: none;
@@ -37,7 +39,7 @@ component Row inherits Rectangle {
             horizontal-stretch: 1;
             Text {
                 text: root.title;
-                color: root.later ? Tokens.text-subtle : Tokens.text-strong;
+                color: root.active ? Tokens.accent : root.later ? Tokens.text-subtle : Tokens.text-strong;
             }
             Text {
                 text: root.detail;
@@ -72,6 +74,47 @@ component Fixed inherits Rectangle {
         d: Icons.chevD;
         size: 12px * Tokens.scale;
         color: Tokens.text-subtle;
+    }
+}
+
+// A link in running text (board 25's License row): accent, underlined;
+// Tab reachable, Enter or Space opens it.
+component TextLink inherits Rectangle {
+    in property <string> text;
+    callback clicked();
+    forward-focus: focus;
+    width: label.preferred-width;
+    height: Tokens.size-control;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-action-default => { root.clicked(); }
+    label := Text {
+        text: root.text;
+        color: Tokens.accent;
+        vertical-alignment: center;
+        accessible-role: none;
+    }
+    Rectangle {
+        y: (parent.height + Tokens.type-body) / 2 + 1px;
+        height: focus.has-focus || touch.has-hover ? 2px : Tokens.border;
+        background: Tokens.accent;
+    }
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => {
+            focus.focus();
+            root.clicked();
+        }
+    }
+    focus := FocusScope {
+        focus-on-click: false;
+        key-pressed(e) => {
+            if e.text == "\n" || e.text == " " {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
     }
 }
 
@@ -208,6 +251,7 @@ export component SettingsScreen inherits Rectangle {
                     }
                     Row {
                         later: root.follow-language;
+                        active: root.lang-open;
                         title: @tr("Language");
                         detail: root.follow-language ? @tr("Follows Omarchy. Turn off the switch above to pick one.")
                             : @tr("Shown by native name. Missing strings fall back to English.");
@@ -215,11 +259,17 @@ export component SettingsScreen inherits Rectangle {
                             y: (parent.height - self.height) / 2;
                             text: root.language;
                         }
+                        // A select: the language at the start, the chevron at
+                        // the end; pressed while its picker is open.
                         if !root.follow-language: JButton {
                             y: (parent.height - self.height) / 2;
                             width: 260px * Tokens.scale;
+                            spread: true;
                             text: root.language;
+                            trailing-icon: Icons.chevD;
                             tooltip: @tr("Language");
+                            controlled: true;
+                            checked: root.lang-open;
                             clicked => { root.open-language-picker(); }
                         }
                     }
@@ -253,16 +303,20 @@ export component SettingsScreen inherits Rectangle {
                     Row {
                         title: @tr("License");
                         detail: @tr("Free software under the GNU GPL.");
-                        Text {
-                            text: "GPL-3.0-or-later";
-                            color: Tokens.text-default;
-                            vertical-alignment: center;
-                        }
-                        JButton {
-                            y: (parent.height - self.height) / 2;
-                            flat: true;
-                            text: @tr("Source code");
-                            clicked => { root.open-source(); }
+                        // The licence, then where the source is (design;
+                        // no third-party list is installed to link to).
+                        HorizontalLayout {
+                            spacing: 14px * Tokens.scale;
+                            Text {
+                                text: "GPL-3.0-or-later";
+                                color: Tokens.text-default;
+                                vertical-alignment: center;
+                            }
+                            TextLink {
+                                y: (parent.height - self.height) / 2;
+                                text: @tr("Source code");
+                                clicked => { root.open-source(); }
+                            }
                         }
                     }
                     Row {
@@ -320,7 +374,7 @@ export component SettingsScreen inherits Rectangle {
             search-icon: Icons.search;
             hints: true;
             pick-word: @tr("choose");
-            max-list-height: 300px * Tokens.scale;
+            max-list-height: max(112px * Tokens.scale, min(300px * Tokens.scale, root.height - self.y - 170px * Tokens.scale));
             note: @tr("{0} languages · type to filter · English is the fallback", root.lang-count);
             items: root.lang-items;
             search <=> root.lang-search;

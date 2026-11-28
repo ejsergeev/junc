@@ -8,25 +8,11 @@
 import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "../components/icon.slint";
 import { JButton } from "../components/button.slint";
-import { JCheckRow } from "../components/check-row.slint";
+import { JCheckRow, CheckWords } from "../components/check-row.slint";
 import { JKbd } from "../components/kbd.slint";
 import { JLogo } from "../components/logo.slint";
 import { CheckItem, SlotItem } from "../view.slint";
 import { JPicker, PickerItem } from "../components/picker.slint";
-
-// What a check is, in the UI language.
-component CheckWords {
-    in property <string> id;
-    out property <string> name: root.id == "jack" ? "pipewire-jack"
-        : root.id == "pipewire" ? "PipeWire"
-        : root.id == "wireplumber" ? "WirePlumber" : root.id;
-    out property <string> role: root.id == "pipewire" ? @tr("Audio server")
-        : root.id == "wireplumber" ? @tr("Session manager")
-        : root.id == "pipewire-pulse" ? @tr("PulseAudio apps can see Junctions")
-        : @tr("JACK apps can see Junctions");
-    // Services also say that they run.
-    out property <bool> service: root.id == "pipewire" || root.id == "wireplumber";
-}
 
 export component OnboardingCheck inherits Rectangle {
     in property <[CheckItem]> checks;
@@ -360,7 +346,7 @@ export component OnboardingSlots inherits Rectangle {
         : root.template == "separate-tracks" ? @tr("Separate tracks")
         : root.template == "stream-mix" ? @tr("Stream mix") : root.template;
     // The row whose picker is open, for the picker's place.
-    property <int> picking: -1;
+    in property <int> picking: -1;
 
     keys := FocusScope {
         key-pressed(e) => {
@@ -390,13 +376,15 @@ export component OnboardingSlots inherits Rectangle {
             accessible-role: AccessibleRole.text;
         }
         Text {
-            text: @tr("Pick what the template needs. You can change everything later.");
+            // Mic + App says what it asks for (design board 49).
+            text: root.template == "mic-plus-app" ? @tr("Pick the mic and the app. You can change both later.")
+                : @tr("Pick what the template needs. You can change everything later.");
             color: Tokens.text-default;
             font-size: Tokens.type-lede;
             line-height-factor: Tokens.line-lede;
             wrap: word-wrap;
         }
-        Rectangle {
+        slot-list := Rectangle {
             border-width: Tokens.border;
             border-color: Tokens.line-divider;
             background: Tokens.surface-card;
@@ -409,12 +397,14 @@ export component OnboardingSlots inherits Rectangle {
                         height: Tokens.border;
                         background: Tokens.line-divider;
                     }
+                    // Design: padding 8 × 14, 14 between a 60 px name, what
+                    // it takes and a 300 px select.
                     HorizontalLayout {
                         padding-left: 14px * Tokens.scale;
                         padding-right: 14px * Tokens.scale;
-                        spacing: Tokens.space-row-gap;
+                        spacing: 14px * Tokens.scale;
                         Text {
-                            width: 88px * Tokens.scale;
+                            width: 60px * Tokens.scale;
                             text: s.label;
                             color: Tokens.text-strong;
                             vertical-alignment: center;
@@ -433,14 +423,23 @@ export component OnboardingSlots inherits Rectangle {
                             icon: s.icon;
                             trailing-icon: Icons.chevD;
                             spread: true;
+                            // Pressed while its picker is open.
+                            controlled: true;
+                            checked: root.picker-open && root.picking == i;
                             clicked => {
-                                root.picking = i;
                                 root.pick(i);
                             }
                         }
                     }
                 }
             }
+        }
+        if root.template == "mic-plus-app": Text {
+            text: @tr("Creates a Junction with both on Bus Ch 1–2 and no Listen output.");
+            color: Tokens.text-subtle;
+            font-size: Tokens.type-body-small;
+            line-height-factor: Tokens.line-small;
+            wrap: word-wrap;
         }
         HorizontalLayout {
             padding-top: 4px * Tokens.scale;
@@ -465,11 +464,14 @@ export component OnboardingSlots inherits Rectangle {
     if root.picker-open: Rectangle {
         TouchArea { clicked => { root.picker-closed(); keys.focus(); } }
         JPicker {
-            x: min(form.x + form.width + 12px, root.width - self.width - 12px);
-            y: form.y + 120px * Tokens.scale + root.picking * 52px * Tokens.scale;
+            // 8 px beside the list, 8 px under its row's top (design).
+            x: min(form.x + form.width + 8px * Tokens.scale, root.width - self.width - 12px);
+            y: max(12px, min(form.y + slot-list.y + Tokens.border + root.picking * 52px * Tokens.scale + 8px * Tokens.scale,
+                root.height - self.height - 12px));
             height: self.preferred-height;
             title: @tr("Choose");
-            placeholder: @tr("Search");
+            placeholder: root.picking >= 0 && root.picking < root.slots.length && root.slots[root.picking].app
+                ? @tr("Search running apps") : @tr("Search");
             search-icon: Icons.search;
             hints: true;
             pick-word: @tr("pick");

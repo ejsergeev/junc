@@ -38,10 +38,11 @@ export component ServiceDown inherits Rectangle {
 
     VerticalLayout {
         x: (parent.width - self.width) / 2;
-        y: max(24px, (parent.height - self.preferred-height) / 2.6);
+        // 160 px down (design), higher when the window is short.
+        y: max(24px, min(160px * Tokens.scale, (parent.height - self.preferred-height) / 2.6));
         width: min(680px * Tokens.scale, parent.width - 48px);
         height: self.preferred-height;
-        spacing: 12px * Tokens.scale;
+        spacing: 14px * Tokens.scale;
         HorizontalLayout {
             spacing: 14px * Tokens.scale;
             alignment: start;
@@ -55,6 +56,7 @@ export component ServiceDown inherits Rectangle {
                     y: (parent.height - self.height) / 2;
                     d: Icons.alert;
                     size: 20px * Tokens.scale;
+                    weight: 1.8;
                     color: Tokens.status-urgent;
                 }
             }
@@ -89,11 +91,13 @@ export component ServiceDown inherits Rectangle {
                     }
                     JCheckRow {
                         name: c.id == "pipewire" ? "PipeWire" : "WirePlumber";
-                        name-width: 180px * Tokens.scale;
+                        name-width: 170px * Tokens.scale;
                         detail: c.state == "ok" ? @tr("running")
                             : c.id == "wireplumber" && root.pipewire-down ? @tr("Stopped with PipeWire")
                             : @tr("{0} is not running", c.id + ".service");
                         state: c.state;
+                        // It may run, but it does not answer.
+                        down-word: @tr("not responding");
                         code: c.state == "ok" ? "" : c.fix;
                         copy(t) => { root.copy(t); }
                     }
@@ -105,7 +109,7 @@ export component ServiceDown inherits Rectangle {
                 // juncd answered: it runs and waits.
                 JCheckRow {
                     name: @tr("junc daemon");
-                    name-width: 180px * Tokens.scale;
+                    name-width: 170px * Tokens.scale;
                     detail: @tr("Running · waiting for PipeWire");
                     state: "waiting";
                 }

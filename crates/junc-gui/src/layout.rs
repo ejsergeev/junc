@@ -321,6 +321,12 @@ pub fn layout(m: &Main, width: f32, listen: bool) -> Layout {
 }
 
 impl Layout {
+    /// The Bus cards have ports on their right edge too: the Listen column
+    /// stands beside them, with its cards or empty (design board 11).
+    pub fn bus_outs(&self) -> bool {
+        !self.stacked && (!self.listens.is_empty() || self.empty_listens.is_some())
+    }
+
     /// The link under the pointer at `p`, if any: the nearest within
     /// [`HIT`].
     pub fn hit(&self, p: Point) -> Option<usize> {

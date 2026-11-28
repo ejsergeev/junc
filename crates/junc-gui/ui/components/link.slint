@@ -2,8 +2,10 @@
 // Link (Spec): a cubic Bézier from port to port with both control points
 // at half the horizontal span, 2px accent. Hover: 4px plus a 10px accent
 // halo at 25 %. Offline input: dashed 4/4 in mark.dim (Slint paths have no
-// dash pattern, so the dashes are short pieces of the same curve). The
-// owner places it in a container spanning both ports, coordinates in that
+// dash pattern, so the dashes are short pieces of the same curve). Path
+// coordinates are the container's as they are (`fit: preserve`): a fitted
+// path shrinks by its stroke width, so the halo would not lie under its
+// line. The owner places it in a container spanning both ports, coordinates in that
 // container.
 
 import { Tokens } from "../tokens.slint";
@@ -15,6 +17,9 @@ export component JLink inherits Rectangle {
     in property <length> y2;
     in property <bool> hovered;
     in property <bool> offline;
+    // The link being made with the keys (board 14): dashed in the accent.
+    in property <bool> preview;
+    property <bool> dashed: root.offline || root.preview;
     accessible-role: none;
 
     property <length> mid: (root.x1 + root.x2) / 2;
@@ -28,11 +33,12 @@ export component JLink inherits Rectangle {
         return u * u * u * root.y1 + 3 * u * u * t * root.y1 + 3 * u * t * t * root.y2 + t * t * t * root.y2;
     }
 
-    if !root.offline && root.hovered: Path {
+    if !root.dashed && root.hovered: Path {
         width: root.width;
         height: root.height;
         viewbox-width: self.width / 1px;
         viewbox-height: self.height / 1px;
+        fit: preserve;
         stroke: Tokens.halo;
         stroke-width: 10px;
         MoveTo { x: root.x1 / 1px; y: root.y1 / 1px; }
@@ -42,11 +48,12 @@ export component JLink inherits Rectangle {
             x: root.x2 / 1px; y: root.y2 / 1px;
         }
     }
-    if !root.offline: Path {
+    if !root.dashed: Path {
         width: root.width;
         height: root.height;
         viewbox-width: self.width / 1px;
         viewbox-height: self.height / 1px;
+        fit: preserve;
         stroke: Tokens.accent;
         stroke-width: root.hovered ? 4px : 2px;
         MoveTo { x: root.x1 / 1px; y: root.y1 / 1px; }
@@ -57,13 +64,14 @@ export component JLink inherits Rectangle {
         }
     }
     // Dashed: 24 pieces, each the first half of its 1/24 of the curve.
-    if root.offline: Rectangle {
+    if root.dashed: Rectangle {
         for i in 24: Path {
             width: root.width;
             height: root.height;
             viewbox-width: self.width / 1px;
             viewbox-height: self.height / 1px;
-            stroke: Tokens.mark-dim;
+        fit: preserve;
+            stroke: root.preview ? Tokens.accent : Tokens.mark-dim;
             stroke-width: 2px;
             MoveTo { x: root.bx(i / 24) / 1px; y: root.by(i / 24) / 1px; }
             LineTo { x: root.bx((i + 0.5) / 24) / 1px; y: root.by((i + 0.5) / 24) / 1px; }

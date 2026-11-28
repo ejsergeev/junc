@@ -137,9 +137,13 @@ struct Fixture {
     /// Export preset open on the selected Junction (board 46).
     #[serde(default)]
     export: bool,
-    /// The New menu's template and preset picker open (board 48).
+    /// The template and preset picker open on its own (Ctrl+I).
     #[serde(default)]
     templates: bool,
+    /// The New menu open on From template…, the templates beside it, the
+    /// cursor on the second (board 48).
+    #[serde(default)]
+    new_menu: bool,
     /// Settings › Run checks (board 42).
     #[serde(default)]
     doctor: bool,
@@ -150,7 +154,7 @@ struct Fixture {
     /// profile (board 35: "2 of 18 channels").
     #[serde(default)]
     usb_capture: Option<u32>,
-    /// The picker's cursor on the row with this text (boards 35, 40).
+    /// The picker's cursor on the row with this text (boards 31, 35, 40).
     #[serde(default)]
     cursor_on: Option<String>,
     /// The Options panel of this Input card (0-based) open.
@@ -277,6 +281,7 @@ pub struct Scenario {
     pub slot_picker: Option<i32>,
     pub export: bool,
     pub templates: bool,
+    pub new_menu: bool,
     pub doctor: bool,
     pub report: bool,
     pub options: Option<i32>,
@@ -467,6 +472,7 @@ pub fn load(name: &str) -> Result<Scenario, String> {
         slot_picker: f.slot_picker,
         export: f.export,
         templates: f.templates,
+        new_menu: f.new_menu,
         doctor: f.doctor,
         report: f.report,
         options: f.options,
@@ -983,6 +989,13 @@ pub fn open(
     if s.templates {
         app.borrow_mut().open_templates(false);
     }
+    if s.new_menu {
+        let view = window.global::<crate::ui::View>();
+        view.set_new_menu(true);
+        view.set_new_cursor(2);
+        app.borrow_mut().open_templates(false);
+        view.set_tpl_cursor(1);
+    }
     if s.doctor {
         app.borrow_mut().open_doctor();
         mock.flush();
@@ -1001,6 +1014,15 @@ pub fn open(
         let lang = crate::ui::language();
         app.borrow_mut().choose_language(Some(lang));
         app.borrow_mut().open_language_picker();
+        // Board 31: the cursor on the language `cursor_on` names.
+        let view = window.global::<crate::ui::View>();
+        let items = view.get_lang_items();
+        if let Some(i) = s.cursor_on.as_ref().and_then(|text| {
+            (0..items.row_count())
+                .find(|&i| items.row_data(i).is_some_and(|r| r.text == text.as_str()))
+        }) {
+            view.set_lang_cursor(i32::try_from(i).unwrap_or(0));
+        }
     }
     if let Some(i) = s.options {
         app.borrow_mut().toggle_options(i);

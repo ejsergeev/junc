@@ -31,6 +31,12 @@ export struct FindingItem {
     state: string,
     detail: string,
     fix: string,
+    // The clock check's numbers (checks::clock), 0 when doctor's words
+    // did not hold them: the quantum, the rate in kHz ("44.1"), the
+    // buffer's length in whole milliseconds.
+    quantum: int,
+    khz: string,
+    ms: int,
 }
 
 // One row of the onboarding system check (checks.rs).
@@ -241,10 +247,16 @@ export global View {
     in-out property <bool> doctor-checking;
     in-out property <[FindingItem]> doctor-items;
     in-out property <int> doctor-issues;
+    // The one issue is a device resampled (board 42's lead).
+    in-out property <bool> doctor-resampled;
     // Board 41: the bug report, its first lines.
     in-out property <bool> report-open;
     in-out property <string> report-text;
     in-out property <string> report-preview;
+    // Board 48: the New menu over the sidebar's New button, its cursor;
+    // From template… opens the templates beside it.
+    in-out property <bool> new-menu;
+    in-out property <int> new-cursor;
     // Board 48: the templates and presets picker.
     in-out property <bool> tpl-open;
     in-out property <[PickerItem]> tpl-items;
@@ -262,6 +274,8 @@ export global View {
     in-out property <bool> slot-ready;
     in-out property <[SlotItem]> slot-items;
     in-out property <bool> slot-picker-open;
+    // The slot the picker fills.
+    in-out property <int> slot-picking;
     in-out property <[PickerItem]> slot-picker-items;
     in-out property <int> slot-picker-cursor;
     in-out property <string> slot-picker-search;

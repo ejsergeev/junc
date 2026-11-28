@@ -55,7 +55,7 @@ export component JReport inherits Rectangle {
                 for r[i] in [
                     { on: true, title: @tr("Versions"), text: @tr("JUNC, PipeWire, WirePlumber, kernel") },
                     { on: true, title: @tr("Junction graph"), text: @tr("Junctions, Cables, Links, sample rate, quantum") },
-                    { on: true, title: @tr("Recent logs"), text: @tr("juncd's recent log") },
+                    { on: true, title: @tr("Recent logs"), text: @tr("Last {0} lines of {1}", 200, "journalctl --user -u juncd") },
                     { on: false, title: @tr("Audio"), text: @tr("Never included") },
                     { on: false, title: @tr("Personal data"), text: @tr("User name and home paths replaced with ~") },
                 ]: Rectangle {
@@ -123,13 +123,24 @@ export component JReport inherits Rectangle {
         }
         HorizontalLayout {
             spacing: Tokens.space-row-gap;
-            Text {
-                text: @tr("Same report in a terminal: {0}", "junc doctor --bug-report");
-                color: Tokens.text-subtle;
-                font-size: Tokens.type-body-small;
-                vertical-alignment: center;
+            // In full, the command brighter (design); it takes two lines
+            // beside the buttons.
+            VerticalLayout {
                 horizontal-stretch: 1;
-                overflow: elide;
+                alignment: center;
+                spacing: 2px * Tokens.scale;
+                Text {
+                    text: @tr("Same report in a terminal:");
+                    color: Tokens.text-subtle;
+                    font-size: Tokens.type-body-small;
+                    wrap: word-wrap;
+                }
+                Text {
+                    text: "junc doctor --bug-report";
+                    color: Tokens.text-strong;
+                    font-size: Tokens.type-body-small;
+                    wrap: word-wrap;
+                }
             }
             JButton {
                 text: @tr("Cancel");

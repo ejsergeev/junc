@@ -98,6 +98,52 @@ pub fn findings(json: &str) -> Result<Vec<Finding>, String> {
         .collect())
 }
 
+/// The clock check's numbers (board 42: "1024 at 48 kHz · about 21 ms
+/// per buffer"): the rate (the number before "Hz") and the quantum (the
+/// first other whole number) of doctor's "48000 Hz, quantum 1024 (21.3
+/// ms)", in whatever language doctor spoke. `None` when the words do not
+/// hold both.
+pub fn clock(detail: &str) -> Option<(u32, u32)> {
+    let mut numbers = Vec::new();
+    let mut rest = detail;
+    while let Some(start) = rest.find(|c: char| c.is_ascii_digit()) {
+        let tail = &rest[start..];
+        let len = tail
+            .find(|c: char| !(c.is_ascii_digit() || c == '.' || c == ','))
+            .unwrap_or(tail.len());
+        let token = tail[..len].trim_end_matches(['.', ',']);
+        let after = tail[token.len()..].trim_start();
+        let whole = token.chars().all(|c| c.is_ascii_digit());
+        numbers.push((
+            token,
+            whole,
+            after.starts_with("Hz"),
+            after.starts_with("ms"),
+        ));
+        rest = &tail[token.len()..];
+    }
+    let rate = numbers
+        .iter()
+        .position(|n| n.1 && n.2)
+        .and_then(|i| Some((i, numbers[i].0.parse::<u32>().ok()?)))?;
+    let quantum = numbers
+        .iter()
+        .enumerate()
+        .find(|(i, n)| *i != rate.0 && n.1 && !n.3)
+        .and_then(|(_, n)| n.0.parse::<u32>().ok())?;
+    (rate.1 > 0 && quantum > 0).then_some((rate.1, quantum))
+}
+
+/// `48`, `44.1`: a rate in kHz.
+pub fn khz(rate: u32) -> String {
+    let tenths = (rate + 50) / 100;
+    if tenths.is_multiple_of(10) {
+        (tenths / 10).to_string()
+    } else {
+        format!("{}.{}", tenths / 10, tenths % 10)
+    }
+}
+
 /// Runs `junc doctor --json` and returns every finding (board 42). Blocks.
 pub fn run_all() -> Result<Vec<Finding>, String> {
     let out = Command::new(junc())
@@ -270,5 +316,23 @@ mod tests {
         assert!(passed(&rows), "a warning does not hold onboarding");
         assert!(!passed(&[]));
         assert!(parse("not json").is_err());
+    }
+
+    #[test]
+    fn the_clock_check_gives_its_rate_and_quantum() {
+        assert_eq!(
+            clock("48000 Hz, quantum 1024 (21.3 ms)"),
+            Some((48000, 1024))
+        );
+        assert_eq!(
+            clock("44100 Hz, Quantum 256 (5,8 ms); forced with pw-metadata"),
+            Some((44100, 256))
+        );
+        assert_eq!(clock("no clock settings found"), None);
+        assert_eq!(clock("48000 Hz"), None);
+        assert_eq!(
+            (khz(48000), khz(44100), khz(96000)),
+            ("48".into(), "44.1".into(), "96".into())
+        );
     }
 }

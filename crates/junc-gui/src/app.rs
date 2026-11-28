@@ -1076,6 +1076,7 @@ impl App {
             let view = w.global::<View>();
             view.set_slot_picker_items(ModelRc::new(VecModel::from(items)));
             view.set_slot_picker_cursor(0);
+            view.set_slot_picking(i);
             view.set_slot_picker_open(true);
         }
     }
@@ -1300,16 +1301,32 @@ impl App {
             return;
         };
         let issues = rows.iter().filter(|r| r.state != "ok").count();
+        let resampled = issues == 1
+            && rows
+                .iter()
+                .any(|r| r.id == "rates" && r.state == "mismatch");
         let items: Vec<ui::FindingItem> = rows
             .into_iter()
-            .map(|r| ui::FindingItem {
-                id: r.id.into(),
-                state: r.state.into(),
-                detail: r.detail.into(),
-                fix: r.fix.into(),
+            .map(|r| {
+                let clock = (r.id == "clock" && r.state == "ok")
+                    .then(|| checks::clock(&r.detail))
+                    .flatten();
+                ui::FindingItem {
+                    id: r.id.into(),
+                    state: r.state.into(),
+                    quantum: clock.map_or(0, |c| i32::try_from(c.1).unwrap_or(0)),
+                    khz: clock.map(|c| checks::khz(c.0)).unwrap_or_default().into(),
+                    ms: clock.map_or(0, |(rate, q)| {
+                        let ms = (u64::from(q) * 1000 + u64::from(rate) / 2) / u64::from(rate);
+                        i32::try_from(ms).unwrap_or(0)
+                    }),
+                    detail: r.detail.into(),
+                    fix: r.fix.into(),
+                }
             })
             .collect();
         let view = w.global::<View>();
+        view.set_doctor_resampled(resampled);
         view.set_doctor_issues(count(issues));
         view.set_doctor_items(ModelRc::new(VecModel::from(items)));
         view.set_doctor_checking(false);
@@ -1604,9 +1621,11 @@ impl App {
         };
         let view = w.global::<View>();
         view.set_lang_search("".into());
-        view.set_lang_cursor(0);
         view.set_lang_count(count(crate::language::count()));
         self.show_languages("");
+        // The cursor starts past the language in use (design: it has no box).
+        let first = self.languages.iter().position(|r| !r.current).unwrap_or(0);
+        view.set_lang_cursor(count(first));
         view.set_lang_open(true);
     }
 
@@ -2193,15 +2212,38 @@ impl App {
         let rows = &self.sidebar.junctions;
         let mut c = ui::canvas(m, &l, self.hovered, rows.len());
         if let Some(k) = self.linking {
+            // Boards 13, 14: the source enlarged, the targets marked, the
+            // one under the pointer filled (with the keys: ringed, as the
+            // source), the other ports dimmed.
             let targets = linking::targets(m, &l, k.from);
             for p in &mut c.ports {
                 let Some(end) = ui::port_end(p.column, p.card, p.ch, p.side) else {
                     continue;
                 };
-                if end == k.from || Some(end) == k.target {
+                if end == k.from {
+                    p.state = "source".into();
+                    p.ring = k.keys;
+                } else if Some(end) == k.target && !k.keys {
                     p.state = "snap".into();
                 } else if targets.contains(&end) {
                     p.state = "valid".into();
+                    p.ring = Some(end) == k.target;
+                } else {
+                    p.dim = true;
+                }
+            }
+            if k.keys {
+                let (column, index, bus) = match k.from {
+                    End::Input { card, .. } => (0, card, None),
+                    End::Listen { card, .. } => (2, card, None),
+                    End::BusIn { ch } | End::BusOut { ch } => (1, 0, Some(ch)),
+                };
+                for card in &mut c.cards {
+                    card.source = card.column == column
+                        && match bus {
+                            Some(ch) => card.channels.iter().any(|x| x.number == i32::from(ch)),
+                            None => usize::try_from(card.index) == Ok(index),
+                        };
                 }
             }
             if let Some(from) = linking::at(m, &l, k.from) {
@@ -2523,7 +2565,23 @@ impl App {
             .iter()
             .find(|c| c.number == ch)
             .map_or("", |c| c.position);
-        let at = linking::at(m, l, to).unwrap_or(k.pointer);
+        let mut at = linking::at(m, l, to).unwrap_or(k.pointer);
+        // Board 14: with the keys, the tip sits 12 px under the Bus
+        // column (stacked, where Listen's heading is, beside the target).
+        if k.keys {
+            let bottom = l.bus.iter().map(|r| r.y + r.h).fold(0.0, f32::max);
+            at = if l.stacked {
+                Point {
+                    x: at.x + 12.0,
+                    y: at.y + 16.0,
+                }
+            } else {
+                Point {
+                    x: l.columns[1].0,
+                    y: bottom + 12.0,
+                }
+            };
+        }
         view.set_tip_owner(card.title.as_str().into());
         view.set_tip_ch(i32::from(ch));
         view.set_tip_pos(pos.into());

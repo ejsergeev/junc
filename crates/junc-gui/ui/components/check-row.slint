@@ -9,6 +9,22 @@ import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "icon.slint";
 import { JButton } from "button.slint";
 
+// What a check is, in the UI language.
+export component CheckWords {
+    in property <string> id;
+    out property <string> name: root.id == "jack" ? "pipewire-jack"
+        : root.id == "pipewire" ? "PipeWire"
+        : root.id == "wireplumber" ? "WirePlumber" : root.id;
+    out property <string> role: root.id == "pipewire" ? @tr("Audio server")
+        : root.id == "wireplumber" ? @tr("Session manager")
+        : root.id == "pipewire-pulse" ? @tr("PulseAudio apps can see Junctions")
+        : @tr("JACK apps can see Junctions");
+    // Services also say that they run.
+    out property <bool> service: root.id == "pipewire" || root.id == "wireplumber";
+    // One of the four onboarding checks (checks::ONBOARDING).
+    out property <bool> known: root.service || root.id == "pipewire-pulse" || root.id == "jack";
+}
+
 export component JCheckRow inherits Rectangle {
     in property <string> name;
     in property <string> detail;
@@ -16,6 +32,8 @@ export component JCheckRow inherits Rectangle {
     in property <string> state: "ok";
     in property <length> name-width: 140px;
     in property <string> code;
+    // What "down" says (Audio service down, board 20: "not responding").
+    in property <string> down-word: @tr("not running");
     callback copy(string);
 
     property <brush> ink: root.state == "ok" ? Tokens.status-ok
@@ -23,7 +41,7 @@ export component JCheckRow inherits Rectangle {
     property <string> word: root.state == "ok" ? @tr("ok")
         : root.state == "waiting" ? @tr("waiting")
         : root.state == "missing" ? @tr("missing")
-        : root.state == "down" ? @tr("not running") : @tr("mismatch");
+        : root.state == "down" ? root.down-word : @tr("mismatch");
     background: Tokens.surface-card;
     accessible-role: list-item;
     accessible-label: root.name;
@@ -37,8 +55,9 @@ export component JCheckRow inherits Rectangle {
         padding-left: 14px * Tokens.scale;
         padding-right: 14px * Tokens.scale;
         spacing: Tokens.space-row-gap;
+        // A long detail wraps (board 42), the row growing with it.
         HorizontalLayout {
-            height: 24px * Tokens.scale;
+            min-height: 24px * Tokens.scale;
             spacing: 10px * Tokens.scale;
             Rectangle {
                 y: (parent.height - self.height) / 2;
@@ -70,7 +89,7 @@ export component JCheckRow inherits Rectangle {
                 horizontal-stretch: 1;
                 color: Tokens.text-subtle;
                 vertical-alignment: center;
-                overflow: elide;
+                wrap: word-wrap;
                 accessible-role: none;
             }
             Text {

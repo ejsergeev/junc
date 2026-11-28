@@ -37,6 +37,9 @@ export component JCard inherits Rectangle {
     // The owner shows the Options panel (board 15) and says so here.
     in property <bool> options-open;
     out property <bool> has-focus: focus.has-focus;
+    // A link is being made from one of its ports with the keys (board
+    // 14): drawn as focused.
+    in property <bool> source;
     callback toggled(bool);
     callback volume-changed(int);
     callback options-clicked();
@@ -85,7 +88,7 @@ export component JCard inherits Rectangle {
         padding: Tokens.border;
         header := Rectangle {
             height: 33px * Tokens.scale;
-            background: root.hover || focus.has-focus ? ControlState.fill(true, false, false, false) : Tokens.surface-card-header;
+            background: root.hover || focus.has-focus || root.source ? ControlState.fill(true, false, false, false) : Tokens.surface-card-header;
             Rectangle {
                 y: parent.height - self.height;
                 height: Tokens.border;
@@ -108,7 +111,7 @@ export component JCard inherits Rectangle {
                     vertical-alignment: center;
                     overflow: elide;
                     horizontal-stretch: 1;
-                    color: focus.has-focus ? Tokens.accent : root.on ? Tokens.text-strong : Tokens.text-subtle;
+                    color: focus.has-focus || root.source ? Tokens.accent : root.on ? Tokens.text-strong : Tokens.text-subtle;
                     accessible-role: none;
                 }
                 if root.exclusive && root.state == "ok": Text {

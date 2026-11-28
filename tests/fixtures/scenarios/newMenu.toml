@@ -3,4 +3,4 @@
 board = 48
 title = "New menu"
 base = "default"
-templates = true
+new_menu = true

@@ -37,6 +37,16 @@ fn open_in(name: &str, lang: Option<&str>) -> Opened {
     (w, app, mock)
 }
 
+/// `name` with its link being made or its hovered link, as its snapshot
+/// shows it.
+fn hovered(name: &str) -> Opened {
+    let opened = open(name);
+    let s = scenario::load(name).expect("scenario");
+    assert!(scenario::hover(&s, &opened.1));
+    settle();
+    opened
+}
+
 fn key(w: &AppWindow, k: impl Into<SharedString>) {
     let text: SharedString = k.into();
     w.window()
@@ -174,9 +184,21 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     );
     drop((w, _app, mock));
 
-    // Board 11: the empty Listen column's button opens it too.
+    // Board 11: the empty Listen column's button opens it too. The Bus
+    // rows have free ports on both sides.
     let (w, _app, mock) = open("emptyJunction");
     let view = w.global::<View>();
+    let sides: Vec<(i32, SharedString)> =
+        view.get_ports().iter().map(|p| (p.side, p.state)).collect();
+    assert_eq!(
+        sides,
+        [
+            (0, "free".into()),
+            (1, "free".into()),
+            (0, "free".into()),
+            (1, "free".into())
+        ]
+    );
     ElementHandle::find_by_accessible_label(&w, "Add listen output")
         .next()
         .expect("the empty state's button")
@@ -576,6 +598,14 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     // Board 23: Spotify quit; its card and the counts wait for it.
     let (w, _app, _mock) = open("appClosed");
     assert_eq!(w.global::<View>().get_waiting(), 1);
+    // Its ports wait, hollow.
+    let waiting = w
+        .global::<View>()
+        .get_ports()
+        .iter()
+        .filter(|p| p.state == "waiting")
+        .count();
+    assert_eq!(waiting, 2);
     assert!(has(&w, "Waiting for Spotify…"));
     assert!(has(&w, "· 1 waiting"));
     drop((w, _app, _mock));
@@ -725,6 +755,17 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
         view.get_lang_items().row_data(0).expect("current").text,
         "English"
     );
+    let at = |i: i32| {
+        view.get_lang_items()
+            .row_data(usize::try_from(i).expect("row"))
+            .expect("row")
+            .text
+    };
+    assert_eq!(at(view.get_lang_cursor()), "Dansk", "the fixture's cursor");
+    // Opened again, the cursor starts past the language in use.
+    _app.borrow_mut().open_language_picker();
+    settle();
+    assert_eq!(view.get_lang_cursor(), 1);
     for c in "deu".chars() {
         key(&w, c.to_string());
     }
@@ -980,22 +1021,85 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     assert!(view.get_export_open());
     drop((w, _app, mock));
 
-    // Board 48: six built-in templates and the fixtures' preset; the
-    // preset (no slots) is added as it is; Ctrl+I lists presets only.
+    // Board 48: the New menu on From template…, the six built-in
+    // templates and the fixtures' preset beside it; ← and Esc come back
+    // to the menu, → and Enter open the flyout again; the preset (no
+    // slots) is added as it is; Ctrl+I lists presets only.
     let (w, app, mock) = open("newMenu");
     let view = w.global::<View>();
     let count = |m: &Mock| m.config().expect("config").junction.len();
     let before = count(&mock);
+    assert!(view.get_new_menu());
+    assert_eq!(view.get_new_cursor(), 2);
     assert!(view.get_tpl_open());
     assert_eq!(view.get_tpl_items().row_count(), 7);
+    key(&w, Key::LeftArrow);
+    settle();
+    assert!(!view.get_tpl_open(), "← goes back");
+    assert!(view.get_new_menu());
+    key(&w, Key::RightArrow);
+    settle();
+    assert!(view.get_tpl_open(), "→ opens the flyout");
+    key(&w, Key::Escape);
+    settle();
+    assert!(!view.get_tpl_open(), "Esc goes back");
+    assert!(view.get_new_menu());
+    key(&w, Key::UpArrow);
+    key(&w, Key::UpArrow);
+    key(&w, Key::UpArrow);
+    assert_eq!(view.get_new_cursor(), 0);
+    key(&w, Key::RightArrow);
+    settle();
+    assert!(!view.get_tpl_open(), "only From template… has a flyout");
+    key(&w, Key::DownArrow);
+    key(&w, Key::DownArrow);
+    key(&w, "\n");
+    settle();
+    assert!(view.get_tpl_open());
     view.set_tpl_cursor(6);
     key(&w, "\n");
     settle();
     assert!(!view.get_tpl_open());
+    assert!(!view.get_new_menu());
     assert_eq!(count(&mock), before + 1);
     assert_eq!(app.borrow().selected(), Some("virtual-mic-for-zoom-2"));
     ctrl(&w, "i");
     settle();
+    assert_eq!(view.get_tpl_items().row_count(), 1);
+    key(&w, Key::Escape);
+    settle();
+    assert!(!view.get_tpl_open());
+    // The New button opens the menu on Junction; Enter makes one.
+    let new = ElementHandle::find_by_accessible_label(&w, "New")
+        .next()
+        .expect("New");
+    click(&w, &new);
+    settle();
+    assert!(view.get_new_menu());
+    assert_eq!(view.get_new_cursor(), 0);
+    let before = count(&mock);
+    key(&w, "\n");
+    settle();
+    assert!(!view.get_new_menu());
+    assert_eq!(count(&mock), before + 1, "a new Junction");
+    // Cable: a draft Cable in the window.
+    click(&w, &new);
+    settle();
+    key(&w, Key::DownArrow);
+    key(&w, "\n");
+    settle();
+    assert!(!view.get_new_menu());
+    assert_eq!(app.borrow().selected(), Some(junc_gui::app::DRAFT));
+    // Import preset…: the presets alone.
+    click(&w, &new);
+    settle();
+    for _ in 0..3 {
+        key(&w, Key::DownArrow);
+    }
+    key(&w, "\n");
+    settle();
+    assert!(!view.get_new_menu());
+    assert!(view.get_tpl_open());
     assert_eq!(view.get_tpl_items().row_count(), 1);
     drop((w, app, mock));
 
@@ -1006,7 +1110,25 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     assert!(view.get_doctor_open());
     assert_eq!(view.get_doctor_issues(), 1);
     assert_eq!(view.get_doctor_items().row_count(), 5);
-    assert!(has(&w, "1 issue found."));
+    assert!(has(
+        &w,
+        "1 issue found. Audio works, but this one costs quality and a little latency."
+    ));
+    // The clock in numbers, the services in the GUI's words.
+    let said = |name: &str| {
+        ElementHandle::find_by_accessible_label(&w, name)
+            .next()
+            .and_then(|e| e.accessible_description())
+            .map(|d| d.to_string())
+    };
+    assert_eq!(
+        said("Quantum").as_deref(),
+        Some("ok: 1024 at 48 kHz · about 21 ms per buffer")
+    );
+    assert_eq!(
+        said("PipeWire").as_deref(),
+        Some("ok: Audio server · running")
+    );
     key(&w, "r");
     assert!(view.get_doctor_checking());
     settle();
@@ -1037,4 +1159,58 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
         mock.saved()
             .is_some_and(|p| p.ends_with("junc-bug-report.md"))
     );
+}
+
+#[test]
+fn link_modes_mark_their_ports_and_the_hovered_link_its_ends() {
+    i_slint_backend_testing::init_no_event_loop();
+    let states = |w: &AppWindow| -> Vec<(SharedString, bool, bool)> {
+        w.global::<View>()
+            .get_ports()
+            .iter()
+            .map(|p| (p.state, p.dim, p.ring))
+            .collect()
+    };
+    let count = |v: &[(SharedString, bool, bool)],
+                 f: &dyn Fn(&(SharedString, bool, bool)) -> bool| {
+        v.iter().filter(|p| f(p)).count()
+    };
+
+    // Board 14: the source and the target ringed, the target among the
+    // Bus inputs, everything else dimmed; the source card drawn focused;
+    // the tip under the Bus column.
+    let (w, app, _mock) = hovered("linkKeys");
+    let view = w.global::<View>();
+    let ports = states(&w);
+    assert_eq!(count(&ports, &|p| p.2), 2, "two rings");
+    assert_eq!(count(&ports, &|p| p.0 == "source"), 1);
+    // Ch 1–4 in, less Ch 3, which Soundux 1 feeds already.
+    assert_eq!(count(&ports, &|p| p.0 == "valid"), 3, "the Bus inputs");
+    assert_eq!(count(&ports, &|p| p.1), ports.len() - 4, "the rest dimmed");
+    let sources: Vec<SharedString> = view
+        .get_cards()
+        .iter()
+        .filter(|c| c.source)
+        .map(|c| c.title)
+        .collect();
+    assert_eq!(sources, ["Soundux"]);
+    let l = app.borrow().layout().cloned().expect("layout");
+    let bottom = l.bus.iter().map(|r| r.y + r.h).fold(0.0, f32::max);
+    assert!((view.get_tip_x() - l.columns[1].0).abs() < 0.5);
+    assert!((view.get_tip_y() - bottom - 12.0).abs() < 0.5);
+    drop((w, app, _mock));
+
+    // Board 13: by the pointer, the target under it filled, no rings.
+    let (w, _app, _mock) = hovered("linkDrag");
+    let ports = states(&w);
+    assert_eq!(count(&ports, &|p| p.2), 0);
+    assert_eq!(count(&ports, &|p| p.0 == "snap"), 1);
+    assert!(w.global::<View>().get_cards().iter().all(|c| !c.source));
+    drop((w, _app, _mock));
+
+    // Board 6: the hovered link's two ports, enlarged; nothing dimmed.
+    let (w, _app, _mock) = hovered("wireHover");
+    let ports = states(&w);
+    assert_eq!(count(&ports, &|p| p.0 == "hot"), 2);
+    assert_eq!(count(&ports, &|p| p.1), 0);
 }

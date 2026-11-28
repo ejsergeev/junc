@@ -23,7 +23,9 @@ export component JTooltip inherits Rectangle {
         padding-top: root.compact ? 2px : Tokens.space-control-pad-y;
         padding-bottom: self.padding-top;
         spacing: Tokens.space-label-gap;
+        // The key chip right after the words (design board 6).
         HorizontalLayout {
+            alignment: start;
             spacing: Tokens.space-row-gap;
             Text {
                 text: root.text;

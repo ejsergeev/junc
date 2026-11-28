@@ -33,6 +33,9 @@ export { GalleryWindow } from "gallery.slint";
 component SidebarRow inherits Rectangle {
     in property <JunctionItem> item;
     in property <[float]> levels;
+    // Drawn selected: not while Settings or the System check is shown
+    // (design boards 25, 42).
+    in property <bool> selected: root.item.selected;
     callback select();
     callback toggled(bool);
     callback volume(int);
@@ -41,11 +44,11 @@ component SidebarRow inherits Rectangle {
     // Design: padding 10 × 18, 6 between a 20 px name row, a 16 px
     // summary, the 4 px meter and a 20 px volume row.
     height: 98px * Tokens.scale;
-    background: root.item.selected ? Tokens.selection : touch.has-hover ? Tokens.control-hover-fill : transparent;
+    background: root.selected ? Tokens.selection : touch.has-hover ? Tokens.control-hover-fill : transparent;
     accessible-role: list-item;
     accessible-label: root.item.name;
     accessible-item-selectable: true;
-    accessible-item-selected: root.item.selected;
+    accessible-item-selected: root.selected;
     accessible-action-default => { root.select(); }
     touch := TouchArea {
         clicked => { root.select(); }
@@ -55,7 +58,7 @@ component SidebarRow inherits Rectangle {
             }
         }
     }
-    if root.item.selected: Rectangle {
+    if root.selected: Rectangle {
         x: 0;
         width: 3px;
         background: Tokens.accent;
@@ -176,8 +179,6 @@ export component AppWindow inherits Window {
 
     out property <length> sidebar-width: root.width < 1100px ? 240px : 300px;
 
-    // The New menu over the sidebar's New button.
-    property <bool> new-menu;
     // How far the sidebar's rows are scrolled.
     property <length> sidebar-y;
     // Board 21: the context menu of sidebar row `i`.
@@ -319,6 +320,7 @@ export component AppWindow inherits Window {
         slots: View.slot-items;
         ready: View.slot-ready;
         picker-open: View.slot-picker-open;
+        picking: View.slot-picking;
         picker-items: View.slot-picker-items;
         picker-cursor <=> View.slot-picker-cursor;
         picker-search <=> View.slot-picker-search;
@@ -373,6 +375,9 @@ export component AppWindow inherits Window {
                             icon: Icons.gear;
                             tooltip: @tr("Settings");
                             shortcut: "Ctrl+,";
+                            // Pressed while Settings or the System check is shown.
+                            controlled: true;
+                            checked: View.settings-open || View.doctor-open;
                             clicked => { View.open-settings(); }
                         }
                     }
@@ -426,6 +431,7 @@ export component AppWindow inherits Window {
                         spacing: 4px * Tokens.scale;
                         for j[i] in View.junctions: SidebarRow {
                             item: j;
+                            selected: j.selected && !View.settings-open && !View.doctor-open;
                             levels: View.levels;
                             select => { View.select(j.id); }
                             toggled(v) => { View.junction-toggled(j.id, v); }
@@ -462,7 +468,13 @@ export component AppWindow inherits Window {
                             text: @tr("New");
                             icon: Icons.plus;
                             trailing-icon: Icons.chevU;
-                            clicked => { root.new-menu = true; }
+                            // Pressed while its menu is open (design).
+                            controlled: true;
+                            checked: View.new-menu;
+                            clicked => {
+                                View.new-cursor = 0;
+                                View.new-menu = !View.new-menu;
+                            }
                         }
                     }
                 }
@@ -472,6 +484,7 @@ export component AppWindow inherits Window {
             items: View.doctor-items;
             checking: View.doctor-checking;
             issues: View.doctor-issues;
+            resampled: View.doctor-resampled;
             init => { self.focus(); }
             again => { View.open-doctor(); }
             report => { View.open-report(); }
@@ -680,8 +693,13 @@ export component AppWindow inherits Window {
         TouchArea { clicked => { View.menu-index = -1; shortcuts.focus(); } }
         JMenu {
             x: root.sidebar-width - 150px * Tokens.scale;
-            y: min(52px * Tokens.scale + root.sidebar-y + View.menu-index * 102px * Tokens.scale + 32px * Tokens.scale,
-                root.height - self.preferred-height - 8px);
+            // Under the row's name line (its 10 px padding, 20 px name and
+            // 4 px), so the name it is about stays readable (design); above
+            // the row when there is no room under it.
+            property <length> row-top: 52px * Tokens.scale + root.sidebar-y + View.menu-index * 102px * Tokens.scale;
+            y: self.row-top + 34px * Tokens.scale + self.preferred-height <= root.height - 8px
+                ? self.row-top + 34px * Tokens.scale
+                : max(8px, self.row-top - self.preferred-height - 4px);
             height: self.preferred-height;
             width: 240px * Tokens.scale;
             title: parent.item.name;
@@ -710,8 +728,6 @@ export component AppWindow inherits Window {
         }
     }
 
-    // New (board 48): a Junction, a Cable, from a template or one of your
-    // presets, or a preset's file.
     // The Delete confirmation's scrim over the sidebar (the screen dims
     // itself and centres the dialog on the window).
     if View.confirming && View.onboarding == 0 && !View.doctor-open && !View.settings-open && View.selected != "": Rectangle {
@@ -723,29 +739,75 @@ export component AppWindow inherits Window {
         TouchArea { }
     }
 
-    if root.new-menu: Rectangle {
-        TouchArea { clicked => { root.new-menu = false; shortcuts.focus(); } }
-        JMenu {
+    // Board 48: New, over the sidebar's New button (4 px above it): a
+    // Junction, a Cable, From template… (the templates and your presets
+    // as a flyout beside it; ← or Esc there comes back), a preset's file.
+    if View.new-menu: Rectangle {
+        TouchArea {
+            clicked => {
+                View.tpl-open = false;
+                View.new-menu = false;
+                shortcuts.focus();
+            }
+        }
+        new-list := JMenu {
             x: Tokens.space-panel-pad;
-            y: root.height - 44px * Tokens.scale - self.preferred-height;
+            y: root.height - 48px * Tokens.scale - self.preferred-height;
             height: self.preferred-height;
             title: @tr("New");
+            flyout: 2;
+            cursor <=> View.new-cursor;
             items: [
-                { text: @tr("Junction"), detail: @tr("A virtual mic and speaker"), shortcut: "Ctrl+Shift+J", enabled: true, icon: Icons.loop },
-                { text: @tr("Cable"), detail: @tr("One app straight into another"), shortcut: "Ctrl+Shift+K", enabled: true, icon: Icons.thru },
+                { text: @tr("Junction"), detail: @tr("Mix apps and mics into one input"), shortcut: "Ctrl+Shift+J", enabled: true, icon: Icons.loop },
+                { text: @tr("Cable"), detail: @tr("Send one app straight into another"), shortcut: "Ctrl+Shift+K", enabled: true, icon: Icons.thru },
                 { text: @tr("From template…"), shortcut: "›", enabled: true, separator: true, icon: Icons.pad },
                 { text: @tr("Import preset…"), shortcut: "Ctrl+I", enabled: true, icon: Icons.imp },
             ];
-            init => { self.open(); }
-            activated(i) => {
-                root.new-menu = false;
-                shortcuts.focus();
-                if i == 0 { View.new-junction(); }
-                if i == 1 { View.new-cable(); }
-                if i == 2 { View.open-templates(false); }
-                if i == 3 { View.open-templates(true); }
+            init => {
+                if !View.tpl-open { self.open(); }
             }
-            closed => { root.new-menu = false; shortcuts.focus(); }
+            activated(i) => {
+                if i == 2 {
+                    View.open-templates(false);
+                } else {
+                    View.new-menu = false;
+                    shortcuts.focus();
+                    if i == 0 { View.new-junction(); }
+                    if i == 1 { View.new-cable(); }
+                    if i == 3 { View.open-templates(true); }
+                }
+            }
+            closed => {
+                View.new-menu = false;
+                shortcuts.focus();
+            }
+        }
+        // Beside the menu, its bottom on the menu's (design).
+        if View.tpl-open: JPicker {
+            x: new-list.x + new-list.width + 8px * Tokens.scale;
+            y: max(8px, new-list.y + new-list.height - self.height);
+            height: self.preferred-height;
+            title: @tr("From template…");
+            placeholder: @tr("Search templates and presets");
+            search-icon: Icons.search;
+            hints: true;
+            flyout: true;
+            pick-word: @tr("use");
+            max-list-height: min(360px * Tokens.scale, root.height - 200px * Tokens.scale);
+            items: View.tpl-items;
+            search <=> View.tpl-search;
+            cursor <=> View.tpl-cursor;
+            init => { self.open(); }
+            search-edited(t) => { View.tpl-search-edited(t); }
+            picked(i) => {
+                View.new-menu = false;
+                View.tpl-picked(i);
+                shortcuts.focus();
+            }
+            closed => {
+                View.tpl-open = false;
+                new-list.open();
+            }
         }
     }
 
@@ -802,9 +864,9 @@ export component AppWindow inherits Window {
         }
     }
 
-    // Board 48: the built-in templates and your presets, beside the New
-    // menu.
-    if View.tpl-open: Rectangle {
+    // Import preset… (Ctrl+I): your presets on their own, over the New
+    // button.
+    if View.tpl-open && !View.new-menu: Rectangle {
         TouchArea { clicked => { View.tpl-open = false; shortcuts.focus(); } }
         JPicker {
             x: root.sidebar-width + 8px;

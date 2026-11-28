@@ -7,3 +7,4 @@ base = "default"
 settings = true
 start_at_login = true
 lang_picker = true
+cursor_on = "Dansk"

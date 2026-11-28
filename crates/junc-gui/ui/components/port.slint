@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Port (Spec): a 10px square on the card edge, centred on its channel row,
 // 12px on hover. Free: surface.window fill, control-normal border. Linked:
-// accent fill. Offline: mark.dim. During a link: valid targets get an
-// accent border, the target under the cursor ("snap") an accent fill and
-// halo. One button per channel: Enter starts a link (or connects to the
+// accent fill. Offline (and an app's port while it is not running):
+// hollow, a mark.dim border (design boards 5, 23). A hovered link's ends
+// are enlarged (board 6). During a link (boards 13, 14): the source
+// enlarged, the targets 12 px in the halo colour with an accent border,
+// the target under the pointer ("snap") 14 px filled; with the keys, a
+// ring around the source and the target. The owner dims the rest. One button per channel: Enter starts a link (or connects to the
 // focused target), Del removes its link; pressing it starts dragging one.
 
 import { Tokens } from "../tokens.slint";
@@ -12,7 +15,8 @@ export component JPort inherits Rectangle {
     forward-focus: focus;
     // What a screen reader says, e.g. "Spotify Ch 1, linked to Bus Ch 1".
     in property <string> label;
-    // "free", "linked", "offline", "valid", "snap"
+    // "free", "linked", "offline", "waiting", "hot", "source", "valid",
+    // "snap"
     in property <string> state: "free";
     out property <bool> has-focus: focus.has-focus;
     // A link is being made: ↑ ↓ step through its targets, Esc cancels.
@@ -26,37 +30,51 @@ export component JPort inherits Rectangle {
     callback step(int);
     callback cancel();
     property <bool> dragging;
+    // Linking with the keys (board 14): a ring around the source (20 px)
+    // and the target (24 px).
+    in property <bool> ring;
 
-    property <bool> big: touch.has-hover || focus.has-focus || root.state == "snap";
-    width: 16px;
-    height: 16px;
+    // Hover and focus enlarge it, as do the ends of a hovered link ("hot",
+    // board 6) and of the link being made: the source, the targets
+    // ("valid") and the target under the pointer ("snap", larger still).
+    property <bool> big: touch.has-hover || focus.has-focus || root.state == "hot"
+        || root.state == "source" || root.state == "valid";
+    property <bool> filled: root.state == "linked" || root.state == "snap"
+        || root.state == "source" || root.state == "hot";
+    // Room for the rings, the port centred in it.
+    width: 24px;
+    height: 24px;
     accessible-role: button;
     accessible-label: root.label;
-    accessible-description: root.state == "linked" ? @tr("linked") : root.state == "offline" ? @tr("offline") : "";
+    accessible-description: root.state == "linked" || root.state == "hot" ? @tr("linked") : root.state == "offline" ? @tr("offline")
+        : root.state == "waiting" ? @tr("waiting") : "";
     accessible-action-default => { root.activated(); }
 
-    if root.state == "snap" || focus.has-focus: Rectangle {
-        width: 22px;
-        height: 22px;
-        x: (root.width - self.width) / 2;
-        y: (root.height - self.height) / 2;
-        background: root.state == "snap" ? Tokens.halo : transparent;
-        border-width: focus.has-focus ? Tokens.border : 0;
-        border-color: Tokens.accent;
-    }
-    square := Rectangle {
-        width: root.big ? Tokens.port-hover : Tokens.port;
+    if root.ring || focus.has-focus: Rectangle {
+        width: root.ring ? (root.state == "source" ? 20px : 24px) : 22px;
         height: self.width;
         x: (root.width - self.width) / 2;
         y: (root.height - self.height) / 2;
-        background: root.state == "linked" || root.state == "snap" ? Tokens.accent
-            : root.state == "offline" ? Tokens.mark-dim : Tokens.surface-window;
+        background: root.ring ? Tokens.control-hover-fill : transparent;
         border-width: Tokens.border;
-        border-color: root.state == "valid" || root.state == "snap" || root.state == "linked" ? Tokens.accent
-            : root.state == "offline" ? Tokens.mark-dim : Tokens.control-normal-border;
+        border-color: Tokens.accent;
+    }
+    square := Rectangle {
+        width: root.state == "snap" ? Tokens.port-hover + 2px : root.big ? Tokens.port-hover : Tokens.port;
+        height: self.width;
+        x: (root.width - self.width) / 2;
+        y: (root.height - self.height) / 2;
+        background: root.filled ? Tokens.accent : root.state == "valid" ? Tokens.halo : Tokens.surface-window;
+        border-width: Tokens.border;
+        border-color: root.filled || root.state == "valid" ? Tokens.accent
+            : root.state == "offline" || root.state == "waiting" ? Tokens.mark-dim : Tokens.control-normal-border;
         animate width, height { duration: Tokens.dur-hover; }
     }
     touch := TouchArea {
+        x: 4px;
+        y: 4px;
+        width: 16px;
+        height: 16px;
         mouse-cursor: pointer;
         pointer-event(e) => {
             if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
@@ -70,7 +88,7 @@ export component JPort inherits Rectangle {
             }
         }
         moved => {
-            if root.dragging { root.dragged(self.mouse-x, self.mouse-y); }
+            if root.dragging { root.dragged(self.x + self.mouse-x, self.y + self.mouse-y); }
         }
     }
     focus := FocusScope {

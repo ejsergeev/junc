@@ -30,7 +30,7 @@ pub fn ports(m: &Main, l: &Layout) -> Vec<(End, Point)> {
             ));
         }
     }
-    let outs = !l.stacked && !l.listens.is_empty();
+    let outs = l.bus_outs();
     for (g, r) in m.bus.iter().zip(&l.bus) {
         for (k, ch) in g.channels.iter().enumerate() {
             let y = r.y + row_centre(k);

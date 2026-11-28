@@ -474,6 +474,8 @@ export component CableScreen inherits Rectangle {
             search-icon: Icons.search;
             hints: true;
             pick-word: @tr("pick");
+            // Its rows scroll rather than run past the window.
+            max-list-height: max(112px * Tokens.scale, root.height - self.y - 170px * Tokens.scale);
             items: root.picker-items;
             search <=> root.picker-search;
             cursor <=> root.picker-cursor;

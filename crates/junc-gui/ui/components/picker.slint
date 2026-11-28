@@ -31,6 +31,9 @@ export struct PickerItem {
     // to the rows above (↑).
     alt: string,
     back: string,
+    // How many channels Enter adds, when the row says (board 35's "Enter
+    // add 2 ch"); 0 otherwise.
+    channels: int,
 }
 
 export component JPicker inherits Rectangle {
@@ -48,6 +51,9 @@ export component JPicker inherits Rectangle {
     in property <length> max-list-height: 0;
     in-out property <string> search;
     in-out property <int> cursor: 0;
+    // A flyout (New › From template…): ← with an empty search goes back
+    // as Esc does.
+    in property <bool> flyout;
     callback picked(int);
     // The row's alternative: Use all channels, Add anyway (Shift+Enter).
     callback picked-alt(int);
@@ -116,6 +122,7 @@ export component JPicker inherits Rectangle {
                     if e.text == "\n" && e.modifiers.shift { root.choose-alt(); return accept; }
                     if e.text == "\n" { root.choose(); return accept; }
                     if e.text == Key.Escape { root.closed(); return accept; }
+                    if root.flyout && e.text == Key.LeftArrow && root.search == "" { root.closed(); return accept; }
                     // Focus trap: Tab stays in the picker.
                     if e.text == Key.Tab || e.text == Key.Backtab { return accept; }
                     reject
@@ -152,12 +159,16 @@ export component JPicker inherits Rectangle {
                     }
                 }
             }
-            if item.group != "": Text {
-                text: item.group;
-                font-size: Tokens.type-caption;
-                color: Tokens.text-subtle;
-                height: (i == 0 ? 18px : 30px) * Tokens.scale;
-                vertical-alignment: center;
+            // Captions in line with the rows' text (design: 10 px in).
+            if item.group != "": HorizontalLayout {
+                padding-left: Tokens.space-row-pad-x;
+                Text {
+                    text: item.group;
+                    font-size: Tokens.type-caption;
+                    color: Tokens.text-subtle;
+                    height: (i == 0 ? 18px : 30px) * Tokens.scale;
+                    vertical-alignment: center;
+                }
             }
             Rectangle {
                 height: Tokens.size-control;
@@ -269,7 +280,8 @@ export component JPicker inherits Rectangle {
                 alignment: start;
                 for hint in [
                     { key: "↑↓", text: @tr("move") },
-                    { key: "Enter", text: root.pick-word },
+                    { key: "Enter", text: root.cursor < root.items.length && root.items[root.cursor].channels > 0
+                        ? @tr("add {0} ch", root.items[root.cursor].channels) : root.pick-word },
                     { key: "Esc", text: @tr("close") },
                 ]: HorizontalLayout {
                     spacing: 4px;
