@@ -119,20 +119,8 @@ application name='junc-gui' states=[]
     toggle button name='Show Listen' states=[focusable,pressed,enabled,sensitive,showing,visible] actions=click
     list box name='Virtual Mic for Zoom' states=[enabled,sensitive,showing,visible]
       list item name='Rename' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-        unknown name='' states=[enabled,sensitive,showing,visible]
-          label name='F2' states=[enabled,sensitive,showing,visible]
       list item name='Duplicate' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
-        unknown name='' states=[enabled,sensitive,showing,visible]
-          label name='Ctrl+D' states=[enabled,sensitive,showing,visible]
       list item name='Turn off' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-        unknown name='' states=[enabled,sensitive,showing,visible]
-          label name='Space' states=[enabled,sensitive,showing,visible]
       list item name='Export preset…' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-        unknown name='' states=[enabled,sensitive,showing,visible]
-          label name='Ctrl+E' states=[enabled,sensitive,showing,visible]
       list item name='Import preset…' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-        unknown name='' states=[enabled,sensitive,showing,visible]
-          label name='Ctrl+I' states=[enabled,sensitive,showing,visible]
       list item name='Delete…' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-        unknown name='' states=[enabled,sensitive,showing,visible]
-          label name='Ctrl+Delete' states=[enabled,sensitive,showing,visible]

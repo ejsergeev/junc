@@ -118,5 +118,5 @@ application name='junc-gui' states=[]
     label name='rename' states=[enabled,sensitive,showing,visible]
     toggle button name='Show Listen' states=[focusable,pressed,enabled,sensitive,showing,visible] actions=click
     label name='JUNC updated to 1.1 · audio kept running' states=[enabled,sensitive,showing,visible]
-      button name="What's new" desc='Ctrl+Z' states=[focusable,enabled,sensitive,showing,visible] actions=click
+      button name="What's new" states=[focusable,enabled,sensitive,showing,visible] actions=click
       button name='Dismiss' states=[focusable,enabled,sensitive,showing,visible] actions=click
