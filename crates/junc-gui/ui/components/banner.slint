@@ -17,6 +17,8 @@ export component JBanner inherits Rectangle {
     in property <string> action-key;
     in property <bool> action-primary: true;
     in property <string> secondary;
+    // Its key, drawn as a chip (board 47: Dismiss, Esc).
+    in property <string> secondary-key;
     in property <bool> dismissible;
     callback activated();
     callback secondary-activated();
@@ -41,7 +43,7 @@ export component JBanner inherits Rectangle {
     HorizontalLayout {
         padding-left: Tokens.space-row-pad-x;
         padding-right: 4px;
-        spacing: Tokens.space-row-gap;
+        spacing: 10px * Tokens.scale;
         Rectangle {
             width: 8px;
             height: 8px;
@@ -67,6 +69,8 @@ export component JBanner inherits Rectangle {
         if root.secondary != "": JButton {
             y: (parent.height - self.height) / 2;
             text: root.secondary;
+            shortcut: root.secondary-key;
+            show-key: root.secondary-key != "";
             clicked => { root.secondary-activated(); }
         }
         if root.dismissible: JButton {

@@ -29,12 +29,19 @@ export component JCheckRow inherits Rectangle {
     accessible-label: root.name;
     accessible-description: root.word + ": " + root.detail;
 
+    // Design: padding 10 × 14, a 24 px line (44 px a row), 10 between
+    // its parts; the fix 8 px under it, indented to the name.
     VerticalLayout {
-        padding: 10px;
+        padding-top: 10px * Tokens.scale;
+        padding-bottom: 10px * Tokens.scale;
+        padding-left: 14px * Tokens.scale;
+        padding-right: 14px * Tokens.scale;
         spacing: Tokens.space-row-gap;
         HorizontalLayout {
-            spacing: Tokens.space-row-gap;
+            height: 24px * Tokens.scale;
+            spacing: 10px * Tokens.scale;
             Rectangle {
+                y: (parent.height - self.height) / 2;
                 width: 18px;
                 height: 18px;
                 border-width: Tokens.border;
@@ -47,6 +54,7 @@ export component JCheckRow inherits Rectangle {
                         : root.state == "missing" || root.state == "down" ? Icons.x
                         : root.state == "waiting" ? Icons.dash : Icons.bang;
                     size: 12px;
+                    weight: 2.4;
                     color: parent.border-color;
                 }
             }
@@ -73,6 +81,7 @@ export component JCheckRow inherits Rectangle {
             }
         }
         if root.code != "": HorizontalLayout {
+            padding-left: 28px * Tokens.scale;
             spacing: Tokens.space-row-gap;
             Rectangle {
                 horizontal-stretch: 1;

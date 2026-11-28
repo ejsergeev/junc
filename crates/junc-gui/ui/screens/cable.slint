@@ -25,16 +25,18 @@ import { CardItem, ChannelItem, ChannelRow } from "main.slint";
 component Side inherits VerticalLayout {
     in property <string> title;
     in property <string> detail;
-    spacing: 2px;
+    spacing: 4px * Tokens.scale;
     Text {
         text: root.title;
         color: Tokens.text-strong;
         font-size: Tokens.type-heading;
+        line-height-factor: Tokens.line-heading;
     }
     Text {
         text: root.detail;
         color: Tokens.text-subtle;
-        font-size: Tokens.type-caption;
+        font-size: Tokens.type-body-small;
+        line-height-factor: Tokens.line-sub;
         overflow: elide;
     }
 }
@@ -85,17 +87,21 @@ component AppCard inherits VerticalLayout {
             }
         }
     }
+    // The card's footer (design): under the card's own bottom border,
+    // which divides them, a borderless Change app… in text.subtle.
     Rectangle {
-        height: Tokens.size-control;
+        height: 29px * Tokens.scale;
         background: Tokens.surface-card;
-        border-width: Tokens.border;
-        border-color: Tokens.line-divider;
+        Rectangle { x: 0; width: Tokens.border; background: Tokens.line-divider; }
+        Rectangle { x: parent.width - self.width; width: Tokens.border; background: Tokens.line-divider; }
+        Rectangle { y: parent.height - self.height; height: Tokens.border; background: Tokens.line-divider; }
         HorizontalLayout {
-            padding-left: 4px;
+            padding-left: Tokens.border;
+            padding-bottom: Tokens.border;
             alignment: start;
             JButton {
-                y: (parent.height - self.height) / 2;
-                flat: true;
+                quiet: true;
+                gap: 6px * Tokens.scale;
                 icon: Icons.chevR;
                 icon-size: 12px * Tokens.scale;
                 text: @tr("Change app…");
@@ -133,6 +139,9 @@ export component CableScreen inherits Rectangle {
     in property <[float]> levels;
     in property <[float]> peaks;
     in-out property <bool> confirming;
+    // How far the window's left edge is: the Delete confirmation centres
+    // on the window.
+    in property <length> overlay-left;
     in property <bool> picker-open;
     // 1: the app it takes from; 2: the app it feeds.
     in property <int> picker-cable;
@@ -154,26 +163,32 @@ export component CableScreen inherits Rectangle {
     callback picker-closed();
 
     background: Tokens.surface-window;
-    property <length> pad: Tokens.space-panel-pad;
-    property <length> card-w: 300px * Tokens.scale;
-    property <length> gap: 180px * Tokens.scale;
-    property <length> cards-y: (62px + 56px + 12px) * Tokens.scale;
+    // As the Main screen: 30 px sides, the header 18 + 32, headings at
+    // 64, cards at 118 (design).
+    property <length> pad: 30px * Tokens.scale;
+    // 300 px cards 180 apart (design); narrower, both shrink to fit.
+    property <length> room: root.width - 2 * root.pad;
+    property <length> gap: clamp(root.room - 600px * Tokens.scale, 72px * Tokens.scale, 180px * Tokens.scale);
+    property <length> card-w: min(300px * Tokens.scale, (root.room - root.gap) / 2);
+    property <length> head-top: 18px * Tokens.scale;
+    property <length> head-row: 32px * Tokens.scale;
+    property <length> cards-y: 118px * Tokens.scale;
     property <bool> live: root.from-running && root.to-running;
     property <CardItem> from-card: root.cards.length > 0 ? root.cards[0] : { };
     property <CardItem> to-card: root.cards.length > 1 ? root.cards[1] : { };
     // Where channel row k sits: card header, body padding, row centre.
     pure function row-y(k: int) -> length {
-        return root.cards-y + (33px + 10px + 14px + k * 32px) * Tokens.scale;
+        return root.cards-y + Tokens.border + (33px + 10px + 14px + k * 32px) * Tokens.scale;
     }
 
     VerticalLayout {
         // Header: name and rename; what it is, its node and channels.
         Rectangle {
-            height: 62px * Tokens.scale;
+            height: root.head-top + root.head-row;
             HorizontalLayout {
                 padding-left: root.pad;
                 padding-right: root.pad;
-                padding-top: 16px * Tokens.scale;
+                padding-top: root.head-top;
                 spacing: Tokens.space-row-gap;
                 if !root.renaming: Text {
                     text: root.title;
@@ -184,7 +199,7 @@ export component CableScreen inherits Rectangle {
                     accessible-role: none;
                 }
                 if !root.renaming: JIconButton {
-                    y: (parent.height - self.height) / 2;
+                    y: root.head-top + (root.head-row - self.height) / 2;
                     icon: Icons.pencil;
                     tooltip: @tr("Rename");
                     shortcut: "F2";
@@ -192,7 +207,8 @@ export component CableScreen inherits Rectangle {
                 }
                 // Board 26: the name in place, Enter saves, Esc cancels.
                 if root.renaming: JInlineField {
-                    min-width: 360px * Tokens.scale;
+                    y: root.head-top + (root.head-row - self.height) / 2;
+                    height: self.preferred-height;
                     label: @tr("Name");
                     original: root.title;
                     font-size: Tokens.type-display;
@@ -210,7 +226,7 @@ export component CableScreen inherits Rectangle {
                 Text {
                     text: @tr("Cable") + " · " + root.node + " · " + @tr("{0} ch", root.bus-channels);
                     color: Tokens.text-subtle;
-                    font-size: Tokens.type-caption;
+                    font-size: Tokens.type-body-small;
                     vertical-alignment: center;
                     horizontal-alignment: right;
                     overflow: elide;
@@ -223,7 +239,7 @@ export component CableScreen inherits Rectangle {
             vertical-stretch: 1;
             Side {
                 x: root.pad;
-                y: 12px * Tokens.scale;
+                y: 14px * Tokens.scale;
                 width: root.card-w;
                 height: self.preferred-height;
                 title: @tr("From");
@@ -231,7 +247,7 @@ export component CableScreen inherits Rectangle {
             }
             Side {
                 x: root.pad + root.card-w + root.gap;
-                y: 12px * Tokens.scale;
+                y: 14px * Tokens.scale;
                 width: root.card-w;
                 height: self.preferred-height;
                 title: @tr("To");
@@ -239,7 +255,7 @@ export component CableScreen inherits Rectangle {
             }
             if root.from == "": JEmptyState {
                 x: root.pad;
-                y: root.cards-y - 62px * Tokens.scale;
+                y: root.cards-y - root.head-top - root.head-row;
                 width: root.card-w;
                 height: 144px * Tokens.scale;
                 title: @tr("No app yet");
@@ -249,7 +265,7 @@ export component CableScreen inherits Rectangle {
             }
             if root.to == "": JEmptyState {
                 x: root.pad + root.card-w + root.gap;
-                y: root.cards-y - 62px * Tokens.scale;
+                y: root.cards-y - root.head-top - root.head-row;
                 width: root.card-w;
                 height: 144px * Tokens.scale;
                 title: @tr("No app yet");
@@ -260,7 +276,7 @@ export component CableScreen inherits Rectangle {
             // Until both apps are chosen, a dashed line between them.
             if root.draft: Rectangle {
                 x: root.pad + root.card-w;
-                y: root.cards-y - 62px * Tokens.scale + 72px * Tokens.scale;
+                y: root.cards-y - root.head-top - root.head-row + 72px * Tokens.scale;
                 width: root.gap;
                 height: 1px;
                 for i in max(1, floor(self.width / 8px)): Rectangle {
@@ -272,7 +288,7 @@ export component CableScreen inherits Rectangle {
             from-app := AppCard {
                 visible: root.from != "";
                 x: root.pad;
-                y: root.cards-y - 62px * Tokens.scale;
+                y: root.cards-y - root.head-top - root.head-row;
                 width: root.card-w;
                 title: root.from;
                 role: @tr("output");
@@ -286,7 +302,7 @@ export component CableScreen inherits Rectangle {
             to-app := AppCard {
                 visible: root.to != "";
                 x: root.pad + root.card-w + root.gap;
-                y: root.cards-y - 62px * Tokens.scale;
+                y: root.cards-y - root.head-top - root.head-row;
                 width: root.card-w;
                 title: root.to;
                 role: @tr("input");
@@ -303,20 +319,20 @@ export component CableScreen inherits Rectangle {
                 // A straight 2 px line, dim while either app is away.
                 Rectangle {
                     x: root.pad + root.card-w;
-                    y: root.row-y(k) - 62px * Tokens.scale - 1px;
+                    y: root.row-y(k) - root.head-top - root.head-row - 1px;
                     width: root.gap;
                     height: 2px;
                     background: root.live ? Tokens.accent : Tokens.mark-dim;
                 }
                 JPort {
                     x: root.pad + root.card-w - self.width / 2;
-                    y: root.row-y(k) - 62px * Tokens.scale - self.height / 2;
+                    y: root.row-y(k) - root.head-top - root.head-row - self.height / 2;
                     state: root.live ? "linked" : "offline";
                     label: @tr("{0} channel {1}", root.from, ch.number);
                 }
                 JPort {
                     x: root.pad + root.card-w + root.gap - self.width / 2;
-                    y: root.row-y(k) - 62px * Tokens.scale - self.height / 2;
+                    y: root.row-y(k) - root.head-top - root.head-row - self.height / 2;
                     state: root.live ? "linked" : "offline";
                     label: @tr("{0} channel {1}", root.to, ch.number);
                 }
@@ -338,8 +354,10 @@ export component CableScreen inherits Rectangle {
                         spacing: Tokens.space-row-gap;
                         height: Tokens.size-control;
                         OptionLabel { text: @tr("Volume"); }
+                        // Design widths, shrinking on a narrow window.
                         JSlider {
-                            width: 360px * Tokens.scale;
+                            preferred-width: 360px * Tokens.scale;
+                            horizontal-stretch: 0;
                             label: @tr("{0} volume", root.title);
                             maximum: 150;
                             value: root.volume;
@@ -358,7 +376,9 @@ export component CableScreen inherits Rectangle {
                             toggled(v) => { root.listen-toggled(v, root.listen-index); }
                         }
                         JSelect {
-                            width: 300px * Tokens.scale;
+                            preferred-width: 300px * Tokens.scale;
+                            min-width: 120px * Tokens.scale;
+                            horizontal-stretch: 0;
                             opacity: root.listen ? 1 : 0.45;
                             label: @tr("Listen output");
                             options: root.outputs;
@@ -370,6 +390,8 @@ export component CableScreen inherits Rectangle {
                             color: Tokens.text-subtle;
                             font-size: Tokens.type-body-small;
                             vertical-alignment: center;
+                            overflow: elide;
+                            min-width: 0;
                         }
                         Rectangle { }
                     }
@@ -397,7 +419,7 @@ export component CableScreen inherits Rectangle {
         }
         // Bottom bar: delete and keyboard hints.
         Rectangle {
-            height: 45px * Tokens.scale;
+            height: 44px * Tokens.scale;
             Rectangle {
                 y: 0;
                 height: Tokens.border;
@@ -406,6 +428,7 @@ export component CableScreen inherits Rectangle {
             HorizontalLayout {
                 padding-left: root.pad;
                 padding-right: root.pad;
+                padding-top: Tokens.border;
                 spacing: Tokens.space-row-gap;
                 alignment: space-between;
                 JButton {
@@ -416,7 +439,7 @@ export component CableScreen inherits Rectangle {
                     clicked => { root.confirming = true; }
                 }
                 HorizontalLayout {
-                    spacing: 6px;
+                    spacing: 14px * Tokens.scale;
                     alignment: center;
                     for hint in [
                         { key: "Tab", text: @tr("move") },
@@ -424,8 +447,7 @@ export component CableScreen inherits Rectangle {
                         { key: "F2", text: @tr("rename") },
                     ]: HorizontalLayout {
                         spacing: 4px;
-                        padding-right: 10px;
-                        JKbd { y: (parent.height - self.height) / 2; text: hint.key; }
+                        JKbd { y: (parent.height - self.height) / 2; text: hint.key; ink: Tokens.text-default; }
                         Text {
                             text: hint.text;
                             color: Tokens.text-subtle;
@@ -462,12 +484,15 @@ export component CableScreen inherits Rectangle {
         }
     }
 
+    // Over the whole window, the sidebar too, centred (design).
+    // (The window dims the sidebar beside it.)
     if root.confirming: Rectangle {
-        background: Tokens.surface-desktop.with-alpha(0.6);
+        background: Tokens.surface-window.with-alpha(0.5);
         TouchArea { }
         JConfirm {
-            x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 3;
+            // Centred on the window, not on this screen.
+            x: max(Tokens.space-panel-pad, (parent.width - root.overlay-left - self.width) / 2);
+            y: (parent.height - self.height) / 2;
             height: self.preferred-height;
             show-keys: true;
             title: @tr("Delete “{0}”?", root.title);

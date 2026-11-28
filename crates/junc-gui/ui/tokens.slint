@@ -55,9 +55,21 @@ export global Tokens {
     out property <length> type-caption: font-base * 10 / 12;
     out property <length> type-body-small: font-base * 11 / 12;
     out property <length> type-body: font-base;
+    // The onboarding and empty-state lede (design: 13 px on 20).
+    out property <length> type-lede: font-base * 13 / 12;
     out property <length> type-title: font-base * 14 / 12;
     out property <length> type-heading: font-base * 16 / 12;
     out property <length> type-display: font-base * 24 / 12;
+    // Line heights (design CSS), as factors of the font's own line (1.32 em
+    // for JetBrains Mono): a body block 12 on 18, the lede 13 on 20, small
+    // text 11 on 16 (the window's 16 px line), a caption-sized heading 11
+    // on 14, titles 14 on 20 and headings 16 on 20.
+    out property <float> line-block: 18 / (12 * 1.32);
+    out property <float> line-lede: 20 / (13 * 1.32);
+    out property <float> line-small: 16 / (11 * 1.32);
+    out property <float> line-sub: 14 / (11 * 1.32);
+    out property <float> line-title: 20 / (14 * 1.32);
+    out property <float> line-heading: 20 / (16 * 1.32);
     // fontconfig's monospace alias, resolved in Rust (Slint does not).
     in-out property <string> font-family: "monospace";
 

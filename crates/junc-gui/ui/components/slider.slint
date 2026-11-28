@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Slider (Spec): 4px track fg 10 %, accent fill, 10 × 16 thumb in
-// text.strong with a 1px surface.window outline, value in type.body at a
-// fixed width. Keys: ← → 1 %, Shift ×10, Home/End 0/100 %, and the
+// text.strong with a 1px surface.window outline centred on the value, the
+// value in type.body right-aligned in 40 px after an 8 px gap. Keys: ← → 1 %, Shift ×10, Home/End 0/100 %, and the
 // validation's fixes: PageUp/PageDown ±10 and a visible focus ring.
 
 import { Tokens } from "../tokens.slint";
@@ -18,7 +18,8 @@ export component JSlider inherits Rectangle {
     callback changed(int);
 
     height: Tokens.size-control;
-    min-width: 120px;
+    // Room for the value and a short track: never wider than its card.
+    min-width: root.value-width + 8px * Tokens.scale + 24px * Tokens.scale;
     opacity: root.enabled ? 1 : 0.45;
 
     accessible-role: slider;
@@ -42,13 +43,14 @@ export component JSlider inherits Rectangle {
         }
     }
 
-    property <length> value-width: 4 * Tokens.type-body * 0.62 + 8px;
-    property <length> track-width: root.width - root.value-width - 12px;
+    // The design's 40 px value after an 8 px gap (wider for a larger font).
+    property <length> value-width: max(40px * Tokens.scale, 4 * Tokens.type-body * 0.62 + 8px);
+    property <length> track-width: root.width - root.value-width - 8px * Tokens.scale;
     property <float> ratio: (root.value - root.minimum) / max(1, root.maximum - root.minimum);
 
     if focus.has-focus: Rectangle {
-        x: -3px;
-        width: root.track-width + 6px;
+        x: -6px;
+        width: root.track-width + 12px;
         height: root.height;
         border-width: Tokens.border;
         border-color: Tokens.accent;
@@ -68,7 +70,8 @@ export component JSlider inherits Rectangle {
     thumb := Rectangle {
         width: 10px * Tokens.scale;
         height: 16px * Tokens.scale;
-        x: (root.track-width - self.width) * root.ratio;
+        // Centred on the value, as in the design (half past the ends).
+        x: root.track-width * root.ratio - self.width / 2;
         y: (root.height - self.height) / 2;
         background: touch.pressed ? Tokens.text-default : Tokens.text-strong;
         border-width: Tokens.border;

@@ -32,16 +32,18 @@ export component JReport inherits Rectangle {
         }
     }
     VerticalLayout {
-        padding: 20px * Tokens.scale;
-        spacing: 14px * Tokens.scale;
+        padding: Tokens.space-panel-pad;
+        spacing: Tokens.space-panel-gap;
         Text {
             text: @tr("Copy bug report");
             font-size: Tokens.type-heading;
+            line-height-factor: Tokens.line-heading;
             color: Tokens.text-strong;
         }
         Text {
             text: @tr("Paste it into an issue. JUNC sends nothing by itself.");
             color: Tokens.text-default;
+            line-height-factor: Tokens.line-block;
             wrap: word-wrap;
         }
         Rectangle {
@@ -68,7 +70,7 @@ export component JReport inherits Rectangle {
                     }
                     HorizontalLayout {
                         padding-left: 14px * Tokens.scale;
-                        spacing: 12px * Tokens.scale;
+                        spacing: 10px * Tokens.scale;
                         Rectangle {
                             width: 16px * Tokens.scale;
                             height: 16px * Tokens.scale;
@@ -84,7 +86,7 @@ export component JReport inherits Rectangle {
                             }
                         }
                         Text {
-                            width: 150px * Tokens.scale;
+                            width: 140px * Tokens.scale;
                             text: r.title;
                             color: Tokens.text-strong;
                             vertical-alignment: center;
@@ -101,18 +103,21 @@ export component JReport inherits Rectangle {
                 }
             }
         }
+        // Design: on surface.sidebar, padding 10 × 14, 11 px lines 18 apart.
         Rectangle {
-            background: Tokens.surface-desktop;
+            background: Tokens.surface-sidebar;
             border-width: Tokens.border;
             border-color: Tokens.line-divider;
-            min-height: 80px * Tokens.scale;
-            Text {
+            // Tall enough for every line: nothing past its border.
+            height: max(80px * Tokens.scale, preview.preferred-height + 20px * Tokens.scale);
+            preview := Text {
                 x: 14px * Tokens.scale;
                 y: 10px * Tokens.scale;
                 width: parent.width - 28px * Tokens.scale;
                 text: root.ready ? root.preview : @tr("Collecting…");
                 color: Tokens.text-default;
                 font-size: Tokens.type-body-small;
+                line-height-factor: 18 / (11 * 1.32);
                 wrap: word-wrap;
             }
         }
@@ -141,7 +146,7 @@ export component JReport inherits Rectangle {
                 text: @tr("Copy");
                 shortcut: "Enter";
                 show-key: true;
-                primary: true;
+                filled: true;
                 enabled: root.ready;
                 clicked => { root.copy(); }
             }

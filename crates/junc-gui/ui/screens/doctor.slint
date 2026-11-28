@@ -35,11 +35,12 @@ export component DoctorScreen inherits Rectangle {
         y: max(24px, (parent.height - self.preferred-height) / 2.6);
         width: min(680px * Tokens.scale, parent.width - 48px);
         height: self.preferred-height;
-        spacing: 12px * Tokens.scale;
+        spacing: Tokens.space-panel-gap;
         Text {
             text: @tr("Settings") + " › " + @tr("Run checks");
             color: Tokens.text-subtle;
-            font-size: Tokens.type-caption;
+            font-size: Tokens.type-body-small;
+            line-height-factor: Tokens.line-small;
         }
         Text {
             text: @tr("System check");
@@ -52,6 +53,8 @@ export component DoctorScreen inherits Rectangle {
                 : root.issues == 0 ? @tr("Everything checks out.")
                 : @tr("{n} issue found." | "{n} issues found." % root.issues);
             color: Tokens.text-default;
+            font-size: Tokens.type-lede;
+            line-height-factor: Tokens.line-lede;
             wrap: word-wrap;
         }
         Rectangle {
@@ -76,7 +79,7 @@ export component DoctorScreen inherits Rectangle {
                             : c.id == "rates" ? @tr("Sample rate")
                             : c.id == "asahi" ? @tr("Speakers")
                             : c.id == "juncd" ? @tr("junc daemon") : c.id;
-                        name-width: 180px * Tokens.scale;
+                        name-width: 170px * Tokens.scale;
                         detail: c.detail;
                         state: c.state;
                         code: c.state == "ok" ? "" : c.fix;
@@ -86,7 +89,7 @@ export component DoctorScreen inherits Rectangle {
             }
         }
         HorizontalLayout {
-            padding-top: 6px * Tokens.scale;
+            padding-top: 4px * Tokens.scale;
             spacing: Tokens.space-row-gap;
             alignment: start;
             JButton {

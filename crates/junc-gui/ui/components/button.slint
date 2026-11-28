@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Button and icon button (Spec): height size.control, padding 10 × 6, icon
 // 14 + gap 8, the five control states. Primary buttons (the next step) use
-// the hover fill and accent text; toggle buttons sit in "selected";
-// destructive ones use urgent text, urgent fill 8 % and border 40 %.
+// the hover fill and accent text; a dialog's own action is filled with the
+// accent and drawn in the window colour; toggle buttons sit in "selected";
+// destructive ones use urgent text, urgent fill 8 % and border 40 %. Quiet
+// buttons (a card's Options) have neither fill nor border and subtle text;
+// segments (Junction | Cable) keep their border when selected.
 // Tab reachable; Space and Enter activate. The tooltip names the shortcut,
 // which is also the accessible description.
 
@@ -25,6 +28,15 @@ export component JButton inherits Rectangle {
     in property <string> shortcut;
     in property <bool> enabled: true;
     in property <bool> primary;
+    // The dialog's action (design: Add, Export, Import, Copy, Create).
+    in property <bool> filled;
+    // No fill or border, subtle text; the selected fill while checked.
+    in property <bool> quiet;
+    // One of a segmented pair: border always, normal text when selected.
+    in property <bool> segment;
+    in property <length> padding-start: Tokens.space-control-pad-x;
+    in property <length> padding-end: Tokens.space-control-pad-x;
+    in property <length> gap: 8px * Tokens.scale;
     in property <bool> destructive;
     // Destructive confirmations: only Ctrl+Enter (or a click) runs it.
     in property <bool> needs-ctrl;
@@ -47,12 +59,38 @@ export component JButton inherits Rectangle {
     property <bool> tip-armed: touch.has-hover;
 
     height: Tokens.size-control;
-    min-width: row.preferred-width;
+    // Sized to its content, never past its parent: short of room it drops
+    // its key chip, then elides its words. An icon-only button centres its
+    // icon in its square.
+    property <bool> icon-only: root.text == "" && root.trailing-icon == "";
+    property <length> pad-start: root.icon-only ? 0 : root.padding-start;
+    property <length> pad-end: root.icon-only ? 0 : root.padding-end;
+    property <length> icon-w: root.icon != "" ? root.icon-size + (root.text != "" ? root.gap : 0) : 0;
+    property <length> trail-w: root.trailing-icon != "" ? 12px * Tokens.scale + root.gap : 0;
+    property <length> key-w: root.show-key && root.shortcut != ""
+        ? root.gap + key-measure.preferred-width + 8px + 2 * Tokens.border : 0;
+    property <length> bare-width: root.pad-start + root.pad-end + root.icon-w + label.preferred-width + root.trail-w;
+    property <bool> key-fits: root.width >= root.bare-width + root.key-w - 0.5px;
+    preferred-width: root.bare-width + root.key-w;
+    min-width: root.pad-start + root.pad-end + root.icon-w + root.trail-w
+        + min(label.preferred-width, 3 * Tokens.type-body);
+    key-measure := Text {
+        visible: false;
+        text: root.shortcut;
+        font-size: Tokens.type-body-small;
+        accessible-role: none;
+    }
     background: root.destructive ? Tokens.status-urgent.with-alpha(0.08)
+        : root.filled ? (root.hover && root.enabled ? Tokens.accent.mix(Tokens.text-strong, 0.85) : Tokens.accent)
+        : root.quiet ? (root.checked ? Tokens.control-selected-fill : root.hover || focus.has-focus ? Tokens.control-hover-fill : transparent)
+        : root.segment ? ControlState.fill(root.hover, false, root.pressed, root.checked)
         : root.flat && !root.hover && !focus.has-focus ? transparent
         : ControlState.fill(root.hover || root.primary, focus.has-focus, root.pressed, root.checked);
     border-width: Tokens.border;
     border-color: root.destructive ? Tokens.status-urgent.with-alpha(0.4)
+        : root.filled ? (focus.has-focus ? Tokens.text-strong : Tokens.accent)
+        : root.quiet ? (focus.has-focus ? Tokens.control-focus-border : transparent)
+        : root.segment ? (focus.has-focus ? Tokens.control-focus-border : Tokens.control-normal-border)
         : root.flat && !root.hover && !focus.has-focus ? transparent
         : ControlState.border(root.hover || root.primary, focus.has-focus, root.checked);
     opacity: root.enabled ? 1 : 0.45;
@@ -110,10 +148,15 @@ export component JButton inherits Rectangle {
             reject
         }
     }
+    // Placed, so the button sizes from the widths above, not from it.
     row := HorizontalLayout {
-        padding-left: Tokens.space-control-pad-x;
-        padding-right: Tokens.space-control-pad-x;
-        spacing: 8px * Tokens.scale;
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        padding-left: root.pad-start;
+        padding-right: root.pad-end;
+        spacing: root.text == "" ? 0 : root.gap;
         // A wide button (a select) puts the text at the start and the
         // trailing icon at the end.
         alignment: root.spread ? LayoutAlignment.stretch : LayoutAlignment.center;
@@ -124,11 +167,18 @@ export component JButton inherits Rectangle {
             color: label.color;
         }
         label := Text {
+            horizontal-stretch: root.spread ? 1 : 0;
+            overflow: elide;
             text: root.text;
             font-size: Tokens.type-body;
             vertical-alignment: center;
             color: root.destructive ? Tokens.status-urgent
-                : root.primary || focus.has-focus ? Tokens.accent
+                : root.filled ? Tokens.surface-window
+                : root.quiet ? (focus.has-focus ? Tokens.accent : Tokens.text-subtle)
+                : root.segment ? (focus.has-focus ? Tokens.accent : Tokens.text-default)
+                // Focus shows in the fill and border (design: a focused
+                // Cancel keeps its text colour).
+                : root.primary ? Tokens.accent
                 : root.checked ? Tokens.text-strong : Tokens.text-default;
             accessible-role: none;
         }
@@ -140,15 +190,18 @@ export component JButton inherits Rectangle {
         }
         // A key chip drawn in place (a JKbd would add a node to the
         // accessible tree; the shortcut is the button's description).
-        if root.show-key && root.shortcut != "": Rectangle {
+        if root.show-key && root.shortcut != "" && root.key-fits: Rectangle {
+            horizontal-stretch: 0;
             y: (parent.height - self.height) / 2;
-            height: Tokens.type-body-small + 6px;
-            width: key.preferred-width + 8px;
+            height: Tokens.type-body-small * 16 / 11 + 2 * Tokens.border;
+            width: key.preferred-width + 8px + 2 * Tokens.border;
             border-width: Tokens.border;
-            border-color: Tokens.control-normal-border;
+            // In the button's own colour on a filled or destructive one.
+            border-color: root.filled ? Tokens.surface-window
+                : root.destructive ? Tokens.status-urgent.with-alpha(0.4) : Tokens.control-normal-border;
             key := Text {
                 text: root.shortcut;
-                color: Tokens.text-subtle;
+                color: root.filled || root.destructive ? label.color : Tokens.text-subtle;
                 font-size: Tokens.type-body-small;
                 horizontal-alignment: center;
                 vertical-alignment: center;

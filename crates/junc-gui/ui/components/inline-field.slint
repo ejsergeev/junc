@@ -16,6 +16,7 @@ export component JInlineField inherits HorizontalLayout {
     callback accepted(string);
     callback cancelled();
     spacing: Tokens.space-row-gap;
+    alignment: start;
 
     public function edit() {
         root.text = root.original;
@@ -23,8 +24,11 @@ export component JInlineField inherits HorizontalLayout {
         input.select-all();
     }
 
+    // As wide as twenty characters of its type (design: 20ch), or the
+    // text when longer.
     Rectangle {
-        horizontal-stretch: 1;
+        horizontal-stretch: 0;
+        width: max(20 * root.font-size * 0.6, input.preferred-width + 2px) + 2 * Tokens.space-control-pad-x + 2 * Tokens.border;
         height: root.font-size + 2 * Tokens.space-control-pad-y + 4px;
         background: Tokens.control-hover-fill;
         border-width: Tokens.border;
@@ -39,6 +43,7 @@ export component JInlineField inherits HorizontalLayout {
             font-size: root.font-size;
             color: Tokens.text-strong;
             selection-background-color: Tokens.text-selection-fill;
+            selection-foreground-color: Tokens.text-strong;
             accessible-label: root.label;
             key-pressed(e) => {
                 if e.text == Key.Escape {
@@ -54,8 +59,12 @@ export component JInlineField inherits HorizontalLayout {
             }
         }
     }
-    JKbd { text: "Enter"; y: (parent.height - self.height) / 2; }
-    Text { text: @tr("save"); color: Tokens.text-subtle; vertical-alignment: center; font-size: Tokens.type-body-small; }
-    JKbd { text: "Esc"; y: (parent.height - self.height) / 2; }
-    Text { text: @tr("cancel"); color: Tokens.text-subtle; vertical-alignment: center; font-size: Tokens.type-body-small; }
+    // The hints: 6 px apart, the keys in text.default (design).
+    HorizontalLayout {
+        spacing: 6px * Tokens.scale;
+        JKbd { text: "Enter"; ink: Tokens.text-default; y: (parent.height - self.height) / 2; }
+        Text { text: @tr("save"); color: Tokens.text-subtle; vertical-alignment: center; font-size: Tokens.type-body-small; }
+        JKbd { text: "Esc"; ink: Tokens.text-default; y: (parent.height - self.height) / 2; }
+        Text { text: @tr("cancel"); color: Tokens.text-subtle; vertical-alignment: center; font-size: Tokens.type-body-small; }
+    }
 }

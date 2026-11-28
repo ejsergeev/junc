@@ -23,6 +23,7 @@ import { JBadge } from "../components/badge.slint";
 import { JRadioGroup } from "../components/radio-group.slint";
 import { JSelect } from "../components/select.slint";
 import { JSwitch } from "../components/switch.slint";
+import { JCheckBox } from "../components/check.slint";
 
 export struct ChannelItem {
     number: int,
@@ -112,7 +113,7 @@ component ChannelLabel inherits Text {
         ? (root.position == "" ? @tr("Ch {0}", root.number) : @tr("Ch {0} ({1})", root.number, root.position))
         : (root.position == "" ? root.number : @tr("{0} ({1})", root.number, root.position));
     color: Tokens.text-subtle;
-    font-size: Tokens.type-body-small;
+    font-size: Tokens.type-body;
     vertical-alignment: center;
 }
 
@@ -137,7 +138,7 @@ export component ChannelRow inherits Rectangle {
             width: max(64px * Tokens.scale, self.preferred-width);
             text: @tr("{0} ← Ch {1}", root.ch.position != "" ? root.ch.position : root.ch.number, root.ch.source);
             color: Tokens.text-subtle;
-            font-size: Tokens.type-body-small;
+            font-size: Tokens.type-body;
             vertical-alignment: center;
         }
         Rectangle {
@@ -157,28 +158,35 @@ component ColumnHeading inherits Rectangle {
     in property <string> add-tip;
     in property <string> add-key;
     callback add();
-    height: 44px * Tokens.scale;
+    // Design: a 16 on 20 title, 4 px, an 11 on 14 count; the add button at
+    // the top end.
+    height: 40px * Tokens.scale;
     VerticalLayout {
         x: 0;
-        width: root.width - 36px * Tokens.scale;
-        spacing: 2px;
+        y: 0;
+        width: root.width - Tokens.size-control - Tokens.space-row-gap;
+        alignment: start;
+        spacing: 4px * Tokens.scale;
         Text {
             text: root.title;
             color: Tokens.text-strong;
             font-size: Tokens.type-heading;
+            line-height-factor: Tokens.line-heading;
+            overflow: elide;
             accessible-role: none;
         }
         Text {
             text: root.count;
             color: Tokens.text-subtle;
-            font-size: Tokens.type-caption;
+            font-size: Tokens.type-body-small;
+            line-height-factor: Tokens.line-sub;
             overflow: elide;
             accessible-role: none;
         }
     }
     JIconButton {
         x: root.width - self.width;
-        y: 2px;
+        y: 0;
         icon: Icons.plus;
         tooltip: root.add-tip;
         shortcut: root.add-key;
@@ -251,7 +259,7 @@ component AddBus inherits Rectangle {
                     text: @tr("Add");
                     shortcut: "Enter";
                     show-key: true;
-                    primary: true;
+                    filled: true;
                     enabled: root.room;
                     clicked => { root.run(); }
                 }
@@ -288,6 +296,8 @@ component InputOptions inherits Rectangle {
             if e.text == Key.Delete { root.remove(); return accept; }
             reject
         }
+        // Design: padding 14, 8 between parts; the Exclusive row 6 above and
+        // below; the caption 22 tall on its baseline; rows 28.
         VerticalLayout {
             padding: Tokens.space-popup-pad;
             spacing: Tokens.space-row-gap;
@@ -295,19 +305,22 @@ component InputOptions inherits Rectangle {
                 text: @tr("{0} options", root.title);
                 color: Tokens.text-strong;
                 font-size: Tokens.type-title;
+                line-height-factor: Tokens.line-title;
                 overflow: elide;
                 accessible-role: none;
             }
             if root.app: HorizontalLayout {
-                spacing: Tokens.space-row-gap;
+                padding-top: 6px * Tokens.scale;
+                padding-bottom: 6px * Tokens.scale;
+                spacing: 10px * Tokens.scale;
                 JSwitch {
-                    y: 0;
+                    y: 6px * Tokens.scale + 1px;
                     label: @tr("Exclusive");
                     checked: root.exclusive;
                     toggled(v) => { root.exclusive-changed(v); }
                 }
                 VerticalLayout {
-                    spacing: 2px;
+                    spacing: 4px * Tokens.scale;
                     Text {
                         text: @tr("Exclusive");
                         color: Tokens.text-strong;
@@ -317,6 +330,7 @@ component InputOptions inherits Rectangle {
                         text: @tr("Mute {0} in your speakers while JUNC captures it.", root.title);
                         color: Tokens.text-subtle;
                         font-size: Tokens.type-body-small;
+                        line-height-factor: Tokens.line-small;
                         wrap: word-wrap;
                     }
                 }
@@ -324,13 +338,17 @@ component InputOptions inherits Rectangle {
             Text {
                 // TRANSLATORS: a caption, in capitals where the script has them.
                 text: @tr("FEEDS BUS");
+                height: 22px * Tokens.scale;
+                vertical-alignment: bottom;
                 color: Tokens.text-subtle;
                 font-size: Tokens.type-caption;
+                letter-spacing: Tokens.type-caption * 0.06;
             }
             for ch[i] in root.channels: HorizontalLayout {
                 spacing: Tokens.space-row-gap;
                 ChannelLabel {
-                    width: max(40px * Tokens.scale, self.preferred-width);
+                    width: max(48px * Tokens.scale, self.preferred-width);
+                    font-size: Tokens.type-body;
                     height: Tokens.size-control;
                     number: ch.number;
                     position: ch.position;
@@ -352,14 +370,19 @@ component InputOptions inherits Rectangle {
                 }
             }
             Rectangle {
-                height: Tokens.border;
-                background: Tokens.line-divider;
+                height: Tokens.border + 8px * Tokens.scale;
+                Rectangle {
+                    height: Tokens.border;
+                    background: Tokens.line-divider;
+                }
             }
+            // Icon and words at the start, the Del chip at the end.
             JButton {
                 text: @tr("Remove input");
                 icon: Icons.trash;
                 shortcut: "Del";
                 show-key: true;
+                spread: true;
                 destructive: true;
                 clicked => { root.remove(); }
             }
@@ -397,7 +420,6 @@ component DefaultMenu inherits Rectangle {
     }
     VerticalLayout {
         padding: 6px;
-        spacing: 2px;
         for row[i] in [
             { text: @tr("Use as default input"), on: root.role == "input" },
             { text: @tr("Use as default output"), on: root.role == "output" },
@@ -417,37 +439,34 @@ component DefaultMenu inherits Rectangle {
                 moved => { root.cursor = i; }
             }
             HorizontalLayout {
-                padding-left: Tokens.space-row-pad-x;
-                spacing: 10px;
-                Rectangle {
-                    width: 14px * Tokens.scale;
-                    height: 14px * Tokens.scale;
+                padding-left: Tokens.space-control-pad-x;
+                spacing: Tokens.space-row-gap;
+                JCheckBox {
                     y: (parent.height - self.height) / 2;
-                    border-width: Tokens.border;
-                    border-color: row.on ? Tokens.accent : Tokens.line-divider;
-                    background: row.on ? Tokens.accent.with-alpha(0.25) : transparent;
-                    if row.on: JIcon {
-                        x: (parent.width - self.width) / 2;
-                        y: (parent.height - self.height) / 2;
-                        d: Icons.check;
-                        size: 10px * Tokens.scale;
-                        color: Tokens.accent;
-                    }
+                    size: 14px * Tokens.scale;
+                    checked: row.on;
                 }
                 Text {
                     text: row.text;
-                    color: line.current ? Tokens.accent : Tokens.text-strong;
+                    color: line.current ? Tokens.accent : Tokens.text-default;
                     vertical-alignment: center;
                     accessible-role: none;
                 }
             }
         }
-        Text {
-            text: @tr("Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default.");
-            color: Tokens.text-subtle;
-            font-size: Tokens.type-body-small;
-            wrap: word-wrap;
-            accessible-role: none;
+        HorizontalLayout {
+            padding-left: Tokens.space-control-pad-x;
+            padding-right: Tokens.space-control-pad-x;
+            padding-top: 6px * Tokens.scale;
+            padding-bottom: 4px * Tokens.scale;
+            Text {
+                text: @tr("Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default.");
+                color: Tokens.text-subtle;
+                font-size: Tokens.type-body-small;
+                line-height-factor: Tokens.line-small;
+                wrap: word-wrap;
+                accessible-role: none;
+            }
         }
     }
 }
@@ -477,6 +496,7 @@ export component MainScreen inherits Rectangle {
     in property <length> col-x1;
     in property <length> col-x2;
     in property <length> col-w;
+    in property <length> col-w2;
     in property <length> listen-heading-y;
     // Meters, by index (ChannelItem.meter).
     in property <[float]> levels;
@@ -597,7 +617,20 @@ export component MainScreen inherits Rectangle {
     callback picker-closed();
 
     background: Tokens.surface-window;
-    property <length> pad: Tokens.space-panel-pad;
+    // Side padding: the design's canvas is 1080 px beside a 300 px sidebar
+    // in a 1440 px window (600 beside 240 in 900).
+    property <length> pad: 30px * Tokens.scale;
+    // The header: 18 px down, a 32 px row (design).
+    property <length> head-top: 18px * Tokens.scale;
+    property <length> head-row: 32px * Tokens.scale;
+    property <length> head-h: root.head-top + root.head-row;
+    // A banner adds 50 px; the column headings start 14 px under that.
+    property <length> heading-top: root.head-h + (root.banner ? 50px * Tokens.scale : 0) + 14px * Tokens.scale;
+    // Where the canvas starts: under the 40 px headings and 14 px.
+    property <length> canvas-top: root.heading-top + 54px * Tokens.scale;
+    // How far the window's left edge is: the Delete confirmation centres
+    // on the window.
+    in property <length> overlay-left;
     // What a column heading says.
     property <string> apps-count: @tr("{n} App" | "{n} Apps" % root.apps);
     property <string> devices-count: @tr("{n} Device" | "{n} Devices" % root.devices);
@@ -618,11 +651,11 @@ export component MainScreen inherits Rectangle {
     VerticalLayout {
         // Header: name, rename, default role; node and channels.
         Rectangle {
-            height: 62px * Tokens.scale;
+            height: root.head-h;
             HorizontalLayout {
                 padding-left: root.pad;
                 padding-right: root.pad;
-                padding-top: 16px * Tokens.scale;
+                padding-top: root.head-top;
                 spacing: Tokens.space-row-gap;
                 if !root.renaming: Text {
                     text: root.title;
@@ -632,8 +665,9 @@ export component MainScreen inherits Rectangle {
                     overflow: elide;
                     accessible-role: none;
                 }
+                // Centred on the title's row.
                 if !root.renaming: JIconButton {
-                    y: (parent.height - self.height) / 2;
+                    y: root.head-top + (root.head-row - self.height) / 2;
                     icon: Icons.pencil;
                     tooltip: @tr("Rename");
                     shortcut: "F2";
@@ -641,7 +675,8 @@ export component MainScreen inherits Rectangle {
                 }
                 // Board 26: the name in place, Enter saves, Esc cancels.
                 if root.renaming: JInlineField {
-                    min-width: 360px * Tokens.scale;
+                    y: root.head-top + (root.head-row - self.height) / 2;
+                    height: self.preferred-height;
                     label: @tr("Name");
                     original: root.title;
                     font-size: Tokens.type-display;
@@ -658,7 +693,7 @@ export component MainScreen inherits Rectangle {
                 }
                 // Board 11 has no Default menu until something feeds it.
                 if root.apps + root.devices > 0: JButton {
-                    y: (parent.height - self.height) / 2;
+                    y: root.head-top + (root.head-row - self.height) / 2;
                     text: root.default-role == "input" ? @tr("Default input")
                         : root.default-role == "output" ? @tr("Default output") : @tr("Default");
                     trailing-icon: Icons.chevD;
@@ -669,7 +704,7 @@ export component MainScreen inherits Rectangle {
                 Text {
                     text: root.node + " · " + @tr("{0} ch", root.bus-channels);
                     color: Tokens.text-subtle;
-                    font-size: Tokens.type-caption;
+                    font-size: Tokens.type-body-small;
                     vertical-alignment: center;
                     horizontal-alignment: right;
                     overflow: elide;
@@ -689,6 +724,7 @@ export component MainScreen inherits Rectangle {
                 text: root.config-error;
                 action: @tr("Open file");
                 secondary: @tr("Dismiss");
+                secondary-key: "Esc";
                 activated => { root.open-config(); }
                 secondary-activated => { root.dismiss-config-error(); }
             }
@@ -725,10 +761,10 @@ export component MainScreen inherits Rectangle {
         }
         // Column headings (Listen's moves into the canvas when stacked).
         Rectangle {
-            height: 56px * Tokens.scale;
+            height: 68px * Tokens.scale;
             ColumnHeading {
                 x: root.pad + root.col-x0;
-                y: 12px * Tokens.scale;
+                y: 14px * Tokens.scale;
                 width: root.col-w;
                 title: @tr("Inputs");
                 count: root.inputs-count;
@@ -738,7 +774,7 @@ export component MainScreen inherits Rectangle {
             }
             ColumnHeading {
                 x: root.pad + root.col-x1;
-                y: 12px * Tokens.scale;
+                y: 14px * Tokens.scale;
                 width: root.col-w;
                 title: @tr("Bus");
                 count: root.bus-count;
@@ -748,8 +784,8 @@ export component MainScreen inherits Rectangle {
             }
             if !root.stacked && root.show-listen: ColumnHeading {
                 x: root.pad + root.col-x2;
-                y: 12px * Tokens.scale;
-                width: root.col-w;
+                y: 14px * Tokens.scale;
+                width: root.col-w2;
                 title: @tr("Listen");
                 count: root.listen-heading;
                 add-tip: @tr("Add Listen output");
@@ -789,7 +825,7 @@ export component MainScreen inherits Rectangle {
             if root.stacked && root.show-listen: ColumnHeading {
                 x: root.pad + root.col-x2;
                 y: root.listen-heading-y;
-                width: root.col-w;
+                width: root.col-w2;
                 title: @tr("Listen");
                 count: root.listen-heading;
                 add-tip: @tr("Add Listen output");
@@ -811,7 +847,7 @@ export component MainScreen inherits Rectangle {
             if root.empty-listens: JEmptyState {
                 x: root.pad + root.col-x2;
                 y: root.empty-listens-y;
-                width: root.col-w;
+                width: root.col-w2;
                 // Long languages wrap: never cut the button off.
                 height: max(root.empty-h, self.preferred-height);
                 title: @tr("Not listening");
@@ -881,7 +917,7 @@ export component MainScreen inherits Rectangle {
                                 width: 72px * Tokens.scale;
                                 text: @tr("In {0}–{1}", row.first, row.last);
                                 color: Tokens.text-strong;
-                                font-size: Tokens.type-body-small;
+                                font-size: Tokens.type-body;
                                 vertical-alignment: center;
                             }
                             if !row.expanded: HorizontalLayout {
@@ -908,13 +944,13 @@ export component MainScreen inherits Rectangle {
                             }
                         }
                         if !row.group: HorizontalLayout {
-                            padding-left: 18px * Tokens.scale;
+                            padding-left: 24px * Tokens.scale;
                             spacing: Tokens.space-row-gap;
                             Text {
-                                width: 40px * Tokens.scale;
+                                width: 48px * Tokens.scale;
                                 text: @tr("In {0}", row.first);
                                 color: Tokens.text-subtle;
-                                font-size: Tokens.type-body-small;
+                                font-size: Tokens.type-body;
                                 vertical-alignment: center;
                             }
                             Rectangle {
@@ -990,8 +1026,8 @@ export component MainScreen inherits Rectangle {
             // Under its card; beside it on a narrow tile (board 30).
             if root.options-open: InputOptions {
                 x: root.pad + root.options-x + (root.narrow ? root.options-w + 8px * Tokens.scale : 0);
-                y: root.options-y + (root.narrow ? 56px * Tokens.scale : root.options-h);
-                width: root.narrow ? 268px * Tokens.scale : root.options-w;
+                y: root.options-y + (root.narrow ? 56px * Tokens.scale : root.options-h + 4px * Tokens.scale);
+                width: root.narrow ? 270px * Tokens.scale : root.options-w;
                 height: self.preferred-height;
                 title: root.options-title;
                 app: root.options-app;
@@ -1025,7 +1061,7 @@ export component MainScreen inherits Rectangle {
         }
         // Bottom bar: delete, keyboard hints, Show Listen.
         Rectangle {
-            height: 45px * Tokens.scale;
+            height: 44px * Tokens.scale;
             Rectangle {
                 y: 0;
                 height: Tokens.border;
@@ -1034,6 +1070,7 @@ export component MainScreen inherits Rectangle {
             HorizontalLayout {
                 padding-left: root.pad;
                 padding-right: root.pad;
+                padding-top: Tokens.border;
                 spacing: Tokens.space-row-gap;
                 alignment: space-between;
                 JButton {
@@ -1045,7 +1082,7 @@ export component MainScreen inherits Rectangle {
                 }
                 // The design's Narrow board has no room for the hints.
                 if !root.narrow: HorizontalLayout {
-                    spacing: 6px;
+                    spacing: 14px * Tokens.scale;
                     alignment: center;
                     // While a link is made, only its keys (boards 13, 14).
                     for hint in root.linking == 1 ? [
@@ -1062,8 +1099,7 @@ export component MainScreen inherits Rectangle {
                         { key: "F2", text: @tr("rename") },
                     ]: HorizontalLayout {
                         spacing: 4px;
-                        padding-right: 10px;
-                        JKbd { y: (parent.height - self.height) / 2; text: hint.key; }
+                        JKbd { y: (parent.height - self.height) / 2; text: hint.key; ink: Tokens.text-default; }
                         Text {
                             text: hint.text;
                             color: Tokens.text-subtle;
@@ -1084,14 +1120,33 @@ export component MainScreen inherits Rectangle {
         }
     }
 
+    // Stacked (design Narrow): a 4 px scroll bar in the strip layout.rs
+    // keeps free at the canvas's right edge, while the canvas scrolls.
+    if root.stacked && canvas.content-height > canvas.height + 1px: Rectangle {
+        x: root.pad + root.canvas-width - 14px * Tokens.scale;
+        y: canvas.y;
+        width: 4px * Tokens.scale;
+        height: canvas.height - 14px * Tokens.scale;
+        background: Tokens.control-normal-fill;
+        Rectangle {
+            x: 0;
+            y: -canvas.viewport-y / canvas.content-height * parent.height;
+            height: parent.height * canvas.height / canvas.content-height;
+            background: Tokens.control-normal-border;
+        }
+    }
+
     // The Add Input picker over the Inputs column (board 7), the Add
     // Listen output picker over the Listen column's right edge (board 17).
     if root.picker-open: Rectangle {
         TouchArea { clicked => { root.picker-closed(); } }
         picker := JPicker {
-            x: root.picker-listen ? root.pad + root.col-x2 + root.col-w - self.width : root.pad + root.col-x0;
-            y: (62px + (root.banner ? 50px : 0) + 56px) * Tokens.scale
-                + (root.picker-listen && root.stacked ? root.listen-heading-y + 56px * Tokens.scale + canvas.viewport-y : 0);
+            x: root.picker-listen ? root.pad + root.col-x2 + root.col-w2 - self.width : root.pad + root.col-x0;
+            // 46 px under the heading's top (design), or the stacked
+            // Listen heading's in the canvas.
+            y: root.picker-listen && root.stacked
+                ? root.canvas-top + root.listen-heading-y + 46px * Tokens.scale + canvas.viewport-y
+                : root.heading-top + 46px * Tokens.scale;
             height: self.preferred-height;
             title: root.picker-listen ? @tr("Add listen output") : @tr("Add input");
             placeholder: root.picker-listen ? @tr("Search output devices") : @tr("Search apps, inputs, system audio");
@@ -1119,7 +1174,7 @@ export component MainScreen inherits Rectangle {
         }
         AddBus {
             x: root.pad + root.col-x1 + root.col-w - self.width;
-            y: (62px + (root.banner ? 50px : 0) + 56px) * Tokens.scale;
+            y: root.heading-top + 46px * Tokens.scale;
             height: self.preferred-height;
             channels: root.bus-channels;
             init => { self.open(); }
@@ -1139,7 +1194,8 @@ export component MainScreen inherits Rectangle {
         TouchArea { clicked => { root.defaults-open = false; root.defaults-closed(); } }
         DefaultMenu {
             x: root.defaults-x;
-            y: 52px * Tokens.scale;
+            // 34 px under the button's top (design).
+            y: root.head-top + (root.head-row - Tokens.size-control) / 2 + 34px * Tokens.scale;
             height: self.preferred-height;
             role: root.default-role;
             init => { self.open(); }
@@ -1150,12 +1206,15 @@ export component MainScreen inherits Rectangle {
 
     // Delete confirmation (board 22): what it means for apps, what goes
     // with it, what stays.
+    // Over the whole window, the sidebar too, centred (design).
+    // (The window dims the sidebar beside it.)
     if root.confirming: Rectangle {
-        background: Tokens.surface-desktop.with-alpha(0.6);
+        background: Tokens.surface-window.with-alpha(0.5);
         TouchArea { }
         dialog := JConfirm {
-            x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 3;
+            // Centred on the window, not on this screen.
+            x: max(Tokens.space-panel-pad, (parent.width - root.overlay-left - self.width) / 2);
+            y: (parent.height - self.height) / 2;
             height: self.preferred-height;
             show-keys: true;
             title: @tr("Delete “{0}”?", root.title);

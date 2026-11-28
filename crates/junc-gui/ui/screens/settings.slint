@@ -17,6 +17,7 @@ component Row inherits Rectangle {
     in property <bool> first;
     // Greyed: a later stage builds it.
     in property <bool> later;
+    // Design: at least 52 px, padding 8 × 14, 14 between its parts.
     min-height: 52px * Tokens.scale;
     accessible-role: none;
     if !root.first: Rectangle {
@@ -27,10 +28,12 @@ component Row inherits Rectangle {
     HorizontalLayout {
         padding-left: 14px * Tokens.scale;
         padding-right: 14px * Tokens.scale;
-        spacing: Tokens.space-row-gap;
+        padding-top: 8px * Tokens.scale;
+        padding-bottom: 8px * Tokens.scale;
+        spacing: Tokens.space-panel-gap;
         VerticalLayout {
             alignment: center;
-            spacing: 2px;
+            spacing: 2px * Tokens.scale;
             horizontal-stretch: 1;
             Text {
                 text: root.title;
@@ -40,6 +43,7 @@ component Row inherits Rectangle {
                 text: root.detail;
                 color: Tokens.text-subtle;
                 font-size: Tokens.type-body-small;
+                line-height-factor: Tokens.line-small;
                 overflow: elide;
             }
         }
@@ -52,9 +56,10 @@ component Fixed inherits Rectangle {
     in property <string> text;
     width: 260px * Tokens.scale;
     height: Tokens.size-control;
+    background: Tokens.control-normal-fill;
     border-width: Tokens.border;
-    border-color: Tokens.line-divider;
-    opacity: 0.45;
+    border-color: Tokens.control-normal-border;
+    opacity: 0.6;
     Text {
         x: Tokens.space-control-pad-x;
         text: root.text;
@@ -73,11 +78,12 @@ component Fixed inherits Rectangle {
 // A section heading and its box of rows.
 component Section inherits VerticalLayout {
     in property <string> title;
-    spacing: 10px * Tokens.scale;
+    spacing: Tokens.space-row-gap;
     Text {
         text: root.title;
         color: Tokens.text-strong;
         font-size: Tokens.type-heading;
+        line-height-factor: Tokens.line-heading;
         accessible-role: AccessibleRole.text;
     }
     Rectangle {
@@ -133,7 +139,9 @@ export component SettingsScreen inherits Rectangle {
         }
     }
 
-    property <length> pad: Tokens.space-panel-pad;
+    // As the Main screen: 30 px sides, the header 18 px down on a 32 px
+    // row, the sections from 72 px (design).
+    property <length> pad: 30px * Tokens.scale;
     Flickable {
         x: 0;
         y: 0;
@@ -142,11 +150,12 @@ export component SettingsScreen inherits Rectangle {
         VerticalLayout {
             padding-left: root.pad;
             padding-right: root.pad;
-            padding-top: 16px * Tokens.scale;
+            padding-top: 18px * Tokens.scale;
             padding-bottom: 24px * Tokens.scale;
-            spacing: 24px * Tokens.scale;
+            spacing: 22px * Tokens.scale;
             alignment: start;
             HorizontalLayout {
+                height: 32px * Tokens.scale;
                 Text {
                     text: @tr("Settings");
                     color: Tokens.text-strong;
@@ -156,6 +165,7 @@ export component SettingsScreen inherits Rectangle {
                     accessible-role: AccessibleRole.text;
                 }
                 JButton {
+                    y: (parent.height - self.height) / 2;
                     text: @tr("Close");
                     shortcut: "Esc";
                     show-key: true;

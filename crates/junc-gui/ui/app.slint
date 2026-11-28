@@ -38,7 +38,9 @@ component SidebarRow inherits Rectangle {
     callback volume(int);
     // Right-click (board 21).
     callback menu();
-    height: 102px * Tokens.scale;
+    // Design: padding 10 × 18, 6 between a 20 px name row, a 16 px
+    // summary, the 4 px meter and a 20 px volume row.
+    height: 98px * Tokens.scale;
     background: root.item.selected ? Tokens.selection : touch.has-hover ? Tokens.control-hover-fill : transparent;
     accessible-role: list-item;
     accessible-label: root.item.name;
@@ -62,9 +64,10 @@ component SidebarRow inherits Rectangle {
         padding-left: Tokens.space-panel-pad;
         padding-right: Tokens.space-panel-pad;
         padding-top: 10px * Tokens.scale;
-        padding-bottom: 8px * Tokens.scale;
-        spacing: 4px * Tokens.scale;
+        padding-bottom: 10px * Tokens.scale;
+        spacing: 6px * Tokens.scale;
         HorizontalLayout {
+            height: 20px * Tokens.scale;
             spacing: Tokens.space-row-gap;
             Text {
                 text: root.item.name;
@@ -76,13 +79,15 @@ component SidebarRow inherits Rectangle {
                 accessible-role: none;
             }
             JSwitch {
+                y: (parent.height - self.height) / 2;
                 label: root.item.name;
                 checked: root.item.enabled;
                 toggled(v) => { root.toggled(v); }
             }
         }
         HorizontalLayout {
-            spacing: 6px;
+            height: 16px * Tokens.scale;
+            spacing: 4px * Tokens.scale;
             // Board 37: the default it is, before what feeds it.
             if root.item.default-role != "none": JBadge {
                 y: (parent.height - self.height) / 2;
@@ -130,6 +135,7 @@ component SidebarRow inherits Rectangle {
             level: root.item.meter >= 0 && root.item.enabled ? root.levels[root.item.meter] : -60;
         }
         HorizontalLayout {
+            height: 20px * Tokens.scale;
             spacing: Tokens.space-row-gap;
             JIcon {
                 y: (parent.height - self.height) / 2;
@@ -331,15 +337,23 @@ export component AppWindow inherits Window {
         Rectangle {
             width: root.sidebar-width;
             background: Tokens.surface-sidebar;
+            // Its end border, inside its width (design).
+            Rectangle {
+                x: parent.width - self.width;
+                width: Tokens.border;
+                background: Tokens.line-divider;
+            }
             VerticalLayout {
                 // Heading: Junctions and their count, Settings.
+                // Design: 52 px, padding 14 × 18 × 10, centred on a 28 px row.
                 Rectangle {
-                    height: 62px * Tokens.scale;
+                    height: 52px * Tokens.scale;
                     HorizontalLayout {
                         padding-left: Tokens.space-panel-pad;
                         padding-right: Tokens.space-panel-pad;
-                        padding-top: 16px * Tokens.scale;
-                        spacing: 6px;
+                        padding-top: 14px * Tokens.scale;
+                        padding-bottom: 10px * Tokens.scale;
+                        spacing: Tokens.space-row-gap;
                         Text {
                             text: @tr("Junctions");
                             color: Tokens.text-strong;
@@ -349,13 +363,13 @@ export component AppWindow inherits Window {
                         Text {
                             text: View.junctions.length;
                             color: Tokens.text-subtle;
-                            font-size: Tokens.type-caption;
+                            font-size: Tokens.type-body-small;
                             vertical-alignment: center;
                             accessible-role: none;
                         }
                         Rectangle { horizontal-stretch: 1; }
                         JIconButton {
-                            y: (parent.height - self.height) / 2;
+                            y: 14px * Tokens.scale;
                             icon: Icons.gear;
                             tooltip: @tr("Settings");
                             shortcut: "Ctrl+,";
@@ -409,6 +423,7 @@ export component AppWindow inherits Window {
                     VerticalLayout {
                         width: root.sidebar-width;
                         alignment: start;
+                        spacing: 4px * Tokens.scale;
                         for j[i] in View.junctions: SidebarRow {
                             item: j;
                             levels: View.levels;
@@ -432,7 +447,7 @@ export component AppWindow inherits Window {
                 }
                 // New Junction or Cable.
                 Rectangle {
-                    height: 45px * Tokens.scale;
+                    height: 44px * Tokens.scale;
                     Rectangle {
                         y: 0;
                         height: Tokens.border;
@@ -440,6 +455,7 @@ export component AppWindow inherits Window {
                     }
                     HorizontalLayout {
                         padding-left: Tokens.space-panel-pad;
+                        padding-top: Tokens.border;
                         alignment: start;
                         JButton {
                             y: (parent.height - self.height) / 2;
@@ -451,10 +467,6 @@ export component AppWindow inherits Window {
                     }
                 }
             }
-        }
-        Rectangle {
-            width: 1px;
-            background: Tokens.line-divider;
         }
         if View.doctor-open: DoctorScreen {
             items: View.doctor-items;
@@ -503,6 +515,7 @@ export component AppWindow inherits Window {
             copy(t) => { View.copy(t); }
         }
         if !View.doctor-open && !View.settings-open && View.daemon-state != "waiting_for_pipewire" && View.selected != "" && View.cable: CableScreen {
+            overlay-left: root.sidebar-width;
             title: View.title;
             draft: View.cable-draft;
             node: View.node;
@@ -542,6 +555,7 @@ export component AppWindow inherits Window {
             picker-closed => { View.picker-closed(); shortcuts.focus(); }
         }
         if !View.doctor-open && !View.settings-open && View.daemon-state != "waiting_for_pipewire" && View.selected != "" && !View.cable: MainScreen {
+            overlay-left: root.sidebar-width;
             title: View.title;
             node: View.node;
             bus-channels: View.bus-channels;
@@ -573,6 +587,7 @@ export component AppWindow inherits Window {
             col-x1: View.col-x1;
             col-x2: View.col-x2;
             col-w: View.col-w;
+            col-w2: View.col-w2;
             listen-heading-y: View.listen-heading-y;
             levels: View.levels;
             peaks: View.peaks;
@@ -664,8 +679,8 @@ export component AppWindow inherits Window {
         property <JunctionItem> item: View.junctions[View.menu-index];
         TouchArea { clicked => { View.menu-index = -1; shortcuts.focus(); } }
         JMenu {
-            x: root.sidebar-width - 137px * Tokens.scale;
-            y: min(62px * Tokens.scale + root.sidebar-y + View.menu-index * 102px * Tokens.scale + 32px * Tokens.scale,
+            x: root.sidebar-width - 150px * Tokens.scale;
+            y: min(52px * Tokens.scale + root.sidebar-y + View.menu-index * 102px * Tokens.scale + 32px * Tokens.scale,
                 root.height - self.preferred-height - 8px);
             height: self.preferred-height;
             width: 240px * Tokens.scale;
@@ -697,11 +712,22 @@ export component AppWindow inherits Window {
 
     // New (board 48): a Junction, a Cable, from a template or one of your
     // presets, or a preset's file.
+    // The Delete confirmation's scrim over the sidebar (the screen dims
+    // itself and centres the dialog on the window).
+    if View.confirming && View.onboarding == 0 && !View.doctor-open && !View.settings-open && View.selected != "": Rectangle {
+        x: 0;
+        y: 0;
+        width: root.sidebar-width;
+        height: root.height;
+        background: Tokens.surface-window.with-alpha(0.5);
+        TouchArea { }
+    }
+
     if root.new-menu: Rectangle {
         TouchArea { clicked => { root.new-menu = false; shortcuts.focus(); } }
         JMenu {
             x: Tokens.space-panel-pad;
-            y: root.height - 45px * Tokens.scale - self.preferred-height;
+            y: root.height - 44px * Tokens.scale - self.preferred-height;
             height: self.preferred-height;
             title: @tr("New");
             items: [
@@ -725,11 +751,11 @@ export component AppWindow inherits Window {
 
     // Board 24: Import existing setups, over everything.
     if View.import-open: Rectangle {
-        background: Tokens.surface-desktop.with-alpha(0.6);
+        background: Tokens.surface-window.with-alpha(0.5);
         TouchArea { }
         JImport {
             x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 3;
+            y: (parent.height - self.height) / 2;
             height: self.preferred-height;
             items: View.import-items;
             scanning: View.import-scanning;
@@ -743,13 +769,15 @@ export component AppWindow inherits Window {
     }
 
     // Board 38: a quiet confirmation at the main pane's bottom end.
+    // As wide as its content (design), 14 px over the bottom bar.
     if View.toast != "": JToast {
-        x: root.width - self.width - Tokens.space-panel-pad;
-        y: root.height - 45px * Tokens.scale - self.height - 10px;
-        width: min(500px * Tokens.scale, root.width - root.sidebar-width - 2 * Tokens.space-panel-pad);
+        x: root.width - self.width - 30px * Tokens.scale;
+        y: root.height - 44px * Tokens.scale - self.height - 14px * Tokens.scale;
+        width: min(self.preferred-width, root.width - root.sidebar-width - 60px * Tokens.scale);
         text: View.toast;
         glyph: Icons.check;
         action: View.toast-undo ? @tr("Undo") : View.toast-news != "" ? @tr("What's new") : "";
+        action-key: View.toast-undo ? "Ctrl+Z" : "";
         activated => {
             if View.toast-undo { View.undo-default(); } else { View.open-news(); }
         }
@@ -758,11 +786,11 @@ export component AppWindow inherits Window {
 
     // Board 46: Export preset of the selected Junction.
     if View.export-open: Rectangle {
-        background: Tokens.surface-desktop.with-alpha(0.6);
+        background: Tokens.surface-window.with-alpha(0.5);
         TouchArea { }
         JExport {
             x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 3;
+            y: (parent.height - self.height) / 2;
             height: self.preferred-height;
             title: View.export-title;
             file <=> View.export-file;
@@ -780,7 +808,7 @@ export component AppWindow inherits Window {
         TouchArea { clicked => { View.tpl-open = false; shortcuts.focus(); } }
         JPicker {
             x: root.sidebar-width + 8px;
-            y: root.height - 45px * Tokens.scale - self.height - 8px;
+            y: root.height - 44px * Tokens.scale - self.height - 8px;
             height: self.preferred-height;
             title: @tr("From template…");
             placeholder: @tr("Search templates and presets");
@@ -801,11 +829,11 @@ export component AppWindow inherits Window {
 
     // Board 41: Copy bug report, over Settings or the System check.
     if View.report-open: Rectangle {
-        background: Tokens.surface-desktop.with-alpha(0.6);
+        background: Tokens.surface-window.with-alpha(0.5);
         TouchArea { }
         JReport {
             x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 3;
+            y: (parent.height - self.height) / 2;
             height: self.preferred-height;
             preview: View.report-preview;
             ready: View.report-text != "";

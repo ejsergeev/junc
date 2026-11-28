@@ -47,25 +47,32 @@ export component JConfirm inherits Rectangle {
             Text {
                 text: root.title;
                 font-size: Tokens.type-heading;
+                line-height-factor: Tokens.line-heading;
                 color: Tokens.text-strong;
                 wrap: word-wrap;
             }
             if root.lead != "": Text {
                 text: root.lead;
                 color: Tokens.text-default;
+                line-height-factor: Tokens.line-block;
                 wrap: word-wrap;
             }
             Rectangle {
                 background: Tokens.surface-card;
                 border-width: root.heading == "" ? 0 : Tokens.border;
                 border-color: Tokens.line-divider;
+                // Design: padding 8 × 14, 6 between lines.
                 VerticalLayout {
-                    padding: root.heading == "" ? 10px : 14px * Tokens.scale;
-                    spacing: Tokens.space-label-gap;
+                    padding-left: root.heading == "" ? 10px : 14px * Tokens.scale;
+                    padding-right: root.heading == "" ? 10px : 14px * Tokens.scale;
+                    padding-top: root.heading == "" ? 10px : 8px * Tokens.scale;
+                    padding-bottom: root.heading == "" ? 10px : 8px * Tokens.scale;
+                    spacing: root.heading == "" ? Tokens.space-label-gap : 6px * Tokens.scale;
                     if root.heading != "": Text {
                         text: root.heading;
                         color: Tokens.text-subtle;
                         font-size: Tokens.type-caption;
+                        letter-spacing: Tokens.type-caption * 0.06;
                     }
                     for c in root.consequences: Text {
                         text: (root.heading == "" ? "· " : "") + c;
@@ -75,7 +82,8 @@ export component JConfirm inherits Rectangle {
                     if root.note != "": Text {
                         text: root.note;
                         color: Tokens.text-subtle;
-                        font-size: Tokens.type-caption;
+                        font-size: Tokens.type-body-small;
+                        line-height-factor: Tokens.line-small;
                         wrap: word-wrap;
                     }
                 }

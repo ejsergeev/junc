@@ -53,6 +53,8 @@ export component JIcon {
     in property <string> d;
     in property <length> size: 16px;
     in property <brush> color;
+    // Stroke width in the 24-unit view box (a checkbox's tick: 3).
+    in property <float> weight: 2;
     width: root.size;
     height: root.size;
     // Paths stretch in layouts by default; an icon keeps its size.
@@ -69,7 +71,7 @@ export component JIcon {
         fill: transparent;
         stroke: root.color;
         // The path is scaled to `size`; the stroke width is not.
-        stroke-width: root.size * 2 / 24;
+        stroke-width: root.size * root.weight / 24;
         stroke-line-cap: square;
     }
 }

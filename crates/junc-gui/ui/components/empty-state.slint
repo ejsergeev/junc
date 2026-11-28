@@ -25,6 +25,7 @@ export component JEmptyState inherits JDashedBox {
         Text {
             text: root.title;
             font-size: Tokens.type-title;
+            line-height-factor: Tokens.line-title;
             color: Tokens.text-strong;
             horizontal-alignment: center;
         }
@@ -32,6 +33,7 @@ export component JEmptyState inherits JDashedBox {
             text: root.text;
             color: Tokens.text-subtle;
             font-size: Tokens.type-body-small;
+            line-height-factor: Tokens.line-small;
             horizontal-alignment: center;
             wrap: word-wrap;
         }

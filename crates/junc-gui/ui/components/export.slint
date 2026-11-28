@@ -8,6 +8,7 @@ import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "icon.slint";
 import { JButton } from "button.slint";
 import { JBadge } from "badge.slint";
+import { JCheckBox } from "check.slint";
 import { ExportRow } from "../view.slint";
 
 export component JExport inherits Rectangle {
@@ -26,20 +27,25 @@ export component JExport inherits Rectangle {
 
     public function open() { name.focus(); name.select-all(); }
 
+    // Design: padding 18, 14 between parts; a 90 px label column 14 px
+    // from its field, 8 px between the two rows.
     VerticalLayout {
-        padding: 20px * Tokens.scale;
-        spacing: 14px * Tokens.scale;
+        padding: Tokens.space-panel-pad;
+        spacing: Tokens.space-panel-gap;
         Text {
             text: @tr("Export preset") + " · " + root.title;
             font-size: Tokens.type-heading;
+            line-height-factor: Tokens.line-heading;
             color: Tokens.text-strong;
         }
+        VerticalLayout {
+        spacing: Tokens.space-row-gap;
         HorizontalLayout {
-            spacing: Tokens.space-row-gap;
+            spacing: Tokens.space-panel-gap;
             Text {
-                width: 96px * Tokens.scale;
+                width: 90px * Tokens.scale;
                 text: @tr("File name");
-                color: Tokens.text-default;
+                color: Tokens.text-subtle;
                 vertical-alignment: center;
             }
             Rectangle {
@@ -66,17 +72,18 @@ export component JExport inherits Rectangle {
             }
         }
         HorizontalLayout {
-            spacing: Tokens.space-row-gap;
+            spacing: Tokens.space-panel-gap;
             Text {
-                width: 96px * Tokens.scale;
+                width: 90px * Tokens.scale;
                 text: @tr("Save to");
-                color: Tokens.text-default;
+                color: Tokens.text-subtle;
                 vertical-alignment: center;
             }
             Rectangle {
                 height: Tokens.size-control;
+                background: Tokens.control-normal-fill;
                 border-width: Tokens.border;
-                border-color: Tokens.line-divider;
+                border-color: Tokens.control-normal-border;
                 Text {
                     x: Tokens.space-control-pad-x;
                     text: root.dir;
@@ -84,6 +91,7 @@ export component JExport inherits Rectangle {
                     vertical-alignment: center;
                 }
             }
+        }
         }
         Rectangle {
             background: Tokens.surface-card;
@@ -105,20 +113,9 @@ export component JExport inherits Rectangle {
                         padding-left: 14px * Tokens.scale;
                         padding-right: 14px * Tokens.scale;
                         spacing: 12px * Tokens.scale;
-                        Rectangle {
-                            width: 16px * Tokens.scale;
-                            height: 16px * Tokens.scale;
+                        JCheckBox {
                             y: (parent.height - self.height) / 2;
-                            border-width: Tokens.border;
-                            border-color: Tokens.accent;
-                            background: Tokens.accent.with-alpha(0.25);
-                            JIcon {
-                                x: (parent.width - self.width) / 2;
-                                y: (parent.height - self.height) / 2;
-                                d: Icons.check;
-                                size: 12px * Tokens.scale;
-                                color: Tokens.accent;
-                            }
+                            checked: true;
                         }
                         Text {
                             width: 80px * Tokens.scale;
@@ -149,6 +146,7 @@ export component JExport inherits Rectangle {
             text: @tr("Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in.");
             color: Tokens.text-subtle;
             font-size: Tokens.type-body-small;
+            line-height-factor: Tokens.line-small;
             wrap: word-wrap;
         }
         HorizontalLayout {
@@ -164,7 +162,7 @@ export component JExport inherits Rectangle {
                 text: @tr("Export");
                 shortcut: "Enter";
                 show-key: true;
-                primary: true;
+                filled: true;
                 enabled: root.file != "";
                 clicked => { root.export(); }
             }

@@ -32,11 +32,14 @@ export component EmptyNone inherits Rectangle {
         Text {
             text: @tr("A Junction mixes apps and inputs into one virtual mic that any app can pick.");
             color: Tokens.text-default;
+            font-size: Tokens.type-lede;
+            line-height-factor: Tokens.line-lede;
             horizontal-alignment: center;
             wrap: word-wrap;
         }
         HorizontalLayout {
             alignment: center;
+            padding-top: 4px * Tokens.scale;
             spacing: Tokens.space-row-gap;
             first := JButton {
                 text: @tr("New Junction");

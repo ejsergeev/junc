@@ -2222,6 +2222,7 @@ impl App {
         view.set_col_x1(l.columns[1].0);
         view.set_col_x2(l.columns[2].0);
         view.set_col_w(l.columns[0].1);
+        view.set_col_w2(l.columns[2].1);
         view.set_canvas_height(l.height);
         view.set_listen_heading_y(l.listen_heading.unwrap_or(0.0));
         view.set_empty_inputs(l.empty_inputs.is_some());

@@ -6,26 +6,35 @@
 //! port positions from three columns, and the same function will mirror
 //! the geometry for right-to-left languages later.
 //!
-//! Sizes follow the Spec sheet: card header 33 px, channel rows 28 px with
-//! 4 px between them, 10 px body padding, a 28 px footer (Inputs and
-//! Listen), 16 px between cards, 120 px link gutters (72 at least). Below
-//! 780 px of canvas the Listen column moves under the Bus (design Narrow)
-//! and shows where each channel comes from instead of links.
+//! Sizes follow the design: a 1 px border round each card, header 33 px,
+//! channel rows 28 px with 4 px between them, 10 px body padding, a 29 px
+//! footer (Inputs and Listen), 14 px between cards, 120 px link gutters
+//! (72 at least). Listen is a ninth wider than Inputs and Bus (300 and
+//! 270 on the design's 1080 px canvas). Below 780 px of canvas the Listen
+//! column moves under the Bus (design Narrow), keeps a strip at the right
+//! for the scroll bar, and shows where each channel comes from instead of
+//! links.
 
 use crate::main_view::{End, Main};
 
+pub const BORDER: f32 = 1.0;
 pub const HEADER: f32 = 33.0;
 pub const ROW: f32 = 28.0;
 pub const ROW_GAP: f32 = 4.0;
 pub const PAD: f32 = 10.0;
-pub const FOOTER: f32 = 28.0;
-pub const CARD_GAP: f32 = 16.0;
+pub const FOOTER: f32 = 29.0;
+pub const CARD_GAP: f32 = 14.0;
 pub const GUTTER: f32 = 120.0;
 pub const GUTTER_MIN: f32 = 72.0;
 /// Narrowest card before the gutters shrink.
 pub const CARD_MIN: f32 = 200.0;
+/// Listen's width over the other columns' (design: 300 to 270).
+pub const LISTEN_WIDER: f32 = 10.0 / 9.0;
 /// Below this canvas width Listen stacks under the Bus.
 pub const STACK_BELOW: f32 = 780.0;
+/// What a stacked canvas keeps free at its right edge for the scroll bar
+/// (design Narrow: 580 px of columns on a 600 px canvas).
+pub const SCROLL_ROOM: f32 = 20.0;
 /// Height of a column heading (title and count) inside the canvas, used
 /// for the stacked Listen heading.
 pub const HEADING: f32 = 56.0;
@@ -120,7 +129,13 @@ pub fn card_height(rows: usize, footer: bool) -> f32 {
     // At most 64 channels: exact in f32.
     #[allow(clippy::cast_precision_loss)]
     let n = rows.max(1) as f32;
-    HEADER + PAD + n * ROW + (n - 1.0) * ROW_GAP + PAD + if footer { FOOTER } else { 0.0 }
+    2.0 * BORDER
+        + HEADER
+        + PAD
+        + n * ROW
+        + (n - 1.0) * ROW_GAP
+        + PAD
+        + if footer { FOOTER } else { 0.0 }
 }
 
 /// A grouped card (board 36): its info line, a group's row, an open
@@ -147,7 +162,7 @@ pub fn height_of(c: &crate::main_view::Card) -> f32 {
                 }
         })
         .sum();
-    HEADER + PAD + INFO + rows + PAD + FOOTER
+    2.0 * BORDER + HEADER + PAD + INFO + rows + PAD + FOOTER
 }
 
 fn group_rows(g: &crate::main_view::ChannelGroup) -> f32 {
@@ -160,7 +175,7 @@ pub fn channel_centre(c: &crate::main_view::Card, ch: u8) -> f32 {
     if c.groups.is_empty() {
         return row_centre(usize::from(ch).saturating_sub(1));
     }
-    let mut y = HEADER + PAD + INFO;
+    let mut y = BORDER + HEADER + PAD + INFO;
     for g in &c.groups {
         if (g.first..=g.last).contains(&ch) {
             return if g.expanded {
@@ -183,7 +198,7 @@ pub fn channel_centre(c: &crate::main_view::Card, ch: u8) -> f32 {
 pub fn row_centre(i: usize) -> f32 {
     #[allow(clippy::cast_precision_loss)]
     let i = i as f32;
-    HEADER + PAD + ROW / 2.0 + i * (ROW + ROW_GAP)
+    BORDER + HEADER + PAD + ROW / 2.0 + i * (ROW + ROW_GAP)
 }
 
 fn stack(x: f32, w: f32, top: f32, heights: impl Iterator<Item = f32>) -> (Vec<Rect>, f32) {
@@ -201,14 +216,18 @@ fn stack(x: f32, w: f32, top: f32, heights: impl Iterator<Item = f32>) -> (Vec<R
 /// off) the Listen column is left out and Inputs and Bus share the width.
 pub fn layout(m: &Main, width: f32, listen: bool) -> Layout {
     let stacked = listen && width < STACK_BELOW;
-    let cols = if stacked || !listen { 2.0 } else { 3.0 };
-    let gutter = ((width - cols * CARD_MIN) / (cols - 1.0)).clamp(GUTTER_MIN, GUTTER);
-    let w = ((width - (cols - 1.0) * gutter) / cols).max(0.0);
+    let three = listen && !stacked;
+    let width = if stacked { width - SCROLL_ROOM } else { width };
+    // Columns in units of an Inputs column: Listen counts a ninth more.
+    let units = if three { 2.0 + LISTEN_WIDER } else { 2.0 };
+    let gaps = if three { 2.0 } else { 1.0 };
+    let gutter = ((width - units * CARD_MIN) / gaps).clamp(GUTTER_MIN, GUTTER);
+    let w = ((width - gaps * gutter) / units).max(0.0);
     let x = |i: f32| i * (w + gutter);
-    let columns = if stacked || !listen {
-        [(x(0.0), w), (x(1.0), w), (x(1.0), w)]
+    let columns = if three {
+        [(x(0.0), w), (x(1.0), w), (x(2.0), w * LISTEN_WIDER)]
     } else {
-        [(x(0.0), w), (x(1.0), w), (x(2.0), w)]
+        [(x(0.0), w), (x(1.0), w), (x(1.0), w)]
     };
     let (inputs, in_bottom) = stack(columns[0].0, w, 0.0, m.inputs.iter().map(height_of));
     let (bus, bus_bottom) = stack(
@@ -224,7 +243,7 @@ pub fn layout(m: &Main, width: f32, listen: bool) -> Layout {
     };
     let (listens, listen_bottom) = stack(
         columns[2].0,
-        w,
+        columns[2].1,
         listen_top,
         m.listens.iter().filter(|_| listen).map(height_of),
     );
@@ -238,7 +257,7 @@ pub fn layout(m: &Main, width: f32, listen: bool) -> Layout {
     let empty_listens = (listen && listens.is_empty()).then_some(Rect {
         x: columns[2].0,
         y: listen_top,
-        w,
+        w: columns[2].1,
         h: empty_h,
     });
     let in_bottom = empty_inputs.map_or(in_bottom, |r| r.y + r.h);
@@ -333,31 +352,53 @@ mod tests {
 
     #[test]
     fn cards_and_ports_sit_where_the_design_puts_them() {
-        // Design board 1: a 1092 px canvas (1440 window − 300 sidebar − 2 ×
-        // 18 padding − 12 frame): three 284 px columns, 120 px gutters.
-        let l = layout(&board(), 1092.0, true);
+        // Design board 1: a 1080 px canvas (1440 window − 300 sidebar − 2 ×
+        // 30 padding): Inputs and Bus 270 px, Listen 300, 120 px gutters.
+        let l = layout(&board(), 1080.0, true);
         assert!(!l.stacked);
-        assert_eq!(l.columns[1], (404.0, 284.0));
+        assert_eq!(l.columns[0], (0.0, 270.0));
+        assert_eq!(l.columns[1], (390.0, 270.0));
+        assert_eq!(l.columns[2], (780.0, 300.0));
+        assert!(l.listens.iter().all(|r| (r.w - 300.0).abs() < 0.01));
         let spotify = l.inputs[0];
         assert!(
-            (spotify.h - 141.0).abs() < 0.01,
+            (spotify.h - 144.0).abs() < 0.01,
             "two rows and a footer: {}",
             spotify.h
         );
-        assert!((l.inputs[1].y - 157.0).abs() < 0.01);
-        assert!((row_centre(0) - 57.0).abs() < 0.01 && (row_centre(1) - 89.0).abs() < 0.01);
+        assert!((l.inputs[1].y - 158.0).abs() < 0.01, "14 px apart");
+        assert!((row_centre(0) - 58.0).abs() < 0.01 && (row_centre(1) - 90.0).abs() < 0.01);
         let first = l.curves[0].expect("Spotify 1 → Ch 1");
-        assert_eq!(first.from, Point { x: 284.0, y: 57.0 });
-        assert_eq!(first.to, Point { x: 404.0, y: 57.0 });
-        assert!((l.bus[1].h - 113.0).abs() < 0.01, "no footer");
-        // Inputs: 141 + 16 + 141 + 16 + 109 (the mono mic) is the tallest.
-        assert!((l.height - 423.0).abs() < 0.01, "{}", l.height);
+        assert_eq!(first.from, Point { x: 270.0, y: 58.0 });
+        assert_eq!(first.to, Point { x: 390.0, y: 58.0 });
+        assert!((l.bus[1].h - 115.0).abs() < 0.01, "no footer");
+        // Inputs: 144 + 14 + 144 + 14 + 112 (the mono mic) is the tallest.
+        assert!((l.height - 428.0).abs() < 0.01, "{}", l.height);
+    }
+
+    #[test]
+    fn listen_stays_a_ninth_wider_on_narrower_canvases() {
+        let l = layout(&board(), 900.0, true);
+        assert!(!l.stacked);
+        let (w, listen) = (l.columns[0].1, l.columns[2].1);
+        assert!((listen - w * LISTEN_WIDER).abs() < 0.01, "{:?}", l.columns);
+        assert!(w >= CARD_MIN - 0.01, "{w}");
+        assert!(
+            (l.columns[2].0 + listen - 900.0).abs() < 0.01,
+            "fills the canvas"
+        );
+        let gutter = l.columns[1].0 - l.columns[0].1;
+        assert!((GUTTER_MIN..=GUTTER).contains(&gutter), "{gutter}");
     }
 
     #[test]
     fn narrow_canvases_stack_listen_without_links() {
+        // Design Narrow: a 600 px canvas, 230 px columns 120 apart and the
+        // scroll bar's strip at the right.
         let l = layout(&board(), 600.0, true);
         assert!(l.stacked);
+        assert_eq!(l.columns[0], (0.0, 230.0));
+        assert_eq!(l.columns[1], (350.0, 230.0));
         assert_eq!(l.columns[1], l.columns[2], "Listen under the Bus");
         let heading = l.listen_heading.expect("heading");
         assert!(l.listens[0].y > heading);
@@ -371,7 +412,7 @@ mod tests {
 
     #[test]
     fn without_listen_two_columns_share_the_width() {
-        let l = layout(&board(), 1092.0, false);
+        let l = layout(&board(), 1080.0, false);
         assert!(!l.stacked && l.listens.is_empty());
         assert!(l.columns[0].1 > 400.0, "{:?}", l.columns);
         let m = board();
@@ -382,20 +423,20 @@ mod tests {
 
     #[test]
     fn empty_columns_get_a_box_as_tall_as_the_first_bus_card() {
-        let full = layout(&board(), 1092.0, true);
+        let full = layout(&board(), 1080.0, true);
         assert!(full.empty_inputs.is_none() && full.empty_listens.is_none());
         let mut m = board();
         m.inputs.clear();
         m.listens.clear();
         m.links.clear();
-        let l = layout(&m, 1092.0, true);
+        let l = layout(&m, 1080.0, true);
         let (i, o) = (
             l.empty_inputs.expect("inputs"),
             l.empty_listens.expect("listens"),
         );
         assert_eq!((i.y, i.h, o.h), (0.0, l.bus[0].h, l.bus[0].h));
         assert_eq!(o.x, l.columns[2].0);
-        assert!(layout(&m, 1092.0, false).empty_listens.is_none());
+        assert!(layout(&m, 1080.0, false).empty_listens.is_none());
         let stacked = layout(&m, 600.0, true);
         let heading = stacked.listen_heading.expect("heading");
         assert!(stacked.empty_listens.expect("listens").y > heading);
@@ -404,7 +445,7 @@ mod tests {
 
     #[test]
     fn the_pointer_finds_the_nearest_link() {
-        let l = layout(&board(), 1092.0, true);
+        let l = layout(&board(), 1080.0, true);
         let c = l.curves[0].expect("curve");
         let mid = c.at(0.5);
         assert_eq!(l.hit(mid), Some(0));

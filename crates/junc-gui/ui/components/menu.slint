@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Menu (Spec: New menu, context menu): [popups] style, surface.window with
 // an accent 2px border, width 320, rows with a one-line description and a
-// shortcut. ↑ ↓ move, Enter runs, Esc closes.
+// shortcut in plain subtle text at the end. ↑ ↓ move, Enter runs, Esc closes.
 
 import { Tokens } from "../tokens.slint";
 import { JIcon } from "icon.slint";
-import { JKbd } from "kbd.slint";
 
 export struct MenuItem {
     text: string,
@@ -54,7 +53,7 @@ export component JMenu inherits Rectangle {
         for item[i] in root.items: Rectangle {
             property <length> gap: item.separator ? 9px * Tokens.scale : 0;
             property <bool> on: i == root.cursor;
-            height: (item.detail == "" ? Tokens.size-control : 42px * Tokens.scale) + self.gap;
+            height: (item.detail == "" ? Tokens.size-control : 46px * Tokens.scale) + self.gap;
             opacity: item.enabled ? 1 : 0.45;
             accessible-role: list-item;
             accessible-label: item.text;
@@ -80,34 +79,51 @@ export component JMenu inherits Rectangle {
                     clicked => { root.run(i); }
                     moved => { root.cursor = i; }
                 }
+                // Design: padding 6 × 10; the icon on the first line; the
+                // shortcut as plain subtle text at the end of that line.
                 HorizontalLayout {
-                    padding-left: Tokens.space-row-pad-x;
-                    padding-right: Tokens.space-row-pad-x;
-                    spacing: Tokens.space-row-gap;
+                    padding-left: Tokens.space-control-pad-x;
+                    padding-right: Tokens.space-control-pad-x;
+                    padding-top: item.detail == "" ? 0 : 6px * Tokens.scale;
+                    padding-bottom: item.detail == "" ? 0 : 6px * Tokens.scale;
+                    spacing: item.icon != "" ? 10px * Tokens.scale : Tokens.space-row-gap;
                     if item.icon != "": JIcon {
-                        y: (parent.height - self.height) / 2;
+                        y: item.detail == "" ? (parent.height - self.height) / 2 : 6px * Tokens.scale + 1px;
                         d: item.icon;
                         size: 14px * Tokens.scale;
-                        color: item.destructive ? Tokens.status-urgent : i == root.cursor ? Tokens.accent : Tokens.text-default;
+                        color: item.destructive ? Tokens.status-urgent : i == root.cursor ? Tokens.accent : Tokens.text-strong;
                     }
                     VerticalLayout {
                         alignment: center;
+                        spacing: 2px * Tokens.scale;
                         horizontal-stretch: 1;
-                        Text {
-                            text: item.text;
-                            color: item.destructive ? Tokens.status-urgent : i == root.cursor ? Tokens.accent : Tokens.text-strong;
-                            accessible-role: none;
+                        HorizontalLayout {
+                            spacing: Tokens.space-row-gap;
+                            Text {
+                                text: item.text;
+                                horizontal-stretch: 1;
+                                vertical-alignment: center;
+                                color: item.destructive ? Tokens.status-urgent
+                                    : i == root.cursor ? Tokens.accent
+                                    : item.icon != "" ? Tokens.text-strong : Tokens.text-default;
+                                accessible-role: none;
+                            }
+                            if item.shortcut != "": Text {
+                                text: item.shortcut;
+                                horizontal-stretch: 0;
+                                vertical-alignment: center;
+                                color: Tokens.text-subtle;
+                                font-size: Tokens.type-body-small;
+                                accessible-role: none;
+                            }
                         }
                         if item.detail != "": Text {
                             text: item.detail;
                             color: Tokens.text-subtle;
                             font-size: Tokens.type-body-small;
+                            line-height-factor: Tokens.line-small;
                             accessible-role: none;
                         }
-                    }
-                    if item.shortcut != "": JKbd {
-                        y: (parent.height - self.height) / 2;
-                        text: item.shortcut;
                     }
                 }
             }

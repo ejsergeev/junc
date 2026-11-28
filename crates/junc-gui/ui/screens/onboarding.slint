@@ -57,11 +57,12 @@ export component OnboardingCheck inherits Rectangle {
         y: max(24px, (parent.height - self.preferred-height) / 2.6);
         width: min(680px * Tokens.scale, parent.width - 48px);
         height: self.preferred-height;
-        spacing: 12px * Tokens.scale;
+        spacing: Tokens.space-panel-gap;
         Text {
             text: @tr("Step {0} of {1}", 1, 2) + " · " + @tr("System check");
             color: Tokens.text-subtle;
-            font-size: Tokens.type-caption;
+            font-size: Tokens.type-body-small;
+            line-height-factor: Tokens.line-small;
         }
         HorizontalLayout {
             spacing: 14px * Tokens.scale;
@@ -78,6 +79,8 @@ export component OnboardingCheck inherits Rectangle {
         Text {
             text: @tr("JUNC builds on PipeWire. Checking that the pieces it needs are installed and running.");
             color: Tokens.text-default;
+            font-size: Tokens.type-lede;
+            line-height-factor: Tokens.line-lede;
             wrap: word-wrap;
         }
         Rectangle {
@@ -97,7 +100,7 @@ export component OnboardingCheck inherits Rectangle {
                     words := CheckWords { id: c.id; }
                     JCheckRow {
                         name: words.name;
-                        name-width: 180px * Tokens.scale;
+                        name-width: 170px * Tokens.scale;
                         detail: words.service && c.state == "ok" ? words.role + " · " + @tr("running") : words.role;
                         state: c.state;
                         code: c.state == "ok" ? "" : c.fix;
@@ -114,7 +117,7 @@ export component OnboardingCheck inherits Rectangle {
             }
         }
         HorizontalLayout {
-            padding-top: 6px * Tokens.scale;
+            padding-top: 4px * Tokens.scale;
             spacing: Tokens.space-row-gap;
             JButton {
                 text: @tr("Re-check");
@@ -161,7 +164,8 @@ component TemplateCard inherits Rectangle {
     in property <bool> current;
     callback chosen();
     callback activated();
-    background: root.current || touch.has-hover ? Tokens.control-hover-fill : Tokens.surface-card;
+    // Design: the chosen one on the card mixed 8 % toward the text.
+    background: root.current || touch.has-hover ? Tokens.surface-card.mix(Tokens.text-default, 0.92) : Tokens.surface-card;
     border-width: Tokens.border;
     border-color: root.current ? Tokens.accent : Tokens.line-divider;
     accessible-role: list-item;
@@ -181,6 +185,7 @@ component TemplateCard inherits Rectangle {
         Rectangle {
             width: 40px * Tokens.scale;
             height: 40px * Tokens.scale;
+            background: Tokens.control-normal-fill;
             border-width: Tokens.border;
             border-color: Tokens.line-divider;
             JIcon {
@@ -198,12 +203,14 @@ component TemplateCard inherits Rectangle {
             Text {
                 text: root.item.title;
                 font-size: Tokens.type-title;
+                line-height-factor: Tokens.line-title;
                 color: root.current ? Tokens.accent : Tokens.text-strong;
                 accessible-role: none;
             }
             Text {
                 text: root.item.text;
                 color: Tokens.text-default;
+                line-height-factor: Tokens.line-block;
                 wrap: word-wrap;
                 accessible-role: none;
             }
@@ -266,11 +273,12 @@ export component OnboardingTemplates inherits Rectangle {
         y: max(24px, (parent.height - self.preferred-height) / 2.6);
         width: min(680px * Tokens.scale, parent.width - 48px);
         height: self.preferred-height;
-        spacing: 12px * Tokens.scale;
+        spacing: Tokens.space-panel-gap;
         Text {
             text: @tr("Step {0} of {1}", 2, 2) + " · " + @tr("Start");
             color: Tokens.text-subtle;
-            font-size: Tokens.type-caption;
+            font-size: Tokens.type-body-small;
+            line-height-factor: Tokens.line-small;
         }
         Text {
             text: @tr("Pick a starting point");
@@ -281,6 +289,8 @@ export component OnboardingTemplates inherits Rectangle {
         Text {
             text: @tr("Everything is editable afterwards. Your audio stack checked out.");
             color: Tokens.text-default;
+            font-size: Tokens.type-lede;
+            line-height-factor: Tokens.line-lede;
             wrap: word-wrap;
         }
         GridLayout {
@@ -298,7 +308,7 @@ export component OnboardingTemplates inherits Rectangle {
             }
         }
         HorizontalLayout {
-            padding-top: 6px * Tokens.scale;
+            padding-top: 4px * Tokens.scale;
             spacing: Tokens.space-row-gap;
             JButton {
                 text: @tr("Back");
@@ -318,7 +328,7 @@ export component OnboardingTemplates inherits Rectangle {
                 text: @tr("Create {0}", root.templates[root.cursor].title);
                 shortcut: "Enter";
                 show-key: true;
-                primary: true;
+                filled: true;
                 clicked => { root.create(); }
             }
         }
@@ -360,16 +370,18 @@ export component OnboardingSlots inherits Rectangle {
         }
     }
 
+    // Design: 160 px down a 876 px window.
     form := VerticalLayout {
         x: (parent.width - self.width) / 2;
-        y: max(24px, (parent.height - self.preferred-height) / 2.6);
+        y: max(24px, min(parent.height * 160 / 876, parent.height - self.preferred-height - 24px));
         width: min(680px * Tokens.scale, parent.width - 48px);
         height: self.preferred-height;
-        spacing: 12px * Tokens.scale;
+        spacing: Tokens.space-panel-gap;
         Text {
             text: @tr("Step {0} of {1}", 2, 2) + " · " + root.title;
             color: Tokens.text-subtle;
-            font-size: Tokens.type-caption;
+            font-size: Tokens.type-body-small;
+            line-height-factor: Tokens.line-small;
         }
         Text {
             text: root.title;
@@ -380,6 +392,8 @@ export component OnboardingSlots inherits Rectangle {
         Text {
             text: @tr("Pick what the template needs. You can change everything later.");
             color: Tokens.text-default;
+            font-size: Tokens.type-lede;
+            line-height-factor: Tokens.line-lede;
             wrap: word-wrap;
         }
         Rectangle {
@@ -429,7 +443,7 @@ export component OnboardingSlots inherits Rectangle {
             }
         }
         HorizontalLayout {
-            padding-top: 6px * Tokens.scale;
+            padding-top: 4px * Tokens.scale;
             JButton {
                 text: @tr("Back");
                 shortcut: "Esc";
@@ -441,7 +455,7 @@ export component OnboardingSlots inherits Rectangle {
                 text: @tr("Create Junction");
                 shortcut: "Enter";
                 show-key: true;
-                primary: true;
+                filled: true;
                 enabled: root.ready;
                 clicked => { root.create(); }
             }

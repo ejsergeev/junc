@@ -69,6 +69,8 @@ export component ServiceDown inherits Rectangle {
         Text {
             text: @tr("Your Junctions are saved. Nothing is routed until PipeWire answers again.");
             color: Tokens.text-default;
+            font-size: Tokens.type-lede;
+            line-height-factor: Tokens.line-lede;
             wrap: word-wrap;
         }
         Rectangle {
@@ -110,7 +112,7 @@ export component ServiceDown inherits Rectangle {
             }
         }
         HorizontalLayout {
-            padding-top: 6px * Tokens.scale;
+            padding-top: 4px * Tokens.scale;
             spacing: Tokens.space-row-gap;
             JButton {
                 text: @tr("Retry");

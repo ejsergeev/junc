@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// A checkbox's box (design: Export, Import, Default menu): checked, an
+// accent square with a tick in the window colour; unchecked, an empty
+// square in the control border. Decorative: the row it sits in carries
+// the checkbox role and state.
+
+import { Tokens } from "../tokens.slint";
+import { JIcon, Icons } from "icon.slint";
+
+export component JCheckBox {
+    in property <bool> checked;
+    in property <length> size: 16px * Tokens.scale;
+    width: root.size;
+    height: root.size;
+    horizontal-stretch: 0;
+    vertical-stretch: 0;
+    Rectangle {
+        border-width: Tokens.border;
+        border-color: root.checked ? Tokens.accent : Tokens.control-normal-border;
+        background: root.checked ? Tokens.accent : transparent;
+        if root.checked: JIcon {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            d: Icons.check;
+            size: 10px * Tokens.scale;
+            weight: 3;
+            color: Tokens.surface-window;
+        }
+    }
+}

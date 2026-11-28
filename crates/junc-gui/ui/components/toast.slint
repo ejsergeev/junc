@@ -14,13 +14,15 @@ export component JToast inherits Rectangle {
     // One of `Icons` (icon.slint).
     in property <string> glyph: Icons.check;
     in property <string> action;
+    // The action's key as a chip on its button (Undo: Ctrl+Z).
+    in property <string> action-key;
     in-out property <bool> visible-now: true;
     callback activated();
     callback dismissed();
 
     property <bool> held: touch.has-hover || keys.has-focus;
     visible: root.visible-now;
-    height: Tokens.size-control + 12px;
+    height: Tokens.size-control + 12px * Tokens.scale + 2 * Tokens.border;
     background: Tokens.surface-window.with-alpha(0.97);
     border-width: Tokens.border;
     border-color: Tokens.text-default;
@@ -46,10 +48,11 @@ export component JToast inherits Rectangle {
             reject
         }
     }
+    // Design: padding 6 × 12 / 6, 10 between parts.
     HorizontalLayout {
         padding-left: Tokens.space-row-pad-x;
-        padding-right: 6px;
-        spacing: Tokens.space-row-gap;
+        padding-right: 6px * Tokens.scale;
+        spacing: 10px * Tokens.scale;
         JIcon {
             y: (parent.height - self.height) / 2;
             d: root.glyph;
@@ -61,16 +64,20 @@ export component JToast inherits Rectangle {
             color: Tokens.text-strong;
             vertical-alignment: center;
             horizontal-stretch: 1;
+            overflow: elide;
             accessible-role: none;
         }
         if root.action != "": JButton {
             y: (parent.height - self.height) / 2;
             text: root.action;
-            shortcut: "Ctrl+Z";
+            shortcut: root.action-key;
+            show-key: root.action-key != "";
             clicked => { root.activated(); }
         }
+        // A plain ×: no fill or border.
         JIconButton {
             y: (parent.height - self.height) / 2;
+            quiet: true;
             icon: Icons.x;
             tooltip: @tr("Dismiss");
             clicked => {
