@@ -160,7 +160,7 @@ export component JButton inherits Rectangle {
         // A wide button (a select) puts the text at the start and the
         // trailing icon at the end.
         alignment: root.spread ? LayoutAlignment.stretch : LayoutAlignment.center;
-        if root.icon != "": JIcon {
+        if root.icon != "" && !root.icon-only: JIcon {
             y: (parent.height - self.height) / 2;
             d: root.icon;
             size: root.icon-size;
@@ -208,6 +208,15 @@ export component JButton inherits Rectangle {
                 accessible-role: none;
             }
         }
+    }
+    // An icon-only button centres its icon in its square itself: in the
+    // row the empty label still took room and pushed the icon aside.
+    if root.icon-only && root.icon != "": JIcon {
+        x: (root.width - self.width) / 2;
+        y: (root.height - self.height) / 2;
+        d: root.icon;
+        size: root.icon-size;
+        color: label.color;
     }
     if root.show-tip && !root.show-key: JTooltip {
         x: 0;
