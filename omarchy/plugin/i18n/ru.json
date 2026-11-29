@@ -10,6 +10,7 @@
   "row.junction": {
     "few": "Junction · %1 входа",
     "many": "Junction · %1 входов",
-    "one": "Junction · %1 вход"
+    "one": "Junction · %1 вход",
+    "other": "Junction · %1 входов"
   }
 }
