@@ -1781,6 +1781,7 @@ impl App {
             Event::Open => {
                 if let Some(w) = self.window.upgrade() {
                     let _ = w.show();
+                    bring_forward(w.window());
                 }
             }
             Event::Quit => {
@@ -3095,6 +3096,22 @@ impl App {
             .collect();
         self.unlink(&links);
     }
+}
+
+/// Asks the compositor to bring an open window forward (Open JUNC from
+/// the tray or the launcher while the window is already shown):
+/// `show()` alone does nothing then on Wayland. winit asks with an
+/// xdg-activation token; Hyprland with `misc:focus_on_activate` (on in
+/// Omarchy) switches to the window's workspace and focuses it, others
+/// mark it urgent. On X11 winit raises the window. No-op without winit
+/// (testing backend).
+fn bring_forward(w: &slint::Window) {
+    use slint::winit_030::WinitWindowAccessor;
+    use slint::winit_030::winit::window::UserAttentionType;
+    w.with_winit_window(|ww| {
+        ww.request_user_attention(Some(UserAttentionType::Informational));
+        ww.focus_window();
+    });
 }
 
 thread_local! {

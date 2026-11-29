@@ -14,8 +14,8 @@ workspace = true
 
 [dependencies]
 # No Qt backend: winit with femtovg (GPU) and the software renderer
-# fallback (architecture §7.1).
-slint = { version = "1.19.1", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-femtovg", "renderer-software", "accessibility"] }
+# fallback (architecture §7.1); winit-030 for bringing the window forward.
+slint = { version = "1.19.1", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-femtovg", "renderer-software", "accessibility", "unstable-winit-030"] }
 junc-core.workspace = true
 futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
 inotify = "0.11"
