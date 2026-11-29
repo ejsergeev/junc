@@ -55,7 +55,7 @@ msgstr "Volume ng {0}"
 msgid "Junctions"
 msgstr "Mga Junction"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "Settings"
 msgstr "Mga Setting"
 
@@ -79,27 +79,27 @@ msgstr "Wala pang Junction o Kable."
 msgid "New"
 msgstr "Bago"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr "Palitan ang pangalan"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Duplicate"
 msgstr "I-duplicate"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Turn off"
 msgstr "I-off"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Turn on"
 msgstr "I-on"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Export preset…"
 msgstr "I-export ang preset…"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Import preset…"
 msgstr "Mag-import ng preset…"
 
@@ -127,11 +127,7 @@ msgstr "Mula sa template…"
 msgid "Search templates and presets"
 msgstr "Maghanap ng template at preset"
 
-#: crates/junc-gui/ui/app.slint
-msgid "use"
-msgstr "gamitin"
-
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Undo"
 msgstr "I-undo"
 
@@ -142,6 +138,14 @@ msgstr "Ano'ng bago"
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
 msgstr "Wala pang preset: mag-export ng isa gamit ang Ctrl+E."
+
+#: crates/junc-gui/ui/app.slint
+msgid "Type a command"
+msgstr "Mag-type ng utos"
+
+#: crates/junc-gui/ui/app.slint
+msgid "? shows every shortcut"
+msgstr "? ipinapakita ang lahat ng shortcut"
 
 #: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
 msgid "Dismiss"
@@ -318,24 +322,8 @@ msgid "Language"
 msgstr "Wika"
 
 #: crates/junc-gui/ui/components/picker.slint
-msgid "add"
-msgstr "idagdag"
-
-#: crates/junc-gui/ui/components/picker.slint
 msgid "added"
 msgstr "naidagdag"
-
-#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "move"
-msgstr "ilipat"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "add {0} ch"
-msgstr "magdagdag ng {0} ch"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "close"
-msgstr "isara"
 
 #: crates/junc-gui/ui/components/port.slint
 msgid "linked"
@@ -489,17 +477,13 @@ msgstr "Pakinggan ang Kable sa isang output"
 msgid "{0} is muted in your speakers while the Cable carries it"
 msgstr "Naka-mute ang {0} sa iyong mga speaker habang dala ito ng Kable"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
 msgstr "Burahin"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "toggle"
-msgstr "i-toggle"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "rename"
-msgstr "palitan ang pangalan"
+msgid "commands"
+msgstr "mga utos"
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
@@ -516,10 +500,6 @@ msgstr "Maghanap ng app"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Only apps that are playing or have played this session."
 msgstr "Mga app lang na tumutugtog o tumugtog sa session na ito."
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
-msgid "pick"
-msgstr "pumili"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
@@ -614,6 +594,14 @@ msgstr "Ipinapadala ng Kable ang isang app diretso sa iba."
 #: crates/junc-gui/ui/screens/empty.slint
 msgid "Import existing setups…"
 msgstr "I-import ang mga kasalukuyang setup…"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
@@ -757,7 +745,7 @@ msgstr "Naka-off ang Junction — katahimikan ang naririnig ng mga app"
 msgid "Inputs"
 msgstr "Mga input"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add input"
 msgstr "Magdagdag ng input"
 
@@ -781,7 +769,7 @@ msgstr "Hindi pinakikinggan"
 msgid "Hear this Junction on an output."
 msgstr "Pakinggan ang Junction na ito sa isang output."
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
 msgstr "Magdagdag ng output ng pakikinig"
 
@@ -818,6 +806,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus channel {0} palabas"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Alisin ang output ng pakikinig"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
 msgstr "Ch {0} → {1} {2}"
 
@@ -830,12 +822,12 @@ msgid "Click to unlink"
 msgstr "I-click para i-unlink"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Release to link · Esc cancels"
-msgstr "Bitawan para i-link · Esc para kanselahin"
+msgid "Release to link"
+msgstr "Bitawan para i-link"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Enter connects · Esc cancels"
-msgstr "Enter para ikonekta · Esc para kanselahin"
+msgid "Target {0} of {1}"
+msgstr "Target {0} sa {1}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "cancel link"
@@ -849,15 +841,7 @@ msgstr "target"
 msgid "connect"
 msgstr "ikonekta"
 
-#: crates/junc-gui/ui/screens/main.slint
-msgid "link"
-msgstr "i-link"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "unlink"
-msgstr "i-unlink"
-
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
 msgstr "Ipakita ang Pakinggan"
 
@@ -981,7 +965,7 @@ msgstr "Mae-edit ang lahat pagkatapos. Maayos ang iyong audio stack."
 msgid "Back"
 msgstr "Bumalik"
 
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "choose"
 msgstr "pumili"
 
@@ -1178,6 +1162,58 @@ msgid "{0} languages · type to filter · English is the fallback"
 msgstr "{0} wika · mag-type para mag-filter · Ingles ang fallback"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Add bus channel"
+msgstr "Magdagdag ng Bus channel"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hide Listen"
+msgstr "Itago ang Pakinggan"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr "Mga Utos"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move between columns"
+msgstr "Lumipat sa pagitan ng mga column"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move around"
+msgstr "Gumalaw"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Turn on or off"
+msgstr "I-on o i-off"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Start a link"
+msgstr "Magsimula ng link"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Unlink or remove"
+msgstr "I-unlink o alisin"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switch Junction"
+msgstr "Lumipat ng Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Every shortcut"
+msgstr "Lahat ng shortcut"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Junction"
+msgstr "Itong Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Cable"
+msgstr "Itong Kable"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Keyboard"
+msgstr "Keyboard"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Capturing: {0}"
 msgstr "Kinukuha: {0}"
 
@@ -1370,15 +1406,3 @@ msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "Patuloy na tumutugtog ang {0} gaya ng dati."
 msgstr[1] "Patuloy na tumutugtog ang {0} gaya ng dati."
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Remove listen output"
-msgstr "Alisin ang output ng pakikinig"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "L"
-msgstr "L"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "R"
-msgstr "R"

@@ -55,7 +55,7 @@ msgstr "Volume di {0}"
 msgid "Junctions"
 msgstr "Junction"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "Settings"
 msgstr "Impostazioni"
 
@@ -79,27 +79,27 @@ msgstr "Ancora nessuna Junction o Cavo."
 msgid "New"
 msgstr "Nuovo"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr "Rinomina"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Duplicate"
 msgstr "Duplica"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Turn off"
 msgstr "Spegni"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Turn on"
 msgstr "Accendi"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Export preset…"
 msgstr "Esporta preset…"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Import preset…"
 msgstr "Importa preset…"
 
@@ -127,11 +127,7 @@ msgstr "Da modello…"
 msgid "Search templates and presets"
 msgstr "Cerca modelli e preset"
 
-#: crates/junc-gui/ui/app.slint
-msgid "use"
-msgstr "usa"
-
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Undo"
 msgstr "Annulla"
 
@@ -142,6 +138,14 @@ msgstr "Novità"
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
 msgstr "Ancora nessun preset: esportane uno con Ctrl+E."
+
+#: crates/junc-gui/ui/app.slint
+msgid "Type a command"
+msgstr "Digita un comando"
+
+#: crates/junc-gui/ui/app.slint
+msgid "? shows every shortcut"
+msgstr "? mostra tutte le scorciatoie"
 
 #: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
 msgid "Dismiss"
@@ -318,24 +322,8 @@ msgid "Language"
 msgstr "Lingua"
 
 #: crates/junc-gui/ui/components/picker.slint
-msgid "add"
-msgstr "aggiungi"
-
-#: crates/junc-gui/ui/components/picker.slint
 msgid "added"
 msgstr "aggiunto"
-
-#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "move"
-msgstr "sposta"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "add {0} ch"
-msgstr "aggiungi {0} canali"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "close"
-msgstr "chiudi"
 
 #: crates/junc-gui/ui/components/port.slint
 msgid "linked"
@@ -489,17 +477,13 @@ msgstr "Ascolta il Cavo su un'uscita"
 msgid "{0} is muted in your speakers while the Cable carries it"
 msgstr "{0} è muto nei tuoi altoparlanti mentre il Cavo lo trasporta"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
 msgstr "Elimina"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "toggle"
-msgstr "attiva/disattiva"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "rename"
-msgstr "rinomina"
+msgid "commands"
+msgstr "comandi"
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
@@ -516,10 +500,6 @@ msgstr "Cerca app"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Only apps that are playing or have played this session."
 msgstr "Solo le app in riproduzione o che hanno suonato in questa sessione."
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
-msgid "pick"
-msgstr "scegli"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
@@ -614,6 +594,14 @@ msgstr "Un Cavo invia un'app direttamente in un'altra."
 #: crates/junc-gui/ui/screens/empty.slint
 msgid "Import existing setups…"
 msgstr "Importa configurazioni esistenti…"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "S"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "D"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
@@ -757,7 +745,7 @@ msgstr "La Junction è spenta — le app sentono silenzio"
 msgid "Inputs"
 msgstr "Ingressi"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add input"
 msgstr "Aggiungi ingresso"
 
@@ -781,7 +769,7 @@ msgstr "Nessun ascolto"
 msgid "Hear this Junction on an output."
 msgstr "Ascolta questa Junction su un'uscita."
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
 msgstr "Aggiungi uscita di ascolto"
 
@@ -818,6 +806,10 @@ msgid "Bus channel {0} out"
 msgstr "Canale {0} del Bus, uscita"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Rimuovi uscita di ascolto"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
 msgstr "Can. {0} → {1} {2}"
 
@@ -830,12 +822,12 @@ msgid "Click to unlink"
 msgstr "Clic per scollegare"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Release to link · Esc cancels"
-msgstr "Rilascia per collegare · Esc annulla"
+msgid "Release to link"
+msgstr "Rilascia per collegare"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Enter connects · Esc cancels"
-msgstr "Enter collega · Esc annulla"
+msgid "Target {0} of {1}"
+msgstr "Destinazione {0} di {1}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "cancel link"
@@ -849,15 +841,7 @@ msgstr "destinazione"
 msgid "connect"
 msgstr "connetti"
 
-#: crates/junc-gui/ui/screens/main.slint
-msgid "link"
-msgstr "collega"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "unlink"
-msgstr "scollega"
-
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
 msgstr "Mostra Ascolto"
 
@@ -981,7 +965,7 @@ msgstr "Tutto è modificabile dopo. Il tuo stack audio è a posto."
 msgid "Back"
 msgstr "Indietro"
 
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "choose"
 msgstr "scegli"
 
@@ -1178,6 +1162,58 @@ msgid "{0} languages · type to filter · English is the fallback"
 msgstr "{0} lingue · scrivi per filtrare · l'inglese è il ripiego"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Add bus channel"
+msgstr "Aggiungi canale al Bus"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hide Listen"
+msgstr "Nascondi Ascolto"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr "Comandi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move between columns"
+msgstr "Spostati tra le colonne"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move around"
+msgstr "Spostati"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Turn on or off"
+msgstr "Accendi o spegni"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Start a link"
+msgstr "Avvia un collegamento"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Unlink or remove"
+msgstr "Scollega o rimuovi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switch Junction"
+msgstr "Cambia Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Every shortcut"
+msgstr "Tutte le scorciatoie"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Junction"
+msgstr "Questa Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Cable"
+msgstr "Questo cavo"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Keyboard"
+msgstr "Tastiera"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Capturing: {0}"
 msgstr "In cattura: {0}"
 
@@ -1370,15 +1406,3 @@ msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} continua a suonare come prima."
 msgstr[1] "{0} continuano a suonare come prima."
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Remove listen output"
-msgstr "Rimuovi uscita di ascolto"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "L"
-msgstr "S"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "R"
-msgstr "D"

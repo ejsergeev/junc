@@ -55,7 +55,7 @@ msgstr "Ένταση {0}"
 msgid "Junctions"
 msgstr "Junctions"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
@@ -79,27 +79,27 @@ msgstr "Δεν υπάρχουν ακόμη Junctions ή καλώδια."
 msgid "New"
 msgstr "Νέο"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr "Μετονομασία"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Duplicate"
 msgstr "Διπλασιασμός"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Turn off"
 msgstr "Απενεργοποίηση"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Turn on"
 msgstr "Ενεργοποίηση"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Export preset…"
 msgstr "Εξαγωγή προρρύθμισης…"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Import preset…"
 msgstr "Εισαγωγή προρρύθμισης…"
 
@@ -127,11 +127,7 @@ msgstr "Από πρότυπο…"
 msgid "Search templates and presets"
 msgstr "Αναζήτηση προτύπων και προρρυθμίσεων"
 
-#: crates/junc-gui/ui/app.slint
-msgid "use"
-msgstr "χρήση"
-
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Undo"
 msgstr "Αναίρεση"
 
@@ -142,6 +138,14 @@ msgstr "Τι νέο υπάρχει"
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
 msgstr "Καμία προρρύθμιση ακόμη: εξαγάγετε μία με Ctrl+E."
+
+#: crates/junc-gui/ui/app.slint
+msgid "Type a command"
+msgstr "Πληκτρολογήστε εντολή"
+
+#: crates/junc-gui/ui/app.slint
+msgid "? shows every shortcut"
+msgstr "? εμφανίζει όλες τις συντομεύσεις"
 
 #: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
 msgid "Dismiss"
@@ -318,24 +322,8 @@ msgid "Language"
 msgstr "Γλώσσα"
 
 #: crates/junc-gui/ui/components/picker.slint
-msgid "add"
-msgstr "προσθήκη"
-
-#: crates/junc-gui/ui/components/picker.slint
 msgid "added"
 msgstr "προστέθηκε"
-
-#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "move"
-msgstr "μετακίνηση"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "add {0} ch"
-msgstr "προσθήκη {0} καν."
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "close"
-msgstr "κλείσιμο"
 
 #: crates/junc-gui/ui/components/port.slint
 msgid "linked"
@@ -489,17 +477,13 @@ msgstr "Ακούστε το καλώδιο σε μια έξοδο"
 msgid "{0} is muted in your speakers while the Cable carries it"
 msgstr "Το {0} είναι σε σίγαση στα ηχεία σας όσο το μεταφέρει το καλώδιο"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
 msgstr "Διαγραφή"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "toggle"
-msgstr "εναλλαγή"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "rename"
-msgstr "μετονομασία"
+msgid "commands"
+msgstr "εντολές"
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
@@ -516,10 +500,6 @@ msgstr "Αναζήτηση εφαρμογών"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Only apps that are playing or have played this session."
 msgstr "Μόνο εφαρμογές που παίζουν ή έπαιξαν σε αυτή τη συνεδρία."
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
-msgid "pick"
-msgstr "επιλογή"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
@@ -614,6 +594,14 @@ msgstr "Ένα καλώδιο στέλνει μία εφαρμογή απευθ�
 #: crates/junc-gui/ui/screens/empty.slint
 msgid "Import existing setups…"
 msgstr "Εισαγωγή υπαρχουσών διατάξεων…"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
@@ -757,7 +745,7 @@ msgstr "Το Junction είναι ανενεργό — οι εφαρμογές α
 msgid "Inputs"
 msgstr "Είσοδοι"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add input"
 msgstr "Προσθήκη εισόδου"
 
@@ -781,7 +769,7 @@ msgstr "Χωρίς ακρόαση"
 msgid "Hear this Junction on an output."
 msgstr "Ακούστε αυτό το Junction σε μια έξοδο."
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
 msgstr "Προσθήκη εξόδου ακρόασης"
 
@@ -818,6 +806,10 @@ msgid "Bus channel {0} out"
 msgstr "Κανάλι Bus {0} έξοδος"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Αφαίρεση εξόδου ακρόασης"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
 msgstr "Καν. {0} → {1} {2}"
 
@@ -830,12 +822,12 @@ msgid "Click to unlink"
 msgstr "Κάντε κλικ για αποσύνδεση"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Release to link · Esc cancels"
-msgstr "Αφήστε για σύνδεση · Esc για ακύρωση"
+msgid "Release to link"
+msgstr "Αφήστε για σύνδεση"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Enter connects · Esc cancels"
-msgstr "Enter για σύνδεση · Esc για ακύρωση"
+msgid "Target {0} of {1}"
+msgstr "Προορισμός {0} από {1}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "cancel link"
@@ -849,15 +841,7 @@ msgstr "προορισμός"
 msgid "connect"
 msgstr "σύνδεση"
 
-#: crates/junc-gui/ui/screens/main.slint
-msgid "link"
-msgstr "σύνδεση"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "unlink"
-msgstr "αποσύνδεση"
-
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
 msgstr "Εμφάνιση ακρόασης"
 
@@ -981,7 +965,7 @@ msgstr "Όλα μπορούν να αλλάξουν αργότερα. Το σύ�
 msgid "Back"
 msgstr "Πίσω"
 
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "choose"
 msgstr "επιλογή"
 
@@ -1178,6 +1162,58 @@ msgid "{0} languages · type to filter · English is the fallback"
 msgstr "{0} γλώσσες · πληκτρολογήστε για φιλτράρισμα · εφεδρική τα αγγλικά"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Add bus channel"
+msgstr "Προσθήκη καναλιού Bus"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hide Listen"
+msgstr "Απόκρυψη ακρόασης"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr "Εντολές"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move between columns"
+msgstr "Μετακίνηση μεταξύ στηλών"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move around"
+msgstr "Μετακίνηση"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Turn on or off"
+msgstr "Ενεργοποίηση ή απενεργοποίηση"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Start a link"
+msgstr "Έναρξη σύνδεσης"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Unlink or remove"
+msgstr "Αποσύνδεση ή αφαίρεση"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switch Junction"
+msgstr "Εναλλαγή Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Every shortcut"
+msgstr "Όλες οι συντομεύσεις"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Junction"
+msgstr "Αυτό το Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Cable"
+msgstr "Αυτό το καλώδιο"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Keyboard"
+msgstr "Πληκτρολόγιο"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Capturing: {0}"
 msgstr "Καταγραφή: {0}"
 
@@ -1370,15 +1406,3 @@ msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "Το {0} συνεχίζει να παίζει όπως πριν."
 msgstr[1] "Τα {0} συνεχίζουν να παίζουν όπως πριν."
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Remove listen output"
-msgstr "Αφαίρεση εξόδου ακρόασης"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "L"
-msgstr "L"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "R"
-msgstr "R"

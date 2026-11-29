@@ -55,7 +55,7 @@ msgstr "Volum {0}"
 msgid "Junctions"
 msgstr "Junction-uri"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "Settings"
 msgstr "Setări"
 
@@ -79,27 +79,27 @@ msgstr "Niciun Junction sau cablu încă."
 msgid "New"
 msgstr "Nou"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr "Redenumește"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Duplicate"
 msgstr "Duplică"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Turn off"
 msgstr "Oprește"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Turn on"
 msgstr "Pornește"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Export preset…"
 msgstr "Exportă presetarea…"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Import preset…"
 msgstr "Importă o presetare…"
 
@@ -127,11 +127,7 @@ msgstr "Din șablon…"
 msgid "Search templates and presets"
 msgstr "Caută șabloane și presetări"
 
-#: crates/junc-gui/ui/app.slint
-msgid "use"
-msgstr "folosește"
-
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Undo"
 msgstr "Anulează"
 
@@ -142,6 +138,14 @@ msgstr "Noutăți"
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
 msgstr "Nicio presetare încă: exportă una cu Ctrl+E."
+
+#: crates/junc-gui/ui/app.slint
+msgid "Type a command"
+msgstr "Tastează o comandă"
+
+#: crates/junc-gui/ui/app.slint
+msgid "? shows every shortcut"
+msgstr "? arată toate scurtăturile"
 
 #: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
 msgid "Dismiss"
@@ -319,24 +323,8 @@ msgid "Language"
 msgstr "Limbă"
 
 #: crates/junc-gui/ui/components/picker.slint
-msgid "add"
-msgstr "adaugă"
-
-#: crates/junc-gui/ui/components/picker.slint
 msgid "added"
 msgstr "adăugat"
-
-#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "move"
-msgstr "mută"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "add {0} ch"
-msgstr "adaugă {0} can."
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "close"
-msgstr "închide"
 
 #: crates/junc-gui/ui/components/port.slint
 msgid "linked"
@@ -490,17 +478,13 @@ msgstr "Ascultă cablul pe o ieșire"
 msgid "{0} is muted in your speakers while the Cable carries it"
 msgstr "{0} este redus la tăcere în difuzoare cât timp cablul îl transportă"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
 msgstr "Șterge"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "toggle"
-msgstr "comută"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "rename"
-msgstr "redenumește"
+msgid "commands"
+msgstr "comenzi"
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
@@ -517,10 +501,6 @@ msgstr "Caută aplicații"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Only apps that are playing or have played this session."
 msgstr "Doar aplicațiile care redau sau au redat în această sesiune."
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
-msgid "pick"
-msgstr "alege"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
@@ -616,6 +596,14 @@ msgstr "Un cablu trimite o aplicație direct în alta."
 #: crates/junc-gui/ui/screens/empty.slint
 msgid "Import existing setups…"
 msgstr "Importă configurări existente…"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "S"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "D"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
@@ -762,7 +750,7 @@ msgstr "Junction-ul este oprit — aplicațiile aud liniște"
 msgid "Inputs"
 msgstr "Intrări"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add input"
 msgstr "Adaugă intrare"
 
@@ -786,7 +774,7 @@ msgstr "Fără ascultare"
 msgid "Hear this Junction on an output."
 msgstr "Ascultă acest Junction pe o ieșire."
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
 msgstr "Adaugă ieșire de ascultare"
 
@@ -823,6 +811,10 @@ msgid "Bus channel {0} out"
 msgstr "Canal Bus {0} ieșire"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Elimină ieșirea de ascultare"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
 msgstr "Can. {0} → {1} {2}"
 
@@ -835,12 +827,12 @@ msgid "Click to unlink"
 msgstr "Clic pentru a dezlega"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Release to link · Esc cancels"
-msgstr "Eliberează pentru a lega · Esc anulează"
+msgid "Release to link"
+msgstr "Eliberează pentru a lega"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Enter connects · Esc cancels"
-msgstr "Enter conectează · Esc anulează"
+msgid "Target {0} of {1}"
+msgstr "Țintă {0} din {1}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "cancel link"
@@ -854,15 +846,7 @@ msgstr "țintă"
 msgid "connect"
 msgstr "conectează"
 
-#: crates/junc-gui/ui/screens/main.slint
-msgid "link"
-msgstr "leagă"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "unlink"
-msgstr "dezleagă"
-
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
 msgstr "Arată ascultarea"
 
@@ -986,7 +970,7 @@ msgstr "Totul se poate modifica ulterior. Sistemul tău audio e în regulă."
 msgid "Back"
 msgstr "Înapoi"
 
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "choose"
 msgstr "alege"
 
@@ -1181,6 +1165,58 @@ msgstr "Caută limbi"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "{0} languages · type to filter · English is the fallback"
 msgstr "{0} limbi · tastează pentru a filtra · engleza e limba de rezervă"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add bus channel"
+msgstr "Adaugă canal Bus"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hide Listen"
+msgstr "Ascunde ascultarea"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr "Comenzi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move between columns"
+msgstr "Mută între coloane"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move around"
+msgstr "Deplasează-te"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Turn on or off"
+msgstr "Pornește sau oprește"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Start a link"
+msgstr "Începe o legătură"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Unlink or remove"
+msgstr "Dezleagă sau elimină"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switch Junction"
+msgstr "Schimbă Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Every shortcut"
+msgstr "Toate scurtăturile"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Junction"
+msgstr "Acest Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Cable"
+msgstr "Acest cablu"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Keyboard"
+msgstr "Tastatură"
 
 #: crates/junc-gui/ui/view.slint
 msgid "Capturing: {0}"
@@ -1380,15 +1416,3 @@ msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} redă în continuare ca înainte."
 msgstr[1] "{0} redau în continuare ca înainte."
 msgstr[2] "{0} redau în continuare ca înainte."
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Remove listen output"
-msgstr "Elimină ieșirea de ascultare"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "L"
-msgstr "S"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "R"
-msgstr "D"

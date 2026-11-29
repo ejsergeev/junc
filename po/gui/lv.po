@@ -55,7 +55,7 @@ msgstr "{0} skaļums"
 msgid "Junctions"
 msgstr "Junctions"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "Settings"
 msgstr "Iestatījumi"
 
@@ -79,27 +79,27 @@ msgstr "Vēl nav neviena Junction vai kabeļa."
 msgid "New"
 msgstr "Jauns"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr "Pārdēvēt"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Duplicate"
 msgstr "Dublēt"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Turn off"
 msgstr "Izslēgt"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Turn on"
 msgstr "Ieslēgt"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Export preset…"
 msgstr "Eksportēt sagatavi…"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Import preset…"
 msgstr "Importēt sagatavi…"
 
@@ -127,11 +127,7 @@ msgstr "No veidnes…"
 msgid "Search templates and presets"
 msgstr "Meklēt veidnes un sagataves"
 
-#: crates/junc-gui/ui/app.slint
-msgid "use"
-msgstr "lietot"
-
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Undo"
 msgstr "Atsaukt"
 
@@ -142,6 +138,14 @@ msgstr "Jaunumi"
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
 msgstr "Vēl nav sagatavju: eksportējiet ar Ctrl+E."
+
+#: crates/junc-gui/ui/app.slint
+msgid "Type a command"
+msgstr "Ievadiet komandu"
+
+#: crates/junc-gui/ui/app.slint
+msgid "? shows every shortcut"
+msgstr "? parāda visus īsinājumtaustiņus"
 
 #: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
 msgid "Dismiss"
@@ -319,24 +323,8 @@ msgid "Language"
 msgstr "Valoda"
 
 #: crates/junc-gui/ui/components/picker.slint
-msgid "add"
-msgstr "pievienot"
-
-#: crates/junc-gui/ui/components/picker.slint
 msgid "added"
 msgstr "pievienots"
-
-#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "move"
-msgstr "pārvietot"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "add {0} ch"
-msgstr "pievienot {0} kan."
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "close"
-msgstr "aizvērt"
 
 #: crates/junc-gui/ui/components/port.slint
 msgid "linked"
@@ -490,17 +478,13 @@ msgstr "Dzirdēt kabeli izejā"
 msgid "{0} is muted in your speakers while the Cable carries it"
 msgstr "{0} jūsu skaļruņos ir izslēgts, kamēr kabelis to pārraida"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
 msgstr "Dzēst"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "toggle"
-msgstr "pārslēgt"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "rename"
-msgstr "pārdēvēt"
+msgid "commands"
+msgstr "komandas"
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
@@ -517,10 +501,6 @@ msgstr "Meklēt lietotnes"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Only apps that are playing or have played this session."
 msgstr "Tikai lietotnes, kas atskaņo vai šajā sesijā ir atskaņojušas."
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
-msgid "pick"
-msgstr "izvēlēties"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
@@ -616,6 +596,14 @@ msgstr "Kabelis sūta vienu lietotni tieši citā."
 #: crates/junc-gui/ui/screens/empty.slint
 msgid "Import existing setups…"
 msgstr "Importēt esošos iestatījumus…"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
@@ -762,7 +750,7 @@ msgstr "Junction ir izslēgts — lietotnes dzird klusumu"
 msgid "Inputs"
 msgstr "Ieejas"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add input"
 msgstr "Pievienot ieeju"
 
@@ -786,7 +774,7 @@ msgstr "Netiek klausīts"
 msgid "Hear this Junction on an output."
 msgstr "Dzirdēt šo Junction izejā."
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
 msgstr "Pievienot klausīšanās izeju"
 
@@ -823,6 +811,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus kanāla {0} izeja"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Noņemt klausīšanās izeju"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
 msgstr "Kan. {0} → {1} {2}"
 
@@ -835,12 +827,12 @@ msgid "Click to unlink"
 msgstr "Noklikšķiniet, lai atvienotu"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Release to link · Esc cancels"
-msgstr "Atlaidiet, lai savienotu · Esc atceļ"
+msgid "Release to link"
+msgstr "Atlaidiet, lai savienotu"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Enter connects · Esc cancels"
-msgstr "Enter savieno · Esc atceļ"
+msgid "Target {0} of {1}"
+msgstr "Mērķis {0} no {1}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "cancel link"
@@ -854,15 +846,7 @@ msgstr "mērķis"
 msgid "connect"
 msgstr "savienot"
 
-#: crates/junc-gui/ui/screens/main.slint
-msgid "link"
-msgstr "savienot"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "unlink"
-msgstr "atvienot"
-
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
 msgstr "Rādīt klausīšanos"
 
@@ -986,7 +970,7 @@ msgstr "Visu var mainīt arī vēlāk. Jūsu audio steks ir kārtībā."
 msgid "Back"
 msgstr "Atpakaļ"
 
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "choose"
 msgstr "izvēlēties"
 
@@ -1181,6 +1165,58 @@ msgstr "Meklēt valodas"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "{0} languages · type to filter · English is the fallback"
 msgstr "{0} valodas · rakstiet, lai filtrētu · rezerves valoda ir angļu"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add bus channel"
+msgstr "Pievienot Bus kanālu"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hide Listen"
+msgstr "Slēpt klausīšanos"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr "Komandas"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move between columns"
+msgstr "Pārvietoties starp kolonnām"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move around"
+msgstr "Pārvietoties"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Turn on or off"
+msgstr "Ieslēgt vai izslēgt"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Start a link"
+msgstr "Sākt savienošanu"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Unlink or remove"
+msgstr "Atvienot vai noņemt"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switch Junction"
+msgstr "Pārslēgt Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Every shortcut"
+msgstr "Visi īsinājumtaustiņi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Junction"
+msgstr "Šis Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Cable"
+msgstr "Šis kabelis"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Keyboard"
+msgstr "Tastatūra"
 
 #: crates/junc-gui/ui/view.slint
 msgid "Capturing: {0}"
@@ -1380,15 +1416,3 @@ msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} turpina skanēt kā iepriekš."
 msgstr[1] "{0} turpina skanēt kā iepriekš."
 msgstr[2] "{0} turpina skanēt kā iepriekš."
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Remove listen output"
-msgstr "Noņemt klausīšanās izeju"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "L"
-msgstr "L"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "R"
-msgstr "R"

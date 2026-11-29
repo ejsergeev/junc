@@ -55,7 +55,7 @@ msgstr "{0} 볼륨"
 msgid "Junctions"
 msgstr "Junction"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "Settings"
 msgstr "설정"
 
@@ -79,27 +79,27 @@ msgstr "아직 Junction이나 케이블이 없습니다."
 msgid "New"
 msgstr "새로 만들기"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr "이름 바꾸기"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Duplicate"
 msgstr "복제"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Turn off"
 msgstr "끄기"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Turn on"
 msgstr "켜기"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Export preset…"
 msgstr "프리셋 내보내기…"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Import preset…"
 msgstr "프리셋 가져오기…"
 
@@ -127,11 +127,7 @@ msgstr "템플릿에서…"
 msgid "Search templates and presets"
 msgstr "템플릿 및 프리셋 검색"
 
-#: crates/junc-gui/ui/app.slint
-msgid "use"
-msgstr "사용"
-
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Undo"
 msgstr "실행 취소"
 
@@ -142,6 +138,14 @@ msgstr "새로운 기능"
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
 msgstr "아직 프리셋이 없습니다. Ctrl+E로 내보내세요."
+
+#: crates/junc-gui/ui/app.slint
+msgid "Type a command"
+msgstr "명령 입력"
+
+#: crates/junc-gui/ui/app.slint
+msgid "? shows every shortcut"
+msgstr "? 키로 모든 단축키 보기"
 
 #: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
 msgid "Dismiss"
@@ -317,24 +321,8 @@ msgid "Language"
 msgstr "언어"
 
 #: crates/junc-gui/ui/components/picker.slint
-msgid "add"
-msgstr "추가"
-
-#: crates/junc-gui/ui/components/picker.slint
 msgid "added"
 msgstr "추가됨"
-
-#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "move"
-msgstr "이동"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "add {0} ch"
-msgstr "{0}채널 추가"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "close"
-msgstr "닫기"
 
 #: crates/junc-gui/ui/components/port.slint
 msgid "linked"
@@ -488,17 +476,13 @@ msgstr "출력 장치에서 케이블 듣기"
 msgid "{0} is muted in your speakers while the Cable carries it"
 msgstr "케이블이 {0}의 소리를 전달하는 동안 스피커에서 {0}이(가) 음소거됩니다"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
 msgstr "삭제"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "toggle"
-msgstr "전환"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "rename"
-msgstr "이름 바꾸기"
+msgid "commands"
+msgstr "명령"
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
@@ -515,10 +499,6 @@ msgstr "앱 검색"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Only apps that are playing or have played this session."
 msgstr "지금 재생 중이거나 이번 세션에서 재생한 앱만 표시됩니다."
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
-msgid "pick"
-msgstr "선택"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
@@ -612,6 +592,14 @@ msgstr "케이블은 한 앱의 소리를 다른 앱으로 바로 보냅니다."
 #: crates/junc-gui/ui/screens/empty.slint
 msgid "Import existing setups…"
 msgstr "기존 설정 가져오기…"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
@@ -752,7 +740,7 @@ msgstr "Junction이 꺼짐 — 앱에는 무음"
 msgid "Inputs"
 msgstr "입력"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add input"
 msgstr "입력 추가"
 
@@ -776,7 +764,7 @@ msgstr "모니터링 안 함"
 msgid "Hear this Junction on an output."
 msgstr "출력 장치에서 이 Junction을 들어보세요."
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
 msgstr "모니터링 출력 추가"
 
@@ -813,6 +801,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus 채널 {0} 출력"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "모니터링 출력 제거"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
 msgstr "채널 {0} → {1} {2}"
 
@@ -825,12 +817,12 @@ msgid "Click to unlink"
 msgstr "클릭하여 연결 해제"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Release to link · Esc cancels"
-msgstr "놓으면 연결 · Esc 취소"
+msgid "Release to link"
+msgstr "놓으면 연결"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Enter connects · Esc cancels"
-msgstr "Enter 연결 · Esc 취소"
+msgid "Target {0} of {1}"
+msgstr "대상 {0}/{1}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "cancel link"
@@ -844,15 +836,7 @@ msgstr "대상"
 msgid "connect"
 msgstr "연결"
 
-#: crates/junc-gui/ui/screens/main.slint
-msgid "link"
-msgstr "연결"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "unlink"
-msgstr "연결 해제"
-
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
 msgstr "모니터링 표시"
 
@@ -976,7 +960,7 @@ msgstr "나중에 모두 수정할 수 있습니다. 오디오 스택 검사를 
 msgid "Back"
 msgstr "뒤로"
 
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "choose"
 msgstr "선택"
 
@@ -1173,6 +1157,58 @@ msgid "{0} languages · type to filter · English is the fallback"
 msgstr "언어 {0}개 · 입력하여 필터 · 기본 대체 언어는 영어"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Add bus channel"
+msgstr "Bus 채널 추가"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hide Listen"
+msgstr "모니터링 숨기기"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr "명령"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move between columns"
+msgstr "열 사이 이동"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move around"
+msgstr "이동"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Turn on or off"
+msgstr "켜기 또는 끄기"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Start a link"
+msgstr "연결 시작"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Unlink or remove"
+msgstr "연결 해제 또는 제거"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switch Junction"
+msgstr "Junction 전환"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Every shortcut"
+msgstr "모든 단축키"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Junction"
+msgstr "이 Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Cable"
+msgstr "이 케이블"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Keyboard"
+msgstr "키보드"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Capturing: {0}"
 msgstr "캡처 중: {0}"
 
@@ -1360,15 +1396,3 @@ msgstr[0] "모니터링 출력 {n}개"
 msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0}은(는) 이전처럼 계속 재생됩니다."
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Remove listen output"
-msgstr "모니터링 출력 제거"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "L"
-msgstr "L"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "R"
-msgstr "R"

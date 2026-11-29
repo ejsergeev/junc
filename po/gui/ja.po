@@ -53,7 +53,7 @@ msgstr "{0} の音量"
 msgid "Junctions"
 msgstr "ジャンクション"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "Settings"
 msgstr "設定"
 
@@ -77,27 +77,27 @@ msgstr "ジャンクションもケーブルもまだありません。"
 msgid "New"
 msgstr "新規"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr "名前を変更"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Duplicate"
 msgstr "複製"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Turn off"
 msgstr "オフにする"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Turn on"
 msgstr "オンにする"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Export preset…"
 msgstr "プリセットを書き出す…"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Import preset…"
 msgstr "プリセットを読み込む…"
 
@@ -125,11 +125,7 @@ msgstr "テンプレートから…"
 msgid "Search templates and presets"
 msgstr "テンプレートとプリセットを検索"
 
-#: crates/junc-gui/ui/app.slint
-msgid "use"
-msgstr "使う"
-
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Undo"
 msgstr "元に戻す"
 
@@ -140,6 +136,14 @@ msgstr "新機能"
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
 msgstr "プリセットはまだありません。Ctrl+E で書き出せます。"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Type a command"
+msgstr "コマンドを入力"
+
+#: crates/junc-gui/ui/app.slint
+msgid "? shows every shortcut"
+msgstr "? ですべてのショートカットを表示"
 
 #: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
 msgid "Dismiss"
@@ -315,24 +319,8 @@ msgid "Language"
 msgstr "言語"
 
 #: crates/junc-gui/ui/components/picker.slint
-msgid "add"
-msgstr "追加"
-
-#: crates/junc-gui/ui/components/picker.slint
 msgid "added"
 msgstr "追加済み"
-
-#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "move"
-msgstr "移動"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "add {0} ch"
-msgstr "{0} ch を追加"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "close"
-msgstr "閉じる"
 
 #: crates/junc-gui/ui/components/port.slint
 msgid "linked"
@@ -486,17 +474,13 @@ msgstr "ケーブルを出力で試聴します"
 msgid "{0} is muted in your speakers while the Cable carries it"
 msgstr "ケーブルが運んでいる間、スピーカーでは {0} がミュートされます"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
 msgstr "削除"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "toggle"
-msgstr "切替"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "rename"
-msgstr "名前変更"
+msgid "commands"
+msgstr "コマンド"
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
@@ -513,10 +497,6 @@ msgstr "アプリを検索"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Only apps that are playing or have played this session."
 msgstr "再生中か、このセッションで再生したアプリのみ。"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
-msgid "pick"
-msgstr "選択"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
@@ -610,6 +590,14 @@ msgstr "ケーブルはあるアプリの音を別のアプリへ直接送りま
 #: crates/junc-gui/ui/screens/empty.slint
 msgid "Import existing setups…"
 msgstr "既存の設定を読み込む…"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
@@ -750,7 +738,7 @@ msgstr "ジャンクションはオフです — アプリには無音が届き�
 msgid "Inputs"
 msgstr "入力"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add input"
 msgstr "入力を追加"
 
@@ -774,7 +762,7 @@ msgstr "試聴なし"
 msgid "Hear this Junction on an output."
 msgstr "このジャンクションを出力で聴きます。"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
 msgstr "試聴出力を追加"
 
@@ -811,6 +799,10 @@ msgid "Bus channel {0} out"
 msgstr "バス Ch {0} 出力"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "試聴出力を削除"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
 msgstr "Ch {0} → {1} {2}"
 
@@ -823,12 +815,12 @@ msgid "Click to unlink"
 msgstr "クリックでリンク解除"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Release to link · Esc cancels"
-msgstr "離すとリンク · Esc で取り消し"
+msgid "Release to link"
+msgstr "離すとリンク"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Enter connects · Esc cancels"
-msgstr "Enter で接続 · Esc で取り消し"
+msgid "Target {0} of {1}"
+msgstr "接続先 {0}/{1}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "cancel link"
@@ -842,15 +834,7 @@ msgstr "接続先"
 msgid "connect"
 msgstr "接続"
 
-#: crates/junc-gui/ui/screens/main.slint
-msgid "link"
-msgstr "リンク"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "unlink"
-msgstr "リンク解除"
-
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
 msgstr "試聴を表示"
 
@@ -974,7 +958,7 @@ msgstr "すべて後から変更できます。オーディオ環境は問題あ
 msgid "Back"
 msgstr "戻る"
 
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "choose"
 msgstr "選択"
 
@@ -1171,6 +1155,58 @@ msgid "{0} languages · type to filter · English is the fallback"
 msgstr "{0} 言語 · 入力で絞り込み · 既定は英語"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Add bus channel"
+msgstr "バスチャンネルを追加"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hide Listen"
+msgstr "試聴を隠す"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr "コマンド"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move between columns"
+msgstr "列間を移動"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move around"
+msgstr "移動"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Turn on or off"
+msgstr "オン/オフを切り替え"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Start a link"
+msgstr "リンクを開始"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Unlink or remove"
+msgstr "リンク解除または削除"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switch Junction"
+msgstr "ジャンクションを切り替え"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Every shortcut"
+msgstr "すべてのショートカット"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Junction"
+msgstr "このジャンクション"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Cable"
+msgstr "このケーブル"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Keyboard"
+msgstr "キーボード"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Capturing: {0}"
 msgstr "取り込み中: {0}"
 
@@ -1358,15 +1394,3 @@ msgstr[0] "試聴出力 {n} 件"
 msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0}はこれまでどおり再生されます。"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Remove listen output"
-msgstr "試聴出力を削除"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "L"
-msgstr "L"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "R"
-msgstr "R"

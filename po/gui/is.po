@@ -55,7 +55,7 @@ msgstr "Hljóðstyrkur {0}"
 msgid "Junctions"
 msgstr "Junctions"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "Settings"
 msgstr "Stillingar"
 
@@ -79,27 +79,27 @@ msgstr "Engar Junctions eða snúrur enn."
 msgid "New"
 msgstr "Nýtt"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr "Endurnefna"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Duplicate"
 msgstr "Tvítaka"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Turn off"
 msgstr "Slökkva"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Turn on"
 msgstr "Kveikja"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Export preset…"
 msgstr "Flytja út forstillingu…"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Import preset…"
 msgstr "Flytja inn forstillingu…"
 
@@ -127,11 +127,7 @@ msgstr "Úr sniðmáti…"
 msgid "Search templates and presets"
 msgstr "Leita í sniðmátum og forstillingum"
 
-#: crates/junc-gui/ui/app.slint
-msgid "use"
-msgstr "nota"
-
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Undo"
 msgstr "Afturkalla"
 
@@ -142,6 +138,14 @@ msgstr "Nýjungar"
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
 msgstr "Engar forstillingar enn: flyttu eina út með Ctrl+E."
+
+#: crates/junc-gui/ui/app.slint
+msgid "Type a command"
+msgstr "Sláðu inn skipun"
+
+#: crates/junc-gui/ui/app.slint
+msgid "? shows every shortcut"
+msgstr "? sýnir alla flýtilykla"
 
 #: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
 msgid "Dismiss"
@@ -318,24 +322,8 @@ msgid "Language"
 msgstr "Tungumál"
 
 #: crates/junc-gui/ui/components/picker.slint
-msgid "add"
-msgstr "bæta við"
-
-#: crates/junc-gui/ui/components/picker.slint
 msgid "added"
 msgstr "bætt við"
-
-#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "move"
-msgstr "færa"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "add {0} ch"
-msgstr "bæta við {0} rásum"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "close"
-msgstr "loka"
 
 #: crates/junc-gui/ui/components/port.slint
 msgid "linked"
@@ -489,17 +477,13 @@ msgstr "Heyra snúruna á úttaki"
 msgid "{0} is muted in your speakers while the Cable carries it"
 msgstr "{0} er þaggað í hátölurunum á meðan snúran flytur það"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
 msgstr "Eyða"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "toggle"
-msgstr "víxla"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "rename"
-msgstr "endurnefna"
+msgid "commands"
+msgstr "skipanir"
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
@@ -516,10 +500,6 @@ msgstr "Leita að forritum"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Only apps that are playing or have played this session."
 msgstr "Aðeins forrit sem spila eða hafa spilað í þessari lotu."
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
-msgid "pick"
-msgstr "velja"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
@@ -614,6 +594,14 @@ msgstr "Snúra sendir eitt forrit beint í annað."
 #: crates/junc-gui/ui/screens/empty.slint
 msgid "Import existing setups…"
 msgstr "Flytja inn fyrirliggjandi uppsetningar…"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
@@ -757,7 +745,7 @@ msgstr "Slökkt á Junction — forrit heyra þögn"
 msgid "Inputs"
 msgstr "Inntök"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add input"
 msgstr "Bæta við inntaki"
 
@@ -781,7 +769,7 @@ msgstr "Engin hlustun"
 msgid "Hear this Junction on an output."
 msgstr "Heyra þessa Junction á úttaki."
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
 msgstr "Bæta við hlustunarúttaki"
 
@@ -818,6 +806,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus-rás {0} út"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Fjarlægja hlustunarúttak"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
 msgstr "Rás {0} → {1} {2}"
 
@@ -830,12 +822,12 @@ msgid "Click to unlink"
 msgstr "Smelltu til að aftengja"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Release to link · Esc cancels"
-msgstr "Slepptu til að tengja · Esc hættir við"
+msgid "Release to link"
+msgstr "Slepptu til að tengja"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Enter connects · Esc cancels"
-msgstr "Enter tengir · Esc hættir við"
+msgid "Target {0} of {1}"
+msgstr "Mark {0} af {1}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "cancel link"
@@ -849,15 +841,7 @@ msgstr "mark"
 msgid "connect"
 msgstr "tengja"
 
-#: crates/junc-gui/ui/screens/main.slint
-msgid "link"
-msgstr "tengja"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "unlink"
-msgstr "aftengja"
-
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
 msgstr "Sýna hlustun"
 
@@ -981,7 +965,7 @@ msgstr "Öllu má breyta síðar. Hljóðkerfið þitt stóðst athugun."
 msgid "Back"
 msgstr "Til baka"
 
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "choose"
 msgstr "velja"
 
@@ -1178,6 +1162,58 @@ msgid "{0} languages · type to filter · English is the fallback"
 msgstr "{0} tungumál · skrifaðu til að sía · enska er varamál"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Add bus channel"
+msgstr "Bæta við Bus-rás"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hide Listen"
+msgstr "Fela hlustun"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr "Skipanir"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move between columns"
+msgstr "Færa milli dálka"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move around"
+msgstr "Færa sig"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Turn on or off"
+msgstr "Kveikja eða slökkva"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Start a link"
+msgstr "Hefja tengingu"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Unlink or remove"
+msgstr "Aftengja eða fjarlægja"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switch Junction"
+msgstr "Skipta um Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Every shortcut"
+msgstr "Allir flýtilyklar"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Junction"
+msgstr "Þessi Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Cable"
+msgstr "Þessi snúra"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Keyboard"
+msgstr "Lyklaborð"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Capturing: {0}"
 msgstr "Tekur upp: {0}"
 
@@ -1370,15 +1406,3 @@ msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} spilar áfram eins og áður."
 msgstr[1] "{0} spila áfram eins og áður."
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Remove listen output"
-msgstr "Fjarlægja hlustunarúttak"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "L"
-msgstr "L"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "R"
-msgstr "R"

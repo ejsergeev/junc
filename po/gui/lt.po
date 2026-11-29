@@ -55,7 +55,7 @@ msgstr "{0} garsumas"
 msgid "Junctions"
 msgstr "Junction"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "Settings"
 msgstr "Nustatymai"
 
@@ -79,27 +79,27 @@ msgstr "Junction ar kabelių dar nėra."
 msgid "New"
 msgstr "Nauja"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr "Pervadinti"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Duplicate"
 msgstr "Dubliuoti"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Turn off"
 msgstr "Išjungti"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Turn on"
 msgstr "Įjungti"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Export preset…"
 msgstr "Eksportuoti išankstinę nuostatą…"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Import preset…"
 msgstr "Importuoti išankstinę nuostatą…"
 
@@ -127,11 +127,7 @@ msgstr "Iš šablono…"
 msgid "Search templates and presets"
 msgstr "Ieškoti šablonų ir išankstinių nuostatų"
 
-#: crates/junc-gui/ui/app.slint
-msgid "use"
-msgstr "naudoti"
-
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Undo"
 msgstr "Atšaukti"
 
@@ -142,6 +138,14 @@ msgstr "Kas naujo"
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
 msgstr "Išankstinių nuostatų dar nėra: eksportuokite su Ctrl+E."
+
+#: crates/junc-gui/ui/app.slint
+msgid "Type a command"
+msgstr "Įveskite komandą"
+
+#: crates/junc-gui/ui/app.slint
+msgid "? shows every shortcut"
+msgstr "? rodo visus sparčiuosius klavišus"
 
 #: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
 msgid "Dismiss"
@@ -319,24 +323,8 @@ msgid "Language"
 msgstr "Kalba"
 
 #: crates/junc-gui/ui/components/picker.slint
-msgid "add"
-msgstr "pridėti"
-
-#: crates/junc-gui/ui/components/picker.slint
 msgid "added"
 msgstr "pridėta"
-
-#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "move"
-msgstr "perkelti"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "add {0} ch"
-msgstr "pridėti {0} kan."
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "close"
-msgstr "uždaryti"
 
 #: crates/junc-gui/ui/components/port.slint
 msgid "linked"
@@ -490,17 +478,13 @@ msgstr "Girdėti kabelį per išvestį"
 msgid "{0} is muted in your speakers while the Cable carries it"
 msgstr "{0} jūsų garsiakalbiuose nutildyta, kol kabelis ją perduoda"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
 msgstr "Ištrinti"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "toggle"
-msgstr "perjungti"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "rename"
-msgstr "pervadinti"
+msgid "commands"
+msgstr "komandos"
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
@@ -517,10 +501,6 @@ msgstr "Ieškoti programų"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Only apps that are playing or have played this session."
 msgstr "Tik programos, kurios groja arba grojo šiame seanse."
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
-msgid "pick"
-msgstr "pasirinkti"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
@@ -616,6 +596,14 @@ msgstr "Kabelis siunčia vieną programą tiesiai į kitą."
 #: crates/junc-gui/ui/screens/empty.slint
 msgid "Import existing setups…"
 msgstr "Importuoti esamas sąrankas…"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
@@ -762,7 +750,7 @@ msgstr "Junction išjungta — programos girdi tylą"
 msgid "Inputs"
 msgstr "Įvestys"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add input"
 msgstr "Pridėti įvestį"
 
@@ -786,7 +774,7 @@ msgstr "Neklausoma"
 msgid "Hear this Junction on an output."
 msgstr "Girdėti šią Junction per išvestį."
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
 msgstr "Pridėti klausymosi išvestį"
 
@@ -823,6 +811,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus kanalas {0} išv."
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Pašalinti klausymosi išvestį"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
 msgstr "Kan. {0} → {1} {2}"
 
@@ -835,12 +827,12 @@ msgid "Click to unlink"
 msgstr "Spustelėkite, kad atjungtumėte"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Release to link · Esc cancels"
-msgstr "Atleiskite, kad sujungtumėte · Esc atšaukia"
+msgid "Release to link"
+msgstr "Atleiskite, kad sujungtumėte"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Enter connects · Esc cancels"
-msgstr "Enter sujungia · Esc atšaukia"
+msgid "Target {0} of {1}"
+msgstr "Tikslas {0} iš {1}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "cancel link"
@@ -854,15 +846,7 @@ msgstr "tikslas"
 msgid "connect"
 msgstr "prijungti"
 
-#: crates/junc-gui/ui/screens/main.slint
-msgid "link"
-msgstr "sujungti"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "unlink"
-msgstr "atjungti"
-
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
 msgstr "Rodyti klausymąsi"
 
@@ -986,7 +970,7 @@ msgstr "Vėliau viską galima keisti. Jūsų garso sistema tvarkoje."
 msgid "Back"
 msgstr "Atgal"
 
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "choose"
 msgstr "pasirinkti"
 
@@ -1181,6 +1165,58 @@ msgstr "Ieškoti kalbų"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "{0} languages · type to filter · English is the fallback"
 msgstr "{0} kalbos · rašykite filtravimui · atsarginė kalba – anglų"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add bus channel"
+msgstr "Pridėti Bus kanalą"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hide Listen"
+msgstr "Slėpti klausymąsi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr "Komandos"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move between columns"
+msgstr "Judėti tarp stulpelių"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move around"
+msgstr "Judėti"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Turn on or off"
+msgstr "Įjungti arba išjungti"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Start a link"
+msgstr "Pradėti sujungimą"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Unlink or remove"
+msgstr "Atjungti arba pašalinti"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switch Junction"
+msgstr "Perjungti Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Every shortcut"
+msgstr "Visi spartieji klavišai"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Junction"
+msgstr "Ši Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Cable"
+msgstr "Šis kabelis"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Keyboard"
+msgstr "Klaviatūra"
 
 #: crates/junc-gui/ui/view.slint
 msgid "Capturing: {0}"
@@ -1380,15 +1416,3 @@ msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} toliau groja kaip anksčiau."
 msgstr[1] "{0} toliau groja kaip anksčiau."
 msgstr[2] "{0} toliau groja kaip anksčiau."
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Remove listen output"
-msgstr "Pašalinti klausymosi išvestį"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "L"
-msgstr "L"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "R"
-msgstr "R"

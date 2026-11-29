@@ -55,7 +55,7 @@ msgstr "{0} ovozi"
 msgid "Junctions"
 msgstr "Junctions"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "Settings"
 msgstr "Sozlamalar"
 
@@ -79,27 +79,27 @@ msgstr "Hali Junction yoki kabellar yoʻq."
 msgid "New"
 msgstr "Yangi"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr "Qayta nomlash"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Duplicate"
 msgstr "Nusxalash"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Turn off"
 msgstr "Oʻchirish"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Turn on"
 msgstr "Yoqish"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Export preset…"
 msgstr "Presetni eksport qilish…"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Import preset…"
 msgstr "Presetni import qilish…"
 
@@ -127,11 +127,7 @@ msgstr "Shablondan…"
 msgid "Search templates and presets"
 msgstr "Shablon va presetlarni qidirish"
 
-#: crates/junc-gui/ui/app.slint
-msgid "use"
-msgstr "ishlatish"
-
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Undo"
 msgstr "Ortga qaytarish"
 
@@ -142,6 +138,14 @@ msgstr "Yangiliklar"
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
 msgstr "Hali presetlar yoʻq: Ctrl+E bilan birini eksport qiling."
+
+#: crates/junc-gui/ui/app.slint
+msgid "Type a command"
+msgstr "Buyruq kiriting"
+
+#: crates/junc-gui/ui/app.slint
+msgid "? shows every shortcut"
+msgstr "? barcha tezkor tugmalarni koʻrsatadi"
 
 #: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
 msgid "Dismiss"
@@ -318,24 +322,8 @@ msgid "Language"
 msgstr "Til"
 
 #: crates/junc-gui/ui/components/picker.slint
-msgid "add"
-msgstr "qoʻshish"
-
-#: crates/junc-gui/ui/components/picker.slint
 msgid "added"
 msgstr "qoʻshildi"
-
-#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "move"
-msgstr "surish"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "add {0} ch"
-msgstr "{0} kanal qoʻshish"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "close"
-msgstr "yopish"
 
 #: crates/junc-gui/ui/components/port.slint
 msgid "linked"
@@ -489,17 +477,13 @@ msgstr "Kabelni chiqish qurilmasida eshitish"
 msgid "{0} is muted in your speakers while the Cable carries it"
 msgstr "Kabel {0} ni uzatayotganda u karnaylaringizda ovozsiz boʻladi"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
 msgstr "Oʻchirib tashlash"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "toggle"
-msgstr "almashtirish"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "rename"
-msgstr "qayta nomlash"
+msgid "commands"
+msgstr "buyruqlar"
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
@@ -516,10 +500,6 @@ msgstr "Ilovalarni qidirish"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Only apps that are playing or have played this session."
 msgstr "Faqat hozir ijro etayotgan yoki shu seansda ijro etgan ilovalar."
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
-msgid "pick"
-msgstr "tanlash"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
@@ -614,6 +594,14 @@ msgstr "Kabel bir ilovani toʻgʻridan-toʻgʻri boshqasiga yuboradi."
 #: crates/junc-gui/ui/screens/empty.slint
 msgid "Import existing setups…"
 msgstr "Mavjud sozlamalarni import qilish…"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
@@ -757,7 +745,7 @@ msgstr "Junction oʻchiq — ilovalar sukunatni eshitadi"
 msgid "Inputs"
 msgstr "Kirishlar"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add input"
 msgstr "Kirish qoʻshish"
 
@@ -781,7 +769,7 @@ msgstr "Tinglanmayapti"
 msgid "Hear this Junction on an output."
 msgstr "Bu Junctionni chiqish qurilmasida eshitish."
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
 msgstr "Tinglash chiqishini qoʻshish"
 
@@ -818,6 +806,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus kanali {0} chiqish"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Tinglash chiqishini olib tashlash"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
 msgstr "Kanal {0} → {1} {2}"
 
@@ -830,12 +822,12 @@ msgid "Click to unlink"
 msgstr "Uzish uchun bosing"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Release to link · Esc cancels"
-msgstr "Qoʻyib yuborsangiz ulanadi · Esc bekor qiladi"
+msgid "Release to link"
+msgstr "Qoʻyib yuborsangiz ulanadi"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Enter connects · Esc cancels"
-msgstr "Enter ulaydi · Esc bekor qiladi"
+msgid "Target {0} of {1}"
+msgstr "Nishon {1} tadan {0}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "cancel link"
@@ -849,15 +841,7 @@ msgstr "nishon"
 msgid "connect"
 msgstr "ulash"
 
-#: crates/junc-gui/ui/screens/main.slint
-msgid "link"
-msgstr "ulash"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "unlink"
-msgstr "uzish"
-
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
 msgstr "Tinglashni koʻrsatish"
 
@@ -981,7 +965,7 @@ msgstr "Keyin hammasini tahrirlash mumkin. Audio stekingiz joyida."
 msgid "Back"
 msgstr "Orqaga"
 
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "choose"
 msgstr "tanlash"
 
@@ -1178,6 +1162,58 @@ msgid "{0} languages · type to filter · English is the fallback"
 msgstr "{0} ta til · filtrlash uchun yozing · zaxira til inglizcha"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Add bus channel"
+msgstr "Bus kanalini qoʻshish"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hide Listen"
+msgstr "Tinglashni yashirish"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr "Buyruqlar"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move between columns"
+msgstr "Ustunlar orasida oʻtish"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move around"
+msgstr "Harakatlanish"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Turn on or off"
+msgstr "Yoqish yoki oʻchirish"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Start a link"
+msgstr "Ulashni boshlash"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Unlink or remove"
+msgstr "Uzish yoki olib tashlash"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switch Junction"
+msgstr "Junction almashtirish"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Every shortcut"
+msgstr "Barcha tezkor tugmalar"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Junction"
+msgstr "Bu Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Cable"
+msgstr "Bu kabel"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Keyboard"
+msgstr "Klaviatura"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Capturing: {0}"
 msgstr "Yozib olinmoqda: {0}"
 
@@ -1370,15 +1406,3 @@ msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} avvalgidek ijro etishda davom etadi."
 msgstr[1] "{0} avvalgidek ijro etishda davom etadi."
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Remove listen output"
-msgstr "Tinglash chiqishini olib tashlash"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "L"
-msgstr "L"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "R"
-msgstr "R"

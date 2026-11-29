@@ -55,7 +55,7 @@ msgstr "Sauti ya {0}"
 msgid "Junctions"
 msgstr "Junction"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "Settings"
 msgstr "Mipangilio"
 
@@ -79,27 +79,27 @@ msgstr "Bado hakuna Junction wala Kebo."
 msgid "New"
 msgstr "Mpya"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr "Badilisha jina"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Duplicate"
 msgstr "Rudufu"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Turn off"
 msgstr "Zima"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Turn on"
 msgstr "Washa"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Export preset…"
 msgstr "Hamisha preset…"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Import preset…"
 msgstr "Leta preset…"
 
@@ -127,11 +127,7 @@ msgstr "Kutoka kiolezo…"
 msgid "Search templates and presets"
 msgstr "Tafuta violezo na preset"
 
-#: crates/junc-gui/ui/app.slint
-msgid "use"
-msgstr "tumia"
-
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Undo"
 msgstr "Tendua"
 
@@ -142,6 +138,14 @@ msgstr "Mapya"
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
 msgstr "Bado hakuna preset: hamisha moja kwa Ctrl+E."
+
+#: crates/junc-gui/ui/app.slint
+msgid "Type a command"
+msgstr "Andika amri"
+
+#: crates/junc-gui/ui/app.slint
+msgid "? shows every shortcut"
+msgstr "? inaonyesha njia zote za mkato"
 
 #: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
 msgid "Dismiss"
@@ -318,24 +322,8 @@ msgid "Language"
 msgstr "Lugha"
 
 #: crates/junc-gui/ui/components/picker.slint
-msgid "add"
-msgstr "ongeza"
-
-#: crates/junc-gui/ui/components/picker.slint
 msgid "added"
 msgstr "imeongezwa"
-
-#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "move"
-msgstr "hamisha"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "add {0} ch"
-msgstr "ongeza chaneli {0}"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "close"
-msgstr "funga"
 
 #: crates/junc-gui/ui/components/port.slint
 msgid "linked"
@@ -489,17 +477,13 @@ msgstr "Sikia Kebo kwenye towe"
 msgid "{0} is muted in your speakers while the Cable carries it"
 msgstr "{0} imenyamazishwa kwenye spika zako wakati Kebo inaibeba"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
 msgstr "Futa"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "toggle"
-msgstr "badili"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "rename"
-msgstr "badilisha jina"
+msgid "commands"
+msgstr "amri"
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
@@ -516,10 +500,6 @@ msgstr "Tafuta programu"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Only apps that are playing or have played this session."
 msgstr "Programu zinazocheza au zilizocheza katika kipindi hiki pekee."
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
-msgid "pick"
-msgstr "chagua"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
@@ -614,6 +594,14 @@ msgstr "Kebo hutuma programu moja moja kwa moja kwenye nyingine."
 #: crates/junc-gui/ui/screens/empty.slint
 msgid "Import existing setups…"
 msgstr "Leta mipangilio iliyopo…"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
@@ -757,7 +745,7 @@ msgstr "Junction imezimwa — programu zinasikia ukimya"
 msgid "Inputs"
 msgstr "Maingizo"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add input"
 msgstr "Ongeza ingizo"
 
@@ -781,7 +769,7 @@ msgstr "Haisikilizwi"
 msgid "Hear this Junction on an output."
 msgstr "Sikia Junction hii kwenye towe."
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
 msgstr "Ongeza towe la kusikiliza"
 
@@ -818,6 +806,10 @@ msgid "Bus channel {0} out"
 msgstr "Chaneli ya Bus {0} towe"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Ondoa towe la kusikiliza"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
 msgstr "Chaneli {0} → {1} {2}"
 
@@ -830,12 +822,12 @@ msgid "Click to unlink"
 msgstr "Bofya ili kutenganisha"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Release to link · Esc cancels"
-msgstr "Achilia ili kuunganisha · Esc inaghairi"
+msgid "Release to link"
+msgstr "Achilia ili kuunganisha"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Enter connects · Esc cancels"
-msgstr "Enter inaunganisha · Esc inaghairi"
+msgid "Target {0} of {1}"
+msgstr "Lengo {0} kati ya {1}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "cancel link"
@@ -849,15 +841,7 @@ msgstr "lengo"
 msgid "connect"
 msgstr "unganisha"
 
-#: crates/junc-gui/ui/screens/main.slint
-msgid "link"
-msgstr "unganisha"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "unlink"
-msgstr "tenganisha"
-
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
 msgstr "Onyesha Sikiliza"
 
@@ -981,7 +965,7 @@ msgstr "Kila kitu kinaweza kuhaririwa baadaye. Mfumo wako wa sauti uko sawa."
 msgid "Back"
 msgstr "Nyuma"
 
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "choose"
 msgstr "chagua"
 
@@ -1178,6 +1162,58 @@ msgid "{0} languages · type to filter · English is the fallback"
 msgstr "Lugha {0} · andika ili kuchuja · Kiingereza ndiyo akiba"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Add bus channel"
+msgstr "Ongeza chaneli ya Bus"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hide Listen"
+msgstr "Ficha Sikiliza"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr "Amri"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move between columns"
+msgstr "Hamia kati ya safu"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move around"
+msgstr "Zunguka"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Turn on or off"
+msgstr "Washa au zima"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Start a link"
+msgstr "Anza kiungo"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Unlink or remove"
+msgstr "Tenganisha au ondoa"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switch Junction"
+msgstr "Badilisha Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Every shortcut"
+msgstr "Njia zote za mkato"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Junction"
+msgstr "Junction hii"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Cable"
+msgstr "Kebo hii"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Keyboard"
+msgstr "Kibodi"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Capturing: {0}"
 msgstr "Inanasa: {0}"
 
@@ -1370,15 +1406,3 @@ msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} inaendelea kucheza kama awali."
 msgstr[1] "{0} zinaendelea kucheza kama awali."
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Remove listen output"
-msgstr "Ondoa towe la kusikiliza"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "L"
-msgstr "L"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "R"
-msgstr "R"

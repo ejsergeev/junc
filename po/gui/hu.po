@@ -55,7 +55,7 @@ msgstr "{0} hangereje"
 msgid "Junctions"
 msgstr "Junctionok"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "Settings"
 msgstr "Beállítások"
 
@@ -79,27 +79,27 @@ msgstr "Még nincsenek Junctionok vagy kábelek."
 msgid "New"
 msgstr "Új"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr "Átnevezés"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Duplicate"
 msgstr "Kettőzés"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Turn off"
 msgstr "Kikapcsolás"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Turn on"
 msgstr "Bekapcsolás"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Export preset…"
 msgstr "Preset exportálása…"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Import preset…"
 msgstr "Preset importálása…"
 
@@ -127,11 +127,7 @@ msgstr "Sablonból…"
 msgid "Search templates and presets"
 msgstr "Sablonok és presetek keresése"
 
-#: crates/junc-gui/ui/app.slint
-msgid "use"
-msgstr "használat"
-
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Undo"
 msgstr "Visszavonás"
 
@@ -142,6 +138,14 @@ msgstr "Újdonságok"
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
 msgstr "Még nincsenek presetek: exportálj egyet a Ctrl+E billentyűvel."
+
+#: crates/junc-gui/ui/app.slint
+msgid "Type a command"
+msgstr "Írj be egy parancsot"
+
+#: crates/junc-gui/ui/app.slint
+msgid "? shows every shortcut"
+msgstr "? megjeleníti az összes billentyűparancsot"
 
 #: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
 msgid "Dismiss"
@@ -318,24 +322,8 @@ msgid "Language"
 msgstr "Nyelv"
 
 #: crates/junc-gui/ui/components/picker.slint
-msgid "add"
-msgstr "hozzáadás"
-
-#: crates/junc-gui/ui/components/picker.slint
 msgid "added"
 msgstr "hozzáadva"
-
-#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "move"
-msgstr "mozgatás"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "add {0} ch"
-msgstr "{0} cs. hozzáadása"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "close"
-msgstr "bezárás"
 
 #: crates/junc-gui/ui/components/port.slint
 msgid "linked"
@@ -489,17 +477,13 @@ msgstr "A kábel meghallgatása egy kimeneten"
 msgid "{0} is muted in your speakers while the Cable carries it"
 msgstr "{0} némítva van a hangszóróidban, amíg a kábel továbbítja"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
 msgstr "Törlés"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "toggle"
-msgstr "váltás"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "rename"
-msgstr "átnevezés"
+msgid "commands"
+msgstr "parancsok"
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
@@ -516,10 +500,6 @@ msgstr "Alkalmazások keresése"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Only apps that are playing or have played this session."
 msgstr "Csak az ebben a munkamenetben játszó vagy játszott alkalmazások."
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
-msgid "pick"
-msgstr "kiválasztás"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
@@ -614,6 +594,14 @@ msgstr "Egy kábel egy alkalmazást közvetlenül egy másikba küld."
 #: crates/junc-gui/ui/screens/empty.slint
 msgid "Import existing setups…"
 msgstr "Meglévő beállítások importálása…"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
@@ -757,7 +745,7 @@ msgstr "A Junction ki van kapcsolva — az alkalmazások csendet hallanak"
 msgid "Inputs"
 msgstr "Bemenetek"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add input"
 msgstr "Bemenet hozzáadása"
 
@@ -781,7 +769,7 @@ msgstr "Nincs belehallgatás"
 msgid "Hear this Junction on an output."
 msgstr "Hallgasd ezt a Junctiont egy kimeneten."
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
 msgstr "Belehallgató kimenet hozzáadása"
 
@@ -818,6 +806,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus {0}. csatorna ki"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Belehallgató kimenet eltávolítása"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
 msgstr "{0}. cs. → {1} {2}"
 
@@ -830,12 +822,12 @@ msgid "Click to unlink"
 msgstr "Kattints a bontáshoz"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Release to link · Esc cancels"
-msgstr "Engedd el az összekötéshez · Esc: mégse"
+msgid "Release to link"
+msgstr "Engedd el az összekötéshez"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Enter connects · Esc cancels"
-msgstr "Enter: összekötés · Esc: mégse"
+msgid "Target {0} of {1}"
+msgstr "Cél: {0}/{1}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "cancel link"
@@ -849,15 +841,7 @@ msgstr "cél"
 msgid "connect"
 msgstr "csatlakoztatás"
 
-#: crates/junc-gui/ui/screens/main.slint
-msgid "link"
-msgstr "összekötés"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "unlink"
-msgstr "bontás"
-
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
 msgstr "Belehallgatás megjelenítése"
 
@@ -981,7 +965,7 @@ msgstr "Később minden szerkeszthető. A hangrendszered rendben van."
 msgid "Back"
 msgstr "Vissza"
 
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "choose"
 msgstr "választás"
 
@@ -1178,6 +1162,58 @@ msgid "{0} languages · type to filter · English is the fallback"
 msgstr "{0} nyelv · gépelj a szűréshez · a tartalék nyelv az angol"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Add bus channel"
+msgstr "Bus-csatorna hozzáadása"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hide Listen"
+msgstr "Belehallgatás elrejtése"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr "Parancsok"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move between columns"
+msgstr "Mozgás az oszlopok között"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move around"
+msgstr "Mozgás"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Turn on or off"
+msgstr "Be- vagy kikapcsolás"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Start a link"
+msgstr "Összekötés indítása"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Unlink or remove"
+msgstr "Bontás vagy eltávolítás"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switch Junction"
+msgstr "Junction váltása"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Every shortcut"
+msgstr "Összes billentyűparancs"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Junction"
+msgstr "Ez a Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Cable"
+msgstr "Ez a kábel"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Keyboard"
+msgstr "Billentyűzet"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Capturing: {0}"
 msgstr "Rögzít: {0}"
 
@@ -1370,15 +1406,3 @@ msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} ugyanúgy szól tovább."
 msgstr[1] "{0} ugyanúgy szólnak tovább."
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Remove listen output"
-msgstr "Belehallgató kimenet eltávolítása"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "L"
-msgstr "L"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "R"
-msgstr "R"

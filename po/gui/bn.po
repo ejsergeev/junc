@@ -55,7 +55,7 @@ msgstr "{0} ভলিউম"
 msgid "Junctions"
 msgstr "Junctions"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "Settings"
 msgstr "সেটিংস"
 
@@ -79,27 +79,27 @@ msgstr "এখনও কোনো Junction বা কেবল নেই।"
 msgid "New"
 msgstr "নতুন"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr "নাম বদলান"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Duplicate"
 msgstr "ডুপ্লিকেট করুন"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Turn off"
 msgstr "বন্ধ করুন"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Turn on"
 msgstr "চালু করুন"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Export preset…"
 msgstr "প্রিসেট রপ্তানি করুন…"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Import preset…"
 msgstr "প্রিসেট আমদানি করুন…"
 
@@ -127,11 +127,7 @@ msgstr "টেমপ্লেট থেকে…"
 msgid "Search templates and presets"
 msgstr "টেমপ্লেট ও প্রিসেট খুঁজুন"
 
-#: crates/junc-gui/ui/app.slint
-msgid "use"
-msgstr "ব্যবহার করুন"
-
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Undo"
 msgstr "পূর্বাবস্থায় ফেরান"
 
@@ -142,6 +138,14 @@ msgstr "নতুন কী আছে"
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
 msgstr "এখনও কোনো প্রিসেট নেই: Ctrl+E দিয়ে একটি রপ্তানি করুন।"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Type a command"
+msgstr "একটি কমান্ড লিখুন"
+
+#: crates/junc-gui/ui/app.slint
+msgid "? shows every shortcut"
+msgstr "? সব শর্টকাট দেখায়"
 
 #: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
 msgid "Dismiss"
@@ -318,24 +322,8 @@ msgid "Language"
 msgstr "ভাষা"
 
 #: crates/junc-gui/ui/components/picker.slint
-msgid "add"
-msgstr "যোগ করুন"
-
-#: crates/junc-gui/ui/components/picker.slint
 msgid "added"
 msgstr "যোগ হয়েছে"
-
-#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "move"
-msgstr "সরান"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "add {0} ch"
-msgstr "{0} চ্যানেল যোগ করুন"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "close"
-msgstr "বন্ধ করুন"
 
 #: crates/junc-gui/ui/components/port.slint
 msgid "linked"
@@ -489,17 +477,13 @@ msgstr "কেবলটি একটি আউটপুটে শুনুন"
 msgid "{0} is muted in your speakers while the Cable carries it"
 msgstr "কেবল যতক্ষণ {0} বহন করছে, ততক্ষণ আপনার স্পিকারে এটি মিউট থাকে"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
 msgstr "মুছুন"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "toggle"
-msgstr "টগল করুন"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "rename"
-msgstr "নাম বদলান"
+msgid "commands"
+msgstr "কমান্ড"
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
@@ -516,10 +500,6 @@ msgstr "অ্যাপ খুঁজুন"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Only apps that are playing or have played this session."
 msgstr "শুধু যে অ্যাপগুলো বাজছে বা এই সেশনে বেজেছে।"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
-msgid "pick"
-msgstr "বেছে নিন"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
@@ -614,6 +594,14 @@ msgstr "একটি কেবল একটি অ্যাপকে সরা�
 #: crates/junc-gui/ui/screens/empty.slint
 msgid "Import existing setups…"
 msgstr "বিদ্যমান সেটআপ আমদানি করুন…"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
@@ -757,7 +745,7 @@ msgstr "Junction বন্ধ — অ্যাপগুলো নীরবতা
 msgid "Inputs"
 msgstr "ইনপুট"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add input"
 msgstr "ইনপুট যোগ করুন"
 
@@ -781,7 +769,7 @@ msgstr "শোনা হচ্ছে না"
 msgid "Hear this Junction on an output."
 msgstr "এই Junction একটি আউটপুটে শুনুন।"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
 msgstr "শোনার আউটপুট যোগ করুন"
 
@@ -818,6 +806,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus চ্যানেল {0} আউট"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "শোনার আউটপুট সরান"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
 msgstr "চ্যানেল {0} → {1} {2}"
 
@@ -830,12 +822,12 @@ msgid "Click to unlink"
 msgstr "সংযোগ ছিন্ন করতে ক্লিক করুন"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Release to link · Esc cancels"
-msgstr "ছাড়লে যুক্ত হবে · Esc বাতিল করে"
+msgid "Release to link"
+msgstr "ছাড়লে যুক্ত হবে"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Enter connects · Esc cancels"
-msgstr "Enter যুক্ত করে · Esc বাতিল করে"
+msgid "Target {0} of {1}"
+msgstr "লক্ষ্য {1}টির মধ্যে {0}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "cancel link"
@@ -849,15 +841,7 @@ msgstr "লক্ষ্য"
 msgid "connect"
 msgstr "সংযুক্ত করুন"
 
-#: crates/junc-gui/ui/screens/main.slint
-msgid "link"
-msgstr "লিংক করুন"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "unlink"
-msgstr "আনলিংক করুন"
-
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
 msgstr "শোনা দেখান"
 
@@ -981,7 +965,7 @@ msgstr "পরে সবকিছু বদলানো যায়। আপ�
 msgid "Back"
 msgstr "পেছনে"
 
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "choose"
 msgstr "বেছে নিন"
 
@@ -1178,6 +1162,58 @@ msgid "{0} languages · type to filter · English is the fallback"
 msgstr "{0}টি ভাষা · ফিল্টার করতে টাইপ করুন · ইংরেজি বিকল্প ভাষা"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Add bus channel"
+msgstr "Bus চ্যানেল যোগ করুন"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hide Listen"
+msgstr "শোনা লুকান"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr "কমান্ড"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move between columns"
+msgstr "কলামের মধ্যে যান"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move around"
+msgstr "চারপাশে যান"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Turn on or off"
+msgstr "চালু বা বন্ধ করুন"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Start a link"
+msgstr "লিংক শুরু করুন"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Unlink or remove"
+msgstr "আনলিংক করুন বা সরান"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switch Junction"
+msgstr "Junction বদলান"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Every shortcut"
+msgstr "সব শর্টকাট"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Junction"
+msgstr "এই Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Cable"
+msgstr "এই কেবল"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Keyboard"
+msgstr "কীবোর্ড"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Capturing: {0}"
 msgstr "ক্যাপচার হচ্ছে: {0}"
 
@@ -1370,15 +1406,3 @@ msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} আগের মতোই বাজতে থাকে।"
 msgstr[1] "{0} আগের মতোই বাজতে থাকে।"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Remove listen output"
-msgstr "শোনার আউটপুট সরান"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "L"
-msgstr "L"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "R"
-msgstr "R"

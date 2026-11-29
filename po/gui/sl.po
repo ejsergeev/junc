@@ -55,7 +55,7 @@ msgstr "Glasnost: {0}"
 msgid "Junctions"
 msgstr "Junctioni"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "Settings"
 msgstr "Nastavitve"
 
@@ -79,27 +79,27 @@ msgstr "Še ni Junctionov ali kablov."
 msgid "New"
 msgstr "Novo"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr "Preimenuj"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Duplicate"
 msgstr "Podvoji"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Turn off"
 msgstr "Izklopi"
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Turn on"
 msgstr "Vklopi"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Export preset…"
 msgstr "Izvozi prednastavitev…"
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Import preset…"
 msgstr "Uvozi prednastavitev…"
 
@@ -127,11 +127,7 @@ msgstr "Iz predloge…"
 msgid "Search templates and presets"
 msgstr "Iskanje predlog in prednastavitev"
 
-#: crates/junc-gui/ui/app.slint
-msgid "use"
-msgstr "uporabi"
-
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Undo"
 msgstr "Razveljavi"
 
@@ -142,6 +138,14 @@ msgstr "Kaj je novega"
 #: crates/junc-gui/ui/app.slint
 msgid "No presets yet: export one with Ctrl+E."
 msgstr "Še ni prednastavitev: izvozite jo s Ctrl+E."
+
+#: crates/junc-gui/ui/app.slint
+msgid "Type a command"
+msgstr "Vnesite ukaz"
+
+#: crates/junc-gui/ui/app.slint
+msgid "? shows every shortcut"
+msgstr "? prikaže vse bližnjice"
 
 #: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
 msgid "Dismiss"
@@ -320,24 +324,8 @@ msgid "Language"
 msgstr "Jezik"
 
 #: crates/junc-gui/ui/components/picker.slint
-msgid "add"
-msgstr "dodaj"
-
-#: crates/junc-gui/ui/components/picker.slint
 msgid "added"
 msgstr "dodano"
-
-#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "move"
-msgstr "premakni"
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "add {0} ch"
-msgstr "dodaj {0} kan."
-
-#: crates/junc-gui/ui/components/picker.slint
-msgid "close"
-msgstr "zapri"
 
 #: crates/junc-gui/ui/components/port.slint
 msgid "linked"
@@ -491,17 +479,13 @@ msgstr "Poslušajte kabel na izhodu"
 msgid "{0} is muted in your speakers while the Cable carries it"
 msgstr "{0} je v vaših zvočnikih utišan, dokler ga prenaša kabel"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
 msgstr "Izbriši"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "toggle"
-msgstr "preklopi"
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "rename"
-msgstr "preimenuj"
+msgid "commands"
+msgstr "ukazi"
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
@@ -518,10 +502,6 @@ msgstr "Iskanje aplikacij"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Only apps that are playing or have played this session."
 msgstr "Samo aplikacije, ki predvajajo ali so predvajale v tej seji."
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
-msgid "pick"
-msgstr "izberi"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
@@ -618,6 +598,14 @@ msgstr "Kabel pošlje eno aplikacijo neposredno v drugo."
 #: crates/junc-gui/ui/screens/empty.slint
 msgid "Import existing setups…"
 msgstr "Uvozi obstoječe postavitve…"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "D"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
@@ -767,7 +755,7 @@ msgstr "Junction je izklopljen — aplikacije slišijo tišino"
 msgid "Inputs"
 msgstr "Vhodi"
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add input"
 msgstr "Dodaj vhod"
 
@@ -791,7 +779,7 @@ msgstr "Brez poslušanja"
 msgid "Hear this Junction on an output."
 msgstr "Poslušajte ta Junction na izhodu."
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
 msgstr "Dodaj izhod za poslušanje"
 
@@ -828,6 +816,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus kanal {0} izhod"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Odstrani izhod za poslušanje"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
 msgstr "Kan. {0} → {1} {2}"
 
@@ -840,12 +832,12 @@ msgid "Click to unlink"
 msgstr "Kliknite za prekinitev povezave"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Release to link · Esc cancels"
-msgstr "Spustite za povezavo · Esc prekliče"
+msgid "Release to link"
+msgstr "Spustite za povezavo"
 
 #: crates/junc-gui/ui/screens/main.slint
-msgid "Enter connects · Esc cancels"
-msgstr "Enter poveže · Esc prekliče"
+msgid "Target {0} of {1}"
+msgstr "Cilj {0} od {1}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "cancel link"
@@ -859,15 +851,7 @@ msgstr "cilj"
 msgid "connect"
 msgstr "poveži"
 
-#: crates/junc-gui/ui/screens/main.slint
-msgid "link"
-msgstr "poveži"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "unlink"
-msgstr "prekini"
-
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
 msgstr "Prikaži poslušanje"
 
@@ -991,7 +975,7 @@ msgstr "Vse lahko pozneje uredite. Vaš zvočni sklad je v redu."
 msgid "Back"
 msgstr "Nazaj"
 
-#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/onboarding.slint
 msgid "choose"
 msgstr "izberi"
 
@@ -1186,6 +1170,58 @@ msgstr "Iskanje jezikov"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "{0} languages · type to filter · English is the fallback"
 msgstr "{0} jezikov · tipkajte za filtriranje · nadomestni jezik je angleščina"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add bus channel"
+msgstr "Dodaj kanal Bus"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hide Listen"
+msgstr "Skrij poslušanje"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr "Ukazi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move between columns"
+msgstr "Premik med stolpci"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Move around"
+msgstr "Premikanje"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Turn on or off"
+msgstr "Vklopi ali izklopi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Start a link"
+msgstr "Začni povezavo"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Unlink or remove"
+msgstr "Prekini ali odstrani"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switch Junction"
+msgstr "Preklopi Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Every shortcut"
+msgstr "Vse bližnjice"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Junction"
+msgstr "Ta Junction"
+
+#: crates/junc-gui/ui/view.slint
+msgid "This Cable"
+msgstr "Ta kabel"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Keyboard"
+msgstr "Tipkovnica"
 
 #: crates/junc-gui/ui/view.slint
 msgid "Capturing: {0}"
@@ -1390,15 +1426,3 @@ msgstr[0] "{0} še naprej predvaja kot prej."
 msgstr[1] "{0} še naprej predvajata kot prej."
 msgstr[2] "{0} še naprej predvajajo kot prej."
 msgstr[3] "{0} še naprej predvajajo kot prej."
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Remove listen output"
-msgstr "Odstrani izhod za poslušanje"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "L"
-msgstr "L"
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "R"
-msgstr "D"
