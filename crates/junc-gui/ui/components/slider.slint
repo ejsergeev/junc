@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Slider (Spec): 4px track fg 10 %, accent fill, 10 × 16 thumb in
 // text.strong with a 1px surface.window outline centred on the value, the
-// value in type.body right-aligned in 40 px after an 8 px gap. Keys: ← → 1 %, Shift ×10, Home/End 0/100 %, and the
+// value in type.body right-aligned in 40 px after an 8 px gap. Keys: ← → 1 %, Shift ×10, Home/End 0/100 %; the wheel ±1 % (Shift ×10); and the
 // validation's fixes: PageUp/PageDown ±10 and a visible focus ring.
 
 import { Tokens } from "../tokens.slint";
@@ -46,7 +46,14 @@ export component JSlider inherits Rectangle {
     // The design's 40 px value after an 8 px gap (wider for a larger font).
     property <length> value-width: max(40px * Tokens.scale, 4 * Tokens.type-body * 0.62 + 8px);
     property <length> track-width: root.width - root.value-width - 8px * Tokens.scale;
-    property <float> ratio: (root.value - root.minimum) / max(1, root.maximum - root.minimum);
+    // While dragging, the drag's own value: updates from outside (the
+    // daemon echoing an earlier value) must not pull the thumb back.
+    property <bool> dragging;
+    property <int> drag-value;
+    property <length> drag-x;
+    property <int> drag-from;
+    property <int> shown: root.dragging ? root.drag-value : root.value;
+    property <float> ratio: (root.shown - root.minimum) / max(1, root.maximum - root.minimum);
 
     if focus.has-focus: Rectangle {
         x: -6px;
@@ -81,7 +88,7 @@ export component JSlider inherits Rectangle {
         x: root.width - root.value-width;
         width: root.value-width;
         height: root.height;
-        text: root.value + "%";
+        text: root.shown + "%";
         font-size: Tokens.type-body;
         horizontal-alignment: right;
         vertical-alignment: center;
@@ -95,10 +102,39 @@ export component JSlider inherits Rectangle {
             return round(root.minimum + clamp(x / root.track-width, 0, 1) * (root.maximum - root.minimum));
         }
         pointer-event(e) => {
-            if e.kind == PointerEventKind.down { focus.focus(); }
+            if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
+                focus.focus();
+                root.drag-x = self.mouse-x;
+                root.drag-from = root.value;
+                root.drag-value = root.value;
+            }
+            if e.kind == PointerEventKind.up && root.dragging {
+                root.dragging = false;
+                root.set(root.drag-value);
+            }
         }
-        moved => { if self.pressed { root.set(self.at(self.mouse-x)); } }
-        clicked => { root.set(self.at(self.mouse-x)); }
+        // Relative: the value moves with the pointer from where it was
+        // taken, about 1 % a pixel even on a card's short track.
+        moved => {
+            if !self.pressed { return; }
+            let dx = self.mouse-x - root.drag-x;
+            if !root.dragging && abs(dx) < 3px { return; }
+            root.dragging = true;
+            let span = max(root.track-width, 100px * Tokens.scale);
+            let v = clamp(round(root.drag-from + dx / span * (root.maximum - root.minimum)), root.minimum, root.maximum);
+            if v != root.drag-value {
+                root.drag-value = v;
+                root.changed(v);
+            }
+        }
+        // A click without a drag puts the value where it lands.
+        clicked => { if !root.dragging { root.set(self.at(self.mouse-x)); } }
+        scroll-event(e) => {
+            let step = e.modifiers.shift ? 10 : 1;
+            if e.delta-y > 0 { root.set(root.value + step); return accept; }
+            if e.delta-y < 0 { root.set(root.value - step); return accept; }
+            reject
+        }
     }
     focus := FocusScope {
         // The pointer's own handler focuses it; taking the press here
