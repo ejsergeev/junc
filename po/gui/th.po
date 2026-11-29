@@ -1,0 +1,1366 @@
+# JUNC GUI messages, Thai.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc-gui\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default input"
+msgstr "อินพุตเริ่มต้น"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default output"
+msgstr "เอาต์พุตเริ่มต้น"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Off · apps see silence"
+msgstr "ปิด · แอปได้ยินแต่ความเงียบ"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Cable"
+msgstr "เคเบิล"
+
+#: crates/junc-gui/ui/app.slint
+msgid "not set up"
+msgstr "ยังไม่ได้ตั้งค่า"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "No inputs yet"
+msgstr "ยังไม่มีอินพุต"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} offline"
+msgstr "{0} ออฟไลน์"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} waiting"
+msgstr "{0} กำลังรอ"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint
+msgid "{0} volume"
+msgstr "ระดับเสียง {0}"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
+msgid "Junctions"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Audio service down"
+msgstr "บริการเสียงหยุดทำงาน"
+
+#: crates/junc-gui/ui/app.slint
+msgid "routing paused"
+msgstr "หยุดการกำหนดเส้นทางชั่วคราว"
+
+#: crates/junc-gui/ui/app.slint
+msgid "juncd is not running"
+msgstr "juncd ไม่ได้ทำงาน"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No Junctions or Cables yet."
+msgstr "ยังไม่มี Junction หรือเคเบิล"
+
+#: crates/junc-gui/ui/app.slint
+msgid "New"
+msgstr "ใหม่"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Rename"
+msgstr "เปลี่ยนชื่อ"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Duplicate"
+msgstr "ทำสำเนา"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Turn off"
+msgstr "ปิด"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Turn on"
+msgstr "เปิด"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Export preset…"
+msgstr "ส่งออกพรีเซ็ต…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Import preset…"
+msgstr "นำเข้าพรีเซ็ต…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Delete…"
+msgstr "ลบ…"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Mix apps and mics into one input"
+msgstr "มิกซ์แอปและไมค์เป็นอินพุตเดียว"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Send one app straight into another"
+msgstr "ส่งเสียงแอปหนึ่งเข้าอีกแอปโดยตรง"
+
+#: crates/junc-gui/ui/app.slint
+msgid "From template…"
+msgstr "จากเทมเพลต…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Search templates and presets"
+msgstr "ค้นหาเทมเพลตและพรีเซ็ต"
+
+#: crates/junc-gui/ui/app.slint
+msgid "use"
+msgstr "ใช้"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "เลิกทำ"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "มีอะไรใหม่"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No presets yet: export one with Ctrl+E."
+msgstr "ยังไม่มีพรีเซ็ต: กด Ctrl+E เพื่อส่งออก"
+
+#: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
+msgid "Dismiss"
+msgstr "ปิด"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/components/switch.slint
+msgid "off"
+msgstr "ปิด"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Offline"
+msgstr "ออฟไลน์"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Not running"
+msgstr "ไม่ได้ทำงาน"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Exclusive"
+msgstr "เฉพาะตัว"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
+msgid "Options"
+msgstr "ตัวเลือก"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for device…"
+msgstr "กำลังรออุปกรณ์…"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for {0}…"
+msgstr "กำลังรอ {0}…"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} ch"
+msgstr "{0} ช่อง"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} of {1} linked"
+msgstr "เชื่อมต่อแล้ว {0} จาก {1}"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "เซิร์ฟเวอร์เสียง"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "ตัวจัดการเซสชัน"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "แอป PulseAudio มองเห็น Junction ได้"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "แอป JACK มองเห็น Junction ได้"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "ไม่ได้ทำงาน"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "ok"
+msgstr "ปกติ"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
+msgid "waiting"
+msgstr "กำลังรอ"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "missing"
+msgstr "ไม่พบ"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "mismatch"
+msgstr "ไม่ตรงกัน"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/report.slint
+msgid "Copy"
+msgstr "คัดลอก"
+
+#: crates/junc-gui/ui/components/confirm.slint crates/junc-gui/ui/components/export.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/main.slint
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export preset"
+msgstr "ส่งออกพรีเซ็ต"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "File name"
+msgstr "ชื่อไฟล์"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Save to"
+msgstr "บันทึกไปที่"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "device-specific"
+msgstr "เฉพาะอุปกรณ์"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in."
+msgstr "รายการเฉพาะอุปกรณ์จะจับคู่ด้วยชื่อตอนนำเข้า อุปกรณ์ที่ไม่มีอยู่จะแสดงเป็นออฟไลน์จนกว่าคุณจะเสียบเข้า"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export"
+msgstr "ส่งออก"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "capture {0}, playback to {1}"
+msgstr "บันทึกจาก {0} เล่นไปที่ {1}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "no apps connected"
+msgstr "ไม่มีแอปเชื่อมต่อ"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "loaded with {0}"
+msgstr "โหลดด้วย {0}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "from a PipeWire config file"
+msgstr "จากไฟล์กำหนดค่า PipeWire"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "{n} connected"
+msgid_plural "{n} connected"
+msgstr[0] "เชื่อมต่อแล้ว {n}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import as"
+msgstr "นำเข้าเป็น"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import existing setups"
+msgstr "นำเข้าการตั้งค่าที่มีอยู่"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Found in the running PipeWire graph. Imported setups become Junctions or Cables that JUNC keeps alive; remove the old modules yourself when you're happy."
+msgstr "พบในกราฟ PipeWire ที่กำลังทำงาน การตั้งค่าที่นำเข้าจะกลายเป็น Junction หรือเคเบิลที่ JUNC ดูแลให้ทำงานต่อ เมื่อพอใจแล้วให้ลบโมดูลเก่าด้วยตัวเอง"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Looking for setups…"
+msgstr "กำลังค้นหาการตั้งค่า…"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "No null sinks or loopbacks to import."
+msgstr "ไม่มี null-sink หรือลูปแบ็กให้นำเข้า"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import {0}"
+msgstr "นำเข้า {0}"
+
+#: crates/junc-gui/ui/components/inline-field.slint
+msgid "save"
+msgstr "บันทึก"
+
+#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "ยกเลิก"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy (Setup > Language)"
+msgstr "ตาม Omarchy (Setup > Language)"
+
+#: crates/junc-gui/ui/components/language-row.slint
+msgid "Current: {0}"
+msgstr "ปัจจุบัน: {0}"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Language"
+msgstr "ภาษา"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add"
+msgstr "เพิ่ม"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "added"
+msgstr "เพิ่มแล้ว"
+
+#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "move"
+msgstr "ย้าย"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "เพิ่ม {0} ช่อง"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "close"
+msgstr "ปิด"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "linked"
+msgstr "เชื่อมต่อแล้ว"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "offline"
+msgstr "ออฟไลน์"
+
+#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint
+msgid "Copy bug report"
+msgstr "คัดลอกรายงานบั๊ก"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Paste it into an issue. JUNC sends nothing by itself."
+msgstr "วางลงใน issue ได้เลย JUNC ไม่ส่งอะไรออกไปเอง"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Versions"
+msgstr "เวอร์ชัน"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "JUNC, PipeWire, WirePlumber, kernel"
+msgstr "JUNC, PipeWire, WirePlumber, เคอร์เนล"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junction graph"
+msgstr "กราฟ Junction"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junctions, Cables, Links, sample rate, quantum"
+msgstr "Junction, เคเบิล, การเชื่อมต่อ, อัตราสุ่มตัวอย่าง, quantum"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Recent logs"
+msgstr "ล็อกล่าสุด"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Last {0} lines of {1}"
+msgstr "{0} บรรทัดสุดท้ายของ {1}"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Audio"
+msgstr "เสียง"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Never included"
+msgstr "ไม่รวมเด็ดขาด"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Personal data"
+msgstr "ข้อมูลส่วนตัว"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "User name and home paths replaced with ~"
+msgstr "ชื่อผู้ใช้และพาธโฮมถูกแทนด้วย ~"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Collecting…"
+msgstr "กำลังรวบรวม…"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Same report in a terminal:"
+msgstr "รายงานเดียวกันในเทอร์มินัล:"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Save to file…"
+msgstr "บันทึกเป็นไฟล์…"
+
+#: crates/junc-gui/ui/components/switch.slint
+msgid "on"
+msgstr "เปิด"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Change app…"
+msgstr "เปลี่ยนแอป…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Name"
+msgstr "ชื่อ"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "From"
+msgstr "จาก"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose an app"
+msgstr "เลือกแอป"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · playing"
+msgstr "แอป · กำลังเล่น"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · not running"
+msgstr "แอป · ไม่ได้ทำงาน"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "To"
+msgstr "ไปยัง"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · hears this Cable as its input"
+msgstr "แอป · ได้ยินเคเบิลนี้เป็นอินพุต"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "No app yet"
+msgstr "ยังไม่มีแอป"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "The app whose sound goes in."
+msgstr "แอปที่ส่งเสียงเข้ามา"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Choose app"
+msgstr "เลือกแอป"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Pick the app that should hear it."
+msgstr "เลือกแอปที่จะได้ยินเสียงนี้"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "output"
+msgstr "เอาต์พุต"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "input"
+msgstr "อินพุต"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} channel {1}"
+msgstr "{0} ช่อง {1}"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Volume"
+msgstr "ระดับเสียง"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Listen"
+msgstr "ฟัง"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Listen output"
+msgstr "เอาต์พุตสำหรับฟัง"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Hear the Cable on an output"
+msgstr "ฟังเคเบิลบนเอาต์พุต"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} is muted in your speakers while the Cable carries it"
+msgstr "{0} ถูกปิดเสียงในลำโพงขณะที่เคเบิลส่งเสียงของ {0}"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete"
+msgstr "ลบ"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "toggle"
+msgstr "สลับ"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "rename"
+msgstr "เปลี่ยนชื่อ"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App that hears the Cable"
+msgstr "แอปที่ได้ยินเคเบิล"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App the Cable takes from"
+msgstr "แอปที่เคเบิลดึงเสียงมา"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Search apps"
+msgstr "ค้นหาแอป"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Only apps that are playing or have played this session."
+msgstr "เฉพาะแอปที่กำลังเล่นหรือเคยเล่นในเซสชันนี้"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "pick"
+msgstr "เลือก"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete “{0}”?"
+msgstr "ลบ “{0}” ใช่ไหม"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} goes back to its own input."
+msgstr "{0} กลับไปใช้อินพุตของตัวเอง"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Delete Cable"
+msgstr "ลบเคเบิล"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Run checks"
+msgstr "ตรวจสอบ"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "System check"
+msgstr "ตรวจสอบระบบ"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "Checking…"
+msgstr "กำลังตรวจสอบ…"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Everything checks out."
+msgstr "ทุกอย่างเรียบร้อย"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{n} issue found."
+msgid_plural "{n} issues found."
+msgstr[0] "พบปัญหา {n} รายการ"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "เสียงใช้งานได้ แต่ข้อนี้ทำให้คุณภาพลดลงและมีความหน่วงเล็กน้อย"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Quantum"
+msgstr "Quantum"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Sample rate"
+msgstr "อัตราสุ่มตัวอย่าง"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Speakers"
+msgstr "ลำโพง"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "junc daemon"
+msgstr "เดมอน junc"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "กำลังทำงาน"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{0} ที่ {1} kHz · ประมาณ {2} ms ต่อบัฟเฟอร์"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Run again"
+msgstr "ตรวจอีกครั้ง"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Back to Settings"
+msgstr "กลับไปที่การตั้งค่า"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "No Junctions yet"
+msgstr "ยังไม่มี Junction"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Junction mixes apps and inputs into one virtual mic that any app can pick."
+msgstr "Junction มิกซ์แอปและอินพุตเป็นไมค์เสมือนตัวเดียวที่แอปใดก็เลือกใช้ได้"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Junction"
+msgstr "Junction ใหม่"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Cable"
+msgstr "เคเบิลใหม่"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Cable sends one app straight into another."
+msgstr "เคเบิลส่งเสียงแอปหนึ่งเข้าอีกแอปโดยตรง"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "Import existing setups…"
+msgstr "นำเข้าการตั้งค่าที่มีอยู่…"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}"
+msgstr "ช่อง {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} ({1})"
+msgstr "ช่อง {0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ← Ch {1}"
+msgstr "{0} ← ช่อง {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Bus channels"
+msgstr "เพิ่มช่อง Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Stereo pair"
+msgstr "คู่สเตอริโอ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mono"
+msgstr "โมโน"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}–{1}"
+msgstr "ช่อง {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that pick this Junction see {0} channels."
+msgstr "แอปที่เลือก Junction นี้จะเห็น {0} ช่อง"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A Bus has at most 64 channels."
+msgstr "Bus หนึ่งมีได้สูงสุด 64 ช่อง"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add"
+msgstr "เพิ่ม"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} options"
+msgstr "ตัวเลือกของ {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mute {0} in your speakers while JUNC captures it."
+msgstr "ปิดเสียง {0} ในลำโพงขณะที่ JUNC จับเสียงอยู่"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "FEEDS BUS"
+msgstr "ส่งเข้า BUS"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Channel {0} feeds"
+msgstr "ช่อง {0} ส่งเข้า"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove input"
+msgstr "นำอินพุตออก"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default device"
+msgstr "อุปกรณ์เริ่มต้น"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default input"
+msgstr "ใช้เป็นอินพุตเริ่มต้น"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default output"
+msgstr "ใช้เป็นเอาต์พุตเริ่มต้น"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default."
+msgstr "แอปที่ใช้ค่าเริ่มต้นของระบบจะใช้ Junction นี้ การปิดหรือลบจะคืนค่าเริ่มต้นเดิม"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} App"
+msgid_plural "{n} Apps"
+msgstr[0] "{n} แอป"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Device"
+msgid_plural "{n} Devices"
+msgstr[0] "{n} อุปกรณ์"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "None yet"
+msgstr "ยังไม่มี"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} off"
+msgstr "{0} ปิด"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Channel"
+msgid_plural "{n} Channels"
+msgstr[0] "{n} ช่อง"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "None"
+msgstr "ไม่มี"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stacked"
+msgstr "ซ้อนกัน"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default"
+msgstr "ค่าเริ่มต้น"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Open file"
+msgstr "เปิดไฟล์"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Restore"
+msgstr "คืนค่า"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Leave as is"
+msgstr "ปล่อยไว้แบบเดิม"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Junction is off — apps see silence"
+msgstr "Junction ปิดอยู่ — แอปได้ยินแต่ความเงียบ"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Inputs"
+msgstr "อินพุต"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add input"
+msgstr "เพิ่มอินพุต"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Bus"
+msgstr "Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Listen output"
+msgstr "เพิ่มเอาต์พุตสำหรับฟัง"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pick an app, a mic or system audio."
+msgstr "เลือกแอป ไมค์ หรือเสียงระบบ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Not listening"
+msgstr "ไม่ได้ฟัง"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Hear this Junction on an output."
+msgstr "ฟัง Junction นี้บนเอาต์พุต"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add listen output"
+msgstr "เพิ่มเอาต์พุตสำหรับฟัง"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stereo"
+msgstr "สเตอริโอ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "mono"
+msgstr "โมโน"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pro Audio"
+msgstr "Pro Audio"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} linked"
+msgstr "เชื่อมต่อแล้ว {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}–{1}"
+msgstr "เข้า {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}"
+msgstr "เข้า {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} in"
+msgstr "ช่อง Bus {0} เข้า"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} out"
+msgstr "ช่อง Bus {0} ออก"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} → {1} {2}"
+msgstr "ช่อง {0} → {1} {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} {1} → Ch {2}"
+msgstr "{0} {1} → ช่อง {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Click to unlink"
+msgstr "คลิกเพื่อตัดการเชื่อมต่อ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Release to link · Esc cancels"
+msgstr "ปล่อยเพื่อเชื่อมต่อ · Esc ยกเลิก"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Enter connects · Esc cancels"
+msgstr "Enter เชื่อมต่อ · Esc ยกเลิก"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel link"
+msgstr "ยกเลิกการเชื่อมต่อ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "target"
+msgstr "เป้าหมาย"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "connect"
+msgstr "เชื่อมต่อ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "link"
+msgstr "เชื่อมต่อ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "unlink"
+msgstr "ตัดการเชื่อมต่อ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Show Listen"
+msgstr "แสดงการฟัง"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search output devices"
+msgstr "ค้นหาอุปกรณ์เอาต์พุต"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search apps, inputs, system audio"
+msgstr "ค้นหาแอป อินพุต เสียงระบบ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Plug in headphones or a USB device to see it here."
+msgstr "เสียบหูฟังหรืออุปกรณ์ USB เพื่อให้แสดงที่นี่"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that record from it hear silence until you pick another input there."
+msgstr "แอปที่บันทึกเสียงจากที่นี่จะได้ยินแต่ความเงียบ จนกว่าคุณจะเลือกอินพุตอื่นในแอปนั้น"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "REMOVED WITH IT"
+msgstr "จะถูกลบไปด้วย"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Delete Junction"
+msgstr "ลบ Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Step {0} of {1}"
+msgstr "ขั้นตอน {0} จาก {1}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Welcome to JUNC"
+msgstr "ยินดีต้อนรับสู่ JUNC"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
+msgstr "JUNC ทำงานบน PipeWire กำลังตรวจสอบว่าส่วนประกอบที่ต้องใช้ติดตั้งและทำงานอยู่"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "junc doctor did not answer."
+msgstr "junc doctor ไม่ตอบสนอง"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Re-check"
+msgstr "ตรวจสอบอีกครั้ง"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Continue"
+msgstr "ดำเนินการต่อ"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Install the missing package, then Re-check"
+msgstr "ติดตั้งแพ็กเกจที่ขาด แล้วตรวจสอบอีกครั้ง"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Send one app's sound straight into another app."
+msgstr "ส่งเสียงของแอปหนึ่งเข้าอีกแอปโดยตรง"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "e.g. {0}"
+msgstr "เช่น {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Mic + App"
+msgstr "ไมค์ + แอป"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Your mic and one app mixed into one input."
+msgstr "ไมค์ของคุณและแอปหนึ่งมิกซ์เป็นอินพุตเดียว"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Combine Inputs"
+msgstr "รวมอินพุต"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Two or more hardware inputs as one device."
+msgstr "อินพุตฮาร์ดแวร์ตั้งแต่สองตัวขึ้นไปเป็นอุปกรณ์เดียว"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Separate tracks"
+msgstr "แยกแทร็ก"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic and one app on separate Bus channels, for editing later."
+msgstr "ไมค์และแอปหนึ่งอยู่บนช่อง Bus แยกกัน สำหรับตัดต่อภายหลัง"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Stream mix"
+msgstr "มิกซ์สตรีม"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic, game and voice chat mixed into one input for streaming."
+msgstr "ไมค์ เกม และแชตเสียงมิกซ์เป็นอินพุตเดียวสำหรับสตรีม"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Start empty"
+msgstr "เริ่มแบบว่าง"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "A blank Junction. Add inputs yourself."
+msgstr "Junction ว่างเปล่า เพิ่มอินพุตเอง"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Bus Ch 1–2, nothing linked"
+msgstr "Bus ช่อง 1–2 ยังไม่เชื่อมต่ออะไร"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Start"
+msgstr "เริ่ม"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick a starting point"
+msgstr "เลือกจุดเริ่มต้น"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Everything is editable afterwards. Your audio stack checked out."
+msgstr "แก้ไขทุกอย่างได้ภายหลัง ระบบเสียงของคุณผ่านการตรวจสอบแล้ว"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Back"
+msgstr "ย้อนกลับ"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "choose"
+msgstr "เลือก"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create {0}"
+msgstr "สร้าง {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "เลือกไมค์และแอป เปลี่ยนทั้งสองอย่างได้ภายหลัง"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick what the template needs. You can change everything later."
+msgstr "เลือกสิ่งที่เทมเพลตต้องใช้ เปลี่ยนทุกอย่างได้ภายหลัง"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose"
+msgstr "เลือก"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "สร้าง Junction ที่มีทั้งสองอยู่บน Bus ช่อง 1–2 และไม่มีเอาต์พุตสำหรับฟัง"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create Junction"
+msgstr "สร้าง Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "ค้นหาแอปที่กำลังทำงาน"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search"
+msgstr "ค้นหา"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Can't reach the audio service"
+msgstr "เชื่อมต่อบริการเสียงไม่ได้"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Your Junctions are saved. Nothing is routed until PipeWire answers again."
+msgstr "Junction ของคุณถูกบันทึกไว้แล้ว จะไม่มีการกำหนดเส้นทางจนกว่า PipeWire จะตอบสนองอีกครั้ง"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Audio service"
+msgstr "บริการเสียง"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Stopped with PipeWire"
+msgstr "หยุดพร้อมกับ PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "{0} is not running"
+msgstr "{0} ไม่ได้ทำงาน"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "ไม่ตอบสนอง"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Running · waiting for PipeWire"
+msgstr "กำลังทำงาน · รอ PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Retry"
+msgstr "ลองอีกครั้ง"
+
+#: crates/junc-gui/ui/screens/service-down.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Open logs"
+msgstr "เปิดล็อก"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Opens {0}"
+msgstr "เปิด {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Close"
+msgstr "ปิด"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "General"
+msgstr "ทั่วไป"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Start at login"
+msgstr "เริ่มเมื่อเข้าสู่ระบบ"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
+msgstr "เรียกใช้ juncd เป็นบริการผู้ใช้ของ systemd เพื่อให้ Junction มีอยู่ก่อนที่คุณจะเปิดแอป"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Default sample rate"
+msgstr "อัตราสุ่มตัวอย่างเริ่มต้น"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Used for new Junctions and Cables."
+msgstr "ใช้กับ Junction และเคเบิลใหม่"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow PipeWire"
+msgstr "ตาม PipeWire"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Current language: {0}"
+msgstr "ภาษาปัจจุบัน: {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Off: JUNC uses the language you pick below."
+msgstr "ปิด: JUNC ใช้ภาษาที่คุณเลือกด้านล่าง"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follows Omarchy. Turn off the switch above to pick one."
+msgstr "ตาม Omarchy ปิดสวิตช์ด้านบนเพื่อเลือกเอง"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Shown by native name. Missing strings fall back to English."
+msgstr "แสดงด้วยชื่อในภาษานั้น ข้อความที่ขาดจะแสดงเป็นภาษาอังกฤษ"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Appearance"
+msgstr "รูปลักษณ์"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy theme"
+msgstr "ตามธีม Omarchy"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
+msgstr "เปลี่ยนสีด้วย omarchy-theme-set ปิด: ใช้ธีมที่มากับ JUNC"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Version"
+msgstr "เวอร์ชัน"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "JUNC for Linux"
+msgstr "JUNC สำหรับ Linux"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "License"
+msgstr "สัญญาอนุญาต"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Free software under the GNU GPL."
+msgstr "ซอฟต์แวร์เสรีภายใต้ GNU GPL"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Source code"
+msgstr "ซอร์สโค้ด"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Existing setups"
+msgstr "การตั้งค่าที่มีอยู่"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Bring in null-sink and pw-loopback setups."
+msgstr "นำการตั้งค่า null-sink และ pw-loopback เข้ามา"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Import…"
+msgstr "นำเข้า…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Diagnostics"
+msgstr "การวินิจฉัย"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Versions, Junction graph and recent logs. No audio, no personal data."
+msgstr "เวอร์ชัน กราฟ Junction และล็อกล่าสุด ไม่มีเสียง ไม่มีข้อมูลส่วนตัว"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Copy bug report…"
+msgstr "คัดลอกรายงานบั๊ก…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Same checks as junc doctor."
+msgstr "การตรวจสอบเดียวกับ junc doctor"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Logs"
+msgstr "ล็อก"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Search languages"
+msgstr "ค้นหาภาษา"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "{0} languages · type to filter · English is the fallback"
+msgstr "{0} ภาษา · พิมพ์เพื่อกรอง · ใช้ภาษาอังกฤษเป็นภาษาสำรอง"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Capturing: {0}"
+msgstr "กำลังจับเสียง: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Open JUNC"
+msgstr "เปิด JUNC"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Quit"
+msgstr "ออก"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} of {1} channels"
+msgstr "{0} จาก {1} ช่อง"
+
+#: crates/junc-gui/ui/view.slint
+msgid "more in Pro Audio"
+msgstr "มีเพิ่มใน Pro Audio"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switches the device to the Pro Audio profile"
+msgstr "สลับอุปกรณ์ไปใช้โปรไฟล์ Pro Audio"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Use all channels"
+msgstr "ใช้ทุกช่อง"
+
+#: crates/junc-gui/ui/view.slint
+msgid "A2DP · hi-fi playback"
+msgstr "A2DP · เล่นแบบไฮไฟ"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Its mic switches the headset to the call profile (HFP): playback drops to call quality."
+msgstr "ไมค์ของมันจะสลับชุดหูฟังไปใช้โปรไฟล์โทร (HFP): การเล่นเสียงจะลดลงเป็นคุณภาพการโทร"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add anyway"
+msgstr "เพิ่มต่อไป"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another mic"
+msgstr "เลือกไมค์อื่น"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Built-in"
+msgstr "มีมาให้"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Your presets"
+msgstr "พรีเซ็ตของคุณ"
+
+#: crates/junc-gui/ui/view.slint
+msgid "preset"
+msgstr "พรีเซ็ต"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Links"
+msgstr "การเชื่อมต่อ"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link between Inputs, Bus and Listen"
+msgid_plural "{n} Links between Inputs, Bus and Listen"
+msgstr[0] "การเชื่อมต่อ {n} รายการระหว่างอินพุต Bus และการฟัง"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Exported to {0}"
+msgstr "ส่งออกไปที่ {0} แล้ว"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Could not export: {0}"
+msgstr "ส่งออกไม่ได้: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware input"
+msgstr "อินพุตฮาร์ดแวร์"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An app that is playing"
+msgstr "แอปที่กำลังเล่น"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An output device"
+msgstr "อุปกรณ์เอาต์พุต"
+
+#: crates/junc-gui/ui/view.slint
+msgid "What an output plays"
+msgstr "สิ่งที่เอาต์พุตกำลังเล่น"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware inputs"
+msgstr "อินพุตฮาร์ดแวร์"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Running apps"
+msgstr "แอปที่กำลังทำงาน"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Output devices"
+msgstr "อุปกรณ์เอาต์พุต"
+
+#: crates/junc-gui/ui/view.slint
+msgid "System audio"
+msgstr "เสียงระบบ"
+
+#: crates/junc-gui/ui/view.slint
+msgid "JUNC updated to {0} · audio kept running"
+msgstr "อัปเดต JUNC เป็น {0} แล้ว · เสียงยังทำงานต่อ"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error in {0} line {1}: {2}. Using last good config."
+msgstr "การกำหนดค่าผิดพลาดใน {0} บรรทัด {1}: {2} กำลังใช้การกำหนดค่าล่าสุดที่ใช้ได้"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error: {0}. Using last good config."
+msgstr "การกำหนดค่าผิดพลาด: {0} กำลังใช้การกำหนดค่าล่าสุดที่ใช้ได้"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default input restored to {0}"
+msgstr "คืนอินพุตเริ่มต้นเป็น {0} แล้ว"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output restored to {0}"
+msgstr "คืนเอาต์พุตเริ่มต้นเป็น {0} แล้ว"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Another app removed the link {0} → {1}"
+msgstr "แอปอื่นได้ลบการเชื่อมต่อ {0} → {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1} ({2})"
+msgstr "{0} {1} ({2})"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Current"
+msgstr "ปัจจุบัน"
+
+#: crates/junc-gui/ui/view.slint
+msgid "All languages"
+msgstr "ทุกภาษา"
+
+#: crates/junc-gui/ui/view.slint
+msgid "current"
+msgstr "ปัจจุบัน"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Monitor of {0}"
+msgstr "มอนิเตอร์ของ {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output (follows system)"
+msgstr "เอาต์พุตเริ่มต้น (ตามระบบ)"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} copy"
+msgstr "สำเนา {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} and {1}"
+msgstr "{0} และ {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Input"
+msgid_plural "{n} Inputs"
+msgstr[0] "{n} อินพุต"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link"
+msgid_plural "{n} Links"
+msgstr[0] "{n} การเชื่อมต่อ"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Bus {0}"
+msgstr "Bus {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Listen output"
+msgid_plural "{n} Listen outputs"
+msgstr[0] "{n} เอาต์พุตสำหรับฟัง"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} keeps playing as before."
+msgid_plural "{0} keep playing as before."
+msgstr[0] "{0} ยังเล่นต่อตามเดิม"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "นำเอาต์พุตสำหรับฟังออก"

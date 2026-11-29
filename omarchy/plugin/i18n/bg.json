@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "Записва: %1",
+  "popup.empty": "Още няма Junctions. Отворете JUNC, за да създадете.",
+  "popup.notRunning": "JUNC не работи.",
+  "popup.on": "%1 вкл.",
+  "popup.open": "Отвори JUNC",
+  "row.cable": "Кабел",
+  "row.defaultInput": "Вход по подразбиране",
+  "row.defaultOutput": "Изход по подразбиране",
+  "row.junction": {
+    "one": "Junction · %1 вход",
+    "other": "Junction · %1 входа"
+  }
+}

@@ -1,0 +1,781 @@
+# JUNC CLI messages, Korean.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "실행 중이 아님"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "설정 파일에 오류가 있습니다({at}{msg}). 마지막 정상 설정을 사용 중입니다"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "{v} 실행 중, PipeWire에 연결됨, 설정 리비전 {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "실행 중이지만 {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "{v} 실행 중; JUNC는 1.0 이상이 필요합니다"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "{v} 실행 중"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "설치되었지만 실행 중이 아님"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "설치되지 않음"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "실행 중"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "설치되었지만 실행 중이 아님; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "설치되지 않음; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: JACK 앱이 PipeWire를 거칩니다"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "jack2가 설치됨: JACK 앱이 PipeWire를 우회하여 라우팅할 수 없습니다. pipewire-jack으로 교체하세요(pacman이 jack2 제거를 제안합니다)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "JACK 라이브러리 없음; JACK 앱에만 필요합니다"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "어떤 JACK 라이브러리가 설치되었는지 알 수 없음(pacman 없음)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "PipeWire 설정을 읽을 수 없음"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "클럭 설정을 찾을 수 없음"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, quantum {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; pw-metadata로 강제됨"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "장치의 샘플레이트를 읽을 수 없음"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "클럭 레이트를 찾을 수 없음"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; 하드웨어 장치 없음"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "모든 하드웨어 장치가 {rate}로 동작할 수 있음"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device}은(는) {own}, 그래프는 {rate}로 동작: 오디오가 리샘플링됨"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "스피커 앞에 Asahi DSP 없음: 소리가 얇고 작습니다"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "speakersafetyd가 실행 중이 아님: 보호를 위해 스피커 소리가 작게 유지됩니다"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "speakersafetyd가 설치되지 않음: 보호를 위해 스피커 소리가 작게 유지됩니다"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "스피커가 Asahi DSP({dsp})를 통해 재생됨; speakersafetyd 실행 중"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "이것이 없으면 아무것도 연결되지 않습니다"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "PulseAudio를 쓰는 앱은 라우팅할 수 없습니다"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "'{s}'을(를) 말씀하신 건가요?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "'{name}'(이)라는 Junction이 없습니다."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "'{name}'(이)라는 Junction이 여러 개 있습니다."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "'{j}'에 입력 '{id}'이(가) 없습니다."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "'{j}'에 모니터링 출력 '{id}'이(가) 없습니다."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from}에서 {to}(으)로"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "{name} 사본"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "'{j}'에 이미 입력 '{id}'이(가) 있습니다."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "'{j}'에 이미 모니터링 출력 '{id}'이(가) 있습니다."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "'{j}'의 채널은 1~{n}입니다. 채널 {ch}은(는) 없습니다."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "'{j}'에는 Bus 채널이 하나 이상 필요합니다."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "'{t}'은(는) 채널 번호가 아닙니다."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "'{j}'의 Bus 채널은 1~{n}입니다. 채널 {b}은(는) 없습니다."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "{a} → {b} 연결이 없습니다."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other}이(가) 계속 기본 {role}입니다. 이것을 기본으로 하려면: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "'{id}'은(는) 한 앱에서 다른 앱으로 가는 구성이 아니므로 케이블이 될 수 없습니다."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "활성"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "대기 중"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "꺼짐"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "알 수 없음"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "기본 입력"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "기본 출력"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "아직 Junction이 없습니다. 만들기: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "이름"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "상태"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "입력"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "기본"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "설정 파일에 오류가 있어 마지막 정상 설정을 사용 중입니다. 참고: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, 설정 리비전 {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "Junction {n}개"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "설정: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "캡처 중: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "힌트: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "앱"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "장치"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "모니터"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "볼륨 {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "Bus 채널 {n}개"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "노드 {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "{app}에 전달: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "입력:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "모니터링:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "위치 {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "시험 실행이며 아무것도 변경되지 않았습니다. 적용하면 다음을 수행합니다:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "적용됨:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "첫 단계에서 그래프 작업 {n}개"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; 새 노드가 생기면 연결이 이어집니다"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "해결: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "에이전트 스킬 폴더를 찾을 수 없습니다(~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "링크됨"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "링크 안 됨"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "사용자 자신의 junc, 유지됨"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "켜짐"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "JUNC의 ID를 쓰는 사용자 자신의 폴더, 유지됨"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "바 모듈"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "메뉴 항목"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "팁: ~/.config/hypr/bindings.lua에서 {key}를 junc-gui에 바인딩하면 어디서든 JUNC를 열 수 있습니다."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "{list}에서"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "{list}(으)로"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "{list}이(가) 녹음 중"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "추천: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "'{t}'은(는) 볼륨 값이 아닙니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "{f}을(를) 읽을 수 없음: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: 유효함"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "설정 스키마 버전 {v}은(는) 없습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor}이(가) 정상적으로 종료되지 않았습니다"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "{name}({id})을(를) 만들었습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "{from}에서 {to}(으)로 가는 케이블을 만들었습니다({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "{old}의 이름을 {new}(으)로 바꿨습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "{name}의 사본으로 {id}을(를) 만들었습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "{name}을(를) 삭제할까요? 라우팅이 중지됩니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "{name}을(를) 삭제하지 않습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "{name}을(를) 삭제했습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "기본 {role}을(를) {name}(으)로 전환했습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name}은(는) 더 이상 기본 장치가 아닙니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name}이(가) 이제 기본 {role}입니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "{name}의 Bus 채널이 이제 {n}개입니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name}이(가) 이제 {output}({id})(으)로 재생됩니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "{name}에서 모니터링 출력 {id}을(를) 제거했습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "{name}을(를) 켰습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "{name}을(를) 껐습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name} 볼륨 {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "모니터링 출력 {id} 볼륨 {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "입력 {id} 볼륨 {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "{name}에 입력 {id}을(를) 추가했습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "참고: 블루투스 헤드셋 마이크입니다. 이 마이크를 쓰면 헤드셋이 통화 프로필로 바뀌어, 마이크를 쓰는 동안 재생 음질이 통화 수준으로 떨어집니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "{name}에서 입력 {id}을(를) 제거했습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "입력 {id}을(를) 켰습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "입력 {id}을(를) 껐습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "{from} → {to} 연결했습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to}은(는) 이미 연결되어 있었습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "{from} → {to} 연결을 해제했습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "연결되지 않은 상태라 기본 연결을 알 수 없었습니다. 이제 직접 설정한 연결만 있습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "가져올 null-sink나 루프백이 없습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "가져올 설정 '{id}'이(가) 없습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "{ids}(으)로 가져왔습니다. 기존 설정은 계속 실행되므로 새 설정이 작동하면 제거하세요."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "모든 JUNC 장치와 연결을 제거하고 juncd를 중지할까요? 설정은 유지됩니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "아무것도 제거하지 않았습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "juncd가 아직 실행 중입니다(systemd 밖에서 시작됨)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "{juncd}을(를) 실행할 수 없음: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "일부 JUNC 객체를 제거할 수 없습니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "JUNC를 오디오 시스템에서 제거했습니다. 설정은 ~/.config/junc에 유지됩니다."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "{dir}에 JUNC 바 플러그인이 없음"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "{f}을(를) 변경할 수 없음: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "{dir}에 Omarchy 설정이 없음"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path}은(는) JUNC의 것이 아니므로 그대로 두었습니다"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "오디오 라우팅 · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "{path}에서 메뉴 항목을 추가할 위치를 찾을 수 없음"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "템플릿 '{id}'이(가) 없습니다."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "'{a}'은(는) ID=값 형식이 아닙니다."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "{source}에서 {name}({id})을(를) 만들었습니다."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "{f}에 쓸 수 없음: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "{name}을(를) {file}(으)로 내보냈습니다."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "이 컴퓨터의 장치에 묶임: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "systemctl을 실행할 수 없음: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit}이(가) 설치되지 않음"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "systemctl 실패: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "로그인 시 시작"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "로그인 시 시작하지 않음(필요할 때 시작)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; 서비스 {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", 데몬 {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "{dir}에 JUNC 스킬이 없음"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "캡처 중: 없음"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "캡처 중: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: 제거됨"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "그래프 변경됨 ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "juncd 실행 중"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "juncd 중지됨"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "{out}에서 재생되는 소리"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "기본 출력"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "“{name}” 켜기"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "“{name}” 끄기"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "“{name}”을(를) 기본 장치로 사용하지 않기"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "“{name}”을(를) 기본 입력으로 설정"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "“{name}”을(를) 기본 출력으로 설정"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src}, {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, 독점 (스피커에서 더 이상 들리지 않음)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "{src}을(를) “{name}”에 꺼진 상태로 추가"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "{src}을(를) “{name}”에 추가"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "{src}을(를) “{name}”에 추가 (나타나면 라우팅)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "{from}에서 {to}(으)로 가는 케이블 “{name}” 만들기"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "Junction “{name}” 만들기 ({n}채널)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "{out}에서 “{name}” 재생"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "“{old}”의 이름을 “{new}”(으)로 바꾸기"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "“{name}” 볼륨을 {p}%로 설정"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "“{name}”에 Bus 채널 {n}개 지정"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "“{name}”의 설정 변경"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "“{name}”의 입력 {src} 켜기"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "“{name}”의 입력 {src} 끄기"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "“{name}”의 입력 {src}을(를) {p}%로 설정"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "{src}이(가) “{name}”(으)로 라우팅되는 방식 변경"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "“{name}”에서 {src} 제거"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "“{name}”이(가) {out}에서 재생되는 방식 변경"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "{out}에서 “{name}” 재생 중지"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "“{name}” 및 라우팅 삭제"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "변경 사항 없음"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "오디오 그래프를 설정에 맞추기"

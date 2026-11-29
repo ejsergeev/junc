@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "Opname: %1",
+  "popup.empty": "Nog geen Junctions. Open JUNC om er een te maken.",
+  "popup.notRunning": "JUNC draait niet.",
+  "popup.on": "%1 aan",
+  "popup.open": "JUNC openen",
+  "row.cable": "Kabel",
+  "row.defaultInput": "Standaardingang",
+  "row.defaultOutput": "Standaarduitgang",
+  "row.junction": {
+    "one": "Junction · %1 ingang",
+    "other": "Junction · %1 ingangen"
+  }
+}

@@ -1,0 +1,1376 @@
+# JUNC GUI messages, Swahili.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc-gui\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: sw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default input"
+msgstr "Ingizo chaguomsingi"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default output"
+msgstr "Towe chaguomsingi"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Off · apps see silence"
+msgstr "Imezimwa · programu zinasikia ukimya"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Cable"
+msgstr "Kebo"
+
+#: crates/junc-gui/ui/app.slint
+msgid "not set up"
+msgstr "haijawekwa"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "No inputs yet"
+msgstr "Bado hakuna maingizo"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} offline"
+msgstr "{0} nje ya mtandao"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} waiting"
+msgstr "{0} inasubiri"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint
+msgid "{0} volume"
+msgstr "Sauti ya {0}"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
+msgid "Junctions"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Settings"
+msgstr "Mipangilio"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Audio service down"
+msgstr "Huduma ya sauti imekatika"
+
+#: crates/junc-gui/ui/app.slint
+msgid "routing paused"
+msgstr "uelekezaji umesitishwa"
+
+#: crates/junc-gui/ui/app.slint
+msgid "juncd is not running"
+msgstr "juncd haifanyi kazi"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No Junctions or Cables yet."
+msgstr "Bado hakuna Junction wala Kebo."
+
+#: crates/junc-gui/ui/app.slint
+msgid "New"
+msgstr "Mpya"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Rename"
+msgstr "Badilisha jina"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Duplicate"
+msgstr "Rudufu"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Turn off"
+msgstr "Zima"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Turn on"
+msgstr "Washa"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Export preset…"
+msgstr "Hamisha preset…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Import preset…"
+msgstr "Leta preset…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Delete…"
+msgstr "Futa…"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Mix apps and mics into one input"
+msgstr "Changanya programu na maikrofoni kuwa ingizo moja"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Send one app straight into another"
+msgstr "Tuma programu moja moja kwa moja kwenye nyingine"
+
+#: crates/junc-gui/ui/app.slint
+msgid "From template…"
+msgstr "Kutoka kiolezo…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Search templates and presets"
+msgstr "Tafuta violezo na preset"
+
+#: crates/junc-gui/ui/app.slint
+msgid "use"
+msgstr "tumia"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "Tendua"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "Mapya"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No presets yet: export one with Ctrl+E."
+msgstr "Bado hakuna preset: hamisha moja kwa Ctrl+E."
+
+#: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
+msgid "Dismiss"
+msgstr "Ondoa"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/components/switch.slint
+msgid "off"
+msgstr "imezimwa"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Offline"
+msgstr "Nje ya mtandao"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Not running"
+msgstr "Haifanyi kazi"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Exclusive"
+msgstr "Pekee"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
+msgid "Options"
+msgstr "Chaguo"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for device…"
+msgstr "Inasubiri kifaa…"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for {0}…"
+msgstr "Inasubiri {0}…"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} ch"
+msgstr "chaneli {0}"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} of {1} linked"
+msgstr "{0} kati ya {1} zimeunganishwa"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "Seva ya sauti"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "Kidhibiti cha kipindi"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "Programu za PulseAudio zinaona Junction"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "Programu za JACK zinaona Junction"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "haifanyi kazi"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "ok"
+msgstr "sawa"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
+msgid "waiting"
+msgstr "inasubiri"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "missing"
+msgstr "haipo"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "mismatch"
+msgstr "haioani"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/report.slint
+msgid "Copy"
+msgstr "Nakili"
+
+#: crates/junc-gui/ui/components/confirm.slint crates/junc-gui/ui/components/export.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/main.slint
+msgid "Cancel"
+msgstr "Ghairi"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export preset"
+msgstr "Hamisha preset"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "File name"
+msgstr "Jina la faili"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Save to"
+msgstr "Hifadhi kwenye"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "device-specific"
+msgstr "maalum kwa kifaa"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in."
+msgstr "Vipengee maalum kwa kifaa hulinganishwa kwa jina wakati wa kuleta. Vifaa visivyokuwepo huonekana nje ya mtandao hadi uvichomeke."
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export"
+msgstr "Hamisha"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "capture {0}, playback to {1}"
+msgstr "rekodi {0}, cheza kwenye {1}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "no apps connected"
+msgstr "hakuna programu zilizounganishwa"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "loaded with {0}"
+msgstr "imepakiwa na {0}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "from a PipeWire config file"
+msgstr "kutoka faili ya usanidi ya PipeWire"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "{n} connected"
+msgid_plural "{n} connected"
+msgstr[0] "{n} imeunganishwa"
+msgstr[1] "{n} zimeunganishwa"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import as"
+msgstr "Leta kama"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import existing setups"
+msgstr "Leta mipangilio iliyopo"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Found in the running PipeWire graph. Imported setups become Junctions or Cables that JUNC keeps alive; remove the old modules yourself when you're happy."
+msgstr "Imepatikana kwenye grafu ya PipeWire inayoendesha. Mipangilio iliyoletwa inakuwa Junction au Kebo ambazo JUNC huziweka hai; ondoa moduli za zamani mwenyewe ukiridhika."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Looking for setups…"
+msgstr "Inatafuta mipangilio…"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "No null sinks or loopbacks to import."
+msgstr "Hakuna null sink wala loopback za kuleta."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import {0}"
+msgstr "Leta {0}"
+
+#: crates/junc-gui/ui/components/inline-field.slint
+msgid "save"
+msgstr "hifadhi"
+
+#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "ghairi"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy (Setup > Language)"
+msgstr "Fuata Omarchy (Setup > Language)"
+
+#: crates/junc-gui/ui/components/language-row.slint
+msgid "Current: {0}"
+msgstr "Ya sasa: {0}"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Language"
+msgstr "Lugha"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add"
+msgstr "ongeza"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "added"
+msgstr "imeongezwa"
+
+#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "move"
+msgstr "hamisha"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "ongeza chaneli {0}"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "close"
+msgstr "funga"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "linked"
+msgstr "imeunganishwa"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "offline"
+msgstr "nje ya mtandao"
+
+#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint
+msgid "Copy bug report"
+msgstr "Nakili ripoti ya hitilafu"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Paste it into an issue. JUNC sends nothing by itself."
+msgstr "Ibandike kwenye issue. JUNC haitumi chochote yenyewe."
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Versions"
+msgstr "Matoleo"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "JUNC, PipeWire, WirePlumber, kernel"
+msgstr "JUNC, PipeWire, WirePlumber, kernel"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junction graph"
+msgstr "Grafu ya Junction"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junctions, Cables, Links, sample rate, quantum"
+msgstr "Junction, Kebo, Viungo, kiwango cha sampuli, quantum"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Recent logs"
+msgstr "Kumbukumbu za karibuni"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Last {0} lines of {1}"
+msgstr "Mistari {0} ya mwisho ya {1}"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Audio"
+msgstr "Sauti"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Never included"
+msgstr "Haijumuishwi kamwe"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Personal data"
+msgstr "Data binafsi"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "User name and home paths replaced with ~"
+msgstr "Jina la mtumiaji na njia za home zimebadilishwa na ~"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Collecting…"
+msgstr "Inakusanya…"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Same report in a terminal:"
+msgstr "Ripoti hiyo hiyo kwenye terminal:"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Save to file…"
+msgstr "Hifadhi kwenye faili…"
+
+#: crates/junc-gui/ui/components/switch.slint
+msgid "on"
+msgstr "imewashwa"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Change app…"
+msgstr "Badilisha programu…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Name"
+msgstr "Jina"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "From"
+msgstr "Kutoka"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose an app"
+msgstr "Chagua programu"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · playing"
+msgstr "Programu · inacheza"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · not running"
+msgstr "Programu · haifanyi kazi"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "To"
+msgstr "Kwenda"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · hears this Cable as its input"
+msgstr "Programu · inasikia Kebo hii kama ingizo lake"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "No app yet"
+msgstr "Bado hakuna programu"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "The app whose sound goes in."
+msgstr "Programu ambayo sauti yake inaingia."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Choose app"
+msgstr "Chagua programu"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Pick the app that should hear it."
+msgstr "Chagua programu inayopaswa kuisikia."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "output"
+msgstr "towe"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "input"
+msgstr "ingizo"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} channel {1}"
+msgstr "{0} chaneli {1}"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Volume"
+msgstr "Sauti"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Listen"
+msgstr "Sikiliza"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Listen output"
+msgstr "Towe la kusikiliza"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Hear the Cable on an output"
+msgstr "Sikia Kebo kwenye towe"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} is muted in your speakers while the Cable carries it"
+msgstr "{0} imenyamazishwa kwenye spika zako wakati Kebo inaibeba"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete"
+msgstr "Futa"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "toggle"
+msgstr "badili"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "rename"
+msgstr "badilisha jina"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App that hears the Cable"
+msgstr "Programu inayosikia Kebo"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App the Cable takes from"
+msgstr "Programu ambayo Kebo inachukua kutoka kwayo"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Search apps"
+msgstr "Tafuta programu"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Only apps that are playing or have played this session."
+msgstr "Programu zinazocheza au zilizocheza katika kipindi hiki pekee."
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "pick"
+msgstr "chagua"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete “{0}”?"
+msgstr "Futa “{0}”?"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} goes back to its own input."
+msgstr "{0} inarudi kwenye ingizo lake lenyewe."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Delete Cable"
+msgstr "Futa Kebo"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Run checks"
+msgstr "Endesha ukaguzi"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "System check"
+msgstr "Ukaguzi wa mfumo"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "Checking…"
+msgstr "Inakagua…"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Everything checks out."
+msgstr "Kila kitu kiko sawa."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{n} issue found."
+msgid_plural "{n} issues found."
+msgstr[0] "Tatizo {n} limepatikana."
+msgstr[1] "Matatizo {n} yamepatikana."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "Sauti inafanya kazi, lakini hili linapunguza ubora na kuongeza ucheleweshaji kidogo."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Quantum"
+msgstr "Quantum"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Sample rate"
+msgstr "Kiwango cha sampuli"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Speakers"
+msgstr "Spika"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "junc daemon"
+msgstr "daemon ya junc"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "inafanya kazi"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{0} kwa {1} kHz · takriban ms {2} kwa kila bafa"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Run again"
+msgstr "Endesha tena"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Back to Settings"
+msgstr "Rudi kwenye Mipangilio"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "No Junctions yet"
+msgstr "Bado hakuna Junction"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Junction mixes apps and inputs into one virtual mic that any app can pick."
+msgstr "Junction huchanganya programu na maingizo kuwa maikrofoni pepe moja ambayo programu yoyote inaweza kuichagua."
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Junction"
+msgstr "Junction mpya"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Cable"
+msgstr "Kebo mpya"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Cable sends one app straight into another."
+msgstr "Kebo hutuma programu moja moja kwa moja kwenye nyingine."
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "Import existing setups…"
+msgstr "Leta mipangilio iliyopo…"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}"
+msgstr "Chaneli {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} ({1})"
+msgstr "Chaneli {0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ← Ch {1}"
+msgstr "{0} ← Chaneli {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Bus channels"
+msgstr "Ongeza chaneli za Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Stereo pair"
+msgstr "Jozi ya stereo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mono"
+msgstr "Mono"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}–{1}"
+msgstr "Chaneli {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that pick this Junction see {0} channels."
+msgstr "Programu zinazochagua Junction hii zinaona chaneli {0}."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A Bus has at most 64 channels."
+msgstr "Bus ina chaneli 64 kwa upeo."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add"
+msgstr "Ongeza"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} options"
+msgstr "Chaguo za {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mute {0} in your speakers while JUNC captures it."
+msgstr "Nyamazisha {0} kwenye spika zako wakati JUNC inainasa."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "FEEDS BUS"
+msgstr "INALISHA BUS"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Channel {0} feeds"
+msgstr "Chaneli {0} inalisha"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove input"
+msgstr "Ondoa ingizo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default device"
+msgstr "Kifaa chaguomsingi"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default input"
+msgstr "Tumia kama ingizo chaguomsingi"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default output"
+msgstr "Tumia kama towe chaguomsingi"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default."
+msgstr "Programu zinazofuata chaguomsingi la mfumo zinatumia Junction hii. Kuizima au kuifuta kunarejesha chaguomsingi la awali."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} App"
+msgid_plural "{n} Apps"
+msgstr[0] "Programu {n}"
+msgstr[1] "Programu {n}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Device"
+msgid_plural "{n} Devices"
+msgstr[0] "Kifaa {n}"
+msgstr[1] "Vifaa {n}"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "None yet"
+msgstr "Bado hakuna"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} off"
+msgstr "{0} imezimwa"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Channel"
+msgid_plural "{n} Channels"
+msgstr[0] "Chaneli {n}"
+msgstr[1] "Chaneli {n}"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "None"
+msgstr "Hakuna"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stacked"
+msgstr "zimepangwa juu"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default"
+msgstr "Chaguomsingi"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Open file"
+msgstr "Fungua faili"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Restore"
+msgstr "Rejesha"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Leave as is"
+msgstr "Acha ilivyo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Junction is off — apps see silence"
+msgstr "Junction imezimwa — programu zinasikia ukimya"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Inputs"
+msgstr "Maingizo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add input"
+msgstr "Ongeza ingizo"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Bus"
+msgstr "Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Listen output"
+msgstr "Ongeza towe la kusikiliza"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pick an app, a mic or system audio."
+msgstr "Chagua programu, maikrofoni au sauti ya mfumo."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Not listening"
+msgstr "Haisikilizwi"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Hear this Junction on an output."
+msgstr "Sikia Junction hii kwenye towe."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add listen output"
+msgstr "Ongeza towe la kusikiliza"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stereo"
+msgstr "stereo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "mono"
+msgstr "mono"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pro Audio"
+msgstr "Pro Audio"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} linked"
+msgstr "{0} zimeunganishwa"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}–{1}"
+msgstr "Ingia {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}"
+msgstr "Ingia {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} in"
+msgstr "Chaneli ya Bus {0} ingizo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} out"
+msgstr "Chaneli ya Bus {0} towe"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} → {1} {2}"
+msgstr "Chaneli {0} → {1} {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} {1} → Ch {2}"
+msgstr "{0} {1} → Chaneli {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Click to unlink"
+msgstr "Bofya ili kutenganisha"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Release to link · Esc cancels"
+msgstr "Achilia ili kuunganisha · Esc inaghairi"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Enter connects · Esc cancels"
+msgstr "Enter inaunganisha · Esc inaghairi"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel link"
+msgstr "ghairi kiungo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "target"
+msgstr "lengo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "connect"
+msgstr "unganisha"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "link"
+msgstr "unganisha"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "unlink"
+msgstr "tenganisha"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Show Listen"
+msgstr "Onyesha Sikiliza"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search output devices"
+msgstr "Tafuta vifaa vya kutoa sauti"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search apps, inputs, system audio"
+msgstr "Tafuta programu, maingizo, sauti ya mfumo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Plug in headphones or a USB device to see it here."
+msgstr "Chomeka vipokea sauti au kifaa cha USB ili kukiona hapa."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that record from it hear silence until you pick another input there."
+msgstr "Programu zinazorekodi kutoka kwayo zinasikia ukimya hadi uchague ingizo jingine huko."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "REMOVED WITH IT"
+msgstr "KINAONDOLEWA PAMOJA NAYO"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Delete Junction"
+msgstr "Futa Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Step {0} of {1}"
+msgstr "Hatua {0} kati ya {1}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Welcome to JUNC"
+msgstr "Karibu JUNC"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
+msgstr "JUNC imejengwa juu ya PipeWire. Inakagua kama vipengele vinavyohitajika vimesakinishwa na vinafanya kazi."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "junc doctor did not answer."
+msgstr "junc doctor haikujibu."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Re-check"
+msgstr "Kagua tena"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Continue"
+msgstr "Endelea"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Install the missing package, then Re-check"
+msgstr "Sakinisha kifurushi kinachokosekana, kisha Kagua tena"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Send one app's sound straight into another app."
+msgstr "Tuma sauti ya programu moja moja kwa moja kwenye programu nyingine."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "e.g. {0}"
+msgstr "k.m. {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Mic + App"
+msgstr "Maikrofoni + Programu"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Your mic and one app mixed into one input."
+msgstr "Maikrofoni yako na programu moja zimechanganywa kuwa ingizo moja."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Combine Inputs"
+msgstr "Unganisha maingizo"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Two or more hardware inputs as one device."
+msgstr "Maingizo mawili au zaidi ya maunzi kama kifaa kimoja."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Separate tracks"
+msgstr "Nyimbo tofauti"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic and one app on separate Bus channels, for editing later."
+msgstr "Maikrofoni na programu moja kwenye chaneli tofauti za Bus, kwa kuhariri baadaye."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Stream mix"
+msgstr "Mchanganyiko wa stream"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic, game and voice chat mixed into one input for streaming."
+msgstr "Maikrofoni, mchezo na gumzo la sauti zimechanganywa kuwa ingizo moja kwa ajili ya kutiririsha."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Start empty"
+msgstr "Anza tupu"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "A blank Junction. Add inputs yourself."
+msgstr "Junction tupu. Ongeza maingizo mwenyewe."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Bus Ch 1–2, nothing linked"
+msgstr "Bus Chaneli 1–2, hakuna kilichounganishwa"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Start"
+msgstr "Anza"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick a starting point"
+msgstr "Chagua mahali pa kuanzia"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Everything is editable afterwards. Your audio stack checked out."
+msgstr "Kila kitu kinaweza kuhaririwa baadaye. Mfumo wako wa sauti uko sawa."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Back"
+msgstr "Nyuma"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "choose"
+msgstr "chagua"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create {0}"
+msgstr "Unda {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "Chagua maikrofoni na programu. Unaweza kubadilisha zote mbili baadaye."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick what the template needs. You can change everything later."
+msgstr "Chagua kile kiolezo kinachohitaji. Unaweza kubadilisha kila kitu baadaye."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose"
+msgstr "Chagua"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "Inaunda Junction yenye zote mbili kwenye Bus Chaneli 1–2 na bila towe la kusikiliza."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create Junction"
+msgstr "Unda Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "Tafuta programu zinazofanya kazi"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search"
+msgstr "Tafuta"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Can't reach the audio service"
+msgstr "Huduma ya sauti haifikiki"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Your Junctions are saved. Nothing is routed until PipeWire answers again."
+msgstr "Junction zako zimehifadhiwa. Hakuna kinachoelekezwa hadi PipeWire ijibu tena."
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Audio service"
+msgstr "Huduma ya sauti"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Stopped with PipeWire"
+msgstr "Imesimama pamoja na PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "{0} is not running"
+msgstr "{0} haifanyi kazi"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "haijibu"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Running · waiting for PipeWire"
+msgstr "Inafanya kazi · inasubiri PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Retry"
+msgstr "Jaribu tena"
+
+#: crates/junc-gui/ui/screens/service-down.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Open logs"
+msgstr "Fungua kumbukumbu"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Opens {0}"
+msgstr "Inafungua {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Close"
+msgstr "Funga"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "General"
+msgstr "Jumla"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Start at login"
+msgstr "Anza wakati wa kuingia"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
+msgstr "Huendesha juncd kama huduma ya mtumiaji ya systemd, ili Junction ziwepo kabla hujafungua programu."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Default sample rate"
+msgstr "Kiwango chaguomsingi cha sampuli"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Used for new Junctions and Cables."
+msgstr "Hutumika kwa Junction na Kebo mpya."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow PipeWire"
+msgstr "Fuata PipeWire"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Current language: {0}"
+msgstr "Lugha ya sasa: {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Off: JUNC uses the language you pick below."
+msgstr "Imezimwa: JUNC inatumia lugha utakayochagua hapa chini."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follows Omarchy. Turn off the switch above to pick one."
+msgstr "Inafuata Omarchy. Zima swichi iliyo juu ili kuchagua."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Shown by native name. Missing strings fall back to English."
+msgstr "Zinaonyeshwa kwa majina yake asilia. Maandishi yanayokosekana huonekana kwa Kiingereza."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Appearance"
+msgstr "Mwonekano"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy theme"
+msgstr "Fuata mandhari ya Omarchy"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
+msgstr "Hubadilisha rangi kwa omarchy-theme-set. Imezimwa: tumia mandhari inayokuja na JUNC."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "About"
+msgstr "Kuhusu"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Version"
+msgstr "Toleo"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "JUNC for Linux"
+msgstr "JUNC kwa Linux"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "License"
+msgstr "Leseni"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Free software under the GNU GPL."
+msgstr "Programu huria chini ya GNU GPL."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Source code"
+msgstr "Msimbo chanzo"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Existing setups"
+msgstr "Mipangilio iliyopo"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Bring in null-sink and pw-loopback setups."
+msgstr "Leta mipangilio ya null-sink na pw-loopback."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Import…"
+msgstr "Leta…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Diagnostics"
+msgstr "Uchunguzi"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Versions, Junction graph and recent logs. No audio, no personal data."
+msgstr "Matoleo, grafu ya Junction na kumbukumbu za karibuni. Hakuna sauti, hakuna data binafsi."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Copy bug report…"
+msgstr "Nakili ripoti ya hitilafu…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Same checks as junc doctor."
+msgstr "Ukaguzi ule ule wa junc doctor."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Logs"
+msgstr "Kumbukumbu"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Search languages"
+msgstr "Tafuta lugha"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "{0} languages · type to filter · English is the fallback"
+msgstr "Lugha {0} · andika ili kuchuja · Kiingereza ndiyo akiba"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Capturing: {0}"
+msgstr "Inanasa: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Open JUNC"
+msgstr "Fungua JUNC"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Quit"
+msgstr "Ondoka"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} of {1} channels"
+msgstr "Chaneli {0} kati ya {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "more in Pro Audio"
+msgstr "zaidi katika Pro Audio"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switches the device to the Pro Audio profile"
+msgstr "Hubadilisha kifaa kwenda wasifu wa Pro Audio"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Use all channels"
+msgstr "Tumia chaneli zote"
+
+#: crates/junc-gui/ui/view.slint
+msgid "A2DP · hi-fi playback"
+msgstr "A2DP · uchezaji wa hi-fi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Its mic switches the headset to the call profile (HFP): playback drops to call quality."
+msgstr "Maikrofoni yake hubadilisha headset kwenda wasifu wa simu (HFP): uchezaji hushuka hadi ubora wa simu."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add anyway"
+msgstr "Ongeza hata hivyo"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another mic"
+msgstr "Chagua maikrofoni nyingine"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Built-in"
+msgstr "Zilizojengewa ndani"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Your presets"
+msgstr "Preset zako"
+
+#: crates/junc-gui/ui/view.slint
+msgid "preset"
+msgstr "preset"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Links"
+msgstr "Viungo"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link between Inputs, Bus and Listen"
+msgid_plural "{n} Links between Inputs, Bus and Listen"
+msgstr[0] "Kiungo {n} kati ya Maingizo, Bus na Sikiliza"
+msgstr[1] "Viungo {n} kati ya Maingizo, Bus na Sikiliza"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Exported to {0}"
+msgstr "Imehamishwa kwenda {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Could not export: {0}"
+msgstr "Imeshindwa kuhamisha: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware input"
+msgstr "Ingizo la maunzi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An app that is playing"
+msgstr "Programu inayocheza"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An output device"
+msgstr "Kifaa cha kutoa sauti"
+
+#: crates/junc-gui/ui/view.slint
+msgid "What an output plays"
+msgstr "Kile towe linachocheza"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware inputs"
+msgstr "Maingizo ya maunzi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Running apps"
+msgstr "Programu zinazofanya kazi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Output devices"
+msgstr "Vifaa vya kutoa sauti"
+
+#: crates/junc-gui/ui/view.slint
+msgid "System audio"
+msgstr "Sauti ya mfumo"
+
+#: crates/junc-gui/ui/view.slint
+msgid "JUNC updated to {0} · audio kept running"
+msgstr "JUNC imesasishwa hadi {0} · sauti iliendelea"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error in {0} line {1}: {2}. Using last good config."
+msgstr "Hitilafu ya usanidi katika {0} mstari {1}: {2}. Inatumia usanidi mzuri wa mwisho."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error: {0}. Using last good config."
+msgstr "Hitilafu ya usanidi: {0}. Inatumia usanidi mzuri wa mwisho."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default input restored to {0}"
+msgstr "Ingizo chaguomsingi limerejeshwa kuwa {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output restored to {0}"
+msgstr "Towe chaguomsingi limerejeshwa kuwa {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Another app removed the link {0} → {1}"
+msgstr "Programu nyingine imeondoa kiungo {0} → {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1} ({2})"
+msgstr "{0} {1} ({2})"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Current"
+msgstr "Ya sasa"
+
+#: crates/junc-gui/ui/view.slint
+msgid "All languages"
+msgstr "Lugha zote"
+
+#: crates/junc-gui/ui/view.slint
+msgid "current"
+msgstr "ya sasa"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Monitor of {0}"
+msgstr "Monitor ya {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output (follows system)"
+msgstr "Towe chaguomsingi (linafuata mfumo)"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} copy"
+msgstr "Nakala ya {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} and {1}"
+msgstr "{0} na {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Input"
+msgid_plural "{n} Inputs"
+msgstr[0] "Ingizo {n}"
+msgstr[1] "Maingizo {n}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link"
+msgid_plural "{n} Links"
+msgstr[0] "Kiungo {n}"
+msgstr[1] "Viungo {n}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Bus {0}"
+msgstr "Bus {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Listen output"
+msgid_plural "{n} Listen outputs"
+msgstr[0] "Towe {n} la kusikiliza"
+msgstr[1] "Matowe {n} ya kusikiliza"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} keeps playing as before."
+msgid_plural "{0} keep playing as before."
+msgstr[0] "{0} inaendelea kucheza kama awali."
+msgstr[1] "{0} zinaendelea kucheza kama awali."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Ondoa towe la kusikiliza"

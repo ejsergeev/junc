@@ -1,0 +1,786 @@
+# JUNC CLI messages, Catalan.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "no s'executa"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "el fitxer de configuració té un error ({at}{msg}); s'usa l'última configuració vàlida"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "en execució {v}, connectat a PipeWire, revisió de configuració {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "en execució, però {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "en execució {v}; JUNC necessita la 1.0 o posterior"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "en execució {v}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "instal·lat però no s'executa"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "no instal·lat"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "en execució"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "instal·lat però no s'executa; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "no instal·lat; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: les apps JACK passen per PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "jack2 està instal·lat: les apps JACK eviten PipeWire i no es poden encaminar; substitueix-lo per pipewire-jack (pacman ofereix eliminar jack2)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "cap biblioteca JACK; només la necessiten les apps JACK"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "no es pot saber quina biblioteca JACK està instal·lada (no hi ha pacman)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "no es pot llegir la configuració de PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "no s'ha trobat cap configuració de rellotge"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, quantum {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; forçat amb pw-metadata"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "no es poden llegir les freqüències de mostreig dels dispositius"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "no s'ha trobat cap freqüència de rellotge"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; cap dispositiu de maquinari"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "tots els dispositius de maquinari poden funcionar a {rate}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device} funciona a {own}, el graf a {rate}: l'àudio es remostreja"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "cap DSP d'Asahi davant dels altaveus: sonen prims i fluixos"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "speakersafetyd no s'executa: els altaveus es mantenen fluixos per protegir-los"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "speakersafetyd no està instal·lat: els altaveus es mantenen fluixos per protegir-los"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "els altaveus sonen a través del DSP d'Asahi ({dsp}); speakersafetyd en execució"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "sense ell no es connecta res"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "les apps que usen PulseAudio no es poden encaminar"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "Volies dir «{s}»?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "No hi ha cap Junction anomenada «{name}»."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "Hi ha diverses Junctions anomenades «{name}»."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "«{j}» no té cap entrada «{id}»."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "«{j}» no té cap sortida d'escolta «{id}»."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} a {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "Còpia de {name}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "«{j}» ja té una entrada «{id}»."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "«{j}» ja té una sortida d'escolta «{id}»."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "«{j}» té els canals de l'1 al {n}; no hi ha cap canal {ch}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "«{j}» necessita almenys un canal de Bus."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "«{t}» no és un número de canal."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "«{j}» té els canals de Bus de l'1 al {n}; no hi ha cap canal {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "No hi ha cap connexió {a} → {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other} continua sent {role} predeterminada; fes que aquesta sigui la predeterminada amb: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "«{id}» no és una app cap a una altra, així que no pot ser un Cable."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "activa"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "en espera"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "apagada"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "desconegut"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "entrada predeterminada"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "sortida predeterminada"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "Encara no hi ha Junctions. Crea'n una: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "NOM"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "ESTAT"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "ENTRADES"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "PREDETERMINADA"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "El fitxer de configuració té errors; s'usa l'última configuració vàlida. Vegeu: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, revisió de configuració {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} Junction"
+msgstr[1] "{n} Junctions"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "Configuració: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "Capturant: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "suggeriment: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "app"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "dispositiu"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "monitor"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "volum {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} canal de Bus"
+msgstr[1] "{n} canals de Bus"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "node {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "Envia a {app}: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "Entrades:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "Escolta:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "a {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "Prova en sec; no s'ha canviat res. Aplicar-ho faria:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "Aplicat:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "{n} acció al graf en el primer pas"
+msgstr[1] "{n} accions al graf en el primer pas"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; les connexions arriben quan existeixin els nodes nous"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "solució: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "No s'han trobat carpetes de skills d'agents (~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "enllaçat"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "no enllaçat"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "el teu propi junc, conservat"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "activat"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "una carpeta pròpia amb l'id de JUNC, conservada"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "Mòdul de la barra"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "Fila del menú"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "Consell: assigna {key} a junc-gui a ~/.config/hypr/bindings.lua per obrir JUNC des de qualsevol lloc."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "de {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "a {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "gravat per {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "suggerit: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "«{t}» no és un volum."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "no es pot llegir {f}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: vàlid"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "No existeix la versió {v} de l'esquema de configuració."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor} no ha acabat correctament"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "S'ha creat {name} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "S'ha creat un Cable de {from} a {to} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "S'ha canviat el nom de {old} a {new}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "S'ha creat {id} com a còpia de {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "Vols suprimir {name}? El seu encaminament s'atura."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "No se suprimeix {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "S'ha suprimit {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "S'ha canviat a {name} com a {role} predeterminada."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name} ja no és un dispositiu predeterminat."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name} ara és la {role} predeterminada."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "{name} ara té {n} canals de Bus."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name} ara reprodueix a {output} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "S'ha eliminat la sortida d'escolta {id} de {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "S'ha engegat {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "S'ha apagat {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name}: volum {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "Sortida d'escolta {id}: volum {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "Entrada {id}: volum {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "S'ha afegit l'entrada {id} a {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "Nota: és un micro d'auriculars Bluetooth. Fer-lo servir canvia els auriculars al perfil de trucada, de manera que la reproducció baixa a qualitat de trucada mentre s'usa el micro."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "S'ha eliminat l'entrada {id} de {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "S'ha engegat l'entrada {id}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "S'ha apagat l'entrada {id}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "S'ha connectat {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to} ja estava connectat."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "S'ha desconnectat {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "No estava connectat, així que les seves connexions predeterminades eren desconegudes: ara només té les connexions que has definit."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "No hi ha null sinks ni loopbacks per importar."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "No hi ha cap configuració «{id}» per importar."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "Importat com a {ids}. Les configuracions antigues continuen en marxa; elimina-les quan les noves funcionin."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "Vols eliminar tots els dispositius i connexions de JUNC i aturar juncd? La configuració es conserva."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "No s'ha eliminat res."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "juncd continua en execució (es va iniciar fora de systemd)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "no es pot executar {juncd}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "Alguns objectes de JUNC no s'han pogut eliminar."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "JUNC s'ha eliminat del sistema d'àudio. La configuració es conserva a ~/.config/junc."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "cap connector de barra de JUNC a {dir}"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "no es pot modificar {f}: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "cap configuració d'Omarchy a {dir}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path} no és de JUNC; no s'ha tocat"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "Encaminament d'àudio · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "no es troba on afegir la fila del menú a {path}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "No hi ha cap plantilla «{id}»."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "«{a}» no és ID=VALOR."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "S'ha creat {name} ({id}) a partir de {source}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "no es pot escriure {f}: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "S'ha exportat {name} a {file}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "Lligat als dispositius d'aquest ordinador: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "no es pot executar systemctl: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit} no està instal·lat"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "systemctl ha fallat: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "s'inicia en iniciar la sessió"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "no s'inicia en iniciar la sessió (s'inicia quan cal)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; servei {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", dimoni {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "cap skill de JUNC a {dir}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "capturant: res"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "capturant: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: eliminat"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "graf canviat ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "juncd s'està executant"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "juncd aturat"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "el que reprodueix {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "la sortida predeterminada"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "Engega «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "Apaga «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "Deixa d'usar «{name}» com a dispositiu predeterminat"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "Fes de «{name}» l'entrada predeterminada"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "Fes de «{name}» la sortida predeterminada"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} al {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, exclusiu (ja no se sent als altaveus)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "Afegeix {src} a «{name}», apagat"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "Afegeix {src} a «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "Afegeix {src} a «{name}» (s'encamina quan aparegui)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "Crea el Cable «{name}» de {from} a {to}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "Crea la Junction «{name}» ({n} canal)"
+msgstr[1] "Crea la Junction «{name}» ({n} canals)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "Reprodueix «{name}» a {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "Canvia el nom de «{old}» a «{new}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "Posa el volum de «{name}» al {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "Dona a «{name}» {n} canal de Bus"
+msgstr[1] "Dona a «{name}» {n} canals de Bus"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "Canvia la configuració de «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "Engega l'entrada {src} de «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "Apaga l'entrada {src} de «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "Posa l'entrada {src} de «{name}» al {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "Canvia com s'encamina {src} cap a «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "Elimina {src} de «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "Canvia com es reprodueix «{name}» a {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "Deixa de reproduir «{name}» a {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "Suprimeix «{name}» i el seu encaminament"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "Cap canvi"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "Ajusta el graf d'àudio a la configuració"

@@ -1,0 +1,791 @@
+# JUNC CLI messages, Russian.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "не запущен"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "в файле конфигурации ошибка ({at}{msg}); используется последняя рабочая конфигурация"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "работает {v}, подключён к PipeWire, ревизия конфигурации {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "работает, но {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "работает {v}; JUNC нужна версия 1.0 или новее"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "работает {v}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "установлен, но не запущен"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "не установлен"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "работает"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "установлен, но не запущен; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "не установлен; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: приложения JACK идут через PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "установлен jack2: приложения JACK обходят PipeWire и не маршрутизируются; замените его на pipewire-jack (pacman предложит удалить jack2)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "нет библиотеки JACK; она нужна только приложениям JACK"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "не удаётся определить, какая библиотека JACK установлена (нет pacman)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "не удаётся прочитать настройки PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "настройки тактирования не найдены"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Гц, quantum {q} ({ms} мс)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; задано через pw-metadata"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "не удаётся прочитать частоты дискретизации устройств"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "частота тактирования не найдена"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; нет аппаратных устройств"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "все аппаратные устройства могут работать на {rate}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device} работает на {own}, граф — на {rate}: звук передискретизируется"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "перед динамиками нет Asahi DSP: они звучат тонко и тихо"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "speakersafetyd не запущен: динамики остаются тихими ради их защиты"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "speakersafetyd не установлен: динамики остаются тихими ради их защиты"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "динамики играют через Asahi DSP ({dsp}); speakersafetyd работает"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "без него ничего не подключится"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "приложения на PulseAudio не маршрутизируются"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "Возможно, вы имели в виду «{s}»?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "Нет Junction с именем «{name}»."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "Несколько Junction называются «{name}»."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "У «{j}» нет входа «{id}»."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "У «{j}» нет выхода прослушивания «{id}»."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} в {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "{name} (копия)"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "У «{j}» уже есть вход «{id}»."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "У «{j}» уже есть выход прослушивания «{id}»."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "У «{j}» каналы с 1 по {n}; канала {ch} нет."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "«{j}» нужен хотя бы один канал Bus."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "«{t}» — не номер канала."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "У «{j}» каналы Bus с 1 по {n}; канала {b} нет."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "Связи {a} → {b} нет."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other} остаётся устройством по умолчанию ({role}); сделать умолчанием эту: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "«{id}» не направляет одно приложение в другое, поэтому не может быть кабелем."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "активна"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "ожидает"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "выкл."
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "неизвестно"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "вход по умолчанию"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "выход по умолчанию"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "Junction пока нет. Создайте: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "ИМЯ"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "СТАТУС"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "ВХОДЫ"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "ПО УМОЛЧ."
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "В файле конфигурации ошибки; используется последняя рабочая конфигурация. См.: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, ревизия конфигурации {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} Junction"
+msgstr[1] "{n} Junction"
+msgstr[2] "{n} Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "Конфигурация: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "Захват: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "подсказка: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "приложение"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "устройство"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "монитор"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "громкость {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} канал Bus"
+msgstr[1] "{n} канала Bus"
+msgstr[2] "{n} каналов Bus"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "узел {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "Отдаёт в {app}: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "Входы:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "Прослушивание:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "в {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "Пробный запуск; ничего не изменено. Применение сделало бы:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "Применено:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "{n} действие с графом на первом шаге"
+msgstr[1] "{n} действия с графом на первом шаге"
+msgstr[2] "{n} действий с графом на первом шаге"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; связи появятся, когда новые узлы будут созданы"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "решение: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "Папки навыков агентов не найдены (~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "связано"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "не связано"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "ваш собственный junc, оставлен"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "вкл."
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "ваша собственная папка с ID JUNC, оставлена"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "Модуль панели"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "Пункт меню"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "Совет: назначьте {key} на junc-gui в ~/.config/hypr/bindings.lua, чтобы открывать JUNC откуда угодно."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "из {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "в {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "записывают: {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "предлагается: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "«{t}» — не значение громкости."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "не удаётся прочитать {f}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: корректен"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "Версии схемы конфигурации {v} не существует."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor} завершился с ошибкой"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "Создано: {name} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "Создан кабель из {from} в {to} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "{old} переименовано в {new}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "{id} создано как копия {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "Удалить {name}? Его маршрутизация прекратится."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "{name} не удалено."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "{name} удалено."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "{name} теперь устройство по умолчанию ({role})."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name} больше не устройство по умолчанию."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name} теперь устройство по умолчанию ({role})."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "У {name} теперь каналов Bus: {n}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name} теперь играет на {output} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "Выход прослушивания {id} удалён из {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "{name} включено."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "{name} выключено."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name}: громкость {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "Выход прослушивания {id}: громкость {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "Вход {id}: громкость {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "Вход {id} добавлен в {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "Примечание: это микрофон Bluetooth-гарнитуры. При его использовании гарнитура переключается в профиль звонков, и пока микрофон работает, воспроизведение падает до качества звонка."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "Вход {id} удалён из {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "Вход {id} включён."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "Вход {id} выключен."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "Связано: {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to} уже было связано."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "Связь {from} → {to} разорвана."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "Он не был подключён, поэтому его связи по умолчанию неизвестны: теперь у него только связи, заданные вами."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "Нет null-sink или loopback для импорта."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "Нет настройки «{id}» для импорта."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "Импортировано как {ids}. Старые настройки продолжают работать; удалите их, когда новые заработают."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "Удалить все устройства и связи JUNC и остановить juncd? Конфигурация сохранится."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "Ничего не удалено."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "juncd всё ещё работает (он запущен не через systemd)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "не удаётся запустить {juncd}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "Некоторые объекты JUNC удалить не удалось."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "JUNC удалён из аудиосистемы. Конфигурация сохранена в ~/.config/junc."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "нет плагина панели JUNC в {dir}"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "не удаётся изменить {f}: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "нет настроек Omarchy в {dir}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path} не принадлежит JUNC; оставлено без изменений"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "Маршрутизация звука · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "не удаётся найти, куда добавить пункт меню в {path}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "Нет шаблона «{id}»."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "«{a}» не в формате ID=ЗНАЧЕНИЕ."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "Создано: {name} ({id}) из {source}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "не удаётся записать {f}: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "{name} экспортировано в {file}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "Привязано к устройствам этого компьютера: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "не удаётся запустить systemctl: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit} не установлен"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "ошибка systemctl: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "запускается при входе в систему"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "не запускается при входе в систему (запускается по необходимости)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; служба {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", демон {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "нет навыка JUNC в {dir}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "захват: ничего"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "захват: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: удалено"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "граф изменён ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "juncd работает"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "juncd остановлен"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "то, что играет {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "выход по умолчанию"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "Включить «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "Выключить «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "Перестать использовать «{name}» как устройство по умолчанию"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "Сделать «{name}» входом по умолчанию"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "Сделать «{name}» выходом по умолчанию"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} на {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, эксклюзивно (больше не слышно в динамиках)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "Добавить {src} в «{name}», выключенным"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "Добавить {src} в «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "Добавить {src} в «{name}» (маршрутизируется, когда появится)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "Создать кабель «{name}» из {from} в {to}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "Создать Junction «{name}» ({n} канал)"
+msgstr[1] "Создать Junction «{name}» ({n} канала)"
+msgstr[2] "Создать Junction «{name}» ({n} каналов)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "Играть «{name}» на {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "Переименовать «{old}» в «{new}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "Установить громкость «{name}» на {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "Задать «{name}» {n} канал Bus"
+msgstr[1] "Задать «{name}» {n} канала Bus"
+msgstr[2] "Задать «{name}» {n} каналов Bus"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "Изменить настройки «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "Включить вход {src} в «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "Выключить вход {src} в «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "Установить вход {src} в «{name}» на {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "Изменить маршрутизацию {src} в «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "Убрать {src} из «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "Изменить воспроизведение «{name}» на {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "Перестать играть «{name}» на {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "Удалить «{name}» и его маршрутизацию"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "Нет изменений"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "Привести аудиограф в соответствие с конфигурацией"

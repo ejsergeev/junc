@@ -1,0 +1,1376 @@
+# JUNC GUI messages, Portuguese (Portugal).
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc-gui\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default input"
+msgstr "Entrada predefinida"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default output"
+msgstr "Saída predefinida"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Off · apps see silence"
+msgstr "Desativada · as apps ouvem silêncio"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Cable"
+msgstr "Cabo"
+
+#: crates/junc-gui/ui/app.slint
+msgid "not set up"
+msgstr "não configurado"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "No inputs yet"
+msgstr "Ainda sem entradas"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} offline"
+msgstr "{0} offline"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} waiting"
+msgstr "{0} em espera"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint
+msgid "{0} volume"
+msgstr "Volume de {0}"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
+msgid "Junctions"
+msgstr "Junctions"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Settings"
+msgstr "Definições"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Audio service down"
+msgstr "Serviço de áudio em baixo"
+
+#: crates/junc-gui/ui/app.slint
+msgid "routing paused"
+msgstr "encaminhamento em pausa"
+
+#: crates/junc-gui/ui/app.slint
+msgid "juncd is not running"
+msgstr "juncd não está em execução"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No Junctions or Cables yet."
+msgstr "Ainda sem Junctions nem Cabos."
+
+#: crates/junc-gui/ui/app.slint
+msgid "New"
+msgstr "Novo"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Rename"
+msgstr "Mudar nome"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Duplicate"
+msgstr "Duplicar"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Turn off"
+msgstr "Desativar"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Turn on"
+msgstr "Ativar"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Export preset…"
+msgstr "Exportar preset…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Import preset…"
+msgstr "Importar preset…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Delete…"
+msgstr "Eliminar…"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Mix apps and mics into one input"
+msgstr "Misturar apps e micros numa entrada"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Send one app straight into another"
+msgstr "Enviar uma app diretamente para outra"
+
+#: crates/junc-gui/ui/app.slint
+msgid "From template…"
+msgstr "A partir de modelo…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Search templates and presets"
+msgstr "Pesquisar modelos e presets"
+
+#: crates/junc-gui/ui/app.slint
+msgid "use"
+msgstr "usar"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "Anular"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "Novidades"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No presets yet: export one with Ctrl+E."
+msgstr "Ainda sem presets: exporte um com Ctrl+E."
+
+#: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
+msgid "Dismiss"
+msgstr "Fechar"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/components/switch.slint
+msgid "off"
+msgstr "desativado"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Offline"
+msgstr "Offline"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Not running"
+msgstr "Não está em execução"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Exclusive"
+msgstr "Exclusivo"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
+msgid "Options"
+msgstr "Opções"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for device…"
+msgstr "À espera do dispositivo…"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for {0}…"
+msgstr "À espera de {0}…"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} ch"
+msgstr "{0} can."
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} of {1} linked"
+msgstr "{0} de {1} ligados"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "Servidor de áudio"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "Gestor de sessões"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "As apps PulseAudio veem as Junctions"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "As apps JACK veem as Junctions"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "não está em execução"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "ok"
+msgstr "ok"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
+msgid "waiting"
+msgstr "em espera"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "missing"
+msgstr "em falta"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "mismatch"
+msgstr "não corresponde"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/report.slint
+msgid "Copy"
+msgstr "Copiar"
+
+#: crates/junc-gui/ui/components/confirm.slint crates/junc-gui/ui/components/export.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/main.slint
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export preset"
+msgstr "Exportar preset"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "File name"
+msgstr "Nome do ficheiro"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Save to"
+msgstr "Guardar em"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "device-specific"
+msgstr "específico do dispositivo"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in."
+msgstr "Os itens específicos do dispositivo são associados pelo nome ao importar. Os dispositivos ausentes aparecem offline até os ligar."
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export"
+msgstr "Exportar"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "capture {0}, playback to {1}"
+msgstr "captura de {0}, reprodução para {1}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "no apps connected"
+msgstr "nenhuma app ligada"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "loaded with {0}"
+msgstr "carregado com {0}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "from a PipeWire config file"
+msgstr "de um ficheiro de configuração do PipeWire"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "{n} connected"
+msgid_plural "{n} connected"
+msgstr[0] "{n} ligado"
+msgstr[1] "{n} ligados"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import as"
+msgstr "Importar como"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import existing setups"
+msgstr "Importar configurações existentes"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Found in the running PipeWire graph. Imported setups become Junctions or Cables that JUNC keeps alive; remove the old modules yourself when you're happy."
+msgstr "Encontradas no grafo do PipeWire em execução. As configurações importadas tornam-se Junctions ou Cabos que o JUNC mantém ativos; remova os módulos antigos quando estiver satisfeito."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Looking for setups…"
+msgstr "A procurar configurações…"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "No null sinks or loopbacks to import."
+msgstr "Nenhum null sink ou loopback para importar."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import {0}"
+msgstr "Importar {0}"
+
+#: crates/junc-gui/ui/components/inline-field.slint
+msgid "save"
+msgstr "guardar"
+
+#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "cancelar"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy (Setup > Language)"
+msgstr "Seguir o Omarchy (Setup > Language)"
+
+#: crates/junc-gui/ui/components/language-row.slint
+msgid "Current: {0}"
+msgstr "Atual: {0}"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Language"
+msgstr "Idioma"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add"
+msgstr "adicionar"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "added"
+msgstr "adicionado"
+
+#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "move"
+msgstr "mover"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "adicionar {0} can."
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "close"
+msgstr "fechar"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "linked"
+msgstr "ligado"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "offline"
+msgstr "offline"
+
+#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint
+msgid "Copy bug report"
+msgstr "Copiar relatório de erro"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Paste it into an issue. JUNC sends nothing by itself."
+msgstr "Cole-o num issue. O JUNC não envia nada por si."
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Versions"
+msgstr "Versões"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "JUNC, PipeWire, WirePlumber, kernel"
+msgstr "JUNC, PipeWire, WirePlumber, kernel"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junction graph"
+msgstr "Grafo de Junctions"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junctions, Cables, Links, sample rate, quantum"
+msgstr "Junctions, Cabos, Ligações, taxa de amostragem, quantum"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Recent logs"
+msgstr "Registos recentes"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Last {0} lines of {1}"
+msgstr "Últimas {0} linhas de {1}"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Audio"
+msgstr "Áudio"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Never included"
+msgstr "Nunca incluído"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Personal data"
+msgstr "Dados pessoais"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "User name and home paths replaced with ~"
+msgstr "Nome de utilizador e caminhos pessoais substituídos por ~"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Collecting…"
+msgstr "A recolher…"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Same report in a terminal:"
+msgstr "O mesmo relatório num terminal:"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Save to file…"
+msgstr "Guardar em ficheiro…"
+
+#: crates/junc-gui/ui/components/switch.slint
+msgid "on"
+msgstr "ativado"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Change app…"
+msgstr "Mudar de app…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Name"
+msgstr "Nome"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "From"
+msgstr "De"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose an app"
+msgstr "Escolha uma app"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · playing"
+msgstr "App · a reproduzir"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · not running"
+msgstr "App · não está em execução"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "To"
+msgstr "Para"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · hears this Cable as its input"
+msgstr "App · ouve este Cabo como entrada"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "No app yet"
+msgstr "Ainda sem app"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "The app whose sound goes in."
+msgstr "A app cujo som entra."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Choose app"
+msgstr "Escolher app"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Pick the app that should hear it."
+msgstr "Escolha a app que o deve ouvir."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "output"
+msgstr "saída"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "input"
+msgstr "entrada"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} channel {1}"
+msgstr "{0} canal {1}"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Volume"
+msgstr "Volume"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Listen"
+msgstr "Escuta"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Listen output"
+msgstr "Saída de escuta"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Hear the Cable on an output"
+msgstr "Ouvir o Cabo numa saída"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} is muted in your speakers while the Cable carries it"
+msgstr "{0} fica sem som nos seus altifalantes enquanto o Cabo o transporta"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete"
+msgstr "Eliminar"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "toggle"
+msgstr "alternar"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "rename"
+msgstr "mudar nome"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App that hears the Cable"
+msgstr "App que ouve o Cabo"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App the Cable takes from"
+msgstr "App de onde o Cabo recebe"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Search apps"
+msgstr "Pesquisar apps"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Only apps that are playing or have played this session."
+msgstr "Só apps que estão a reproduzir ou reproduziram nesta sessão."
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "pick"
+msgstr "escolher"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete “{0}”?"
+msgstr "Eliminar “{0}”?"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} goes back to its own input."
+msgstr "{0} volta à sua própria entrada."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Delete Cable"
+msgstr "Eliminar Cabo"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Run checks"
+msgstr "Verificar"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "System check"
+msgstr "Verificação do sistema"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "Checking…"
+msgstr "A verificar…"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Everything checks out."
+msgstr "Está tudo em ordem."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{n} issue found."
+msgid_plural "{n} issues found."
+msgstr[0] "{n} problema encontrado."
+msgstr[1] "{n} problemas encontrados."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "O áudio funciona, mas isto custa qualidade e um pouco de latência."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Quantum"
+msgstr "Quantum"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Sample rate"
+msgstr "Taxa de amostragem"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Speakers"
+msgstr "Altifalantes"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "junc daemon"
+msgstr "daemon junc"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "em execução"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{0} a {1} kHz · cerca de {2} ms por buffer"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Run again"
+msgstr "Verificar de novo"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Back to Settings"
+msgstr "Voltar às Definições"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "No Junctions yet"
+msgstr "Ainda sem Junctions"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Junction mixes apps and inputs into one virtual mic that any app can pick."
+msgstr "Uma Junction mistura apps e entradas num microfone virtual que qualquer app pode escolher."
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Junction"
+msgstr "Nova Junction"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Cable"
+msgstr "Novo Cabo"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Cable sends one app straight into another."
+msgstr "Um Cabo envia uma app diretamente para outra."
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "Import existing setups…"
+msgstr "Importar configurações existentes…"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}"
+msgstr "Canal {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} ({1})"
+msgstr "Canal {0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ← Ch {1}"
+msgstr "{0} ← Canal {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Bus channels"
+msgstr "Adicionar canais ao Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Stereo pair"
+msgstr "Par estéreo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mono"
+msgstr "Mono"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}–{1}"
+msgstr "Canal {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that pick this Junction see {0} channels."
+msgstr "As apps que escolhem esta Junction veem {0} canais."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A Bus has at most 64 channels."
+msgstr "Um Bus tem no máximo 64 canais."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add"
+msgstr "Adicionar"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} options"
+msgstr "Opções de {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mute {0} in your speakers while JUNC captures it."
+msgstr "Silenciar {0} nos seus altifalantes enquanto o JUNC o captura."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "FEEDS BUS"
+msgstr "ALIMENTA O BUS"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Channel {0} feeds"
+msgstr "O canal {0} alimenta"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove input"
+msgstr "Remover entrada"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default device"
+msgstr "Dispositivo predefinido"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default input"
+msgstr "Usar como entrada predefinida"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default output"
+msgstr "Usar como saída predefinida"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default."
+msgstr "As apps que seguem a predefinição do sistema usam esta Junction. Desativá-la ou eliminá-la repõe a predefinição anterior."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} App"
+msgid_plural "{n} Apps"
+msgstr[0] "{n} App"
+msgstr[1] "{n} Apps"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Device"
+msgid_plural "{n} Devices"
+msgstr[0] "{n} Dispositivo"
+msgstr[1] "{n} Dispositivos"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "None yet"
+msgstr "Ainda nenhum"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} off"
+msgstr "{0} desativado"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Channel"
+msgid_plural "{n} Channels"
+msgstr[0] "{n} Canal"
+msgstr[1] "{n} Canais"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "None"
+msgstr "Nenhum"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stacked"
+msgstr "empilhado"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default"
+msgstr "Predefinição"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Open file"
+msgstr "Abrir ficheiro"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Restore"
+msgstr "Repor"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Leave as is"
+msgstr "Deixar como está"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Junction is off — apps see silence"
+msgstr "A Junction está desativada — as apps ouvem silêncio"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Inputs"
+msgstr "Entradas"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add input"
+msgstr "Adicionar entrada"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Bus"
+msgstr "Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Listen output"
+msgstr "Adicionar saída de escuta"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pick an app, a mic or system audio."
+msgstr "Escolha uma app, um microfone ou o áudio do sistema."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Not listening"
+msgstr "Sem escuta"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Hear this Junction on an output."
+msgstr "Ouvir esta Junction numa saída."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add listen output"
+msgstr "Adicionar saída de escuta"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stereo"
+msgstr "estéreo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "mono"
+msgstr "mono"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pro Audio"
+msgstr "Pro Audio"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} linked"
+msgstr "{0} ligados"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}–{1}"
+msgstr "Entrada {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}"
+msgstr "Entrada {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} in"
+msgstr "Entrada do canal {0} do Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} out"
+msgstr "Saída do canal {0} do Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} → {1} {2}"
+msgstr "Canal {0} → {1} {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} {1} → Ch {2}"
+msgstr "{0} {1} → Canal {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Click to unlink"
+msgstr "Clique para desligar"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Release to link · Esc cancels"
+msgstr "Solte para ligar · Esc cancela"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Enter connects · Esc cancels"
+msgstr "Enter liga · Esc cancela"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel link"
+msgstr "cancelar ligação"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "target"
+msgstr "destino"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "connect"
+msgstr "ligar"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "link"
+msgstr "ligar"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "unlink"
+msgstr "desligar"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Show Listen"
+msgstr "Mostrar escuta"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search output devices"
+msgstr "Pesquisar dispositivos de saída"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search apps, inputs, system audio"
+msgstr "Pesquisar apps, entradas, áudio do sistema"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Plug in headphones or a USB device to see it here."
+msgstr "Ligue auscultadores ou um dispositivo USB para o ver aqui."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that record from it hear silence until you pick another input there."
+msgstr "As apps que gravam a partir dela ouvem silêncio até escolher lá outra entrada."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "REMOVED WITH IT"
+msgstr "REMOVIDO COM ELA"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Delete Junction"
+msgstr "Eliminar Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Step {0} of {1}"
+msgstr "Passo {0} de {1}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Welcome to JUNC"
+msgstr "Bem-vindo ao JUNC"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
+msgstr "O JUNC assenta no PipeWire. A verificar se as peças necessárias estão instaladas e em execução."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "junc doctor did not answer."
+msgstr "junc doctor não respondeu."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Re-check"
+msgstr "Verificar de novo"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Continue"
+msgstr "Continuar"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Install the missing package, then Re-check"
+msgstr "Instale o pacote em falta e depois Verificar de novo"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Send one app's sound straight into another app."
+msgstr "Enviar o som de uma app diretamente para outra app."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "e.g. {0}"
+msgstr "p. ex. {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Mic + App"
+msgstr "Micro + App"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Your mic and one app mixed into one input."
+msgstr "O seu microfone e uma app misturados numa entrada."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Combine Inputs"
+msgstr "Combinar entradas"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Two or more hardware inputs as one device."
+msgstr "Duas ou mais entradas de hardware como um só dispositivo."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Separate tracks"
+msgstr "Faixas separadas"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic and one app on separate Bus channels, for editing later."
+msgstr "Microfone e uma app em canais separados do Bus, para editar mais tarde."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Stream mix"
+msgstr "Mistura para stream"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic, game and voice chat mixed into one input for streaming."
+msgstr "Microfone, jogo e chat de voz misturados numa entrada para streaming."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Start empty"
+msgstr "Começar vazio"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "A blank Junction. Add inputs yourself."
+msgstr "Uma Junction vazia. Adicione as entradas manualmente."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Bus Ch 1–2, nothing linked"
+msgstr "Bus Canal 1–2, nada ligado"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Start"
+msgstr "Iniciar"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick a starting point"
+msgstr "Escolha um ponto de partida"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Everything is editable afterwards. Your audio stack checked out."
+msgstr "Tudo é editável depois. A sua pilha de áudio está em ordem."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Back"
+msgstr "Voltar"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "choose"
+msgstr "escolher"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create {0}"
+msgstr "Criar {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "Escolha o microfone e a app. Pode alterar ambos mais tarde."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick what the template needs. You can change everything later."
+msgstr "Escolha o que o modelo precisa. Pode alterar tudo mais tarde."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose"
+msgstr "Escolher"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "Cria uma Junction com ambos no Bus Canal 1–2 e sem saída de escuta."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create Junction"
+msgstr "Criar Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "Pesquisar apps em execução"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search"
+msgstr "Pesquisar"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Can't reach the audio service"
+msgstr "Não é possível contactar o serviço de áudio"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Your Junctions are saved. Nothing is routed until PipeWire answers again."
+msgstr "As suas Junctions estão guardadas. Nada é encaminhado até o PipeWire responder de novo."
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Audio service"
+msgstr "Serviço de áudio"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Stopped with PipeWire"
+msgstr "Parado com o PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "{0} is not running"
+msgstr "{0} não está em execução"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "não responde"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Running · waiting for PipeWire"
+msgstr "Em execução · à espera do PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Retry"
+msgstr "Tentar de novo"
+
+#: crates/junc-gui/ui/screens/service-down.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Open logs"
+msgstr "Abrir registos"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Opens {0}"
+msgstr "Abre {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Close"
+msgstr "Fechar"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "General"
+msgstr "Geral"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Start at login"
+msgstr "Iniciar com a sessão"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
+msgstr "Executa o juncd como serviço de utilizador do systemd, para que as Junctions existam antes de abrir a app."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Default sample rate"
+msgstr "Taxa de amostragem predefinida"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Used for new Junctions and Cables."
+msgstr "Usada para novas Junctions e Cabos."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow PipeWire"
+msgstr "Seguir o PipeWire"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Current language: {0}"
+msgstr "Idioma atual: {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Off: JUNC uses the language you pick below."
+msgstr "Desativado: o JUNC usa o idioma que escolher abaixo."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follows Omarchy. Turn off the switch above to pick one."
+msgstr "Segue o Omarchy. Desative o interruptor acima para escolher um."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Shown by native name. Missing strings fall back to English."
+msgstr "Mostrados pelo nome nativo. Os textos em falta aparecem em inglês."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Appearance"
+msgstr "Aspeto"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy theme"
+msgstr "Seguir o tema do Omarchy"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
+msgstr "Recolore com omarchy-theme-set. Desativado: usa o tema incluído no JUNC."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "About"
+msgstr "Sobre"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Version"
+msgstr "Versão"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "JUNC for Linux"
+msgstr "JUNC para Linux"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "License"
+msgstr "Licença"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Free software under the GNU GPL."
+msgstr "Software livre sob a GNU GPL."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Source code"
+msgstr "Código-fonte"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Existing setups"
+msgstr "Configurações existentes"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Bring in null-sink and pw-loopback setups."
+msgstr "Traga configurações null-sink e pw-loopback."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Import…"
+msgstr "Importar…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Diagnostics"
+msgstr "Diagnóstico"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Versions, Junction graph and recent logs. No audio, no personal data."
+msgstr "Versões, grafo de Junctions e registos recentes. Sem áudio, sem dados pessoais."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Copy bug report…"
+msgstr "Copiar relatório de erro…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Same checks as junc doctor."
+msgstr "As mesmas verificações que junc doctor."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Logs"
+msgstr "Registos"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Search languages"
+msgstr "Pesquisar idiomas"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "{0} languages · type to filter · English is the fallback"
+msgstr "{0} idiomas · escreva para filtrar · inglês como alternativa"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Capturing: {0}"
+msgstr "A capturar: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Open JUNC"
+msgstr "Abrir o JUNC"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Quit"
+msgstr "Sair"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} of {1} channels"
+msgstr "{0} de {1} canais"
+
+#: crates/junc-gui/ui/view.slint
+msgid "more in Pro Audio"
+msgstr "mais em Pro Audio"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switches the device to the Pro Audio profile"
+msgstr "Muda o dispositivo para o perfil Pro Audio"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Use all channels"
+msgstr "Usar todos os canais"
+
+#: crates/junc-gui/ui/view.slint
+msgid "A2DP · hi-fi playback"
+msgstr "A2DP · reprodução hi-fi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Its mic switches the headset to the call profile (HFP): playback drops to call quality."
+msgstr "O microfone muda o headset para o perfil de chamada (HFP): a reprodução desce para qualidade de chamada."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add anyway"
+msgstr "Adicionar mesmo assim"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another mic"
+msgstr "Escolher outro microfone"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Built-in"
+msgstr "Incluídos"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Your presets"
+msgstr "Os seus presets"
+
+#: crates/junc-gui/ui/view.slint
+msgid "preset"
+msgstr "preset"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Links"
+msgstr "Ligações"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link between Inputs, Bus and Listen"
+msgid_plural "{n} Links between Inputs, Bus and Listen"
+msgstr[0] "{n} ligação entre Entradas, Bus e Escuta"
+msgstr[1] "{n} ligações entre Entradas, Bus e Escuta"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Exported to {0}"
+msgstr "Exportado para {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Could not export: {0}"
+msgstr "Não foi possível exportar: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware input"
+msgstr "Entrada de hardware"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An app that is playing"
+msgstr "Uma app a reproduzir"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An output device"
+msgstr "Um dispositivo de saída"
+
+#: crates/junc-gui/ui/view.slint
+msgid "What an output plays"
+msgstr "O que uma saída reproduz"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware inputs"
+msgstr "Entradas de hardware"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Running apps"
+msgstr "Apps em execução"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Output devices"
+msgstr "Dispositivos de saída"
+
+#: crates/junc-gui/ui/view.slint
+msgid "System audio"
+msgstr "Áudio do sistema"
+
+#: crates/junc-gui/ui/view.slint
+msgid "JUNC updated to {0} · audio kept running"
+msgstr "JUNC atualizado para {0} · o áudio continuou a funcionar"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error in {0} line {1}: {2}. Using last good config."
+msgstr "Erro de configuração em {0}, linha {1}: {2}. A usar a última configuração válida."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error: {0}. Using last good config."
+msgstr "Erro de configuração: {0}. A usar a última configuração válida."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default input restored to {0}"
+msgstr "Entrada predefinida reposta para {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output restored to {0}"
+msgstr "Saída predefinida reposta para {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Another app removed the link {0} → {1}"
+msgstr "Outra app removeu a ligação {0} → {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1} ({2})"
+msgstr "{0} {1} ({2})"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Current"
+msgstr "Atual"
+
+#: crates/junc-gui/ui/view.slint
+msgid "All languages"
+msgstr "Todos os idiomas"
+
+#: crates/junc-gui/ui/view.slint
+msgid "current"
+msgstr "atual"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Monitor of {0}"
+msgstr "Monitor de {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output (follows system)"
+msgstr "Saída predefinida (segue o sistema)"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} copy"
+msgstr "{0} cópia"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} and {1}"
+msgstr "{0} e {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Input"
+msgid_plural "{n} Inputs"
+msgstr[0] "{n} Entrada"
+msgstr[1] "{n} Entradas"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link"
+msgid_plural "{n} Links"
+msgstr[0] "{n} Ligação"
+msgstr[1] "{n} Ligações"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Bus {0}"
+msgstr "Bus {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Listen output"
+msgid_plural "{n} Listen outputs"
+msgstr[0] "{n} Saída de escuta"
+msgstr[1] "{n} Saídas de escuta"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} keeps playing as before."
+msgid_plural "{0} keep playing as before."
+msgstr[0] "{0} continua a reproduzir como antes."
+msgstr[1] "{0} continuam a reproduzir como antes."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Remover saída de escuta"

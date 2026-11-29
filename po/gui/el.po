@@ -1,0 +1,1376 @@
+# JUNC GUI messages, Greek.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc-gui\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default input"
+msgstr "Προεπιλεγμένη είσοδος"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default output"
+msgstr "Προεπιλεγμένη έξοδος"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Off · apps see silence"
+msgstr "Ανενεργό · οι εφαρμογές ακούν σιωπή"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Cable"
+msgstr "Καλώδιο"
+
+#: crates/junc-gui/ui/app.slint
+msgid "not set up"
+msgstr "δεν έχει ρυθμιστεί"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "No inputs yet"
+msgstr "Καμία είσοδος ακόμη"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} offline"
+msgstr "{0} εκτός σύνδεσης"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} waiting"
+msgstr "{0} σε αναμονή"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint
+msgid "{0} volume"
+msgstr "Ένταση {0}"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
+msgid "Junctions"
+msgstr "Junctions"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Audio service down"
+msgstr "Η υπηρεσία ήχου δεν λειτουργεί"
+
+#: crates/junc-gui/ui/app.slint
+msgid "routing paused"
+msgstr "η δρομολόγηση σε παύση"
+
+#: crates/junc-gui/ui/app.slint
+msgid "juncd is not running"
+msgstr "Το juncd δεν εκτελείται"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No Junctions or Cables yet."
+msgstr "Δεν υπάρχουν ακόμη Junctions ή καλώδια."
+
+#: crates/junc-gui/ui/app.slint
+msgid "New"
+msgstr "Νέο"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Rename"
+msgstr "Μετονομασία"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Duplicate"
+msgstr "Διπλασιασμός"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Turn off"
+msgstr "Απενεργοποίηση"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Turn on"
+msgstr "Ενεργοποίηση"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Export preset…"
+msgstr "Εξαγωγή προρρύθμισης…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Import preset…"
+msgstr "Εισαγωγή προρρύθμισης…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Delete…"
+msgstr "Διαγραφή…"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Mix apps and mics into one input"
+msgstr "Μίξη εφαρμογών και μικροφώνων σε μία είσοδο"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Send one app straight into another"
+msgstr "Αποστολή μίας εφαρμογής απευθείας σε άλλη"
+
+#: crates/junc-gui/ui/app.slint
+msgid "From template…"
+msgstr "Από πρότυπο…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Search templates and presets"
+msgstr "Αναζήτηση προτύπων και προρρυθμίσεων"
+
+#: crates/junc-gui/ui/app.slint
+msgid "use"
+msgstr "χρήση"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "Αναίρεση"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "Τι νέο υπάρχει"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No presets yet: export one with Ctrl+E."
+msgstr "Καμία προρρύθμιση ακόμη: εξαγάγετε μία με Ctrl+E."
+
+#: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
+msgid "Dismiss"
+msgstr "Απόρριψη"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/components/switch.slint
+msgid "off"
+msgstr "ανενεργό"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Offline"
+msgstr "Εκτός σύνδεσης"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Not running"
+msgstr "Δεν εκτελείται"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Exclusive"
+msgstr "Αποκλειστικό"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
+msgid "Options"
+msgstr "Επιλογές"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for device…"
+msgstr "Αναμονή για συσκευή…"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for {0}…"
+msgstr "Αναμονή για {0}…"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} ch"
+msgstr "{0} καν."
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} of {1} linked"
+msgstr "{0} από {1} συνδεδεμένα"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "Διακομιστής ήχου"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "Διαχειριστής συνεδρίας"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "Οι εφαρμογές PulseAudio βλέπουν τα Junctions"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "Οι εφαρμογές JACK βλέπουν τα Junctions"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "δεν εκτελείται"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "ok"
+msgstr "εντάξει"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
+msgid "waiting"
+msgstr "σε αναμονή"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "missing"
+msgstr "λείπει"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "mismatch"
+msgstr "ασυμφωνία"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/report.slint
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+#: crates/junc-gui/ui/components/confirm.slint crates/junc-gui/ui/components/export.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/main.slint
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export preset"
+msgstr "Εξαγωγή προρρύθμισης"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "File name"
+msgstr "Όνομα αρχείου"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Save to"
+msgstr "Αποθήκευση σε"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "device-specific"
+msgstr "ανά συσκευή"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in."
+msgstr "Τα στοιχεία που αφορούν συσκευές αντιστοιχίζονται με το όνομα κατά την εισαγωγή. Οι συσκευές που λείπουν εμφανίζονται εκτός σύνδεσης μέχρι να τις συνδέσετε."
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export"
+msgstr "Εξαγωγή"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "capture {0}, playback to {1}"
+msgstr "λήψη από {0}, αναπαραγωγή σε {1}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "no apps connected"
+msgstr "καμία συνδεδεμένη εφαρμογή"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "loaded with {0}"
+msgstr "φορτώθηκε με {0}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "from a PipeWire config file"
+msgstr "από αρχείο ρυθμίσεων PipeWire"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "{n} connected"
+msgid_plural "{n} connected"
+msgstr[0] "{n} συνδεδεμένη"
+msgstr[1] "{n} συνδεδεμένες"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import as"
+msgstr "Εισαγωγή ως"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import existing setups"
+msgstr "Εισαγωγή υπαρχουσών διατάξεων"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Found in the running PipeWire graph. Imported setups become Junctions or Cables that JUNC keeps alive; remove the old modules yourself when you're happy."
+msgstr "Βρέθηκαν στο ενεργό γράφημα του PipeWire. Οι εισαγόμενες διατάξεις γίνονται Junctions ή καλώδια που το JUNC κρατά ενεργά· αφαιρέστε μόνοι σας τα παλιά modules όταν είστε ικανοποιημένοι."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Looking for setups…"
+msgstr "Αναζήτηση διατάξεων…"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "No null sinks or loopbacks to import."
+msgstr "Δεν υπάρχουν null sinks ή loopbacks για εισαγωγή."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import {0}"
+msgstr "Εισαγωγή {0}"
+
+#: crates/junc-gui/ui/components/inline-field.slint
+msgid "save"
+msgstr "αποθήκευση"
+
+#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "ακύρωση"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy (Setup > Language)"
+msgstr "Ακολουθεί το Omarchy (Setup > Language)"
+
+#: crates/junc-gui/ui/components/language-row.slint
+msgid "Current: {0}"
+msgstr "Τρέχουσα: {0}"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Language"
+msgstr "Γλώσσα"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add"
+msgstr "προσθήκη"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "added"
+msgstr "προστέθηκε"
+
+#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "move"
+msgstr "μετακίνηση"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "προσθήκη {0} καν."
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "close"
+msgstr "κλείσιμο"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "linked"
+msgstr "συνδεδεμένο"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "offline"
+msgstr "εκτός σύνδεσης"
+
+#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint
+msgid "Copy bug report"
+msgstr "Αντιγραφή αναφοράς σφάλματος"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Paste it into an issue. JUNC sends nothing by itself."
+msgstr "Επικολλήστε την σε ένα issue. Το JUNC δεν στέλνει τίποτα από μόνο του."
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Versions"
+msgstr "Εκδόσεις"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "JUNC, PipeWire, WirePlumber, kernel"
+msgstr "JUNC, PipeWire, WirePlumber, πυρήνας"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junction graph"
+msgstr "Γράφημα Junction"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junctions, Cables, Links, sample rate, quantum"
+msgstr "Junctions, καλώδια, συνδέσεις, ρυθμός δειγματοληψίας, quantum"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Recent logs"
+msgstr "Πρόσφατα αρχεία καταγραφής"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Last {0} lines of {1}"
+msgstr "Τελευταίες {0} γραμμές του {1}"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Audio"
+msgstr "Ήχος"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Never included"
+msgstr "Δεν περιλαμβάνονται ποτέ"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Personal data"
+msgstr "Προσωπικά δεδομένα"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "User name and home paths replaced with ~"
+msgstr "Όνομα χρήστη και διαδρομές home αντικαθίστανται με ~"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Collecting…"
+msgstr "Συλλογή…"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Same report in a terminal:"
+msgstr "Η ίδια αναφορά σε τερματικό:"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Save to file…"
+msgstr "Αποθήκευση σε αρχείο…"
+
+#: crates/junc-gui/ui/components/switch.slint
+msgid "on"
+msgstr "ενεργό"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Change app…"
+msgstr "Αλλαγή εφαρμογής…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Name"
+msgstr "Όνομα"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "From"
+msgstr "Από"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose an app"
+msgstr "Επιλέξτε εφαρμογή"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · playing"
+msgstr "Εφαρμογή · παίζει"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · not running"
+msgstr "Εφαρμογή · δεν εκτελείται"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "To"
+msgstr "Προς"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · hears this Cable as its input"
+msgstr "Εφαρμογή · ακούει αυτό το καλώδιο ως είσοδό της"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "No app yet"
+msgstr "Καμία εφαρμογή ακόμη"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "The app whose sound goes in."
+msgstr "Η εφαρμογή της οποίας ο ήχος μπαίνει."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Choose app"
+msgstr "Επιλογή εφαρμογής"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Pick the app that should hear it."
+msgstr "Επιλέξτε την εφαρμογή που πρέπει να το ακούει."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "output"
+msgstr "έξοδος"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "input"
+msgstr "είσοδος"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} channel {1}"
+msgstr "{0} κανάλι {1}"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Volume"
+msgstr "Ένταση"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Listen"
+msgstr "Ακρόαση"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Listen output"
+msgstr "Έξοδος ακρόασης"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Hear the Cable on an output"
+msgstr "Ακούστε το καλώδιο σε μια έξοδο"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} is muted in your speakers while the Cable carries it"
+msgstr "Το {0} είναι σε σίγαση στα ηχεία σας όσο το μεταφέρει το καλώδιο"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete"
+msgstr "Διαγραφή"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "toggle"
+msgstr "εναλλαγή"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "rename"
+msgstr "μετονομασία"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App that hears the Cable"
+msgstr "Εφαρμογή που ακούει το καλώδιο"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App the Cable takes from"
+msgstr "Εφαρμογή από την οποία παίρνει το καλώδιο"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Search apps"
+msgstr "Αναζήτηση εφαρμογών"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Only apps that are playing or have played this session."
+msgstr "Μόνο εφαρμογές που παίζουν ή έπαιξαν σε αυτή τη συνεδρία."
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "pick"
+msgstr "επιλογή"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete “{0}”?"
+msgstr "Διαγραφή «{0}»;"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} goes back to its own input."
+msgstr "Το {0} επιστρέφει στη δική του είσοδο."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Delete Cable"
+msgstr "Διαγραφή καλωδίου"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Run checks"
+msgstr "Έλεγχος"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "System check"
+msgstr "Έλεγχος συστήματος"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "Checking…"
+msgstr "Έλεγχος…"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Everything checks out."
+msgstr "Όλα είναι εντάξει."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{n} issue found."
+msgid_plural "{n} issues found."
+msgstr[0] "Βρέθηκε {n} πρόβλημα."
+msgstr[1] "Βρέθηκαν {n} προβλήματα."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "Ο ήχος λειτουργεί, αλλά αυτό κοστίζει σε ποιότητα και λίγη καθυστέρηση."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Quantum"
+msgstr "Quantum"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Sample rate"
+msgstr "Ρυθμός δειγματοληψίας"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Speakers"
+msgstr "Ηχεία"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "junc daemon"
+msgstr "Υπηρεσία junc"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "εκτελείται"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{0} στα {1} kHz · περίπου {2} ms ανά buffer"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Run again"
+msgstr "Επανάληψη ελέγχου"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Back to Settings"
+msgstr "Πίσω στις Ρυθμίσεις"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "No Junctions yet"
+msgstr "Κανένα Junction ακόμη"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Junction mixes apps and inputs into one virtual mic that any app can pick."
+msgstr "Ένα Junction αναμιγνύει εφαρμογές και εισόδους σε ένα εικονικό μικρόφωνο που μπορεί να επιλέξει κάθε εφαρμογή."
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Junction"
+msgstr "Νέο Junction"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Cable"
+msgstr "Νέο καλώδιο"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Cable sends one app straight into another."
+msgstr "Ένα καλώδιο στέλνει μία εφαρμογή απευθείας σε άλλη."
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "Import existing setups…"
+msgstr "Εισαγωγή υπαρχουσών διατάξεων…"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}"
+msgstr "Καν. {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} ({1})"
+msgstr "Καν. {0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ← Ch {1}"
+msgstr "{0} ← Καν. {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Bus channels"
+msgstr "Προσθήκη καναλιών Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Stereo pair"
+msgstr "Στερεοφωνικό ζεύγος"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mono"
+msgstr "Μονοφωνικό"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}–{1}"
+msgstr "Καν. {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that pick this Junction see {0} channels."
+msgstr "Οι εφαρμογές που επιλέγουν αυτό το Junction βλέπουν {0} κανάλια."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A Bus has at most 64 channels."
+msgstr "Ένα Bus έχει έως 64 κανάλια."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add"
+msgstr "Προσθήκη"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} options"
+msgstr "Επιλογές {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mute {0} in your speakers while JUNC captures it."
+msgstr "Σίγαση του {0} στα ηχεία σας όσο το JUNC το καταγράφει."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "FEEDS BUS"
+msgstr "ΤΡΟΦΟΔΟΤΕΙ ΤΟ BUS"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Channel {0} feeds"
+msgstr "Το κανάλι {0} τροφοδοτεί"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove input"
+msgstr "Αφαίρεση εισόδου"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default device"
+msgstr "Προεπιλεγμένη συσκευή"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default input"
+msgstr "Χρήση ως προεπιλεγμένη είσοδος"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default output"
+msgstr "Χρήση ως προεπιλεγμένη έξοδος"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default."
+msgstr "Οι εφαρμογές που ακολουθούν την προεπιλογή του συστήματος χρησιμοποιούν αυτό το Junction. Η απενεργοποίηση ή διαγραφή του επαναφέρει την προηγούμενη προεπιλογή."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} App"
+msgid_plural "{n} Apps"
+msgstr[0] "{n} εφαρμογή"
+msgstr[1] "{n} εφαρμογές"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Device"
+msgid_plural "{n} Devices"
+msgstr[0] "{n} συσκευή"
+msgstr[1] "{n} συσκευές"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "None yet"
+msgstr "Κανένα ακόμη"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} off"
+msgstr "{0} ανενεργό"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Channel"
+msgid_plural "{n} Channels"
+msgstr[0] "{n} κανάλι"
+msgstr[1] "{n} κανάλια"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "None"
+msgstr "Κανένα"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stacked"
+msgstr "στοιβαγμένα"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default"
+msgstr "Προεπιλογή"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Open file"
+msgstr "Άνοιγμα αρχείου"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Restore"
+msgstr "Επαναφορά"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Leave as is"
+msgstr "Αφήστε το ως έχει"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Junction is off — apps see silence"
+msgstr "Το Junction είναι ανενεργό — οι εφαρμογές ακούν σιωπή"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Inputs"
+msgstr "Είσοδοι"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add input"
+msgstr "Προσθήκη εισόδου"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Bus"
+msgstr "Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Listen output"
+msgstr "Προσθήκη εξόδου ακρόασης"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pick an app, a mic or system audio."
+msgstr "Επιλέξτε εφαρμογή, μικρόφωνο ή ήχο συστήματος."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Not listening"
+msgstr "Χωρίς ακρόαση"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Hear this Junction on an output."
+msgstr "Ακούστε αυτό το Junction σε μια έξοδο."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add listen output"
+msgstr "Προσθήκη εξόδου ακρόασης"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stereo"
+msgstr "στερεοφωνικό"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "mono"
+msgstr "μονοφωνικό"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pro Audio"
+msgstr "Pro Audio"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} linked"
+msgstr "{0} συνδεδεμένα"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}–{1}"
+msgstr "Είσ. {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}"
+msgstr "Είσ. {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} in"
+msgstr "Κανάλι Bus {0} είσοδος"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} out"
+msgstr "Κανάλι Bus {0} έξοδος"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} → {1} {2}"
+msgstr "Καν. {0} → {1} {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} {1} → Ch {2}"
+msgstr "{0} {1} → Καν. {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Click to unlink"
+msgstr "Κάντε κλικ για αποσύνδεση"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Release to link · Esc cancels"
+msgstr "Αφήστε για σύνδεση · Esc για ακύρωση"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Enter connects · Esc cancels"
+msgstr "Enter για σύνδεση · Esc για ακύρωση"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel link"
+msgstr "ακύρωση σύνδεσης"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "target"
+msgstr "προορισμός"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "connect"
+msgstr "σύνδεση"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "link"
+msgstr "σύνδεση"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "unlink"
+msgstr "αποσύνδεση"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Show Listen"
+msgstr "Εμφάνιση ακρόασης"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search output devices"
+msgstr "Αναζήτηση συσκευών εξόδου"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search apps, inputs, system audio"
+msgstr "Αναζήτηση εφαρμογών, εισόδων, ήχου συστήματος"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Plug in headphones or a USB device to see it here."
+msgstr "Συνδέστε ακουστικά ή μια συσκευή USB για να εμφανιστεί εδώ."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that record from it hear silence until you pick another input there."
+msgstr "Οι εφαρμογές που ηχογραφούν από αυτό ακούν σιωπή μέχρι να επιλέξετε άλλη είσοδο εκεί."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "REMOVED WITH IT"
+msgstr "ΑΦΑΙΡΟΥΝΤΑΙ ΜΑΖΙ ΤΟΥ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Delete Junction"
+msgstr "Διαγραφή Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Step {0} of {1}"
+msgstr "Βήμα {0} από {1}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Welcome to JUNC"
+msgstr "Καλώς ήρθατε στο JUNC"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
+msgstr "Το JUNC βασίζεται στο PipeWire. Ελέγχεται αν τα απαραίτητα μέρη είναι εγκατεστημένα και εκτελούνται."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "junc doctor did not answer."
+msgstr "Το junc doctor δεν απάντησε."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Re-check"
+msgstr "Επανέλεγχος"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Continue"
+msgstr "Συνέχεια"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Install the missing package, then Re-check"
+msgstr "Εγκαταστήστε το πακέτο που λείπει και μετά κάντε επανέλεγχο"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Send one app's sound straight into another app."
+msgstr "Αποστολή του ήχου μίας εφαρμογής απευθείας σε άλλη εφαρμογή."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "e.g. {0}"
+msgstr "π.χ. {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Mic + App"
+msgstr "Μικρόφωνο + εφαρμογή"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Your mic and one app mixed into one input."
+msgstr "Το μικρόφωνό σας και μία εφαρμογή σε μίξη σε μία είσοδο."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Combine Inputs"
+msgstr "Συνδυασμός εισόδων"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Two or more hardware inputs as one device."
+msgstr "Δύο ή περισσότερες είσοδοι υλικού ως μία συσκευή."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Separate tracks"
+msgstr "Ξεχωριστά κομμάτια"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic and one app on separate Bus channels, for editing later."
+msgstr "Μικρόφωνο και μία εφαρμογή σε ξεχωριστά κανάλια Bus, για επεξεργασία αργότερα."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Stream mix"
+msgstr "Μίξη για streaming"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic, game and voice chat mixed into one input for streaming."
+msgstr "Μικρόφωνο, παιχνίδι και φωνητική συνομιλία σε μίξη σε μία είσοδο για streaming."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Start empty"
+msgstr "Κενή αρχή"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "A blank Junction. Add inputs yourself."
+msgstr "Ένα κενό Junction. Προσθέστε εισόδους μόνοι σας."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Bus Ch 1–2, nothing linked"
+msgstr "Bus Καν. 1–2, τίποτα συνδεδεμένο"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Start"
+msgstr "Έναρξη"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick a starting point"
+msgstr "Επιλέξτε σημείο εκκίνησης"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Everything is editable afterwards. Your audio stack checked out."
+msgstr "Όλα μπορούν να αλλάξουν αργότερα. Το σύστημα ήχου σας είναι εντάξει."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Back"
+msgstr "Πίσω"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "choose"
+msgstr "επιλογή"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create {0}"
+msgstr "Δημιουργία {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "Επιλέξτε το μικρόφωνο και την εφαρμογή. Μπορείτε να αλλάξετε και τα δύο αργότερα."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick what the template needs. You can change everything later."
+msgstr "Επιλέξτε ό,τι χρειάζεται το πρότυπο. Μπορείτε να αλλάξετε τα πάντα αργότερα."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose"
+msgstr "Επιλογή"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "Δημιουργεί ένα Junction με τα δύο στα Bus Καν. 1–2 και χωρίς έξοδο ακρόασης."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create Junction"
+msgstr "Δημιουργία Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "Αναζήτηση εφαρμογών σε εκτέλεση"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search"
+msgstr "Αναζήτηση"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Can't reach the audio service"
+msgstr "Δεν είναι δυνατή η σύνδεση με την υπηρεσία ήχου"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Your Junctions are saved. Nothing is routed until PipeWire answers again."
+msgstr "Τα Junctions σας είναι αποθηκευμένα. Τίποτα δεν δρομολογείται μέχρι να απαντήσει ξανά το PipeWire."
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Audio service"
+msgstr "Υπηρεσία ήχου"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Stopped with PipeWire"
+msgstr "Σταμάτησε μαζί με το PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "{0} is not running"
+msgstr "Το {0} δεν εκτελείται"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "δεν αποκρίνεται"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Running · waiting for PipeWire"
+msgstr "Εκτελείται · αναμονή για PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Retry"
+msgstr "Επανάληψη"
+
+#: crates/junc-gui/ui/screens/service-down.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Open logs"
+msgstr "Άνοιγμα αρχείων καταγραφής"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Opens {0}"
+msgstr "Ανοίγει το {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Close"
+msgstr "Κλείσιμο"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "General"
+msgstr "Γενικά"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Start at login"
+msgstr "Έναρξη κατά τη σύνδεση"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
+msgstr "Εκτελεί το juncd ως υπηρεσία χρήστη systemd, ώστε τα Junctions να υπάρχουν πριν ανοίξετε την εφαρμογή."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Default sample rate"
+msgstr "Προεπιλεγμένος ρυθμός δειγματοληψίας"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Used for new Junctions and Cables."
+msgstr "Για νέα Junctions και καλώδια."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow PipeWire"
+msgstr "Όπως το PipeWire"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Current language: {0}"
+msgstr "Τρέχουσα γλώσσα: {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Off: JUNC uses the language you pick below."
+msgstr "Ανενεργό: το JUNC χρησιμοποιεί τη γλώσσα που επιλέγετε παρακάτω."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follows Omarchy. Turn off the switch above to pick one."
+msgstr "Ακολουθεί το Omarchy. Απενεργοποιήστε τον διακόπτη επάνω για να επιλέξετε."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Shown by native name. Missing strings fall back to English."
+msgstr "Εμφανίζονται με το εγγενές όνομα. Τα κείμενα που λείπουν εμφανίζονται στα αγγλικά."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy theme"
+msgstr "Ακολουθεί το θέμα του Omarchy"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
+msgstr "Αλλάζει χρώματα με το omarchy-theme-set. Ανενεργό: το θέμα που συνοδεύει το JUNC."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "About"
+msgstr "Σχετικά"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Version"
+msgstr "Έκδοση"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "JUNC for Linux"
+msgstr "JUNC για Linux"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "License"
+msgstr "Άδεια"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Free software under the GNU GPL."
+msgstr "Ελεύθερο λογισμικό υπό την GNU GPL."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Source code"
+msgstr "Πηγαίος κώδικας"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Existing setups"
+msgstr "Υπάρχουσες διατάξεις"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Bring in null-sink and pw-loopback setups."
+msgstr "Μεταφορά διατάξεων null-sink και pw-loopback."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Import…"
+msgstr "Εισαγωγή…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Diagnostics"
+msgstr "Διαγνωστικά"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Versions, Junction graph and recent logs. No audio, no personal data."
+msgstr "Εκδόσεις, γράφημα Junction και πρόσφατα αρχεία καταγραφής. Χωρίς ήχο, χωρίς προσωπικά δεδομένα."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Copy bug report…"
+msgstr "Αντιγραφή αναφοράς σφάλματος…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Same checks as junc doctor."
+msgstr "Οι ίδιοι έλεγχοι με το junc doctor."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Logs"
+msgstr "Αρχεία καταγραφής"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Search languages"
+msgstr "Αναζήτηση γλωσσών"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "{0} languages · type to filter · English is the fallback"
+msgstr "{0} γλώσσες · πληκτρολογήστε για φιλτράρισμα · εφεδρική τα αγγλικά"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Capturing: {0}"
+msgstr "Καταγραφή: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Open JUNC"
+msgstr "Άνοιγμα JUNC"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Quit"
+msgstr "Έξοδος"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} of {1} channels"
+msgstr "{0} από {1} κανάλια"
+
+#: crates/junc-gui/ui/view.slint
+msgid "more in Pro Audio"
+msgstr "περισσότερα στο Pro Audio"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switches the device to the Pro Audio profile"
+msgstr "Αλλάζει τη συσκευή στο προφίλ Pro Audio"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Use all channels"
+msgstr "Χρήση όλων των καναλιών"
+
+#: crates/junc-gui/ui/view.slint
+msgid "A2DP · hi-fi playback"
+msgstr "A2DP · αναπαραγωγή hi-fi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Its mic switches the headset to the call profile (HFP): playback drops to call quality."
+msgstr "Το μικρόφωνό του αλλάζει τα ακουστικά στο προφίλ κλήσης (HFP): η αναπαραγωγή πέφτει σε ποιότητα κλήσης."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add anyway"
+msgstr "Προσθήκη ούτως ή άλλως"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another mic"
+msgstr "Επιλογή άλλου μικροφώνου"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Built-in"
+msgstr "Ενσωματωμένα"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Your presets"
+msgstr "Οι προρρυθμίσεις σας"
+
+#: crates/junc-gui/ui/view.slint
+msgid "preset"
+msgstr "προρρύθμιση"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Links"
+msgstr "Συνδέσεις"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link between Inputs, Bus and Listen"
+msgid_plural "{n} Links between Inputs, Bus and Listen"
+msgstr[0] "{n} σύνδεση μεταξύ εισόδων, Bus και ακρόασης"
+msgstr[1] "{n} συνδέσεις μεταξύ εισόδων, Bus και ακρόασης"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Exported to {0}"
+msgstr "Εξήχθη στο {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Could not export: {0}"
+msgstr "Αποτυχία εξαγωγής: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware input"
+msgstr "Είσοδος υλικού"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An app that is playing"
+msgstr "Εφαρμογή που παίζει"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An output device"
+msgstr "Συσκευή εξόδου"
+
+#: crates/junc-gui/ui/view.slint
+msgid "What an output plays"
+msgstr "Ό,τι παίζει μια έξοδος"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware inputs"
+msgstr "Είσοδοι υλικού"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Running apps"
+msgstr "Εφαρμογές σε εκτέλεση"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Output devices"
+msgstr "Συσκευές εξόδου"
+
+#: crates/junc-gui/ui/view.slint
+msgid "System audio"
+msgstr "Ήχος συστήματος"
+
+#: crates/junc-gui/ui/view.slint
+msgid "JUNC updated to {0} · audio kept running"
+msgstr "Το JUNC ενημερώθηκε στην {0} · ο ήχος συνέχισε να παίζει"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error in {0} line {1}: {2}. Using last good config."
+msgstr "Σφάλμα ρυθμίσεων στο {0} γραμμή {1}: {2}. Χρησιμοποιούνται οι τελευταίες έγκυρες ρυθμίσεις."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error: {0}. Using last good config."
+msgstr "Σφάλμα ρυθμίσεων: {0}. Χρησιμοποιούνται οι τελευταίες έγκυρες ρυθμίσεις."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default input restored to {0}"
+msgstr "Η προεπιλεγμένη είσοδος επανήλθε σε {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output restored to {0}"
+msgstr "Η προεπιλεγμένη έξοδος επανήλθε σε {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Another app removed the link {0} → {1}"
+msgstr "Άλλη εφαρμογή αφαίρεσε τη σύνδεση {0} → {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1} ({2})"
+msgstr "{0} {1} ({2})"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Current"
+msgstr "Τρέχουσα"
+
+#: crates/junc-gui/ui/view.slint
+msgid "All languages"
+msgstr "Όλες οι γλώσσες"
+
+#: crates/junc-gui/ui/view.slint
+msgid "current"
+msgstr "τρέχουσα"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Monitor of {0}"
+msgstr "Monitor του {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output (follows system)"
+msgstr "Προεπιλεγμένη έξοδος (ακολουθεί το σύστημα)"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} copy"
+msgstr "{0} αντίγραφο"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} and {1}"
+msgstr "{0} και {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Input"
+msgid_plural "{n} Inputs"
+msgstr[0] "{n} είσοδος"
+msgstr[1] "{n} είσοδοι"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link"
+msgid_plural "{n} Links"
+msgstr[0] "{n} σύνδεση"
+msgstr[1] "{n} συνδέσεις"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Bus {0}"
+msgstr "Bus {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Listen output"
+msgid_plural "{n} Listen outputs"
+msgstr[0] "{n} έξοδος ακρόασης"
+msgstr[1] "{n} έξοδοι ακρόασης"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} keeps playing as before."
+msgid_plural "{0} keep playing as before."
+msgstr[0] "Το {0} συνεχίζει να παίζει όπως πριν."
+msgstr[1] "Τα {0} συνεχίζουν να παίζουν όπως πριν."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Αφαίρεση εξόδου ακρόασης"

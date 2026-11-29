@@ -1,0 +1,13 @@
+{
+  "popup.capturing": "Merekam: %1",
+  "popup.empty": "Belum ada Junction. Buka JUNC untuk membuatnya.",
+  "popup.notRunning": "JUNC tidak berjalan.",
+  "popup.on": "%1 nyala",
+  "popup.open": "Buka JUNC",
+  "row.cable": "Kabel",
+  "row.defaultInput": "Masukan bawaan",
+  "row.defaultOutput": "Keluaran bawaan",
+  "row.junction": {
+    "other": "Junction · %1 Masukan"
+  }
+}

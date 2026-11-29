@@ -1,0 +1,791 @@
+# JUNC CLI messages, Romanian.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "nu rulează"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "fișierul de configurare are o eroare ({at}{msg}); se folosește ultima configurare validă"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "rulează {v}, conectat la PipeWire, revizia configurării {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "rulează, dar {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "rulează {v}; JUNC are nevoie de 1.0 sau mai nou"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "rulează {v}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "instalat, dar nu rulează"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "neinstalat"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "rulează"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "instalat, dar nu rulează; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "neinstalat; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: aplicațiile JACK trec prin PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "jack2 este instalat: aplicațiile JACK ocolesc PipeWire și nu pot fi rutate; înlocuiește-l cu pipewire-jack (pacman se oferă să elimine jack2)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "nicio bibliotecă JACK; doar aplicațiile JACK au nevoie de una"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "nu se poate determina ce bibliotecă JACK este instalată (lipsește pacman)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "nu se pot citi setările PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "nu s-au găsit setări de ceas"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, cuantum {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; forțat cu pw-metadata"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "nu se pot citi ratele de eșantionare ale dispozitivelor"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "nu s-a găsit rata ceasului"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; niciun dispozitiv hardware"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "fiecare dispozitiv hardware poate rula la {rate}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device} rulează la {own}, graful la {rate}: sunetul este reeșantionat"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "niciun DSP Asahi înaintea difuzoarelor: sună subțire și încet"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "speakersafetyd nu rulează: difuzoarele rămân încete pentru a le proteja"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "speakersafetyd nu este instalat: difuzoarele rămân încete pentru a le proteja"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "difuzoarele redau prin DSP-ul Asahi ({dsp}); speakersafetyd rulează"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "fără el nu se conectează nimic"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "aplicațiile care folosesc PulseAudio nu pot fi rutate"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "Te referi la „{s}”?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "Niciun Junction numit „{name}”."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "Mai multe Junction-uri se numesc „{name}”."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "„{j}” nu are intrarea „{id}”."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "„{j}” nu are ieșirea de ascultare „{id}”."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} către {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "{name} copie"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "„{j}” are deja o intrare „{id}”."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "„{j}” are deja o ieșire de ascultare „{id}”."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "„{j}” are canalele de la 1 la {n}; nu există canalul {ch}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "„{j}” are nevoie de cel puțin un canal Bus."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "„{t}” nu este un număr de canal."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "„{j}” are canalele Bus de la 1 la {n}; nu există canalul {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "Nu există legătura {a} → {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other} rămâne dispozitivul implicit ({role}); fă-l pe acesta implicit cu: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "„{id}” nu duce o aplicație în alta, deci nu poate fi un cablu."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "activ"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "în așteptare"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "oprit"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "necunoscut"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "intrare implicită"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "ieșire implicită"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "Niciun Junction încă. Creează unul: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "NUME"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "STARE"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "INTRĂRI"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "IMPLICIT"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "Fișierul de configurare are erori; se folosește ultima configurare validă. Vezi: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, revizia configurării {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} Junction"
+msgstr[1] "{n} Junction-uri"
+msgstr[2] "{n} de Junction-uri"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "Configurare: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "Capturează: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "sugestie: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "aplicație"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "dispozitiv"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "monitor"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "volum {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} canal Bus"
+msgstr[1] "{n} canale Bus"
+msgstr[2] "{n} de canale Bus"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "nod {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "Livrează către {app}: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "Intrări:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "Ascultare:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "la {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "Rulare de probă; nu s-a schimbat nimic. Aplicarea ar:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "Aplicat:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "{n} acțiune în graf la primul pas"
+msgstr[1] "{n} acțiuni în graf la primul pas"
+msgstr[2] "{n} de acțiuni în graf la primul pas"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; legăturile urmează când nodurile noi există"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "soluție: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "Nu s-au găsit dosare de skill-uri ale agenților (~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "legat"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "nelegat"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "propriul tău junc, păstrat"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "pornit"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "un dosar propriu cu ID-ul JUNC, păstrat"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "Modul de bară"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "Rând de meniu"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "Sfat: asociază {key} cu junc-gui în ~/.config/hypr/bindings.lua ca să deschizi JUNC de oriunde."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "de la {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "către {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "înregistrat de {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "sugerat: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "„{t}” nu este un volum."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "nu se poate citi {f}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: valid"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "Nu există versiunea {v} a schemei de configurare."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor} nu s-a încheiat corect"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "S-a creat {name} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "S-a creat un cablu de la {from} la {to} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "{old} a fost redenumit în {new}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "S-a creat {id} ca o copie a {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "Ștergi {name}? Rutarea sa se oprește."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "{name} nu se șterge."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "S-a șters {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "S-a comutat pe {name} ca dispozitiv implicit ({role})."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name} nu mai este dispozitiv implicit."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name} este acum dispozitivul implicit ({role})."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "{name} are acum {n} canale Bus."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name} redă acum pe {output} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "S-a eliminat ieșirea de ascultare {id} din {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "{name} a fost pornit."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "{name} a fost oprit."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name}: volum {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "Ieșirea de ascultare {id}: volum {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "Intrarea {id}: volum {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "S-a adăugat intrarea {id} la {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "Notă: acesta este microfonul unei căști Bluetooth. Folosirea lui comută casca pe profilul de apel, așa că redarea scade la calitate de apel cât timp microfonul e folosit."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "S-a eliminat intrarea {id} din {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "Intrarea {id} a fost pornită."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "Intrarea {id} a fost oprită."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "S-a legat {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to} era deja legat."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "S-a dezlegat {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "Nu era conectat, deci legăturile sale implicite erau necunoscute: acum are doar legăturile setate de tine."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "Niciun null-sink sau loopback de importat."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "Nicio configurare „{id}” de importat."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "Importat ca {ids}. Configurările vechi încă rulează; elimină-le când cele noi funcționează."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "Elimini toate dispozitivele și legăturile JUNC și oprești juncd? Configurarea ta rămâne."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "Nu s-a eliminat nimic."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "juncd încă rulează (a fost pornit în afara systemd)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "nu se poate rula {juncd}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "Unele obiecte JUNC nu au putut fi eliminate."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "JUNC a fost eliminat din sistemul audio. Configurarea ta rămâne în ~/.config/junc."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "niciun plugin JUNC pentru bară în {dir}"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "nu se poate modifica {f}: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "nicio setare Omarchy în {dir}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path} nu aparține JUNC; a fost lăsat neatins"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "Rutare audio · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "nu s-a găsit locul pentru rândul de meniu în {path}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "Niciun șablon „{id}”."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "„{a}” nu este ID=VALOARE."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "S-a creat {name} ({id}) din {source}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "nu se poate scrie {f}: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "S-a exportat {name} în {file}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "Legat de dispozitivele acestui calculator: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "nu se poate rula systemctl: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit} nu este instalat"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "systemctl a eșuat: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "pornește la autentificare"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "nu pornește la autentificare (pornește la nevoie)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; serviciu {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", daemon {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "niciun skill JUNC în {dir}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "capturează: nimic"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "capturează: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: eliminat"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "graf modificat ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "juncd rulează"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "juncd oprit"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "ce redă {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "ieșirea implicită"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "Pornește „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "Oprește „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "Nu mai folosi „{name}” ca dispozitiv implicit"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "Fă din „{name}” intrarea implicită"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "Fă din „{name}” ieșirea implicită"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} la {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, exclusiv (nu se mai aude în difuzoare)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "Adaugă {src} la „{name}”, oprit"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "Adaugă {src} la „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "Adaugă {src} la „{name}” (rutat când apare)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "Creează cablul „{name}” de la {from} la {to}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "Creează Junction-ul „{name}” ({n} canal)"
+msgstr[1] "Creează Junction-ul „{name}” ({n} canale)"
+msgstr[2] "Creează Junction-ul „{name}” ({n} de canale)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "Redă „{name}” pe {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "Redenumește „{old}” în „{new}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "Setează volumul „{name}” la {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "Dă lui „{name}” {n} canal Bus"
+msgstr[1] "Dă lui „{name}” {n} canale Bus"
+msgstr[2] "Dă lui „{name}” {n} de canale Bus"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "Schimbă setările „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "Pornește intrarea {src} din „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "Oprește intrarea {src} din „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "Setează intrarea {src} din „{name}” la {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "Schimbă modul în care {src} este rutat în „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "Elimină {src} din „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "Schimbă modul în care „{name}” redă pe {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "Nu mai reda „{name}” pe {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "Șterge „{name}” și rutarea sa"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "Nicio modificare"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "Aliniază graful audio cu configurarea"

@@ -1,0 +1,62 @@
+# JUNC Omarchy bar plugin messages, Chinese (Simplified).
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc-plugin\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. popup.capturing
+#: omarchy/plugin/i18n/en.json
+msgid "Capturing: %1"
+msgstr "正在采集：%1"
+
+#. popup.empty
+#: omarchy/plugin/i18n/en.json
+msgid "No Junctions yet. Open JUNC to make one."
+msgstr "还没有 Junction。打开 JUNC 来创建一个。"
+
+#. popup.notRunning
+#: omarchy/plugin/i18n/en.json
+msgid "JUNC is not running."
+msgstr "JUNC 未运行。"
+
+#. popup.on
+#: omarchy/plugin/i18n/en.json
+msgid "%1 on"
+msgstr "%1 开"
+
+#. popup.open
+#: omarchy/plugin/i18n/en.json
+msgid "Open JUNC"
+msgstr "打开 JUNC"
+
+#. row.cable
+#: omarchy/plugin/i18n/en.json
+msgid "Cable"
+msgstr "线缆"
+
+#. row.defaultInput
+#: omarchy/plugin/i18n/en.json
+msgid "Default input"
+msgstr "默认输入"
+
+#. row.defaultOutput
+#: omarchy/plugin/i18n/en.json
+msgid "Default output"
+msgstr "默认输出"
+
+#. row.junction
+#: omarchy/plugin/i18n/en.json
+msgid "Junction · %1 Input"
+msgid_plural "Junction · %1 Inputs"
+msgstr[0] "Junction · %1 个输入"

@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "Yakalanıyor: %1",
+  "popup.empty": "Henüz Junction yok. Bir tane oluşturmak için JUNC'u açın.",
+  "popup.notRunning": "JUNC çalışmıyor.",
+  "popup.on": "%1 açık",
+  "popup.open": "JUNC'u aç",
+  "row.cable": "Kablo",
+  "row.defaultInput": "Varsayılan giriş",
+  "row.defaultOutput": "Varsayılan çıkış",
+  "row.junction": {
+    "one": "Junction · %1 giriş",
+    "other": "Junction · %1 giriş"
+  }
+}

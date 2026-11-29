@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "Fanger opp: %1",
+  "popup.empty": "Ingen Junctioner ennå. Åpne JUNC for å lage en.",
+  "popup.notRunning": "JUNC kjører ikke.",
+  "popup.on": "%1 på",
+  "popup.open": "Åpne JUNC",
+  "row.cable": "Kabel",
+  "row.defaultInput": "Standardinngang",
+  "row.defaultOutput": "Standardutgang",
+  "row.junction": {
+    "one": "Junction · %1 inngang",
+    "other": "Junction · %1 innganger"
+  }
+}

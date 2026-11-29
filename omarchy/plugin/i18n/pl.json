@@ -1,0 +1,15 @@
+{
+  "popup.capturing": "Przechwytuje: %1",
+  "popup.empty": "Brak Junctions. Otwórz JUNC, by utworzyć.",
+  "popup.notRunning": "JUNC nie działa.",
+  "popup.on": "%1 wł.",
+  "popup.open": "Otwórz JUNC",
+  "row.cable": "Kabel",
+  "row.defaultInput": "Domyślne wejście",
+  "row.defaultOutput": "Domyślne wyjście",
+  "row.junction": {
+    "few": "Junction · %1 wejścia",
+    "many": "Junction · %1 wejść",
+    "one": "Junction · %1 wejście"
+  }
+}

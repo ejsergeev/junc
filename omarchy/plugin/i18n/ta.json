@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "பதிவுசெய்கிறது: %1",
+  "popup.empty": "இன்னும் Junctions இல்லை. ஒன்றை உருவாக்க JUNC-ஐத் திறக்கவும்.",
+  "popup.notRunning": "JUNC இயங்கவில்லை.",
+  "popup.on": "%1 இயக்கம்",
+  "popup.open": "JUNC-ஐத் திற",
+  "row.cable": "கேபிள்",
+  "row.defaultInput": "இயல்பு உள்ளீடு",
+  "row.defaultOutput": "இயல்பு வெளியீடு",
+  "row.junction": {
+    "one": "Junction · %1 உள்ளீடு",
+    "other": "Junction · %1 உள்ளீடுகள்"
+  }
+}

@@ -1,0 +1,786 @@
+# JUNC CLI messages, Sinhala.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: si\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "ධාවනය නොවේ"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "වින්‍යාස ගොනුවේ දෝෂයක් ඇත ({at}{msg}); අවසන් හොඳ වින්‍යාසය භාවිත වේ"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "{v} ධාවනය වේ, PipeWire වෙත සම්බන්ධයි, වින්‍යාස සංශෝධනය {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "ධාවනය වේ, නමුත් {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "{v} ධාවනය වේ; JUNC ට 1.0 හෝ නවතම අවශ්‍යයි"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "{v} ධාවනය වේ"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "ස්ථාපනය කර ඇති නමුත් ධාවනය නොවේ"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "ස්ථාපනය කර නැත"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "ධාවනය වේ"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "ස්ථාපනය කර ඇති නමුත් ධාවනය නොවේ; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "ස්ථාපනය කර නැත; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: JACK යෙදුම් PipeWire හරහා යයි"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "jack2 ස්ථාපනය කර ඇත: JACK යෙදුම් PipeWire මඟහැර යන අතර මාර්ගගත කළ නොහැක; එය pipewire-jack මගින් ප්‍රතිස්ථාපනය කරන්න (pacman jack2 ඉවත් කිරීමට යෝජනා කරයි)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "JACK පුස්තකාලයක් නැත; එය අවශ්‍ය වන්නේ JACK යෙදුම්වලට පමණි"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "ස්ථාපනය කර ඇත්තේ කුමන JACK පුස්තකාලයදැයි කිව නොහැක (pacman නැත)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "PipeWire සැකසීම් කියවිය නොහැක"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "ඔරලෝසු සැකසීම් හමු නොවීය"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, ක්වොන්ටම් {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; pw-metadata මගින් බල කළා"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "උපාංගවල නියැදි අනුපාත කියවිය නොහැක"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "ඔරලෝසු අනුපාතයක් හමු නොවීය"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; දෘඪාංග උපාංග නැත"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "සෑම දෘඪාංග උපාංගයකටම {rate} හි ධාවනය විය හැක"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device} {own} හි ධාවනය වේ, ප්‍රස්තාරය {rate} හි: ශ්‍රව්‍ය නැවත නියැදි කෙරේ"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "ස්පීකරවලට ඉදිරියෙන් Asahi DSP නැත: ඒවා තුනී සහ මන්දව ඇසේ"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "speakersafetyd ධාවනය නොවේ: ආරක්ෂාව සඳහා ස්පීකර මන්දව පවතී"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "speakersafetyd ස්ථාපනය කර නැත: ආරක්ෂාව සඳහා ස්පීකර මන්දව පවතී"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "ස්පීකර Asahi DSP ({dsp}) හරහා වාදනය වේ; speakersafetyd ධාවනය වේ"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "එය නොමැතිව කිසිවක් සම්බන්ධ නොවේ"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "PulseAudio භාවිත කරන යෙදුම් මාර්ගගත කළ නොහැක"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "ඔබ අදහස් කළේ '{s}' ද?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "'{name}' නමින් Junction එකක් නැත."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "Junctions කිහිපයක නම '{name}' වේ."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "'{j}' හි '{id}' ආදානයක් නැත."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "'{j}' හි '{id}' සවන්දීමේ ප්‍රතිදානයක් නැත."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} සිට {to} දක්වා"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "{name} පිටපත"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "'{j}' හි දැනටමත් '{id}' ආදානයක් ඇත."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "'{j}' හි දැනටමත් '{id}' සවන්දීමේ ප්‍රතිදානයක් ඇත."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "'{j}' හි නාලිකා 1 සිට {n} දක්වා ඇත; නාලිකාව {ch} නැත."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "'{j}' ට අවම වශයෙන් එක් Bus නාලිකාවක් අවශ්‍යයි."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "'{t}' නාලිකා අංකයක් නොවේ."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "'{j}' හි Bus නාලිකා 1 සිට {n} දක්වා ඇත; නාලිකාව {b} නැත."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "{a} → {b} සබැඳියක් නැත."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other} පෙරනිමි {role} ලෙස පවතී; මෙය පෙරනිමි කිරීමට: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "'{id}' එක් යෙදුමකින් තවත් යෙදුමකට නොවේ, එබැවින් එය කේබලයක් විය නොහැක."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "සක්‍රිය"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "රැඳී සිටී"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "අක්‍රිය"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "නොදනී"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "පෙරනිමි ආදානය"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "පෙරනිමි ප්‍රතිදානය"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "තවම Junctions නැත. එකක් සාදන්න: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "නම"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "තත්ත්වය"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "ආදාන"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "පෙරනිමි"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "වින්‍යාස ගොනුවේ දෝෂ ඇත; අවසන් හොඳ වින්‍යාසය භාවිත වේ. බලන්න: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, වින්‍යාස සංශෝධනය {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "Junction {n}"
+msgstr[1] "Junctions {n}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "වින්‍යාසය: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "ග්‍රහණය කරමින්: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "ඉඟිය: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "යෙදුම"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "උපාංගය"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "මොනිටරය"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "ශබ්ද මට්ටම {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "Bus නාලිකාව {n}"
+msgstr[1] "Bus නාලිකා {n}"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "නෝඩය {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "{app} වෙත ලබා දෙයි: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "ආදාන:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "සවන්දීම:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "{file}:{line}:{col} හි"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "පරීක්ෂණ ධාවනය; කිසිවක් වෙනස් නොකළා. යෙදුවහොත් සිදු වන්නේ:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "යෙදුවා:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "පළමු පියවරේ ප්‍රස්තාර ක්‍රියාව {n}"
+msgstr[1] "පළමු පියවරේ ප්‍රස්තාර ක්‍රියා {n}"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; නව නෝඩ සෑදුණු පසු සබැඳි එයි"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "විසඳුම: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "නියෝජිත skills ෆෝල්ඩර හමු නොවීය (~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "සබැඳී ඇත"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "සබැඳී නැත"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "ඔබේම junc, තබා ගත්තා"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "සක්‍රිය"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "JUNC හි id සහිත ඔබේම ෆෝල්ඩරයක්, තබා ගත්තා"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "තීරු මොඩියුලය"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "මෙනු පේළිය"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "ඉඟිය: ඕනෑම තැනක සිට JUNC විවෘත කිරීමට ~/.config/hypr/bindings.lua හි {key} junc-gui වෙත බඳින්න."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "{list} වෙතින්"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "{list} වෙත"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "{list} මගින් පටිගත කළ"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "යෝජිත: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "'{t}' ශබ්ද මට්ටමක් නොවේ."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "{f} කියවිය නොහැක: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: වලංගුයි"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "වින්‍යාස ක්‍රමලේඛ අනුවාදය {v} නැත."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor} නිසි ලෙස අවසන් නොවීය"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "{name} ({id}) සෑදුවා."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "{from} සිට {to} දක්වා කේබලයක් සෑදුවා ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "{old} නම {new} ලෙස වෙනස් කළා."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "{name} හි පිටපතක් ලෙස {id} සෑදුවා."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "{name} මකන්නද? එහි මාර්ගගත කිරීම නවතී."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "{name} මකන්නේ නැත."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "{name} මැකුවා."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "පෙරනිමි {role} ලෙස {name} වෙත මාරු කළා."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name} තවදුරටත් පෙරනිමි උපාංගයක් නොවේ."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name} දැන් පෙරනිමි {role} වේ."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "{name} හි දැන් Bus නාලිකා {n} ක් ඇත."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name} දැන් {output} වෙත වාදනය වේ ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "{name} වෙතින් සවන්දීමේ ප්‍රතිදානය {id} ඉවත් කළා."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "{name} සක්‍රිය කළා."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "{name} අක්‍රිය කළා."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name} ශබ්ද මට්ටම {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "සවන්දීමේ ප්‍රතිදානය {id} ශබ්ද මට්ටම {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "ආදානය {id} ශබ්ද මට්ටම {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "{name} වෙත ආදානය {id} එක් කළා."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "සටහන: මෙය Bluetooth හෙඩ්සෙට් මයික් එකකි. එය භාවිත කිරීමෙන් හෙඩ්සෙට් එක එහි ඇමතුම් පැතිකඩට මාරු වන බැවින්, මයික් එක භාවිතයේ ඇති තාක් වාදනය ඇමතුම් ගුණත්වයට පහත වැටේ."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "{name} වෙතින් ආදානය {id} ඉවත් කළා."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "ආදානය {id} සක්‍රිය කළා."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "ආදානය {id} අක්‍රිය කළා."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "{from} → {to} සබැන්දුවා."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to} දැනටමත් සබැඳී තිබුණා."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "{from} → {to} විසන්ධි කළා."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "එය සම්බන්ධ වී නොතිබූ බැවින් එහි පෙරනිමි සබැඳි නොදන්නා විය: දැන් එහි ඇත්තේ ඔබ සැකසූ සබැඳි පමණි."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "ආයාත කිරීමට null sink හෝ loopback නැත."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "ආයාත කිරීමට '{id}' සැකසුමක් නැත."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "{ids} ලෙස ආයාත කළා. පැරණි සැකසුම් තවමත් ධාවනය වේ; නව ඒවා ක්‍රියා කරන විට ඒවා ඉවත් කරන්න."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "සියලු JUNC උපාංග සහ සබැඳි ඉවත් කර juncd නවත්වන්නද? ඔබේ වින්‍යාසය ඉතිරි වේ."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "කිසිවක් ඉවත් නොකළා."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "juncd තවමත් ධාවනය වේ (එය systemd ට පිටතින් ආරම්භ කළා)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "{juncd} ධාවනය කළ නොහැක: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "සමහර JUNC වස්තු ඉවත් කළ නොහැකි විය."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "JUNC ශ්‍රව්‍ය පද්ධතියෙන් ඉවත් කළා. ඔබේ වින්‍යාසය ~/.config/junc හි තබා ඇත."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "{dir} හි JUNC තීරු ප්ලගිනයක් නැත"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "{f} වෙනස් කළ නොහැක: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "{dir} හි Omarchy සැකසීම් නැත"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path} JUNC ට අයත් නොවේ; එය නොවෙනස්ව තැබුවා"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "ශ්‍රව්‍ය මාර්ගගත කිරීම · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "{path} හි මෙනු පේළිය එක් කළ යුතු තැන සොයාගත නොහැක"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "'{id}' අච්චුවක් නැත."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "'{a}' යනු ID=VALUE නොවේ."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "{source} වෙතින් {name} ({id}) සෑදුවා."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "{f} ලිවිය නොහැක: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "{name} {file} වෙත අපනයනය කළා."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "මෙම පරිගණකයේ උපාංගවලට බැඳී ඇත: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "systemctl ධාවනය කළ නොහැක: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit} ස්ථාපනය කර නැත"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "systemctl අසාර්ථකයි: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "පිවිසීමේදී ආරම්භ වේ"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "පිවිසීමේදී ආරම්භ නොවේ (අවශ්‍ය විට ආරම්භ වේ)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; සේවාව {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", ඩීමනය {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "{dir} හි JUNC skill එකක් නැත"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "ග්‍රහණය කරමින්: කිසිවක් නැත"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "ග්‍රහණය කරමින්: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: ඉවත් කළා"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "ප්‍රස්තාරය වෙනස් විය ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "juncd ධාවනය වේ"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "juncd නැවතුණා"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "{out} වාදනය කරන දේ"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "පෙරනිමි ප්‍රතිදානය"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "“{name}” සක්‍රිය කරන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "“{name}” අක්‍රිය කරන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "“{name}” පෙරනිමි උපාංගයක් ලෙස භාවිතය නවත්වන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "“{name}” පෙරනිමි ආදානය කරන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "“{name}” පෙරනිමි ප්‍රතිදානය කරන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} {p}% හි"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, අනන්‍ය (තවදුරටත් ස්පීකරවල නොඇසේ)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "{src} “{name}” වෙත එක් කරන්න, අක්‍රියව"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "{src} “{name}” වෙත එක් කරන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "{src} “{name}” වෙත එක් කරන්න (පෙනුණු විට මාර්ගගත වේ)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "{from} සිට {to} දක්වා “{name}” කේබලය සාදන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "Junction “{name}” සාදන්න (නාලිකාව {n})"
+msgstr[1] "Junction “{name}” සාදන්න (නාලිකා {n})"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "“{name}” {out} හි වාදනය කරන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "“{old}” නම “{new}” ලෙස වෙනස් කරන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "“{name}” ශබ්ද මට්ටම {p}% ලෙස සකසන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "“{name}” ට Bus නාලිකාව {n} දෙන්න"
+msgstr[1] "“{name}” ට Bus නාලිකා {n} දෙන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "“{name}” හි සැකසීම් වෙනස් කරන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "“{name}” හි ආදානය {src} සක්‍රිය කරන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "“{name}” හි ආදානය {src} අක්‍රිය කරන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "“{name}” හි ආදානය {src} {p}% ලෙස සකසන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "{src} “{name}” වෙත මාර්ගගත වන ආකාරය වෙනස් කරන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "{src} “{name}” වෙතින් ඉවත් කරන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "“{name}” {out} හි වාදනය වන ආකාරය වෙනස් කරන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "“{name}” {out} හි වාදනය නවත්වන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "“{name}” සහ එහි මාර්ගගත කිරීම මකන්න"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "වෙනස්කම් නැත"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "ශ්‍රව්‍ය ප්‍රස්තාරය වින්‍යාසයට ගළපන්න"

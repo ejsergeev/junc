@@ -1,0 +1,781 @@
+# JUNC CLI messages, Chinese (Simplified).
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "未运行"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "配置文件有错误（{at}{msg}）；正在使用上一个有效配置"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "运行中 {v}，已连接到 PipeWire，配置修订 {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "运行中，但{state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "运行中 {v}；JUNC 需要 1.0 或更高版本"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "运行中 {v}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "已安装但未运行"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "未安装"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "运行中"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "已安装但未运行；{why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "未安装；{why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack：JACK 应用经由 PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "已安装 jack2：JACK 应用绕过 PipeWire，无法路由；请换成 pipewire-jack（pacman 会提示移除 jack2）"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "没有 JACK 库；只有 JACK 应用需要"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "无法确定安装了哪个 JACK 库（没有 pacman）"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "无法读取 PipeWire 设置"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "未找到时钟设置"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz，quantum {q}（{ms} ms）"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "；由 pw-metadata 强制设定"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "无法读取设备的采样率"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "未找到时钟频率"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}；没有硬件设备"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "所有硬件设备都能以 {rate} 运行"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device} 以 {own} 运行，音频图以 {rate} 运行：音频被重采样"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "扬声器前没有 Asahi DSP：声音单薄且音量小"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "speakersafetyd 未运行：为保护扬声器，音量保持较低"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "speakersafetyd 未安装：为保护扬声器，音量保持较低"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "扬声器经由 Asahi DSP（{dsp}）播放；speakersafetyd 运行中"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "没有它就无法建立任何连接"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "使用 PulseAudio 的应用无法路由"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "你是不是想输入“{s}”？"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "没有名为“{name}”的 Junction。"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "有多个 Junction 名为“{name}”。"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "“{j}”没有输入“{id}”。"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "“{j}”没有监听输出“{id}”。"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} 到 {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "{name} 副本"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "“{j}”已有输入“{id}”。"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "“{j}”已有监听输出“{id}”。"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "“{j}”的声道为 1 到 {n}；没有声道 {ch}。"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "“{j}”至少需要一个 Bus 声道。"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "“{t}”不是声道编号。"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "“{j}”的 Bus 声道为 1 到 {n}；没有声道 {b}。"
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "不存在连接 {a} → {b}。"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other} 仍是默认{role}；用以下命令将此项设为默认：junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "“{id}”不是从一个应用到另一个应用，因此不能作为线缆。"
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "活动"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "等待中"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "关"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "未知"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "默认输入"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "默认输出"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "还没有 Junction。创建一个：junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "名称"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "状态"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "输入"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "默认"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "配置文件有错误；正在使用上一个有效配置。参见：junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}：{state}，配置修订 {rev}，{count}。"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} 个 Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "配置：{file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "正在采集：{apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "提示：{h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "应用"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "设备"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "监视器"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "音量 {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} 个 Bus 声道"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "节点 {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "送往 {app}：{st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "输入："
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "监听："
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "位于 {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "试运行；未做任何更改。应用后将会："
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "已应用："
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "第一步中有 {n} 个图操作"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "；新节点存在后再建立连接"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "修复：{f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "未找到代理技能文件夹（~/.claude/skills、~/.codex/skills…）。"
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "已链接"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "未链接"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "你自己的 junc，已保留"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "开"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "你自己的文件夹，使用 JUNC 的 ID，已保留"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "状态栏模块"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "菜单项"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "提示：在 ~/.config/hypr/bindings.lua 中把 {key} 绑定到 junc-gui，即可随时打开 JUNC。"
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "来自 {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "到 {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "由 {list} 录制"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "建议：{kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "“{t}”不是有效音量。"
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "无法读取 {f}：{e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}：有效"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "不存在配置架构版本 {v}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor} 未正常结束"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "已创建 {name}（{id}）。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "已创建从 {from} 到 {to} 的线缆（{id}）。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "已将 {old} 重命名为 {new}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "已创建 {id}，作为 {name} 的副本。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "删除 {name}？其路由将停止。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "不删除 {name}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "已删除 {name}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "已切换到 {name} 作为默认{role}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name} 不再是默认设备。"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name} 现在是默认{role}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "{name} 现在有 {n} 个 Bus 声道。"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name} 现在播放到 {output}（{id}）。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "已从 {name} 移除监听输出 {id}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "已开启 {name}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "已关闭 {name}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name} 音量 {p}%。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "监听输出 {id} 音量 {p}%。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "输入 {id} 音量 {p}%。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "已将输入 {id} 添加到 {name}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "注意：这是蓝牙耳机麦克风。使用它会把耳机切换到通话配置文件，麦克风使用期间播放会降为通话音质。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "已从 {name} 移除输入 {id}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "已开启输入 {id}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "已关闭输入 {id}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "已连接 {from} → {to}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to} 已经连接。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "已断开 {from} → {to}。"
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "它当时未连接，因此其默认连接未知：现在它只有你设置的连接。"
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "没有可导入的 null-sink 或环回。"
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "没有可导入的设置“{id}”。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "已导入为 {ids}。旧设置仍在运行；新设置正常工作后请移除它们。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "移除所有 JUNC 设备和连接并停止 juncd？你的配置会保留。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "未移除任何内容。"
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "juncd 仍在运行（它是在 systemd 之外启动的）。"
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "无法运行 {juncd}：{e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "部分 JUNC 对象无法移除。"
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "JUNC 已从音频系统中移除。你的配置保留在 ~/.config/junc。"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "{dir} 中没有 JUNC 状态栏插件"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "无法更改 {f}：{e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "{dir} 中没有 Omarchy 设置"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path} 不属于 JUNC；未作改动"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "音频路由 · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "在 {path} 中找不到添加菜单项的位置"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "没有模板“{id}”。"
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "“{a}”不是 ID=值 格式。"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "已从 {source} 创建 {name}（{id}）。"
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "无法写入 {f}：{e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "已将 {name} 导出到 {file}。"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "绑定到此电脑的设备：{list}。"
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "无法运行 systemctl：{e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit} 未安装"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "systemctl 失败：{m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "登录时启动"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "登录时不启动（需要时启动）"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}；服务 {active}{daemon}。"
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr "，守护进程 {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "{dir} 中没有 JUNC 技能"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "正在采集：无"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "正在采集：{apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}：已移除"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "图已更改（{g}）"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "juncd 正在运行"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "juncd 已停止"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "{out} 播放的内容"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "默认输出"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "开启“{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "关闭“{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "不再将“{name}”用作默认设备"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "将“{name}”设为默认输入"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "将“{name}”设为默认输出"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src}，音量 {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}，独占（扬声器中不再能听到）"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "将 {src} 添加到“{name}”，处于关闭状态"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "将 {src} 添加到“{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "将 {src} 添加到“{name}”（出现时即路由）"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "创建从 {from} 到 {to} 的线缆“{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "创建 Junction“{name}”（{n} 个声道）"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "在 {out} 上播放“{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "将“{old}”重命名为“{new}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "将“{name}”的音量设为 {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "为“{name}”设置 {n} 个 Bus 声道"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "更改“{name}”的设置"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "开启“{name}”的输入 {src}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "关闭“{name}”的输入 {src}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "将“{name}”的输入 {src} 设为 {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "更改 {src} 路由到“{name}”的方式"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "从“{name}”移除 {src}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "更改“{name}”在 {out} 上的播放方式"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "停止在 {out} 上播放“{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "删除“{name}”及其路由"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "无更改"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "使音频图与配置保持一致"

@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "कैप्चर हो रहा है: %1",
+  "popup.empty": "अभी कोई Junction नहीं। एक बनाने के लिए JUNC खोलें।",
+  "popup.notRunning": "JUNC नहीं चल रहा है।",
+  "popup.on": "%1 चालू",
+  "popup.open": "JUNC खोलें",
+  "row.cable": "केबल",
+  "row.defaultInput": "डिफ़ॉल्ट इनपुट",
+  "row.defaultOutput": "डिफ़ॉल्ट आउटपुट",
+  "row.junction": {
+    "one": "Junction · %1 इनपुट",
+    "other": "Junction · %1 इनपुट"
+  }
+}

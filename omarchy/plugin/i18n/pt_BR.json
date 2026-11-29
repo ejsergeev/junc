@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "Capturando: %1",
+  "popup.empty": "Ainda sem Junctions. Abra o JUNC para criar uma.",
+  "popup.notRunning": "O JUNC não está em execução.",
+  "popup.on": "Ativos: %1",
+  "popup.open": "Abrir o JUNC",
+  "row.cable": "Cabo",
+  "row.defaultInput": "Entrada padrão",
+  "row.defaultOutput": "Saída padrão",
+  "row.junction": {
+    "one": "Junction · %1 Entrada",
+    "other": "Junction · %1 Entradas"
+  }
+}

@@ -1,0 +1,791 @@
+# JUNC CLI messages, Croatian.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "nije pokrenuto"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "konfiguracijska datoteka ima pogrešku ({at}{msg}); koristi se posljednja ispravna konfiguracija"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "pokrenuto {v}, povezano s PipeWireom, revizija konfiguracije {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "pokrenuto, ali {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "pokrenuto {v}; JUNC treba 1.0 ili noviji"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "pokrenuto {v}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "instalirano, ali nije pokrenuto"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "nije instalirano"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "pokrenuto"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "instalirano, ali nije pokrenuto; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "nije instalirano; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: JACK aplikacije idu kroz PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "jack2 je instaliran: JACK aplikacije zaobilaze PipeWire i ne mogu se usmjeravati; zamijenite ga s pipewire-jack (pacman nudi uklanjanje jack2)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "nema JACK biblioteke; trebaju je samo JACK aplikacije"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "ne može se utvrditi koja je JACK biblioteka instalirana (nema pacmana)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "nije moguće pročitati PipeWire postavke"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "nisu pronađene postavke takta"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, kvantum {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; nametnuto s pw-metadata"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "nije moguće pročitati frekvencije uzorkovanja uređaja"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "nije pronađena frekvencija takta"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; nema hardverskih uređaja"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "svaki hardverski uređaj može raditi na {rate}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device} radi na {own}, graf na {rate}: zvuk se preuzorkuje"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "nema Asahi DSP-a ispred zvučnika: zvuče tanko i tiho"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "speakersafetyd nije pokrenut: zvučnici ostaju tihi radi zaštite"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "speakersafetyd nije instaliran: zvučnici ostaju tihi radi zaštite"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "zvučnici sviraju kroz Asahi DSP ({dsp}); speakersafetyd je pokrenut"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "bez njega se ništa ne povezuje"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "aplikacije koje koriste PulseAudio ne mogu se usmjeravati"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "Jeste li mislili „{s}”?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "Nema Junctiona pod nazivom „{name}”."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "Više Junctiona zove se „{name}”."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "„{j}” nema ulaz „{id}”."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "„{j}” nema izlaz za slušanje „{id}”."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} prema {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "{name} kopija"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "„{j}” već ima ulaz „{id}”."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "„{j}” već ima izlaz za slušanje „{id}”."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "„{j}” ima kanale od 1 do {n}; kanal {ch} ne postoji."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "„{j}” treba barem jedan Bus kanal."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "„{t}” nije broj kanala."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "„{j}” ima Bus kanale od 1 do {n}; kanal {b} ne postoji."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "Ne postoji veza {a} → {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other} ostaje zadani uređaj ({role}); ovaj postavite kao zadani s: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "„{id}” ne vodi jednu aplikaciju u drugu, pa ne može biti kabel."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "aktivno"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "čeka"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "isključeno"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "nepoznato"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "zadani ulaz"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "zadani izlaz"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "Još nema Junctiona. Stvorite jedan: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "NAZIV"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "STANJE"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "ULAZI"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "ZADANO"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "Konfiguracijska datoteka ima pogreške; koristi se posljednja ispravna konfiguracija. Pogledajte: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, revizija konfiguracije {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} Junction"
+msgstr[1] "{n} Junctiona"
+msgstr[2] "{n} Junctiona"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "Konfiguracija: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "Snima: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "savjet: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "aplikacija"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "uređaj"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "monitor"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "glasnoća {p} %"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} Bus kanal"
+msgstr[1] "{n} Bus kanala"
+msgstr[2] "{n} Bus kanala"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "čvor {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "Isporučuje u {app}: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "Ulazi:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "Slušanje:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "u {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "Probni rad; ništa nije promijenjeno. Primjena bi:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "Primijenjeno:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "{n} radnja na grafu u prvom koraku"
+msgstr[1] "{n} radnje na grafu u prvom koraku"
+msgstr[2] "{n} radnji na grafu u prvom koraku"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; veze slijede čim novi čvorovi postoje"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "rješenje: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "Nisu pronađene mape s vještinama agenata (~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "povezano"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "nije povezano"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "vaš vlastiti junc, zadržan"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "uklj."
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "vaša vlastita mapa s JUNC-ovim ID-om, zadržana"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "Modul trake"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "Stavka izbornika"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "Savjet: dodijelite {key} naredbi junc-gui u ~/.config/hypr/bindings.lua da biste JUNC otvorili s bilo kojeg mjesta."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "iz {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "prema {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "snima {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "predloženo: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "„{t}” nije glasnoća."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "nije moguće pročitati {f}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: ispravno"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "Ne postoji verzija sheme konfiguracije {v}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor} nije uredno završio"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "Stvoren {name} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "Stvoren kabel od {from} prema {to} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "{old} preimenovan u {new}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "Stvoren {id} kao kopija od {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "Izbrisati {name}? Njegovo usmjeravanje prestaje."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "{name} se ne briše."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "Izbrisan {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "Prebačeno na {name} kao zadani uređaj ({role})."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name} više nije zadani uređaj."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name} je sada zadani uređaj ({role})."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "{name} sada ima {n} Bus kanala."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name} sada svira na {output} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "Izlaz za slušanje {id} uklonjen iz {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "{name} uključen."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "{name} isključen."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name}: glasnoća {p} %."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "Izlaz za slušanje {id}: glasnoća {p} %."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "Ulaz {id}: glasnoća {p} %."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "Ulaz {id} dodan u {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "Napomena: ovo je mikrofon Bluetooth slušalica. Njegovo korištenje prebacuje slušalice na profil za pozive, pa reprodukcija pada na kvalitetu poziva dok je mikrofon u upotrebi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "Ulaz {id} uklonjen iz {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "Ulaz {id} uključen."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "Ulaz {id} isključen."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "Povezano {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to} već je bilo povezano."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "Odspojeno {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "Nije bilo priključeno, pa njegove zadane veze nisu bile poznate: sada ima samo veze koje ste postavili."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "Nema null-sinkova ni loopbackova za uvoz."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "Nema postave „{id}” za uvoz."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "Uvezeno kao {ids}. Stare postave i dalje rade; uklonite ih kad nove prorade."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "Ukloniti sve JUNC uređaje i veze i zaustaviti juncd? Vaša konfiguracija ostaje."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "Ništa nije uklonjeno."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "juncd i dalje radi (pokrenut je izvan systemd-a)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "nije moguće pokrenuti {juncd}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "Neki JUNC objekti nisu mogli biti uklonjeni."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "JUNC je uklonjen iz audio sustava. Vaša konfiguracija ostaje u ~/.config/junc."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "nema JUNC dodatka za traku u {dir}"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "nije moguće promijeniti {f}: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "nema Omarchy postavki u {dir}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path} ne pripada JUNC-u; ostavljeno je netaknuto"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "Usmjeravanje zvuka · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "nije pronađeno mjesto za stavku izbornika u {path}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "Nema predloška „{id}”."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "„{a}” nije ID=VRIJEDNOST."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "Stvoren {name} ({id}) iz {source}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "nije moguće zapisati {f}: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "{name} izvezen u {file}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "Vezano uz uređaje ovog računala: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "nije moguće pokrenuti systemctl: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit} nije instaliran"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "systemctl nije uspio: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "pokreće se pri prijavi"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "ne pokreće se pri prijavi (pokreće se po potrebi)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; servis {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", daemon {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "nema JUNC vještine u {dir}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "snima: ništa"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "snima: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: uklonjeno"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "graf promijenjen ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "juncd je pokrenut"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "juncd je zaustavljen"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "ono što {out} reproducira"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "zadani izlaz"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "Uključi „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "Isključi „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "Prestani koristiti „{name}” kao zadani uređaj"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "Postavi „{name}” kao zadani ulaz"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "Postavi „{name}” kao zadani izlaz"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} na {p} %"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, isključivo (više se ne čuje na zvučnicima)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "Dodaj {src} u „{name}”, isključeno"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "Dodaj {src} u „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "Dodaj {src} u „{name}” (usmjerava se kad se pojavi)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "Stvori kabel „{name}” od {from} prema {to}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "Stvori Junction „{name}” ({n} kanal)"
+msgstr[1] "Stvori Junction „{name}” ({n} kanala)"
+msgstr[2] "Stvori Junction „{name}” ({n} kanala)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "Reproduciraj „{name}” na {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "Preimenuj „{old}” u „{new}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "Postavi glasnoću „{name}” na {p} %"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "Daj „{name}” {n} Bus kanal"
+msgstr[1] "Daj „{name}” {n} Bus kanala"
+msgstr[2] "Daj „{name}” {n} Bus kanala"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "Promijeni postavke „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "Uključi ulaz {src} od „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "Isključi ulaz {src} od „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "Postavi ulaz {src} od „{name}” na {p} %"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "Promijeni kako se {src} usmjerava u „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "Ukloni {src} iz „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "Promijeni kako „{name}” svira na {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "Prestani reproducirati „{name}” na {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "Izbriši „{name}” i njegovo usmjeravanje"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "Nema promjena"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "Uskladi audio graf s konfiguracijom"

@@ -1,0 +1,791 @@
+# JUNC CLI messages, Lithuanian.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "neveikia"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "konfigūracijos faile yra klaida ({at}{msg}); naudojama paskutinė veikianti konfigūracija"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "veikia {v}, prisijungta prie PipeWire, konfigūracijos revizija {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "veikia, bet {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "veikia {v}; JUNC reikia 1.0 ar naujesnės"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "veikia {v}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "įdiegta, bet neveikia"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "neįdiegta"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "veikia"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "įdiegta, bet neveikia; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "neįdiegta; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: JACK programos veikia per PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "įdiegta jack2: JACK programos apeina PipeWire ir negali būti nukreiptos; pakeiskite ją į pipewire-jack (pacman pasiūlys pašalinti jack2)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "nėra JACK bibliotekos; jos reikia tik JACK programoms"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "nepavyksta nustatyti, kuri JACK biblioteka įdiegta (nėra pacman)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "nepavyksta perskaityti PipeWire nustatymų"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "taktavimo nustatymų nerasta"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, kvantas {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; priverstinai nustatyta su pw-metadata"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "nepavyksta perskaityti įrenginių diskretizavimo dažnių"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "taktavimo dažnio nerasta"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; nėra aparatinių įrenginių"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "kiekvienas aparatinis įrenginys gali veikti {rate} dažniu"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device} veikia {own}, grafas – {rate}: garsas perdiskretizuojamas"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "prieš garsiakalbius nėra Asahi DSP: jie skamba plonai ir tyliai"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "speakersafetyd neveikia: garsiakalbiai lieka tylūs dėl apsaugos"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "speakersafetyd neįdiegta: garsiakalbiai lieka tylūs dėl apsaugos"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "garsiakalbiai groja per Asahi DSP ({dsp}); speakersafetyd veikia"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "be jo niekas nesujungiama"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "PulseAudio naudojančių programų negalima nukreipti"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "Ar turėjote omenyje '{s}'?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "Nėra Junction pavadinimu '{name}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "Kelios Junction vadinasi '{name}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "'{j}' neturi įvesties '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "'{j}' neturi klausymosi išvesties '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} į {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "{name} kopija"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "'{j}' jau turi įvestį '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "'{j}' jau turi klausymosi išvestį '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "'{j}' turi kanalus nuo 1 iki {n}; kanalo {ch} nėra."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "'{j}' reikia bent vieno Bus kanalo."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "'{t}' nėra kanalo numeris."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "'{j}' turi Bus kanalus nuo 1 iki {n}; kanalo {b} nėra."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "Jungties {a} → {b} nėra."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other} lieka numatytąja ({role}); padarykite šią numatytąja su: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "'{id}' nesiunčia vienos programos į kitą, todėl negali būti kabelis."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "aktyvi"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "laukia"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "išjungta"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "nežinoma"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "numatytoji įvestis"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "numatytoji išvestis"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "Junction dar nėra. Sukurkite: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "PAVADINIMAS"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "BŪSENA"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "ĮVESTYS"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "NUMATYTOJI"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "Konfigūracijos faile yra klaidų; naudojama paskutinė veikianti konfigūracija. Žr.: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, konfigūracijos revizija {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} Junction"
+msgstr[1] "{n} Junction"
+msgstr[2] "{n} Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "Konfigūracija: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "Įrašoma: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "patarimas: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "programa"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "įrenginys"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "monitorius"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "garsumas {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} Bus kanalas"
+msgstr[1] "{n} Bus kanalai"
+msgstr[2] "{n} Bus kanalų"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "mazgas {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "Perduoda į {app}: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "Įvestys:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "Klausymasis:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "ties {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "Bandomasis paleidimas; niekas nepakeista. Pritaikius būtų:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "Pritaikyta:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "{n} grafo veiksmas pirmame žingsnyje"
+msgstr[1] "{n} grafo veiksmai pirmame žingsnyje"
+msgstr[2] "{n} grafo veiksmų pirmame žingsnyje"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; jungtys bus sukurtos, kai atsiras nauji mazgai"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "sprendimas: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "Agentų įgūdžių aplankų nerasta (~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "susieta"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "nesusieta"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "jūsų pačių junc, palikta"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "įjungta"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "jūsų pačių aplankas su JUNC ID, paliktas"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "Juostos modulis"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "Meniu eilutė"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "Patarimas: priskirkite {key} komandai junc-gui faile ~/.config/hypr/bindings.lua, kad JUNC atvertumėte iš bet kur."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "iš {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "į {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "įrašo {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "siūloma: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "'{t}' nėra garsumas."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "nepavyksta perskaityti {f}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: tinkamas"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "Konfigūracijos schemos versijos {v} nėra."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor} baigė darbą netvarkingai"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "Sukurta {name} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "Sukurtas kabelis iš {from} į {to} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "{old} pervadinta į {new}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "Sukurta {id} kaip {name} kopija."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "Ištrinti {name}? Jos nukreipimas sustos."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "{name} netrinama."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "{name} ištrinta."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "{name} perjungta kaip numatytoji ({role})."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name} nebėra numatytasis įrenginys."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name} dabar numatytoji ({role})."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "{name} dabar turi {n} Bus kan."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name} dabar groja į {output} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "Klausymosi išvestis {id} pašalinta iš {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "{name} įjungta."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "{name} išjungta."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name} garsumas {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "Klausymosi išvesties {id} garsumas {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "Įvesties {id} garsumas {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "Įvestis {id} pridėta prie {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "Pastaba: tai Bluetooth ausinių mikrofonas. Jį naudojant ausinės persijungia į skambučio profilį, todėl, kol mikrofonas naudojamas, atkūrimas nukrenta iki skambučio kokybės."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "Įvestis {id} pašalinta iš {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "Įvestis {id} įjungta."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "Įvestis {id} išjungta."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "Sujungta {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to} jau buvo sujungta."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "Atjungta {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "Jis nebuvo prijungtas, todėl jo numatytosios jungtys nežinomos: dabar jis turi tik jūsų nustatytas jungtis."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "Nėra null-sink ar loopback importavimui."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "Nėra sąrankos '{id}' importavimui."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "Importuota kaip {ids}. Senos sąrankos vis dar veikia; pašalinkite jas, kai naujos veiks."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "Pašalinti visus JUNC įrenginius ir jungtis bei sustabdyti juncd? Jūsų konfigūracija liks."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "Niekas nepašalinta."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "juncd vis dar veikia (jis paleistas ne per systemd)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "nepavyksta paleisti {juncd}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "Kai kurių JUNC objektų nepavyko pašalinti."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "JUNC pašalinta iš garso sistemos. Jūsų konfigūracija palikta ~/.config/junc."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "{dir} nėra JUNC juostos papildinio"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "nepavyksta pakeisti {f}: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "{dir} nėra Omarchy nustatymų"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path} nepriklauso JUNC; paliktas nepaliestas"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "Garso nukreipimas · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "nepavyksta rasti, kur {path} pridėti meniu eilutę"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "Nėra šablono '{id}'."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "'{a}' nėra ID=REIKŠMĖ."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "Sukurta {name} ({id}) iš {source}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "nepavyksta įrašyti {f}: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "{name} eksportuota į {file}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "Susieta su šio kompiuterio įrenginiais: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "nepavyksta paleisti systemctl: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit} neįdiegta"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "systemctl nepavyko: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "paleidžiama prisijungus"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "nepaleidžiama prisijungus (paleidžiama prireikus)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; tarnyba {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", tarnyba {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "{dir} nėra JUNC įgūdžio"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "įrašoma: nieko"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "įrašoma: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: pašalinta"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "grafas pasikeitė ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "juncd veikia"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "juncd sustabdyta"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "ką groja {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "numatytoji išvestis"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "Įjungti „{name}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "Išjungti „{name}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "Nebenaudoti „{name}“ kaip numatytojo įrenginio"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "Padaryti „{name}“ numatytąja įvestimi"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "Padaryti „{name}“ numatytąja išvestimi"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} ties {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, išskirtinis (nebegirdimas garsiakalbiuose)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "Pridėti {src} prie „{name}“, išjungtą"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "Pridėti {src} prie „{name}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "Pridėti {src} prie „{name}“ (bus nukreipta, kai atsiras)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "Sukurti kabelį „{name}“ iš {from} į {to}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "Sukurti Junction „{name}“ ({n} kanalas)"
+msgstr[1] "Sukurti Junction „{name}“ ({n} kanalai)"
+msgstr[2] "Sukurti Junction „{name}“ ({n} kanalų)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "Groti „{name}“ į {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "Pervadinti „{old}“ į „{new}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "Nustatyti „{name}“ garsumą {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "Suteikti „{name}“ {n} Bus kanalą"
+msgstr[1] "Suteikti „{name}“ {n} Bus kanalus"
+msgstr[2] "Suteikti „{name}“ {n} Bus kanalų"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "Keisti „{name}“ nustatymus"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "Įjungti „{name}“ įvestį {src}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "Išjungti „{name}“ įvestį {src}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "Nustatyti „{name}“ įvestį {src} ties {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "Keisti, kaip {src} nukreipiama į „{name}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "Pašalinti {src} iš „{name}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "Keisti, kaip „{name}“ groja į {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "Nebegroti „{name}“ į {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "Ištrinti „{name}“ ir jos nukreipimą"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "Pakeitimų nėra"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "Suderinti garso grafą su konfigūracija"

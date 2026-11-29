@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "Kaapataan: %1",
+  "popup.empty": "Ei vielä Junctioneita. Avaa JUNC luodaksesi sellaisen.",
+  "popup.notRunning": "JUNC ei ole käynnissä.",
+  "popup.on": "%1 päällä",
+  "popup.open": "Avaa JUNC",
+  "row.cable": "Kaapeli",
+  "row.defaultInput": "Oletustulo",
+  "row.defaultOutput": "Oletuslähtö",
+  "row.junction": {
+    "one": "Junction · %1 tulo",
+    "other": "Junction · %1 tuloa"
+  }
+}

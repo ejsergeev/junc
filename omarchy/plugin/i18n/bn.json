@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "ক্যাপচার হচ্ছে: %1",
+  "popup.empty": "এখনও কোনো Junction নেই। একটি তৈরি করতে JUNC খুলুন।",
+  "popup.notRunning": "JUNC চলছে না।",
+  "popup.on": "%1 চালু",
+  "popup.open": "JUNC খুলুন",
+  "row.cable": "কেবল",
+  "row.defaultInput": "ডিফল্ট ইনপুট",
+  "row.defaultOutput": "ডিফল্ট আউটপুট",
+  "row.junction": {
+    "one": "Junction · %1টি ইনপুট",
+    "other": "Junction · %1টি ইনপুট"
+  }
+}

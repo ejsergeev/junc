@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "Yozib olinmoqda: %1",
+  "popup.empty": "Hali Junctionlar yoʻq. Yaratish uchun JUNC’ni oching.",
+  "popup.notRunning": "JUNC ishlamayapti.",
+  "popup.on": "%1 yoqiq",
+  "popup.open": "JUNC’ni ochish",
+  "row.cable": "Kabel",
+  "row.defaultInput": "Standart kirish",
+  "row.defaultOutput": "Standart chiqish",
+  "row.junction": {
+    "one": "Junction · %1 ta kirish",
+    "other": "Junction · %1 ta kirish"
+  }
+}

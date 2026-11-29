@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "ග්‍රහණය කරමින්: %1",
+  "popup.empty": "තවම Junctions නැත. එකක් සෑදීමට JUNC විවෘත කරන්න.",
+  "popup.notRunning": "JUNC ධාවනය නොවේ.",
+  "popup.on": "%1 සක්‍රියයි",
+  "popup.open": "JUNC විවෘත කරන්න",
+  "row.cable": "කේබලය",
+  "row.defaultInput": "පෙරනිමි ආදානය",
+  "row.defaultOutput": "පෙරනිමි ප්‍රතිදානය",
+  "row.junction": {
+    "one": "Junction · ආදානය %1",
+    "other": "Junction · ආදාන %1"
+  }
+}

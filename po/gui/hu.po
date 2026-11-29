@@ -1,0 +1,1376 @@
+# JUNC GUI messages, Hungarian.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc-gui\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default input"
+msgstr "Alapértelmezett bemenet"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default output"
+msgstr "Alapértelmezett kimenet"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Off · apps see silence"
+msgstr "Ki · az alkalmazások csendet hallanak"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Cable"
+msgstr "Kábel"
+
+#: crates/junc-gui/ui/app.slint
+msgid "not set up"
+msgstr "nincs beállítva"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "No inputs yet"
+msgstr "Még nincs bemenet"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} offline"
+msgstr "{0} nem elérhető"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} waiting"
+msgstr "{0} várakozik"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint
+msgid "{0} volume"
+msgstr "{0} hangereje"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
+msgid "Junctions"
+msgstr "Junctionok"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Settings"
+msgstr "Beállítások"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Audio service down"
+msgstr "A hangszolgáltatás leállt"
+
+#: crates/junc-gui/ui/app.slint
+msgid "routing paused"
+msgstr "útválasztás szüneteltetve"
+
+#: crates/junc-gui/ui/app.slint
+msgid "juncd is not running"
+msgstr "A juncd nem fut"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No Junctions or Cables yet."
+msgstr "Még nincsenek Junctionok vagy kábelek."
+
+#: crates/junc-gui/ui/app.slint
+msgid "New"
+msgstr "Új"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Rename"
+msgstr "Átnevezés"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Duplicate"
+msgstr "Kettőzés"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Turn off"
+msgstr "Kikapcsolás"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Turn on"
+msgstr "Bekapcsolás"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Export preset…"
+msgstr "Preset exportálása…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Import preset…"
+msgstr "Preset importálása…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Delete…"
+msgstr "Törlés…"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Mix apps and mics into one input"
+msgstr "Alkalmazások és mikrofonok keverése egy bemenetbe"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Send one app straight into another"
+msgstr "Egy alkalmazás küldése közvetlenül egy másikba"
+
+#: crates/junc-gui/ui/app.slint
+msgid "From template…"
+msgstr "Sablonból…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Search templates and presets"
+msgstr "Sablonok és presetek keresése"
+
+#: crates/junc-gui/ui/app.slint
+msgid "use"
+msgstr "használat"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "Visszavonás"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "Újdonságok"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No presets yet: export one with Ctrl+E."
+msgstr "Még nincsenek presetek: exportálj egyet a Ctrl+E billentyűvel."
+
+#: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
+msgid "Dismiss"
+msgstr "Elvetés"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/components/switch.slint
+msgid "off"
+msgstr "ki"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Offline"
+msgstr "Nem elérhető"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Not running"
+msgstr "Nem fut"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Exclusive"
+msgstr "Kizárólagos"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
+msgid "Options"
+msgstr "Lehetőségek"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for device…"
+msgstr "Várakozás az eszközre…"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for {0}…"
+msgstr "Várakozás: {0}…"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} ch"
+msgstr "{0} cs."
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} of {1} linked"
+msgstr "{0}/{1} összekötve"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "Hangkiszolgáló"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "Munkamenet-kezelő"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "A PulseAudio-alkalmazások látják a Junctionokat"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "A JACK-alkalmazások látják a Junctionokat"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "nem fut"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "ok"
+msgstr "rendben"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
+msgid "waiting"
+msgstr "várakozik"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "missing"
+msgstr "hiányzik"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "mismatch"
+msgstr "eltérés"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/report.slint
+msgid "Copy"
+msgstr "Másolás"
+
+#: crates/junc-gui/ui/components/confirm.slint crates/junc-gui/ui/components/export.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/main.slint
+msgid "Cancel"
+msgstr "Mégse"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export preset"
+msgstr "Preset exportálása"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "File name"
+msgstr "Fájlnév"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Save to"
+msgstr "Mentés ide"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "device-specific"
+msgstr "eszközfüggő"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in."
+msgstr "Az eszközfüggő elemek importáláskor név szerint párosulnak. A hiányzó eszközök nem elérhetőként jelennek meg, amíg be nem dugod őket."
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export"
+msgstr "Exportálás"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "capture {0}, playback to {1}"
+msgstr "felvétel innen: {0}, lejátszás ide: {1}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "no apps connected"
+msgstr "nincs csatlakoztatott alkalmazás"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "loaded with {0}"
+msgstr "betöltve ezzel: {0}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "from a PipeWire config file"
+msgstr "PipeWire-konfigurációs fájlból"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "{n} connected"
+msgid_plural "{n} connected"
+msgstr[0] "{n} csatlakoztatva"
+msgstr[1] "{n} csatlakoztatva"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import as"
+msgstr "Importálás mint"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import existing setups"
+msgstr "Meglévő beállítások importálása"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Found in the running PipeWire graph. Imported setups become Junctions or Cables that JUNC keeps alive; remove the old modules yourself when you're happy."
+msgstr "A futó PipeWire-gráfban találhatók. Az importált beállítások Junctionokká vagy kábelekké válnak, amelyeket a JUNC életben tart; a régi modulokat távolítsd el magad, ha minden rendben."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Looking for setups…"
+msgstr "Beállítások keresése…"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "No null sinks or loopbacks to import."
+msgstr "Nincs importálható null-sink vagy loopback."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import {0}"
+msgstr "{0} importálása"
+
+#: crates/junc-gui/ui/components/inline-field.slint
+msgid "save"
+msgstr "mentés"
+
+#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "mégse"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy (Setup > Language)"
+msgstr "Omarchy követése (Setup > Language)"
+
+#: crates/junc-gui/ui/components/language-row.slint
+msgid "Current: {0}"
+msgstr "Jelenlegi: {0}"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Language"
+msgstr "Nyelv"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add"
+msgstr "hozzáadás"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "added"
+msgstr "hozzáadva"
+
+#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "move"
+msgstr "mozgatás"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "{0} cs. hozzáadása"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "close"
+msgstr "bezárás"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "linked"
+msgstr "összekötve"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "offline"
+msgstr "nem elérhető"
+
+#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint
+msgid "Copy bug report"
+msgstr "Hibajelentés másolása"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Paste it into an issue. JUNC sends nothing by itself."
+msgstr "Illeszd be egy issue-ba. A JUNC magától semmit sem küld el."
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Versions"
+msgstr "Verziók"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "JUNC, PipeWire, WirePlumber, kernel"
+msgstr "JUNC, PipeWire, WirePlumber, kernel"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junction graph"
+msgstr "Junction-gráf"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junctions, Cables, Links, sample rate, quantum"
+msgstr "Junctionok, kábelek, kapcsolatok, mintavételi frekvencia, kvantum"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Recent logs"
+msgstr "Legutóbbi naplók"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Last {0} lines of {1}"
+msgstr "{1} utolsó {0} sora"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Audio"
+msgstr "Hang"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Never included"
+msgstr "Soha nem kerül bele"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Personal data"
+msgstr "Személyes adatok"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "User name and home paths replaced with ~"
+msgstr "A felhasználónév és a saját mappa útvonalai ~ jelre cserélve"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Collecting…"
+msgstr "Gyűjtés…"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Same report in a terminal:"
+msgstr "Ugyanez a jelentés terminálban:"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Save to file…"
+msgstr "Mentés fájlba…"
+
+#: crates/junc-gui/ui/components/switch.slint
+msgid "on"
+msgstr "be"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Change app…"
+msgstr "Alkalmazás cseréje…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Name"
+msgstr "Név"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "From"
+msgstr "Honnan"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose an app"
+msgstr "Válassz alkalmazást"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · playing"
+msgstr "Alkalmazás · lejátszik"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · not running"
+msgstr "Alkalmazás · nem fut"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "To"
+msgstr "Hová"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · hears this Cable as its input"
+msgstr "Alkalmazás · bemenetként hallja ezt a kábelt"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "No app yet"
+msgstr "Még nincs alkalmazás"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "The app whose sound goes in."
+msgstr "Az alkalmazás, amelynek a hangja bemegy."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Choose app"
+msgstr "Alkalmazás választása"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Pick the app that should hear it."
+msgstr "Válaszd ki az alkalmazást, amelyik hallja."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "output"
+msgstr "kimenet"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "input"
+msgstr "bemenet"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} channel {1}"
+msgstr "{0} {1}. csatorna"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Volume"
+msgstr "Hangerő"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Listen"
+msgstr "Belehallgatás"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Listen output"
+msgstr "Belehallgató kimenet"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Hear the Cable on an output"
+msgstr "A kábel meghallgatása egy kimeneten"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} is muted in your speakers while the Cable carries it"
+msgstr "{0} némítva van a hangszóróidban, amíg a kábel továbbítja"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete"
+msgstr "Törlés"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "toggle"
+msgstr "váltás"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "rename"
+msgstr "átnevezés"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App that hears the Cable"
+msgstr "Alkalmazás, amely hallja a kábelt"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App the Cable takes from"
+msgstr "Alkalmazás, amelyből a kábel vesz"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Search apps"
+msgstr "Alkalmazások keresése"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Only apps that are playing or have played this session."
+msgstr "Csak az ebben a munkamenetben játszó vagy játszott alkalmazások."
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "pick"
+msgstr "kiválasztás"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete “{0}”?"
+msgstr "Törlöd: „{0}”?"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} goes back to its own input."
+msgstr "{0} visszatér a saját bemenetére."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Delete Cable"
+msgstr "Kábel törlése"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Run checks"
+msgstr "Ellenőrzések futtatása"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "System check"
+msgstr "Rendszerellenőrzés"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "Checking…"
+msgstr "Ellenőrzés…"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Everything checks out."
+msgstr "Minden rendben."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{n} issue found."
+msgid_plural "{n} issues found."
+msgstr[0] "{n} probléma található."
+msgstr[1] "{n} probléma található."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "A hang működik, de ez minőséget és egy kis késleltetést von maga után."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Quantum"
+msgstr "Kvantum"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Sample rate"
+msgstr "Mintavételi frekvencia"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Speakers"
+msgstr "Hangszórók"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "junc daemon"
+msgstr "junc démon"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "fut"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{0}, {1} kHz · pufferenként kb. {2} ms"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Run again"
+msgstr "Újrafuttatás"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Back to Settings"
+msgstr "Vissza a Beállításokhoz"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "No Junctions yet"
+msgstr "Még nincsenek Junctionok"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Junction mixes apps and inputs into one virtual mic that any app can pick."
+msgstr "Egy Junction alkalmazásokat és bemeneteket kever egyetlen virtuális mikrofonba, amelyet bármely alkalmazás kiválaszthat."
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Junction"
+msgstr "Új Junction"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Cable"
+msgstr "Új kábel"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Cable sends one app straight into another."
+msgstr "Egy kábel egy alkalmazást közvetlenül egy másikba küld."
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "Import existing setups…"
+msgstr "Meglévő beállítások importálása…"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}"
+msgstr "{0}. cs."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} ({1})"
+msgstr "{0}. cs. ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ← Ch {1}"
+msgstr "{0} ← {1}. cs."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Bus channels"
+msgstr "Bus-csatornák hozzáadása"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Stereo pair"
+msgstr "Sztereó pár"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mono"
+msgstr "Monó"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}–{1}"
+msgstr "{0}–{1}. cs."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that pick this Junction see {0} channels."
+msgstr "Az ezt a Junctiont választó alkalmazások {0} csatornát látnak."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A Bus has at most 64 channels."
+msgstr "Egy Bus legfeljebb 64 csatornás lehet."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add"
+msgstr "Hozzáadás"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} options"
+msgstr "{0} beállításai"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mute {0} in your speakers while JUNC captures it."
+msgstr "{0} némítása a hangszóróidban, amíg a JUNC rögzíti."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "FEEDS BUS"
+msgstr "BUS-BA KÜLD"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Channel {0} feeds"
+msgstr "{0}. csatorna ide küld:"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove input"
+msgstr "Bemenet eltávolítása"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default device"
+msgstr "Alapértelmezett eszköz"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default input"
+msgstr "Használat alapértelmezett bemenetként"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default output"
+msgstr "Használat alapértelmezett kimenetként"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default."
+msgstr "A rendszer alapértelmezését követő alkalmazások ezt a Junctiont használják. Kikapcsolása vagy törlése visszaállítja az előző alapértelmezést."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} App"
+msgid_plural "{n} Apps"
+msgstr[0] "{n} alkalmazás"
+msgstr[1] "{n} alkalmazás"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Device"
+msgid_plural "{n} Devices"
+msgstr[0] "{n} eszköz"
+msgstr[1] "{n} eszköz"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "None yet"
+msgstr "Még semmi"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} off"
+msgstr "{0} ki"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Channel"
+msgid_plural "{n} Channels"
+msgstr[0] "{n} csatorna"
+msgstr[1] "{n} csatorna"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "None"
+msgstr "Nincs"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stacked"
+msgstr "egymásra rakva"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default"
+msgstr "Alapértelmezett"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Open file"
+msgstr "Fájl megnyitása"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Restore"
+msgstr "Visszaállítás"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Leave as is"
+msgstr "Hagyd így"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Junction is off — apps see silence"
+msgstr "A Junction ki van kapcsolva — az alkalmazások csendet hallanak"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Inputs"
+msgstr "Bemenetek"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add input"
+msgstr "Bemenet hozzáadása"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Bus"
+msgstr "Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Listen output"
+msgstr "Belehallgató kimenet hozzáadása"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pick an app, a mic or system audio."
+msgstr "Válassz alkalmazást, mikrofont vagy rendszerhangot."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Not listening"
+msgstr "Nincs belehallgatás"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Hear this Junction on an output."
+msgstr "Hallgasd ezt a Junctiont egy kimeneten."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add listen output"
+msgstr "Belehallgató kimenet hozzáadása"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stereo"
+msgstr "sztereó"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "mono"
+msgstr "monó"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pro Audio"
+msgstr "Pro Audio"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} linked"
+msgstr "{0} összekötve"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}–{1}"
+msgstr "Be {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}"
+msgstr "Be {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} in"
+msgstr "Bus {0}. csatorna be"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} out"
+msgstr "Bus {0}. csatorna ki"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} → {1} {2}"
+msgstr "{0}. cs. → {1} {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} {1} → Ch {2}"
+msgstr "{0} {1} → {2}. cs."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Click to unlink"
+msgstr "Kattints a bontáshoz"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Release to link · Esc cancels"
+msgstr "Engedd el az összekötéshez · Esc: mégse"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Enter connects · Esc cancels"
+msgstr "Enter: összekötés · Esc: mégse"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel link"
+msgstr "összekötés megszakítása"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "target"
+msgstr "cél"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "connect"
+msgstr "csatlakoztatás"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "link"
+msgstr "összekötés"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "unlink"
+msgstr "bontás"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Show Listen"
+msgstr "Belehallgatás megjelenítése"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search output devices"
+msgstr "Kimeneti eszközök keresése"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search apps, inputs, system audio"
+msgstr "Alkalmazások, bemenetek, rendszerhang keresése"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Plug in headphones or a USB device to see it here."
+msgstr "Csatlakoztass fejhallgatót vagy USB-eszközt, hogy itt megjelenjen."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that record from it hear silence until you pick another input there."
+msgstr "Az erről felvevő alkalmazások csendet hallanak, amíg ott másik bemenetet nem választasz."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "REMOVED WITH IT"
+msgstr "VELE EGYÜTT TÖRLŐDIK"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Delete Junction"
+msgstr "Junction törlése"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Step {0} of {1}"
+msgstr "{0}/{1}. lépés"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Welcome to JUNC"
+msgstr "Üdv a JUNC-ban"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
+msgstr "A JUNC a PipeWire-re épül. Ellenőrizzük, hogy a szükséges részek telepítve vannak és futnak."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "junc doctor did not answer."
+msgstr "A junc doctor nem válaszolt."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Re-check"
+msgstr "Újraellenőrzés"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Continue"
+msgstr "Tovább"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Install the missing package, then Re-check"
+msgstr "Telepítsd a hiányzó csomagot, majd Újraellenőrzés"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Send one app's sound straight into another app."
+msgstr "Egy alkalmazás hangjának küldése közvetlenül egy másik alkalmazásba."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "e.g. {0}"
+msgstr "pl. {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Mic + App"
+msgstr "Mikrofon + alkalmazás"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Your mic and one app mixed into one input."
+msgstr "A mikrofonod és egy alkalmazás egy bemenetbe keverve."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Combine Inputs"
+msgstr "Bemenetek egyesítése"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Two or more hardware inputs as one device."
+msgstr "Két vagy több hardverbemenet egyetlen eszközként."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Separate tracks"
+msgstr "Külön sávok"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic and one app on separate Bus channels, for editing later."
+msgstr "Mikrofon és egy alkalmazás külön Bus-csatornákon, későbbi vágáshoz."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Stream mix"
+msgstr "Streamkeverés"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic, game and voice chat mixed into one input for streaming."
+msgstr "Mikrofon, játék és hangcsevegés egy bemenetbe keverve streameléshez."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Start empty"
+msgstr "Üres kezdés"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "A blank Junction. Add inputs yourself."
+msgstr "Üres Junction. A bemeneteket te adod hozzá."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Bus Ch 1–2, nothing linked"
+msgstr "Bus 1–2. cs., semmi sincs összekötve"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Start"
+msgstr "Kezdés"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick a starting point"
+msgstr "Válassz kiindulópontot"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Everything is editable afterwards. Your audio stack checked out."
+msgstr "Később minden szerkeszthető. A hangrendszered rendben van."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Back"
+msgstr "Vissza"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "choose"
+msgstr "választás"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create {0}"
+msgstr "{0} létrehozása"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "Válaszd ki a mikrofont és az alkalmazást. Később mindkettő módosítható."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick what the template needs. You can change everything later."
+msgstr "Válaszd ki, amire a sablonnak szüksége van. Később minden módosítható."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose"
+msgstr "Kiválasztás"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "Junctiont hoz létre, mindkettővel a Bus 1–2. csatornáján, belehallgató kimenet nélkül."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create Junction"
+msgstr "Junction létrehozása"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "Futó alkalmazások keresése"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search"
+msgstr "Keresés"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Can't reach the audio service"
+msgstr "A hangszolgáltatás nem érhető el"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Your Junctions are saved. Nothing is routed until PipeWire answers again."
+msgstr "A Junctionjaid mentve vannak. Semmi sincs útválasztva, amíg a PipeWire újra nem válaszol."
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Audio service"
+msgstr "Hangszolgáltatás"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Stopped with PipeWire"
+msgstr "A PipeWire-rel együtt leállt"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "{0} is not running"
+msgstr "{0} nem fut"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "nem válaszol"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Running · waiting for PipeWire"
+msgstr "Fut · várakozik a PipeWire-re"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Retry"
+msgstr "Újra"
+
+#: crates/junc-gui/ui/screens/service-down.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Open logs"
+msgstr "Naplók megnyitása"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Opens {0}"
+msgstr "Megnyitja: {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Close"
+msgstr "Bezárás"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "General"
+msgstr "Általános"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Start at login"
+msgstr "Indítás bejelentkezéskor"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
+msgstr "A juncd-t systemd felhasználói szolgáltatásként futtatja, így a Junctionok már az alkalmazás megnyitása előtt léteznek."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Default sample rate"
+msgstr "Alapértelmezett mintavételi frekvencia"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Used for new Junctions and Cables."
+msgstr "Új Junctionokhoz és kábelekhez."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow PipeWire"
+msgstr "PipeWire szerint"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Current language: {0}"
+msgstr "Jelenlegi nyelv: {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Off: JUNC uses the language you pick below."
+msgstr "Ki: a JUNC az alább választott nyelvet használja."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follows Omarchy. Turn off the switch above to pick one."
+msgstr "Az Omarchyt követi. Kapcsold ki a fenti kapcsolót a választáshoz."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Shown by native name. Missing strings fall back to English."
+msgstr "Saját nevükön megjelenítve. A hiányzó szövegek angolul jelennek meg."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Appearance"
+msgstr "Megjelenés"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy theme"
+msgstr "Omarchy-téma követése"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
+msgstr "Átszínez az omarchy-theme-set segítségével. Ki: a JUNC saját témája."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "About"
+msgstr "Névjegy"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Version"
+msgstr "Verzió"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "JUNC for Linux"
+msgstr "JUNC Linuxra"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "License"
+msgstr "Licenc"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Free software under the GNU GPL."
+msgstr "Szabad szoftver a GNU GPL alatt."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Source code"
+msgstr "Forráskód"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Existing setups"
+msgstr "Meglévő beállítások"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Bring in null-sink and pw-loopback setups."
+msgstr "null-sink és pw-loopback beállítások átvétele."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Import…"
+msgstr "Importálás…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Diagnostics"
+msgstr "Diagnosztika"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Versions, Junction graph and recent logs. No audio, no personal data."
+msgstr "Verziók, Junction-gráf és legutóbbi naplók. Nincs hang, nincsenek személyes adatok."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Copy bug report…"
+msgstr "Hibajelentés másolása…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Same checks as junc doctor."
+msgstr "Ugyanazok az ellenőrzések, mint a junc doctor esetén."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Logs"
+msgstr "Naplók"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Search languages"
+msgstr "Nyelvek keresése"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "{0} languages · type to filter · English is the fallback"
+msgstr "{0} nyelv · gépelj a szűréshez · a tartalék nyelv az angol"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Capturing: {0}"
+msgstr "Rögzít: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Open JUNC"
+msgstr "JUNC megnyitása"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Quit"
+msgstr "Kilépés"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} of {1} channels"
+msgstr "{0}/{1} csatorna"
+
+#: crates/junc-gui/ui/view.slint
+msgid "more in Pro Audio"
+msgstr "több a Pro Audio profilban"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switches the device to the Pro Audio profile"
+msgstr "Az eszközt a Pro Audio profilra váltja"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Use all channels"
+msgstr "Minden csatorna használata"
+
+#: crates/junc-gui/ui/view.slint
+msgid "A2DP · hi-fi playback"
+msgstr "A2DP · hi-fi lejátszás"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Its mic switches the headset to the call profile (HFP): playback drops to call quality."
+msgstr "A mikrofonja a headsetet hívásprofilra (HFP) váltja: a lejátszás hívásminőségre esik vissza."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add anyway"
+msgstr "Hozzáadás mégis"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another mic"
+msgstr "Másik mikrofon választása"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Built-in"
+msgstr "Beépített"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Your presets"
+msgstr "Saját presetek"
+
+#: crates/junc-gui/ui/view.slint
+msgid "preset"
+msgstr "preset"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Links"
+msgstr "Kapcsolatok"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link between Inputs, Bus and Listen"
+msgid_plural "{n} Links between Inputs, Bus and Listen"
+msgstr[0] "{n} kapcsolat a bemenetek, a Bus és a belehallgatás között"
+msgstr[1] "{n} kapcsolat a bemenetek, a Bus és a belehallgatás között"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Exported to {0}"
+msgstr "Exportálva ide: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Could not export: {0}"
+msgstr "Az exportálás sikertelen: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware input"
+msgstr "Hardverbemenet"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An app that is playing"
+msgstr "Egy lejátszó alkalmazás"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An output device"
+msgstr "Egy kimeneti eszköz"
+
+#: crates/junc-gui/ui/view.slint
+msgid "What an output plays"
+msgstr "Amit egy kimenet lejátszik"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware inputs"
+msgstr "Hardverbemenetek"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Running apps"
+msgstr "Futó alkalmazások"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Output devices"
+msgstr "Kimeneti eszközök"
+
+#: crates/junc-gui/ui/view.slint
+msgid "System audio"
+msgstr "Rendszerhang"
+
+#: crates/junc-gui/ui/view.slint
+msgid "JUNC updated to {0} · audio kept running"
+msgstr "A JUNC frissült erre: {0} · a hang végig szólt"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error in {0} line {1}: {2}. Using last good config."
+msgstr "Konfigurációs hiba itt: {0}, {1}. sor: {2}. Az utolsó jó konfiguráció van használatban."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error: {0}. Using last good config."
+msgstr "Konfigurációs hiba: {0}. Az utolsó jó konfiguráció van használatban."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default input restored to {0}"
+msgstr "Az alapértelmezett bemenet visszaállítva erre: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output restored to {0}"
+msgstr "Az alapértelmezett kimenet visszaállítva erre: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Another app removed the link {0} → {1}"
+msgstr "Egy másik alkalmazás eltávolította ezt a kapcsolatot: {0} → {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1} ({2})"
+msgstr "{0} {1} ({2})"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Current"
+msgstr "Jelenlegi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "All languages"
+msgstr "Minden nyelv"
+
+#: crates/junc-gui/ui/view.slint
+msgid "current"
+msgstr "jelenlegi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Monitor of {0}"
+msgstr "{0} monitorja"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output (follows system)"
+msgstr "Alapértelmezett kimenet (a rendszert követi)"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} copy"
+msgstr "{0} másolat"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} and {1}"
+msgstr "{0} és {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Input"
+msgid_plural "{n} Inputs"
+msgstr[0] "{n} bemenet"
+msgstr[1] "{n} bemenet"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link"
+msgid_plural "{n} Links"
+msgstr[0] "{n} kapcsolat"
+msgstr[1] "{n} kapcsolat"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Bus {0}"
+msgstr "Bus {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Listen output"
+msgid_plural "{n} Listen outputs"
+msgstr[0] "{n} belehallgató kimenet"
+msgstr[1] "{n} belehallgató kimenet"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} keeps playing as before."
+msgid_plural "{0} keep playing as before."
+msgstr[0] "{0} ugyanúgy szól tovább."
+msgstr[1] "{0} ugyanúgy szólnak tovább."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Belehallgató kimenet eltávolítása"

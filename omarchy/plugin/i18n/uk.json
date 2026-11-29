@@ -1,0 +1,15 @@
+{
+  "popup.capturing": "Захоплює: %1",
+  "popup.empty": "Ще немає Junctions. Відкрийте JUNC, щоб створити.",
+  "popup.notRunning": "JUNC не запущено.",
+  "popup.on": "%1 увімк.",
+  "popup.open": "Відкрити JUNC",
+  "row.cable": "Кабель",
+  "row.defaultInput": "Типовий вхід",
+  "row.defaultOutput": "Типовий вихід",
+  "row.junction": {
+    "few": "Junction · %1 входи",
+    "many": "Junction · %1 входів",
+    "one": "Junction · %1 вхід"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "popup.capturing": "Zachytává: %1",
+  "popup.empty": "Zatím žádné Junctions. Otevřete JUNC a vytvořte ji.",
+  "popup.notRunning": "JUNC neběží.",
+  "popup.on": "%1 zapnuto",
+  "popup.open": "Otevřít JUNC",
+  "row.cable": "Kabel",
+  "row.defaultInput": "Výchozí vstup",
+  "row.defaultOutput": "Výchozí výstup",
+  "row.junction": {
+    "few": "Junction · %1 vstupy",
+    "one": "Junction · %1 vstup",
+    "other": "Junction · %1 vstupů"
+  }
+}

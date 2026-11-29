@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "Rögzít: %1",
+  "popup.empty": "Még nincsenek Junctionok. Nyisd meg a JUNC-ot, és hozz létre egyet.",
+  "popup.notRunning": "A JUNC nem fut.",
+  "popup.on": "Bekapcsolva: %1",
+  "popup.open": "JUNC megnyitása",
+  "row.cable": "Kábel",
+  "row.defaultInput": "Alapértelmezett bemenet",
+  "row.defaultOutput": "Alapértelmezett kimenet",
+  "row.junction": {
+    "one": "Junction · %1 bemenet",
+    "other": "Junction · %1 bemenet"
+  }
+}

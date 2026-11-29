@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "Fångar: %1",
+  "popup.empty": "Inga Junctions än. Öppna JUNC för att skapa en.",
+  "popup.notRunning": "JUNC körs inte.",
+  "popup.on": "%1 på",
+  "popup.open": "Öppna JUNC",
+  "row.cable": "Kabel",
+  "row.defaultInput": "Standardingång",
+  "row.defaultOutput": "Standardutgång",
+  "row.junction": {
+    "one": "Junction · %1 ingång",
+    "other": "Junction · %1 ingångar"
+  }
+}

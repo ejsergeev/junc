@@ -1,0 +1,786 @@
+# JUNC CLI messages, Filipino.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: fil\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "hindi tumatakbo"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "may error ang config file ({at}{msg}); ginagamit ang huling maayos na config"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "tumatakbo ang {v}, nakakonekta sa PipeWire, config revision {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "tumatakbo, pero {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "tumatakbo ang {v}; kailangan ng JUNC ang 1.0 o mas bago"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "tumatakbo ang {v}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "naka-install pero hindi tumatakbo"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "hindi naka-install"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "tumatakbo"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "naka-install pero hindi tumatakbo; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "hindi naka-install; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: dumadaan sa PipeWire ang mga JACK app"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "naka-install ang jack2: nilalampasan ng mga JACK app ang PipeWire at hindi mairerouta; palitan ito ng pipewire-jack (mag-aalok ang pacman na alisin ang jack2)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "walang JACK library; mga JACK app lang ang nangangailangan nito"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "hindi matukoy kung aling JACK library ang naka-install (walang pacman)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "hindi mabasa ang mga setting ng PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "walang nakitang clock setting"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, quantum {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; pinilit gamit ang pw-metadata"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "hindi mabasa ang sample rate ng mga device"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "walang nakitang clock rate"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; walang hardware device"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "kayang tumakbo ng bawat hardware device sa {rate}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "tumatakbo ang {device} sa {own}, ang graph sa {rate}: nire-resample ang audio"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "walang Asahi DSP sa harap ng mga speaker: manipis at mahina ang tunog nila"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "hindi tumatakbo ang speakersafetyd: nananatiling mahina ang mga speaker para protektahan sila"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "hindi naka-install ang speakersafetyd: nananatiling mahina ang mga speaker para protektahan sila"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "tumutugtog ang mga speaker sa pamamagitan ng Asahi DSP ({dsp}); tumatakbo ang speakersafetyd"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "walang makokonekta kung wala ito"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "hindi mairerouta ang mga app na gumagamit ng PulseAudio"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "'{s}' ba ang ibig mong sabihin?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "Walang Junction na '{name}' ang pangalan."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "Maraming Junction ang may pangalang '{name}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "Walang Input na '{id}' ang '{j}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "Walang output ng pakikinig na '{id}' ang '{j}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} papuntang {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "Kopya ng {name}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "May Input na '{id}' na ang '{j}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "May output ng pakikinig na '{id}' na ang '{j}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "May mga channel 1 hanggang {n} ang '{j}'; walang channel {ch}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "Kailangan ng '{j}' ng kahit isang Bus channel."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "Hindi numero ng channel ang '{t}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "May mga Bus channel 1 hanggang {n} ang '{j}'; walang channel {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "Walang link na {a} → {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "Nananatiling default na {role} ang {other}; gawin itong default gamit ang: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "Hindi isang app papunta sa iba ang '{id}', kaya hindi ito puwedeng maging Kable."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "aktibo"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "naghihintay"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "off"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "hindi alam"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "default na input"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "default na output"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "Wala pang Junction. Gumawa ng isa: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "PANGALAN"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "STATUS"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "MGA INPUT"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "DEFAULT"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "May mga error ang config file; ginagamit ang huling maayos na config. Tingnan: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, config revision {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} Junction"
+msgstr[1] "{n} Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "Config: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "Kinukuha: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "hint: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "app"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "device"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "monitor"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "volume {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} Bus channel"
+msgstr[1] "{n} Bus channel"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "node {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "Naghahatid sa {app}: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "Mga input:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "Pakinggan:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "sa {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "Dry run; walang binago. Kapag in-apply, gagawin nito ang:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "Na-apply:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "{n} graph action sa unang hakbang"
+msgstr[1] "{n} graph action sa unang hakbang"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; susunod ang mga link kapag umiiral na ang mga bagong node"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "ayusin: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "Walang nakitang agent skills folder (~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "naka-link"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "hindi naka-link"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "sarili mong junc, pinanatili"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "on"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "sarili mong folder na may id ng JUNC, pinanatili"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "Bar module"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "Menu row"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "Tip: i-bind ang {key} sa junc-gui sa ~/.config/hypr/bindings.lua para mabuksan ang JUNC kahit saan."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "mula sa {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "papunta sa {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "ni-record ng {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "iminumungkahi: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "Hindi volume ang '{t}'."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "hindi mabasa ang {f}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: valid"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "Walang config schema version {v}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "Hindi natapos nang maayos ang {editor}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "Nagawa ang {name} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "Nagawa ang Kable mula {from} papuntang {to} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "Pinalitan ang pangalan ng {old} bilang {new}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "Nagawa ang {id} bilang kopya ng {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "Burahin ang {name}? Titigil ang routing nito."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "Hindi buburahin ang {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "Nabura ang {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "Lumipat sa {name} bilang default na {role}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "Hindi na default na device ang {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "Default na {role} na ngayon ang {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "May {n} Bus channel na ngayon ang {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "Tumutugtog na ngayon ang {name} sa {output} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "Inalis ang output ng pakikinig {id} sa {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "In-on ang {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "In-off ang {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "Volume ng {name}: {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "Volume ng output ng pakikinig {id}: {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "Volume ng Input {id}: {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "Idinagdag ang Input {id} sa {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "Paalala: Bluetooth headset mic ito. Kapag ginamit, inililipat ang headset sa call profile nito, kaya bumababa ang playback sa kalidad ng tawag habang ginagamit ang mic."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "Inalis ang Input {id} sa {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "In-on ang Input {id}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "In-off ang Input {id}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "Na-link ang {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "Naka-link na ang {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "Na-unlink ang {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "Hindi ito nakakonekta, kaya hindi alam ang mga default na link nito: ngayon ay ang mga link lang na itinakda mo ang mayroon ito."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "Walang null sink o loopback na mai-import."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "Walang setup na '{id}' na mai-import."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "Na-import bilang {ids}. Tumatakbo pa ang mga lumang setup; alisin sila kapag gumagana na ang mga bago."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "Alisin ang lahat ng JUNC device at link at ihinto ang juncd? Mananatili ang iyong config."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "Walang inalis."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "Tumatakbo pa ang juncd (sinimulan ito sa labas ng systemd)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "hindi mapatakbo ang {juncd}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "May mga JUNC object na hindi maalis."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "Naalis na ang JUNC sa audio system. Nananatili ang iyong config sa ~/.config/junc."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "walang JUNC bar plugin sa {dir}"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "hindi mabago ang {f}: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "walang Omarchy settings sa {dir}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "Hindi sa JUNC ang {path}; hindi ito ginalaw"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "Audio routing · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "hindi mahanap kung saan idaragdag ang menu row sa {path}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "Walang template na '{id}'."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "Hindi ID=VALUE ang '{a}'."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "Nagawa ang {name} ({id}) mula sa {source}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "hindi maisulat ang {f}: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "Na-export ang {name} sa {file}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "Nakatali sa mga device ng computer na ito: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "hindi mapatakbo ang systemctl: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "hindi naka-install ang {unit}"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "pumalya ang systemctl: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "nagsisimula sa pag-login"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "hindi nagsisimula sa pag-login (nagsisimula kapag kailangan)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; service {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", daemon {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "walang JUNC skill sa {dir}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "kinukuha: wala"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "kinukuha: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: inalis"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "nagbago ang graph ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "tumatakbo ang juncd"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "huminto ang juncd"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "ang tinutugtog ng {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "ang default na output"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "I-on ang “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "I-off ang “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "Itigil ang paggamit sa “{name}” bilang default na device"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "Gawing default na input ang “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "Gawing default na output ang “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} sa {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, eksklusibo (hindi na naririnig sa mga speaker)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "Idagdag ang {src} sa “{name}”, naka-off"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "Idagdag ang {src} sa “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "Idagdag ang {src} sa “{name}” (iruruta kapag lumitaw)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "Gumawa ng Kable na “{name}” mula {from} papuntang {to}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "Gumawa ng Junction na “{name}” ({n} channel)"
+msgstr[1] "Gumawa ng Junction na “{name}” ({n} channel)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "Patugtugin ang “{name}” sa {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "Palitan ang pangalan ng “{old}” bilang “{new}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "Itakda ang volume ng “{name}” sa {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "Bigyan ang “{name}” ng {n} Bus channel"
+msgstr[1] "Bigyan ang “{name}” ng {n} Bus channel"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "Baguhin ang mga setting ng “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "I-on ang Input {src} ng “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "I-off ang Input {src} ng “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "Itakda ang Input {src} ng “{name}” sa {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "Baguhin kung paano iniruruta ang {src} papunta sa “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "Alisin ang {src} sa “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "Baguhin kung paano tumutugtog ang “{name}” sa {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "Itigil ang pagtugtog ng “{name}” sa {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "Burahin ang “{name}” at ang routing nito"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "Walang pagbabago"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "Iayon ang audio graph sa config"

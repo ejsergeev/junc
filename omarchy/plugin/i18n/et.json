@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "Salvestab: %1",
+  "popup.empty": "Junctioneid veel pole. Ava JUNC, et üks luua.",
+  "popup.notRunning": "JUNC ei tööta.",
+  "popup.on": "%1 sees",
+  "popup.open": "Ava JUNC",
+  "row.cable": "Kaabel",
+  "row.defaultInput": "Vaikesisend",
+  "row.defaultOutput": "Vaikeväljund",
+  "row.junction": {
+    "one": "Junction · %1 sisend",
+    "other": "Junction · %1 sisendit"
+  }
+}

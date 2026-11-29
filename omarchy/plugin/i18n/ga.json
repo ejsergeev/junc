@@ -1,0 +1,17 @@
+{
+  "popup.capturing": "Ag gabháil: %1",
+  "popup.empty": "Níl aon Junction fós. Oscail JUNC chun ceann a dhéanamh.",
+  "popup.notRunning": "Níl JUNC ag rith.",
+  "popup.on": "%1 air",
+  "popup.open": "Oscail JUNC",
+  "row.cable": "Cábla",
+  "row.defaultInput": "Ionchur réamhshocraithe",
+  "row.defaultOutput": "Aschur réamhshocraithe",
+  "row.junction": {
+    "few": "Junction · %1 ionchur",
+    "many": "Junction · %1 n-ionchur",
+    "one": "Junction · %1 ionchur",
+    "other": "Junction · %1 ionchur",
+    "two": "Junction · %1 ionchur"
+  }
+}

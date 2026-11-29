@@ -1,0 +1,781 @@
+# JUNC CLI messages, Malay.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: ms\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "tidak berjalan"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "fail konfigurasi mempunyai ralat ({at}{msg}); konfigurasi baik terakhir sedang digunakan"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "berjalan {v}, disambungkan ke PipeWire, semakan konfigurasi {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "berjalan, tetapi {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "berjalan {v}; JUNC memerlukan 1.0 atau lebih baharu"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "berjalan {v}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "dipasang tetapi tidak berjalan"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "tidak dipasang"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "berjalan"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "dipasang tetapi tidak berjalan; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "tidak dipasang; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: apl JACK melalui PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "jack2 dipasang: apl JACK memintas PipeWire dan tidak boleh dihalakan; gantikannya dengan pipewire-jack (pacman menawarkan untuk membuang jack2)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "tiada pustaka JACK; hanya apl JACK yang memerlukannya"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "tidak dapat mengetahui pustaka JACK yang dipasang (tiada pacman)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "tidak dapat membaca tetapan PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "tiada tetapan jam ditemui"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, quantum {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; dipaksa dengan pw-metadata"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "tidak dapat membaca kadar sampel peranti"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "tiada kadar jam ditemui"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; tiada peranti perkakasan"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "setiap peranti perkakasan boleh berjalan pada {rate}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device} berjalan pada {own}, graf pada {rate}: audio disampel semula"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "tiada DSP Asahi di hadapan pembesar suara: bunyinya nipis dan perlahan"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "speakersafetyd tidak berjalan: pembesar suara kekal perlahan untuk melindunginya"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "speakersafetyd tidak dipasang: pembesar suara kekal perlahan untuk melindunginya"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "pembesar suara dimainkan melalui DSP Asahi ({dsp}); speakersafetyd berjalan"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "tiada apa-apa disambungkan tanpanya"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "apl yang menggunakan PulseAudio tidak boleh dihalakan"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "Maksud anda '{s}'?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "Tiada Junction bernama '{name}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "Beberapa Junction bernama '{name}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "'{j}' tiada Input '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "'{j}' tiada output dengar '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} ke {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "Salinan {name}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "'{j}' sudah mempunyai Input '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "'{j}' sudah mempunyai output dengar '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "'{j}' mempunyai saluran 1 hingga {n}; tiada saluran {ch}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "'{j}' memerlukan sekurang-kurangnya satu saluran Bus."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "'{t}' bukan nombor saluran."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "'{j}' mempunyai saluran Bus 1 hingga {n}; tiada saluran {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "Tiada pautan {a} → {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other} kekal sebagai {role} lalai; jadikan yang ini lalai dengan: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "'{id}' bukan satu apl ke apl lain, jadi ia tidak boleh menjadi Kabel."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "aktif"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "menunggu"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "mati"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "tidak diketahui"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "input lalai"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "output lalai"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "Belum ada Junction. Cipta satu: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "NAMA"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "STATUS"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "INPUT"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "LALAI"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "Fail konfigurasi mempunyai ralat; konfigurasi baik terakhir sedang digunakan. Lihat: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, semakan konfigurasi {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "Konfigurasi: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "Merakam: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "petua: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "apl"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "peranti"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "monitor"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "kelantangan {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} saluran Bus"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "nod {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "Menghantar ke {app}: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "Input:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "Dengar:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "di {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "Larian percubaan; tiada apa-apa diubah. Menggunakan akan:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "Digunakan:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "{n} tindakan graf dalam langkah pertama"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; pautan menyusul sebaik nod baharu wujud"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "pembaikan: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "Tiada folder skill ejen ditemui (~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "dipaut"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "tidak dipaut"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "junc anda sendiri, dikekalkan"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "hidup"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "folder anda sendiri dengan id JUNC, dikekalkan"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "Modul bar"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "Baris menu"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "Petua: ikat {key} kepada junc-gui dalam ~/.config/hypr/bindings.lua untuk membuka JUNC dari mana-mana."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "daripada {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "kepada {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "dirakam oleh {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "dicadangkan: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "'{t}' bukan kelantangan."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "tidak dapat membaca {f}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: sah"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "Tiada skema konfigurasi versi {v}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor} tidak selesai dengan bersih"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "{name} ({id}) dicipta."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "Kabel daripada {from} ke {to} dicipta ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "{old} dinamakan semula kepada {new}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "{id} dicipta sebagai salinan {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "Padam {name}? Penghalaannya akan berhenti."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "{name} tidak dipadam."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "{name} dipadam."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "Bertukar kepada {name} sebagai {role} lalai."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name} bukan lagi peranti lalai."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name} kini {role} lalai."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "{name} kini mempunyai {n} saluran Bus."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name} kini dimainkan ke {output} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "Output dengar {id} dibuang daripada {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "{name} dihidupkan."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "{name} dimatikan."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "Kelantangan {name} {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "Kelantangan output dengar {id} {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "Kelantangan input {id} {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "Input {id} ditambah ke {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "Nota: ini mikrofon set kepala Bluetooth. Menggunakannya menukar set kepala ke profil panggilan, jadi main balik turun ke kualiti panggilan selagi mikrofon digunakan."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "Input {id} dibuang daripada {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "Input {id} dihidupkan."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "Input {id} dimatikan."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "{from} → {to} dipaut."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to} sudah dipaut."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "{from} → {to} dinyahpaut."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "Ia tidak disambungkan, jadi pautan lalainya tidak diketahui: kini ia hanya mempunyai pautan yang anda tetapkan."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "Tiada null sink atau loopback untuk diimport."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "Tiada persediaan '{id}' untuk diimport."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "Diimport sebagai {ids}. Persediaan lama masih berjalan; buang apabila yang baharu berfungsi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "Buang semua peranti dan pautan JUNC dan hentikan juncd? Konfigurasi anda kekal."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "Tiada apa-apa dibuang."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "juncd masih berjalan (ia dimulakan di luar systemd)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "tidak dapat menjalankan {juncd}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "Sesetengah objek JUNC tidak dapat dibuang."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "JUNC telah dibuang daripada sistem audio. Konfigurasi anda kekal dalam ~/.config/junc."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "tiada pemalam bar JUNC di {dir}"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "tidak dapat mengubah {f}: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "tiada tetapan Omarchy di {dir}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path} bukan milik JUNC; ia dibiarkan"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "Penghalaan audio · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "tidak dapat mencari tempat untuk menambah baris menu dalam {path}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "Tiada templat '{id}'."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "'{a}' bukan ID=NILAI."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "{name} ({id}) dicipta daripada {source}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "tidak dapat menulis {f}: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "{name} dieksport ke {file}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "Terikat pada peranti komputer ini: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "tidak dapat menjalankan systemctl: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit} tidak dipasang"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "systemctl gagal: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "bermula semasa log masuk"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "tidak bermula semasa log masuk (ia bermula apabila diperlukan)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; perkhidmatan {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", daemon {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "tiada skill JUNC di {dir}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "merakam: tiada"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "merakam: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: dibuang"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "graf berubah ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "juncd sedang berjalan"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "juncd berhenti"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "apa yang dimainkan oleh {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "output lalai"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "Hidupkan “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "Matikan “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "Berhenti menggunakan “{name}” sebagai peranti lalai"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "Jadikan “{name}” input lalai"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "Jadikan “{name}” output lalai"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} pada {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, eksklusif (tidak lagi kedengaran pada pembesar suara)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "Tambah {src} ke “{name}”, dalam keadaan mati"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "Tambah {src} ke “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "Tambah {src} ke “{name}” (dihalakan apabila ia muncul)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "Cipta Kabel “{name}” daripada {from} ke {to}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "Cipta Junction “{name}” ({n} saluran)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "Mainkan “{name}” pada {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "Namakan semula “{old}” kepada “{new}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "Tetapkan kelantangan “{name}” kepada {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "Beri “{name}” {n} saluran Bus"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "Ubah tetapan “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "Hidupkan Input {src} bagi “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "Matikan Input {src} bagi “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "Tetapkan Input {src} bagi “{name}” kepada {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "Ubah cara {src} dihalakan ke “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "Buang {src} daripada “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "Ubah cara “{name}” dimainkan pada {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "Berhenti memainkan “{name}” pada {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "Padam “{name}” dan penghalaannya"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "Tiada perubahan"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "Selaraskan graf audio dengan konfigurasi"

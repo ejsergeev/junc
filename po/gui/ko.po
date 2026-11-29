@@ -1,0 +1,1366 @@
+# JUNC GUI messages, Korean.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc-gui\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default input"
+msgstr "기본 입력"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default output"
+msgstr "기본 출력"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Off · apps see silence"
+msgstr "꺼짐 · 앱에는 무음"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Cable"
+msgstr "케이블"
+
+#: crates/junc-gui/ui/app.slint
+msgid "not set up"
+msgstr "설정 안 됨"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "No inputs yet"
+msgstr "아직 입력 없음"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} offline"
+msgstr "{0} 오프라인"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} waiting"
+msgstr "{0} 대기 중"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint
+msgid "{0} volume"
+msgstr "{0} 볼륨"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
+msgid "Junctions"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Settings"
+msgstr "설정"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Audio service down"
+msgstr "오디오 서비스 중단됨"
+
+#: crates/junc-gui/ui/app.slint
+msgid "routing paused"
+msgstr "라우팅 일시 중지됨"
+
+#: crates/junc-gui/ui/app.slint
+msgid "juncd is not running"
+msgstr "juncd가 실행 중이 아님"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No Junctions or Cables yet."
+msgstr "아직 Junction이나 케이블이 없습니다."
+
+#: crates/junc-gui/ui/app.slint
+msgid "New"
+msgstr "새로 만들기"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Rename"
+msgstr "이름 바꾸기"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Duplicate"
+msgstr "복제"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Turn off"
+msgstr "끄기"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Turn on"
+msgstr "켜기"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Export preset…"
+msgstr "프리셋 내보내기…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Import preset…"
+msgstr "프리셋 가져오기…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Delete…"
+msgstr "삭제…"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Mix apps and mics into one input"
+msgstr "앱과 마이크를 하나의 입력으로 믹스"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Send one app straight into another"
+msgstr "한 앱의 소리를 다른 앱으로 바로 보내기"
+
+#: crates/junc-gui/ui/app.slint
+msgid "From template…"
+msgstr "템플릿에서…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Search templates and presets"
+msgstr "템플릿 및 프리셋 검색"
+
+#: crates/junc-gui/ui/app.slint
+msgid "use"
+msgstr "사용"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "실행 취소"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "새로운 기능"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No presets yet: export one with Ctrl+E."
+msgstr "아직 프리셋이 없습니다. Ctrl+E로 내보내세요."
+
+#: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
+msgid "Dismiss"
+msgstr "닫기"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/components/switch.slint
+msgid "off"
+msgstr "꺼짐"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Offline"
+msgstr "오프라인"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Not running"
+msgstr "실행 중이 아님"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Exclusive"
+msgstr "독점"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
+msgid "Options"
+msgstr "옵션"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for device…"
+msgstr "장치를 기다리는 중…"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for {0}…"
+msgstr "{0}을(를) 기다리는 중…"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} ch"
+msgstr "{0}채널"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} of {1} linked"
+msgstr "{1}개 중 {0}개 연결됨"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "오디오 서버"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "세션 관리자"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "PulseAudio 앱에서 Junction이 보임"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "JACK 앱에서 Junction이 보임"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "실행 중이 아님"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "ok"
+msgstr "정상"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
+msgid "waiting"
+msgstr "대기 중"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "missing"
+msgstr "없음"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "mismatch"
+msgstr "불일치"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/report.slint
+msgid "Copy"
+msgstr "복사"
+
+#: crates/junc-gui/ui/components/confirm.slint crates/junc-gui/ui/components/export.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/main.slint
+msgid "Cancel"
+msgstr "취소"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export preset"
+msgstr "프리셋 내보내기"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "File name"
+msgstr "파일 이름"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Save to"
+msgstr "저장 위치"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "device-specific"
+msgstr "장치별"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in."
+msgstr "장치별 항목은 가져올 때 이름으로 매칭됩니다. 없는 장치는 연결할 때까지 오프라인으로 표시됩니다."
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export"
+msgstr "내보내기"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "capture {0}, playback to {1}"
+msgstr "{0}에서 녹음, {1}(으)로 재생"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "no apps connected"
+msgstr "연결된 앱 없음"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "loaded with {0}"
+msgstr "{0}(으)로 로드됨"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "from a PipeWire config file"
+msgstr "PipeWire 설정 파일에서"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "{n} connected"
+msgid_plural "{n} connected"
+msgstr[0] "{n}개 연결됨"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import as"
+msgstr "다음으로 가져오기"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import existing setups"
+msgstr "기존 설정 가져오기"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Found in the running PipeWire graph. Imported setups become Junctions or Cables that JUNC keeps alive; remove the old modules yourself when you're happy."
+msgstr "실행 중인 PipeWire 그래프에서 찾았습니다. 가져온 설정은 JUNC가 유지하는 Junction이나 케이블이 됩니다. 문제가 없으면 기존 모듈은 직접 제거하세요."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Looking for setups…"
+msgstr "설정을 찾는 중…"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "No null sinks or loopbacks to import."
+msgstr "가져올 null-sink나 루프백이 없습니다."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import {0}"
+msgstr "{0} 가져오기"
+
+#: crates/junc-gui/ui/components/inline-field.slint
+msgid "save"
+msgstr "저장"
+
+#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "취소"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy (Setup > Language)"
+msgstr "Omarchy 따르기 (Setup > Language)"
+
+#: crates/junc-gui/ui/components/language-row.slint
+msgid "Current: {0}"
+msgstr "현재: {0}"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Language"
+msgstr "언어"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add"
+msgstr "추가"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "added"
+msgstr "추가됨"
+
+#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "move"
+msgstr "이동"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "{0}채널 추가"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "close"
+msgstr "닫기"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "linked"
+msgstr "연결됨"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "offline"
+msgstr "오프라인"
+
+#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint
+msgid "Copy bug report"
+msgstr "버그 리포트 복사"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Paste it into an issue. JUNC sends nothing by itself."
+msgstr "이슈에 붙여넣으세요. JUNC는 스스로 아무것도 보내지 않습니다."
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Versions"
+msgstr "버전"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "JUNC, PipeWire, WirePlumber, kernel"
+msgstr "JUNC, PipeWire, WirePlumber, 커널"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junction graph"
+msgstr "Junction 그래프"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junctions, Cables, Links, sample rate, quantum"
+msgstr "Junction, 케이블, 연결, 샘플레이트, quantum"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Recent logs"
+msgstr "최근 로그"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Last {0} lines of {1}"
+msgstr "{1}의 마지막 {0}줄"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Audio"
+msgstr "오디오"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Never included"
+msgstr "포함되지 않음"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Personal data"
+msgstr "개인 정보"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "User name and home paths replaced with ~"
+msgstr "사용자 이름과 홈 경로는 ~로 대체"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Collecting…"
+msgstr "수집 중…"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Same report in a terminal:"
+msgstr "터미널에서 같은 리포트:"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Save to file…"
+msgstr "파일로 저장…"
+
+#: crates/junc-gui/ui/components/switch.slint
+msgid "on"
+msgstr "켜짐"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Change app…"
+msgstr "앱 변경…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Name"
+msgstr "이름"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "From"
+msgstr "보내는 앱"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose an app"
+msgstr "앱 선택"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · playing"
+msgstr "앱 · 재생 중"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · not running"
+msgstr "앱 · 실행 중이 아님"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "To"
+msgstr "받는 앱"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · hears this Cable as its input"
+msgstr "앱 · 이 케이블을 입력으로 들음"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "No app yet"
+msgstr "아직 앱 없음"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "The app whose sound goes in."
+msgstr "소리를 보낼 앱입니다."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Choose app"
+msgstr "앱 선택"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Pick the app that should hear it."
+msgstr "이 소리를 들을 앱을 고르세요."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "output"
+msgstr "출력"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "input"
+msgstr "입력"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} channel {1}"
+msgstr "{0} 채널 {1}"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Volume"
+msgstr "볼륨"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Listen"
+msgstr "모니터링"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Listen output"
+msgstr "모니터링 출력"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Hear the Cable on an output"
+msgstr "출력 장치에서 케이블 듣기"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} is muted in your speakers while the Cable carries it"
+msgstr "케이블이 {0}의 소리를 전달하는 동안 스피커에서 {0}이(가) 음소거됩니다"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete"
+msgstr "삭제"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "toggle"
+msgstr "전환"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "rename"
+msgstr "이름 바꾸기"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App that hears the Cable"
+msgstr "케이블을 듣는 앱"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App the Cable takes from"
+msgstr "케이블이 소리를 가져오는 앱"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Search apps"
+msgstr "앱 검색"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Only apps that are playing or have played this session."
+msgstr "지금 재생 중이거나 이번 세션에서 재생한 앱만 표시됩니다."
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "pick"
+msgstr "선택"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete “{0}”?"
+msgstr "“{0}”을(를) 삭제할까요?"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} goes back to its own input."
+msgstr "{0}은(는) 원래 입력으로 돌아갑니다."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Delete Cable"
+msgstr "케이블 삭제"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Run checks"
+msgstr "검사 실행"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "System check"
+msgstr "시스템 검사"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "Checking…"
+msgstr "검사 중…"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Everything checks out."
+msgstr "모두 정상입니다."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{n} issue found."
+msgid_plural "{n} issues found."
+msgstr[0] "문제 {n}개를 찾았습니다."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "오디오는 작동하지만, 이 문제로 음질이 떨어지고 지연이 약간 생깁니다."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Quantum"
+msgstr "Quantum"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Sample rate"
+msgstr "샘플레이트"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Speakers"
+msgstr "스피커"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "junc daemon"
+msgstr "junc 데몬"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "실행 중"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{0}, {1} kHz · 버퍼당 약 {2} ms"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Run again"
+msgstr "다시 실행"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Back to Settings"
+msgstr "설정으로 돌아가기"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "No Junctions yet"
+msgstr "아직 Junction 없음"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Junction mixes apps and inputs into one virtual mic that any app can pick."
+msgstr "Junction은 앱과 입력을 하나의 가상 마이크로 믹스하며, 어떤 앱에서든 선택할 수 있습니다."
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Junction"
+msgstr "새 Junction"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Cable"
+msgstr "새 케이블"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Cable sends one app straight into another."
+msgstr "케이블은 한 앱의 소리를 다른 앱으로 바로 보냅니다."
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "Import existing setups…"
+msgstr "기존 설정 가져오기…"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}"
+msgstr "채널 {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} ({1})"
+msgstr "채널 {0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ← Ch {1}"
+msgstr "{0} ← 채널 {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Bus channels"
+msgstr "Bus 채널 추가"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Stereo pair"
+msgstr "스테레오 쌍"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mono"
+msgstr "모노"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}–{1}"
+msgstr "채널 {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that pick this Junction see {0} channels."
+msgstr "이 Junction을 선택한 앱에는 {0}개 채널이 보입니다."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A Bus has at most 64 channels."
+msgstr "Bus는 최대 64채널입니다."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add"
+msgstr "추가"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} options"
+msgstr "{0} 옵션"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mute {0} in your speakers while JUNC captures it."
+msgstr "JUNC가 {0}을(를) 캡처하는 동안 스피커에서 음소거합니다."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "FEEDS BUS"
+msgstr "BUS로 보냄"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Channel {0} feeds"
+msgstr "채널 {0} 보냄"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove input"
+msgstr "입력 제거"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default device"
+msgstr "기본 장치"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default input"
+msgstr "기본 입력으로 사용"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default output"
+msgstr "기본 출력으로 사용"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default."
+msgstr "시스템 기본값을 따르는 앱은 이 Junction을 사용합니다. 끄거나 삭제하면 이전 기본값이 복원됩니다."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} App"
+msgid_plural "{n} Apps"
+msgstr[0] "앱 {n}개"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Device"
+msgid_plural "{n} Devices"
+msgstr[0] "장치 {n}개"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "None yet"
+msgstr "아직 없음"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} off"
+msgstr "{0} 꺼짐"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Channel"
+msgid_plural "{n} Channels"
+msgstr[0] "{n}채널"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "None"
+msgstr "없음"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stacked"
+msgstr "겹침"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default"
+msgstr "기본"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Open file"
+msgstr "파일 열기"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Restore"
+msgstr "복원"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Leave as is"
+msgstr "그대로 두기"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Junction is off — apps see silence"
+msgstr "Junction이 꺼짐 — 앱에는 무음"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Inputs"
+msgstr "입력"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add input"
+msgstr "입력 추가"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Bus"
+msgstr "Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Listen output"
+msgstr "모니터링 출력 추가"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pick an app, a mic or system audio."
+msgstr "앱, 마이크 또는 시스템 오디오를 고르세요."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Not listening"
+msgstr "모니터링 안 함"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Hear this Junction on an output."
+msgstr "출력 장치에서 이 Junction을 들어보세요."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add listen output"
+msgstr "모니터링 출력 추가"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stereo"
+msgstr "스테레오"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "mono"
+msgstr "모노"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pro Audio"
+msgstr "Pro Audio"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} linked"
+msgstr "{0}개 연결됨"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}–{1}"
+msgstr "입력 {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}"
+msgstr "입력 {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} in"
+msgstr "Bus 채널 {0} 입력"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} out"
+msgstr "Bus 채널 {0} 출력"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} → {1} {2}"
+msgstr "채널 {0} → {1} {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} {1} → Ch {2}"
+msgstr "{0} {1} → 채널 {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Click to unlink"
+msgstr "클릭하여 연결 해제"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Release to link · Esc cancels"
+msgstr "놓으면 연결 · Esc 취소"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Enter connects · Esc cancels"
+msgstr "Enter 연결 · Esc 취소"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel link"
+msgstr "연결 취소"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "target"
+msgstr "대상"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "connect"
+msgstr "연결"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "link"
+msgstr "연결"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "unlink"
+msgstr "연결 해제"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Show Listen"
+msgstr "모니터링 표시"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search output devices"
+msgstr "출력 장치 검색"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search apps, inputs, system audio"
+msgstr "앱, 입력, 시스템 오디오 검색"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Plug in headphones or a USB device to see it here."
+msgstr "헤드폰이나 USB 장치를 연결하면 여기에 표시됩니다."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that record from it hear silence until you pick another input there."
+msgstr "여기서 녹음하던 앱은 그 앱에서 다른 입력을 고를 때까지 무음을 듣게 됩니다."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "REMOVED WITH IT"
+msgstr "함께 제거됨"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Delete Junction"
+msgstr "Junction 삭제"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Step {0} of {1}"
+msgstr "{1}단계 중 {0}단계"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Welcome to JUNC"
+msgstr "JUNC에 오신 것을 환영합니다"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
+msgstr "JUNC는 PipeWire 기반입니다. 필요한 구성 요소가 설치되어 실행 중인지 확인합니다."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "junc doctor did not answer."
+msgstr "junc doctor가 응답하지 않았습니다."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Re-check"
+msgstr "다시 확인"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Continue"
+msgstr "계속"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Install the missing package, then Re-check"
+msgstr "없는 패키지를 설치한 다음 다시 확인"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Send one app's sound straight into another app."
+msgstr "한 앱의 소리를 다른 앱으로 바로 보냅니다."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "e.g. {0}"
+msgstr "예: {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Mic + App"
+msgstr "마이크 + 앱"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Your mic and one app mixed into one input."
+msgstr "마이크와 앱 하나를 하나의 입력으로 믹스합니다."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Combine Inputs"
+msgstr "입력 합치기"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Two or more hardware inputs as one device."
+msgstr "두 개 이상의 하드웨어 입력을 하나의 장치로."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Separate tracks"
+msgstr "개별 트랙"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic and one app on separate Bus channels, for editing later."
+msgstr "나중에 편집할 수 있도록 마이크와 앱 하나를 서로 다른 Bus 채널에."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Stream mix"
+msgstr "방송 믹스"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic, game and voice chat mixed into one input for streaming."
+msgstr "마이크, 게임, 음성 채팅을 방송용 입력 하나로 믹스합니다."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Start empty"
+msgstr "빈 상태로 시작"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "A blank Junction. Add inputs yourself."
+msgstr "빈 Junction입니다. 입력은 직접 추가하세요."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Bus Ch 1–2, nothing linked"
+msgstr "Bus 채널 1–2, 연결 없음"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Start"
+msgstr "시작"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick a starting point"
+msgstr "시작점 고르기"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Everything is editable afterwards. Your audio stack checked out."
+msgstr "나중에 모두 수정할 수 있습니다. 오디오 스택 검사를 통과했습니다."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Back"
+msgstr "뒤로"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "choose"
+msgstr "선택"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create {0}"
+msgstr "{0} 만들기"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "마이크와 앱을 고르세요. 둘 다 나중에 바꿀 수 있습니다."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick what the template needs. You can change everything later."
+msgstr "템플릿에 필요한 항목을 고르세요. 나중에 모두 바꿀 수 있습니다."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose"
+msgstr "선택"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "둘 다 Bus 채널 1–2에 있고 모니터링 출력이 없는 Junction을 만듭니다."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create Junction"
+msgstr "Junction 만들기"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "실행 중인 앱 검색"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search"
+msgstr "검색"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Can't reach the audio service"
+msgstr "오디오 서비스에 연결할 수 없음"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Your Junctions are saved. Nothing is routed until PipeWire answers again."
+msgstr "Junction은 저장되어 있습니다. PipeWire가 다시 응답할 때까지 라우팅되지 않습니다."
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Audio service"
+msgstr "오디오 서비스"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Stopped with PipeWire"
+msgstr "PipeWire와 함께 중지됨"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "{0} is not running"
+msgstr "{0}이(가) 실행 중이 아님"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "응답 없음"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Running · waiting for PipeWire"
+msgstr "실행 중 · PipeWire 대기 중"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Retry"
+msgstr "다시 시도"
+
+#: crates/junc-gui/ui/screens/service-down.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Open logs"
+msgstr "로그 열기"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Opens {0}"
+msgstr "{0} 열기"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Close"
+msgstr "닫기"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "General"
+msgstr "일반"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Start at login"
+msgstr "로그인 시 시작"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
+msgstr "juncd를 systemd 사용자 서비스로 실행하여 앱을 열기 전에도 Junction이 존재하게 합니다."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Default sample rate"
+msgstr "기본 샘플레이트"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Used for new Junctions and Cables."
+msgstr "새 Junction과 케이블에 사용됩니다."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow PipeWire"
+msgstr "PipeWire 따르기"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Current language: {0}"
+msgstr "현재 언어: {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Off: JUNC uses the language you pick below."
+msgstr "꺼짐: JUNC는 아래에서 고른 언어를 사용합니다."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follows Omarchy. Turn off the switch above to pick one."
+msgstr "Omarchy를 따릅니다. 직접 고르려면 위 스위치를 끄세요."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Shown by native name. Missing strings fall back to English."
+msgstr "각 언어의 고유 이름으로 표시됩니다. 번역되지 않은 문구는 영어로 표시됩니다."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Appearance"
+msgstr "모양"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy theme"
+msgstr "Omarchy 테마 따르기"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
+msgstr "omarchy-theme-set으로 색을 바꿉니다. 꺼짐: JUNC 기본 테마를 사용합니다."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "About"
+msgstr "정보"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Version"
+msgstr "버전"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "JUNC for Linux"
+msgstr "Linux용 JUNC"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "License"
+msgstr "라이선스"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Free software under the GNU GPL."
+msgstr "GNU GPL에 따른 자유 소프트웨어입니다."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Source code"
+msgstr "소스 코드"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Existing setups"
+msgstr "기존 설정"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Bring in null-sink and pw-loopback setups."
+msgstr "null-sink 및 pw-loopback 설정을 가져옵니다."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Import…"
+msgstr "가져오기…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Diagnostics"
+msgstr "진단"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Versions, Junction graph and recent logs. No audio, no personal data."
+msgstr "버전, Junction 그래프, 최근 로그. 오디오와 개인 정보는 포함되지 않습니다."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Copy bug report…"
+msgstr "버그 리포트 복사…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Same checks as junc doctor."
+msgstr "junc doctor와 같은 검사입니다."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Logs"
+msgstr "로그"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Search languages"
+msgstr "언어 검색"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "{0} languages · type to filter · English is the fallback"
+msgstr "언어 {0}개 · 입력하여 필터 · 기본 대체 언어는 영어"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Capturing: {0}"
+msgstr "캡처 중: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Open JUNC"
+msgstr "JUNC 열기"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Quit"
+msgstr "종료"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} of {1} channels"
+msgstr "{1}채널 중 {0}채널"
+
+#: crates/junc-gui/ui/view.slint
+msgid "more in Pro Audio"
+msgstr "Pro Audio에서 더 보기"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switches the device to the Pro Audio profile"
+msgstr "장치를 Pro Audio 프로필로 전환합니다"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Use all channels"
+msgstr "모든 채널 사용"
+
+#: crates/junc-gui/ui/view.slint
+msgid "A2DP · hi-fi playback"
+msgstr "A2DP · 고음질 재생"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Its mic switches the headset to the call profile (HFP): playback drops to call quality."
+msgstr "이 마이크를 쓰면 헤드셋이 통화 프로필(HFP)로 바뀌어 재생 음질이 통화 수준으로 떨어집니다."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add anyway"
+msgstr "그래도 추가"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another mic"
+msgstr "다른 마이크 선택"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Built-in"
+msgstr "기본 제공"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Your presets"
+msgstr "내 프리셋"
+
+#: crates/junc-gui/ui/view.slint
+msgid "preset"
+msgstr "프리셋"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Links"
+msgstr "연결"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link between Inputs, Bus and Listen"
+msgid_plural "{n} Links between Inputs, Bus and Listen"
+msgstr[0] "입력, Bus, 모니터링 간 연결 {n}개"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Exported to {0}"
+msgstr "{0}(으)로 내보냄"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Could not export: {0}"
+msgstr "내보낼 수 없음: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware input"
+msgstr "하드웨어 입력"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An app that is playing"
+msgstr "재생 중인 앱"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An output device"
+msgstr "출력 장치"
+
+#: crates/junc-gui/ui/view.slint
+msgid "What an output plays"
+msgstr "출력 장치에서 재생되는 소리"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware inputs"
+msgstr "하드웨어 입력"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Running apps"
+msgstr "실행 중인 앱"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Output devices"
+msgstr "출력 장치"
+
+#: crates/junc-gui/ui/view.slint
+msgid "System audio"
+msgstr "시스템 오디오"
+
+#: crates/junc-gui/ui/view.slint
+msgid "JUNC updated to {0} · audio kept running"
+msgstr "JUNC가 {0}(으)로 업데이트됨 · 오디오는 계속 실행됨"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error in {0} line {1}: {2}. Using last good config."
+msgstr "{0} {1}번째 줄 설정 오류: {2}. 마지막 정상 설정을 사용합니다."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error: {0}. Using last good config."
+msgstr "설정 오류: {0}. 마지막 정상 설정을 사용합니다."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default input restored to {0}"
+msgstr "기본 입력이 {0}(으)로 복원됨"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output restored to {0}"
+msgstr "기본 출력이 {0}(으)로 복원됨"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Another app removed the link {0} → {1}"
+msgstr "다른 앱이 {0} → {1} 연결을 제거했습니다"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1} ({2})"
+msgstr "{0} {1} ({2})"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Current"
+msgstr "현재"
+
+#: crates/junc-gui/ui/view.slint
+msgid "All languages"
+msgstr "모든 언어"
+
+#: crates/junc-gui/ui/view.slint
+msgid "current"
+msgstr "현재"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Monitor of {0}"
+msgstr "{0} 모니터"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output (follows system)"
+msgstr "기본 출력 (시스템 따름)"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} copy"
+msgstr "{0} 사본"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} and {1}"
+msgstr "{0} 및 {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Input"
+msgid_plural "{n} Inputs"
+msgstr[0] "입력 {n}개"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link"
+msgid_plural "{n} Links"
+msgstr[0] "연결 {n}개"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Bus {0}"
+msgstr "Bus {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Listen output"
+msgid_plural "{n} Listen outputs"
+msgstr[0] "모니터링 출력 {n}개"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} keeps playing as before."
+msgid_plural "{0} keep playing as before."
+msgstr[0] "{0}은(는) 이전처럼 계속 재생됩니다."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "모니터링 출력 제거"

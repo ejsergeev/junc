@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "Tekur upp: %1",
+  "popup.empty": "Engar Junctions enn. Opnaðu JUNC til að búa eina til.",
+  "popup.notRunning": "JUNC er ekki í gangi.",
+  "popup.on": "%1 kveikt",
+  "popup.open": "Opna JUNC",
+  "row.cable": "Snúra",
+  "row.defaultInput": "Sjálfgefið inntak",
+  "row.defaultOutput": "Sjálfgefið úttak",
+  "row.junction": {
+    "one": "Junction · %1 inntak",
+    "other": "Junction · %1 inntök"
+  }
+}

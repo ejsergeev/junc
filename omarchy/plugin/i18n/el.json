@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "Καταγραφή: %1",
+  "popup.empty": "Κανένα Junction ακόμη. Ανοίξτε το JUNC για να δημιουργήσετε ένα.",
+  "popup.notRunning": "Το JUNC δεν εκτελείται.",
+  "popup.on": "%1 ενεργό",
+  "popup.open": "Άνοιγμα JUNC",
+  "row.cable": "Καλώδιο",
+  "row.defaultInput": "Προεπιλεγμένη είσοδος",
+  "row.defaultOutput": "Προεπιλεγμένη έξοδος",
+  "row.junction": {
+    "one": "Junction · %1 είσοδος",
+    "other": "Junction · %1 είσοδοι"
+  }
+}

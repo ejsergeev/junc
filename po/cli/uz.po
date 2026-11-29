@@ -1,0 +1,786 @@
+# JUNC CLI messages, Uzbek.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "ishlamayapti"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "konfiguratsiya faylida xato bor ({at}{msg}); oxirgi toʻgʻri konfiguratsiya ishlatilmoqda"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "{v} ishlamoqda, PipeWire’ga ulangan, konfiguratsiya reviziyasi {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "ishlamoqda, lekin {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "{v} ishlamoqda; JUNC’ga 1.0 yoki yangirogʻi kerak"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "{v} ishlamoqda"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "oʻrnatilgan, lekin ishlamayapti"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "oʻrnatilmagan"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "ishlamoqda"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "oʻrnatilgan, lekin ishlamayapti; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "oʻrnatilmagan; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: JACK ilovalari PipeWire orqali ishlaydi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "jack2 oʻrnatilgan: JACK ilovalari PipeWire’ni chetlab oʻtadi va ularni yoʻnaltirib boʻlmaydi; uni pipewire-jack bilan almashtiring (pacman jack2 ni olib tashlashni taklif qiladi)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "JACK kutubxonasi yoʻq; u faqat JACK ilovalariga kerak"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "qaysi JACK kutubxonasi oʻrnatilganini aniqlab boʻlmaydi (pacman yoʻq)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "PipeWire sozlamalarini oʻqib boʻlmaydi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "takt sozlamalari topilmadi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, kvant {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; pw-metadata bilan majburlangan"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "qurilmalarning diskretlash chastotalarini oʻqib boʻlmaydi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "takt chastotasi topilmadi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; apparat qurilmalari yoʻq"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "har bir apparat qurilmasi {rate} da ishlay oladi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device} {own} da ishlaydi, graf esa {rate} da: audio qayta diskretlanadi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "karnaylar oldida Asahi DSP yoʻq: ular ingichka va past eshitiladi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "speakersafetyd ishlamayapti: karnaylar himoya uchun past ovozda qoladi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "speakersafetyd oʻrnatilmagan: karnaylar himoya uchun past ovozda qoladi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "karnaylar Asahi DSP ({dsp}) orqali ijro etadi; speakersafetyd ishlamoqda"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "usiz hech narsa ulanmaydi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "PulseAudio ishlatadigan ilovalarni yoʻnaltirib boʻlmaydi"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "'{s}' demoqchimisiz?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "'{name}' nomli Junction yoʻq."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "Bir nechta Junction '{name}' deb nomlangan."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "'{j}' da '{id}' kirishi yoʻq."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "'{j}' da '{id}' tinglash chiqishi yoʻq."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} dan {to} ga"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "{name} nusxasi"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "'{j}' da allaqachon '{id}' kirishi bor."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "'{j}' da allaqachon '{id}' tinglash chiqishi bor."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "'{j}' da 1 dan {n} gacha kanallar bor; {ch}-kanal yoʻq."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "'{j}' ga kamida bitta Bus kanali kerak."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "'{t}' kanal raqami emas."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "'{j}' da 1 dan {n} gacha Bus kanallari bor; {b}-kanal yoʻq."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "{a} → {b} ulanishi yoʻq."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other} standart {role} boʻlib qoladi; buni standart qilish uchun: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "'{id}' bir ilovadan boshqasiga emas, shuning uchun u kabel boʻla olmaydi."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "faol"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "kutmoqda"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "oʻchiq"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "nomaʼlum"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "standart kirish"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "standart chiqish"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "Hali Junctionlar yoʻq. Bittasini yarating: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "NOMI"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "HOLATI"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "KIRISHLAR"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "STANDART"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "Konfiguratsiya faylida xatolar bor; oxirgi toʻgʻri konfiguratsiya ishlatilmoqda. Qarang: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, konfiguratsiya reviziyasi {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} ta Junction"
+msgstr[1] "{n} ta Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "Konfiguratsiya: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "Yozib olinmoqda: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "maslahat: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "ilova"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "qurilma"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "monitor"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "ovoz {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} ta Bus kanali"
+msgstr[1] "{n} ta Bus kanali"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "tugun {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "{app} ga yetkazadi: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "Kirishlar:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "Tinglash:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "{file}:{line}:{col} da"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "Sinov ishga tushirish; hech narsa oʻzgartirilmadi. Qoʻllansa:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "Qoʻllandi:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "birinchi bosqichda {n} ta graf amali"
+msgstr[1] "birinchi bosqichda {n} ta graf amali"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; yangi tugunlar paydo boʻlgach, ulanishlar qoʻshiladi"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "yechim: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "Agent skills papkalari topilmadi (~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "bogʻlangan"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "bogʻlanmagan"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "oʻzingizning junc, saqlab qolindi"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "yoqiq"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "JUNC id’si bilan oʻzingizning papkangiz, saqlab qolindi"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "Panel moduli"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "Menyu qatori"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "Maslahat: JUNC’ni istalgan joydan ochish uchun ~/.config/hypr/bindings.lua da {key} ni junc-gui ga bogʻlang."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "{list} dan"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "{list} ga"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "{list} yozib olmoqda"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "tavsiya: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "'{t}' ovoz darajasi emas."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "{f} ni oʻqib boʻlmaydi: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: yaroqli"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "{v} versiyali konfiguratsiya sxemasi yoʻq."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor} toʻgʻri yakunlanmadi"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "{name} ({id}) yaratildi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "{from} dan {to} ga kabel yaratildi ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "{old} {new} deb qayta nomlandi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "{id} {name} nusxasi sifatida yaratildi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "{name} oʻchirib tashlansinmi? Uning marshrutlashi toʻxtaydi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "{name} oʻchirib tashlanmaydi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "{name} oʻchirib tashlandi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "Standart {role} sifatida {name} ga oʻtildi."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name} endi standart qurilma emas."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name} endi standart {role}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "{name} da endi {n} ta Bus kanali bor."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name} endi {output} da ijro etadi ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "{name} dan {id} tinglash chiqishi olib tashlandi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "{name} yoqildi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "{name} oʻchirildi."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name} ovozi {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "{id} tinglash chiqishi ovozi {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "{id} kirishi ovozi {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "{name} ga {id} kirishi qoʻshildi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "Eslatma: bu Bluetooth garnitura mikrofoni. Uni ishlatish garniturani qoʻngʻiroq profiliga oʻtkazadi, shuning uchun mikrofon ishlatilayotganda ijro qoʻngʻiroq sifatiga tushadi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "{name} dan {id} kirishi olib tashlandi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "{id} kirishi yoqildi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "{id} kirishi oʻchirildi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "{from} → {to} ulandi."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to} allaqachon ulangan edi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "{from} → {to} uzildi."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "U ulanmagan edi, shuning uchun uning standart ulanishlari nomaʼlum edi: endi unda faqat siz oʻrnatgan ulanishlar bor."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "Import qilish uchun null sink yoki loopback yoʻq."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "Import qilish uchun '{id}' sozlamasi yoʻq."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "{ids} sifatida import qilindi. Eski sozlamalar hali ishlamoqda; yangilari ishlaganda ularni olib tashlang."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "Barcha JUNC qurilmalari va ulanishlari olib tashlanib, juncd toʻxtatilsinmi? Konfiguratsiyangiz saqlanib qoladi."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "Hech narsa olib tashlanmadi."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "juncd hali ishlamoqda (u systemd’dan tashqarida ishga tushirilgan)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "{juncd} ni ishga tushirib boʻlmaydi: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "Baʼzi JUNC obyektlarini olib tashlab boʻlmadi."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "JUNC audio tizimidan olib tashlandi. Konfiguratsiyangiz ~/.config/junc da saqlanadi."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "{dir} da JUNC panel plagini yoʻq"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "{f} ni oʻzgartirib boʻlmaydi: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "{dir} da Omarchy sozlamalari yoʻq"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path} JUNC’niki emas; u oʻzgartirilmadi"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "Audio marshrutlash · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "{path} da menyu qatorini qoʻshish joyi topilmadi"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "'{id}' shabloni yoʻq."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "'{a}' ID=VALUE emas."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "{name} ({id}) {source} dan yaratildi."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "{f} ga yozib boʻlmaydi: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "{name} {file} ga eksport qilindi."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "Bu kompyuter qurilmalariga bogʻlangan: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "systemctl ni ishga tushirib boʻlmaydi: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit} oʻrnatilmagan"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "systemctl muvaffaqiyatsiz: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "tizimga kirishda ishga tushadi"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "tizimga kirishda ishga tushmaydi (kerak boʻlganda ishga tushadi)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; xizmat {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", demon {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "{dir} da JUNC skill yoʻq"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "yozib olinmoqda: hech narsa"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "yozib olinmoqda: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: olib tashlandi"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "graf oʻzgardi ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "juncd ishlamoqda"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "juncd toʻxtadi"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "{out} ijro etayotgan ovoz"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "standart chiqish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "“{name}” ni yoqish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "“{name}” ni oʻchirish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "“{name}” ni standart qurilma sifatida ishlatishni toʻxtatish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "“{name}” ni standart kirish qilish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "“{name}” ni standart chiqish qilish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} {p}% da"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, eksklyuziv (endi karnaylarda eshitilmaydi)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "{src} ni “{name}” ga oʻchiq holda qoʻshish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "{src} ni “{name}” ga qoʻshish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "{src} ni “{name}” ga qoʻshish (paydo boʻlganda yoʻnaltiriladi)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "{from} dan {to} ga “{name}” kabelini yaratish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "“{name}” Junction yaratish ({n} ta kanal)"
+msgstr[1] "“{name}” Junction yaratish ({n} ta kanal)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "“{name}” ni {out} da ijro etish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "“{old}” ni “{new}” deb qayta nomlash"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "“{name}” ovozini {p}% ga oʻrnatish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "“{name}” ga {n} ta Bus kanali berish"
+msgstr[1] "“{name}” ga {n} ta Bus kanali berish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "“{name}” sozlamalarini oʻzgartirish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "“{name}” ning {src} kirishini yoqish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "“{name}” ning {src} kirishini oʻchirish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "“{name}” ning {src} kirishini {p}% ga oʻrnatish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "{src} “{name}” ga qanday yoʻnaltirilishini oʻzgartirish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "{src} ni “{name}” dan olib tashlash"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "“{name}” {out} da qanday ijro etilishini oʻzgartirish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "“{name}” ni {out} da ijro etishni toʻxtatish"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "“{name}” va uning marshrutlashini oʻchirib tashlash"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "Oʻzgarishlar yoʻq"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "Audio grafni konfiguratsiyaga moslashtirish"

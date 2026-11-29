@@ -1,0 +1,1386 @@
+# JUNC GUI messages, Latvian.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc-gui\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default input"
+msgstr "Noklusējuma ieeja"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default output"
+msgstr "Noklusējuma izeja"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Off · apps see silence"
+msgstr "Izslēgta · lietotnes dzird klusumu"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Cable"
+msgstr "Kabelis"
+
+#: crates/junc-gui/ui/app.slint
+msgid "not set up"
+msgstr "nav iestatīts"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "No inputs yet"
+msgstr "Vēl nav ieeju"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} offline"
+msgstr "{0} bezsaistē"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} waiting"
+msgstr "{0} gaida"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint
+msgid "{0} volume"
+msgstr "{0} skaļums"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
+msgid "Junctions"
+msgstr "Junctions"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Settings"
+msgstr "Iestatījumi"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Audio service down"
+msgstr "Audio pakalpojums nedarbojas"
+
+#: crates/junc-gui/ui/app.slint
+msgid "routing paused"
+msgstr "maršrutēšana apturēta"
+
+#: crates/junc-gui/ui/app.slint
+msgid "juncd is not running"
+msgstr "juncd nedarbojas"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No Junctions or Cables yet."
+msgstr "Vēl nav neviena Junction vai kabeļa."
+
+#: crates/junc-gui/ui/app.slint
+msgid "New"
+msgstr "Jauns"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Rename"
+msgstr "Pārdēvēt"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Duplicate"
+msgstr "Dublēt"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Turn off"
+msgstr "Izslēgt"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Turn on"
+msgstr "Ieslēgt"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Export preset…"
+msgstr "Eksportēt sagatavi…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Import preset…"
+msgstr "Importēt sagatavi…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Delete…"
+msgstr "Dzēst…"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Mix apps and mics into one input"
+msgstr "Sajaukt lietotnes un mikrofonus vienā ieejā"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Send one app straight into another"
+msgstr "Sūtīt vienu lietotni tieši citā"
+
+#: crates/junc-gui/ui/app.slint
+msgid "From template…"
+msgstr "No veidnes…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Search templates and presets"
+msgstr "Meklēt veidnes un sagataves"
+
+#: crates/junc-gui/ui/app.slint
+msgid "use"
+msgstr "lietot"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "Atsaukt"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "Jaunumi"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No presets yet: export one with Ctrl+E."
+msgstr "Vēl nav sagatavju: eksportējiet ar Ctrl+E."
+
+#: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
+msgid "Dismiss"
+msgstr "Aizvērt"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/components/switch.slint
+msgid "off"
+msgstr "izslēgts"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Offline"
+msgstr "Bezsaistē"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Not running"
+msgstr "Nedarbojas"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Exclusive"
+msgstr "Ekskluzīvi"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
+msgid "Options"
+msgstr "Opcijas"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for device…"
+msgstr "Gaida ierīci…"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for {0}…"
+msgstr "Gaida {0}…"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} ch"
+msgstr "{0} kan."
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} of {1} linked"
+msgstr "Savienoti {0} no {1}"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "Audio serveris"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "Sesiju pārvaldnieks"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "PulseAudio lietotnes redz Junctions"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "JACK lietotnes redz Junctions"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "nedarbojas"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "ok"
+msgstr "labi"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
+msgid "waiting"
+msgstr "gaida"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "missing"
+msgstr "trūkst"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "mismatch"
+msgstr "nesakrīt"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/report.slint
+msgid "Copy"
+msgstr "Kopēt"
+
+#: crates/junc-gui/ui/components/confirm.slint crates/junc-gui/ui/components/export.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/main.slint
+msgid "Cancel"
+msgstr "Atcelt"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export preset"
+msgstr "Eksportēt sagatavi"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "File name"
+msgstr "Faila nosaukums"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Save to"
+msgstr "Saglabāt"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "device-specific"
+msgstr "atkarīgs no ierīces"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in."
+msgstr "No ierīces atkarīgie elementi importējot tiek sasaistīti pēc nosaukuma. Trūkstošās ierīces būs bezsaistē, līdz tās pievienosiet."
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export"
+msgstr "Eksportēt"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "capture {0}, playback to {1}"
+msgstr "ieraksta no {0}, atskaņo uz {1}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "no apps connected"
+msgstr "nav pievienotu lietotņu"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "loaded with {0}"
+msgstr "ielādēts ar {0}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "from a PipeWire config file"
+msgstr "no PipeWire konfigurācijas faila"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "{n} connected"
+msgid_plural "{n} connected"
+msgstr[0] "{n} pievienots"
+msgstr[1] "{n} pievienoti"
+msgstr[2] "{n} pievienotu"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import as"
+msgstr "Importēt kā"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import existing setups"
+msgstr "Importēt esošos iestatījumus"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Found in the running PipeWire graph. Imported setups become Junctions or Cables that JUNC keeps alive; remove the old modules yourself when you're happy."
+msgstr "Atrasts darbojošajā PipeWire grafā. Importētie iestatījumi kļūst par Junctions vai kabeļiem, ko JUNC uztur; vecos moduļus noņemiet paši, kad viss darbojas."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Looking for setups…"
+msgstr "Meklē iestatījumus…"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "No null sinks or loopbacks to import."
+msgstr "Nav null-sink vai loopback, ko importēt."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import {0}"
+msgstr "Importēt {0}"
+
+#: crates/junc-gui/ui/components/inline-field.slint
+msgid "save"
+msgstr "saglabāt"
+
+#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "atcelt"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy (Setup > Language)"
+msgstr "Sekot Omarchy (Setup > Language)"
+
+#: crates/junc-gui/ui/components/language-row.slint
+msgid "Current: {0}"
+msgstr "Pašreiz: {0}"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Language"
+msgstr "Valoda"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add"
+msgstr "pievienot"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "added"
+msgstr "pievienots"
+
+#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "move"
+msgstr "pārvietot"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "pievienot {0} kan."
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "close"
+msgstr "aizvērt"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "linked"
+msgstr "savienots"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "offline"
+msgstr "bezsaistē"
+
+#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint
+msgid "Copy bug report"
+msgstr "Kopēt kļūdas ziņojumu"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Paste it into an issue. JUNC sends nothing by itself."
+msgstr "Ielīmējiet to problēmas pieteikumā. JUNC pats neko nesūta."
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Versions"
+msgstr "Versijas"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "JUNC, PipeWire, WirePlumber, kernel"
+msgstr "JUNC, PipeWire, WirePlumber, kodols"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junction graph"
+msgstr "Junction grafs"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junctions, Cables, Links, sample rate, quantum"
+msgstr "Junctions, kabeļi, savienojumi, iztveršanas frekvence, kvants"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Recent logs"
+msgstr "Nesenie žurnāli"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Last {0} lines of {1}"
+msgstr "Pēdējās {0} rindas no {1}"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Audio"
+msgstr "Audio"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Never included"
+msgstr "Nekad netiek iekļauts"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Personal data"
+msgstr "Personas dati"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "User name and home paths replaced with ~"
+msgstr "Lietotājvārds un mājas ceļi aizstāti ar ~"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Collecting…"
+msgstr "Apkopo…"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Same report in a terminal:"
+msgstr "Tas pats ziņojums terminālī:"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Save to file…"
+msgstr "Saglabāt failā…"
+
+#: crates/junc-gui/ui/components/switch.slint
+msgid "on"
+msgstr "ieslēgts"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Change app…"
+msgstr "Mainīt lietotni…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Name"
+msgstr "Nosaukums"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "From"
+msgstr "No"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose an app"
+msgstr "Izvēlieties lietotni"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · playing"
+msgstr "Lietotne · atskaņo"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · not running"
+msgstr "Lietotne · nedarbojas"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "To"
+msgstr "Uz"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · hears this Cable as its input"
+msgstr "Lietotne · dzird šo kabeli kā savu ieeju"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "No app yet"
+msgstr "Vēl nav lietotnes"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "The app whose sound goes in."
+msgstr "Lietotne, kuras skaņa ieiet."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Choose app"
+msgstr "Izvēlēties lietotni"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Pick the app that should hear it."
+msgstr "Izvēlieties lietotni, kurai tas jādzird."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "output"
+msgstr "izeja"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "input"
+msgstr "ieeja"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} channel {1}"
+msgstr "{0} kanāls {1}"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Volume"
+msgstr "Skaļums"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Listen"
+msgstr "Klausīties"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Listen output"
+msgstr "Klausīšanās izeja"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Hear the Cable on an output"
+msgstr "Dzirdēt kabeli izejā"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} is muted in your speakers while the Cable carries it"
+msgstr "{0} jūsu skaļruņos ir izslēgts, kamēr kabelis to pārraida"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete"
+msgstr "Dzēst"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "toggle"
+msgstr "pārslēgt"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "rename"
+msgstr "pārdēvēt"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App that hears the Cable"
+msgstr "Lietotne, kas dzird kabeli"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App the Cable takes from"
+msgstr "Lietotne, no kuras kabelis ņem skaņu"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Search apps"
+msgstr "Meklēt lietotnes"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Only apps that are playing or have played this session."
+msgstr "Tikai lietotnes, kas atskaņo vai šajā sesijā ir atskaņojušas."
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "pick"
+msgstr "izvēlēties"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete “{0}”?"
+msgstr "Dzēst “{0}”?"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} goes back to its own input."
+msgstr "{0} atgriežas pie savas ieejas."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Delete Cable"
+msgstr "Dzēst kabeli"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Run checks"
+msgstr "Pārbaudīt"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "System check"
+msgstr "Sistēmas pārbaude"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "Checking…"
+msgstr "Pārbauda…"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Everything checks out."
+msgstr "Viss kārtībā."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{n} issue found."
+msgid_plural "{n} issues found."
+msgstr[0] "Atrasta {n} problēma."
+msgstr[1] "Atrastas {n} problēmas."
+msgstr[2] "Atrastas {n} problēmas."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "Audio darbojas, taču tas maksā kvalitāti un nedaudz latentuma."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Quantum"
+msgstr "Kvants"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Sample rate"
+msgstr "Iztveršanas frekvence"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Speakers"
+msgstr "Skaļruņi"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "junc daemon"
+msgstr "junc dēmons"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "darbojas"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{0} pie {1} kHz · aptuveni {2} ms buferī"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Run again"
+msgstr "Pārbaudīt vēlreiz"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Back to Settings"
+msgstr "Atpakaļ uz iestatījumiem"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "No Junctions yet"
+msgstr "Vēl nav Junctions"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Junction mixes apps and inputs into one virtual mic that any app can pick."
+msgstr "Junction sajauc lietotnes un ieejas vienā virtuālā mikrofonā, ko var izvēlēties jebkura lietotne."
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Junction"
+msgstr "Jauns Junction"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Cable"
+msgstr "Jauns kabelis"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Cable sends one app straight into another."
+msgstr "Kabelis sūta vienu lietotni tieši citā."
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "Import existing setups…"
+msgstr "Importēt esošos iestatījumus…"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}"
+msgstr "Kan. {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} ({1})"
+msgstr "Kan. {0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ← Ch {1}"
+msgstr "{0} ← kan. {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Bus channels"
+msgstr "Pievienot Bus kanālus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Stereo pair"
+msgstr "Stereo pāris"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mono"
+msgstr "Mono"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}–{1}"
+msgstr "Kan. {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that pick this Junction see {0} channels."
+msgstr "Lietotnes, kas izvēlas šo Junction, redz {0} kanālus."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A Bus has at most 64 channels."
+msgstr "Bus var būt ne vairāk kā 64 kanāli."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add"
+msgstr "Pievienot"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} options"
+msgstr "{0} opcijas"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mute {0} in your speakers while JUNC captures it."
+msgstr "Izslēgt {0} jūsu skaļruņos, kamēr JUNC to tver."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "FEEDS BUS"
+msgstr "PADOD UZ BUS"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Channel {0} feeds"
+msgstr "Kanāls {0} padod uz"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove input"
+msgstr "Noņemt ieeju"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default device"
+msgstr "Noklusējuma ierīce"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default input"
+msgstr "Lietot kā noklusējuma ieeju"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default output"
+msgstr "Lietot kā noklusējuma izeju"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default."
+msgstr "Lietotnes, kas seko sistēmas noklusējumam, lieto šo Junction. Izslēdzot vai dzēšot to, tiek atjaunots iepriekšējais noklusējums."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} App"
+msgid_plural "{n} Apps"
+msgstr[0] "{n} lietotne"
+msgstr[1] "{n} lietotnes"
+msgstr[2] "{n} lietotņu"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Device"
+msgid_plural "{n} Devices"
+msgstr[0] "{n} ierīce"
+msgstr[1] "{n} ierīces"
+msgstr[2] "{n} ierīču"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "None yet"
+msgstr "Vēl nav"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} off"
+msgstr "{0} izslēgts"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Channel"
+msgid_plural "{n} Channels"
+msgstr[0] "{n} kanāls"
+msgstr[1] "{n} kanāli"
+msgstr[2] "{n} kanālu"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "None"
+msgstr "Nav"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stacked"
+msgstr "sakrauti"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default"
+msgstr "Noklusējums"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Open file"
+msgstr "Atvērt failu"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Restore"
+msgstr "Atjaunot"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Leave as is"
+msgstr "Atstāt kā ir"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Junction is off — apps see silence"
+msgstr "Junction ir izslēgts — lietotnes dzird klusumu"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Inputs"
+msgstr "Ieejas"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add input"
+msgstr "Pievienot ieeju"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Bus"
+msgstr "Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Listen output"
+msgstr "Pievienot klausīšanās izeju"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pick an app, a mic or system audio."
+msgstr "Izvēlieties lietotni, mikrofonu vai sistēmas audio."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Not listening"
+msgstr "Netiek klausīts"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Hear this Junction on an output."
+msgstr "Dzirdēt šo Junction izejā."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add listen output"
+msgstr "Pievienot klausīšanās izeju"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stereo"
+msgstr "stereo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "mono"
+msgstr "mono"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pro Audio"
+msgstr "Pro Audio"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} linked"
+msgstr "{0} savienots"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}–{1}"
+msgstr "Ieeja {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}"
+msgstr "Ieeja {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} in"
+msgstr "Bus kanāla {0} ieeja"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} out"
+msgstr "Bus kanāla {0} izeja"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} → {1} {2}"
+msgstr "Kan. {0} → {1} {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} {1} → Ch {2}"
+msgstr "{0} {1} → kan. {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Click to unlink"
+msgstr "Noklikšķiniet, lai atvienotu"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Release to link · Esc cancels"
+msgstr "Atlaidiet, lai savienotu · Esc atceļ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Enter connects · Esc cancels"
+msgstr "Enter savieno · Esc atceļ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel link"
+msgstr "atcelt savienošanu"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "target"
+msgstr "mērķis"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "connect"
+msgstr "savienot"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "link"
+msgstr "savienot"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "unlink"
+msgstr "atvienot"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Show Listen"
+msgstr "Rādīt klausīšanos"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search output devices"
+msgstr "Meklēt izvades ierīces"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search apps, inputs, system audio"
+msgstr "Meklēt lietotnes, ieejas, sistēmas audio"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Plug in headphones or a USB device to see it here."
+msgstr "Pievienojiet austiņas vai USB ierīci, lai to redzētu šeit."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that record from it hear silence until you pick another input there."
+msgstr "Lietotnes, kas no tā ieraksta, dzirdēs klusumu, līdz tajās izvēlēsieties citu ieeju."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "REMOVED WITH IT"
+msgstr "TIKS NOŅEMTS KOPĀ AR TO"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Delete Junction"
+msgstr "Dzēst Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Step {0} of {1}"
+msgstr "Solis {0} no {1}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Welcome to JUNC"
+msgstr "Laipni lūdzam JUNC"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
+msgstr "JUNC balstās uz PipeWire. Pārbauda, vai vajadzīgās daļas ir instalētas un darbojas."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "junc doctor did not answer."
+msgstr "junc doctor neatbildēja."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Re-check"
+msgstr "Pārbaudīt vēlreiz"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Continue"
+msgstr "Turpināt"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Install the missing package, then Re-check"
+msgstr "Instalējiet trūkstošo pakotni, tad pārbaudiet vēlreiz"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Send one app's sound straight into another app."
+msgstr "Sūtīt vienas lietotnes skaņu tieši citā lietotnē."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "e.g. {0}"
+msgstr "piem., {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Mic + App"
+msgstr "Mikrofons + lietotne"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Your mic and one app mixed into one input."
+msgstr "Jūsu mikrofons un viena lietotne, sajaukti vienā ieejā."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Combine Inputs"
+msgstr "Apvienot ieejas"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Two or more hardware inputs as one device."
+msgstr "Divas vai vairāk aparatūras ieejas kā viena ierīce."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Separate tracks"
+msgstr "Atsevišķi celiņi"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic and one app on separate Bus channels, for editing later."
+msgstr "Mikrofons un viena lietotne atsevišķos Bus kanālos, vēlākai rediģēšanai."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Stream mix"
+msgstr "Straumes mikss"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic, game and voice chat mixed into one input for streaming."
+msgstr "Mikrofons, spēle un balss čats, sajaukti vienā ieejā straumēšanai."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Start empty"
+msgstr "Sākt tukšu"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "A blank Junction. Add inputs yourself."
+msgstr "Tukšs Junction. Pievienojiet ieejas paši."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Bus Ch 1–2, nothing linked"
+msgstr "Bus kan. 1–2, nekas nav savienots"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Start"
+msgstr "Sākt"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick a starting point"
+msgstr "Izvēlieties sākumpunktu"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Everything is editable afterwards. Your audio stack checked out."
+msgstr "Visu var mainīt arī vēlāk. Jūsu audio steks ir kārtībā."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Back"
+msgstr "Atpakaļ"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "choose"
+msgstr "izvēlēties"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create {0}"
+msgstr "Izveidot {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "Izvēlieties mikrofonu un lietotni. Abus varēsiet mainīt vēlāk."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick what the template needs. You can change everything later."
+msgstr "Izvēlieties, kas vajadzīgs veidnei. Visu varēsiet mainīt vēlāk."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose"
+msgstr "Izvēlēties"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "Izveido Junction ar abiem Bus kan. 1–2 un bez klausīšanās izejas."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create Junction"
+msgstr "Izveidot Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "Meklēt darbojošās lietotnes"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search"
+msgstr "Meklēt"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Can't reach the audio service"
+msgstr "Nevar sasniegt audio pakalpojumu"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Your Junctions are saved. Nothing is routed until PipeWire answers again."
+msgstr "Jūsu Junctions ir saglabāti. Nekas netiek maršrutēts, līdz PipeWire atkal atbildēs."
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Audio service"
+msgstr "Audio pakalpojums"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Stopped with PipeWire"
+msgstr "Apturēts kopā ar PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "{0} is not running"
+msgstr "{0} nedarbojas"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "neatbild"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Running · waiting for PipeWire"
+msgstr "Darbojas · gaida PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Retry"
+msgstr "Mēģināt vēlreiz"
+
+#: crates/junc-gui/ui/screens/service-down.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Open logs"
+msgstr "Atvērt žurnālus"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Opens {0}"
+msgstr "Atver {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Close"
+msgstr "Aizvērt"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "General"
+msgstr "Vispārīgi"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Start at login"
+msgstr "Palaist pieteikšanās brīdī"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
+msgstr "Palaiž juncd kā systemd lietotāja pakalpojumu, lai Junctions pastāvētu, pirms atverat lietotni."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Default sample rate"
+msgstr "Noklusējuma iztveršanas frekvence"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Used for new Junctions and Cables."
+msgstr "Jauniem Junctions un kabeļiem."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow PipeWire"
+msgstr "Sekot PipeWire"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Current language: {0}"
+msgstr "Pašreizējā valoda: {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Off: JUNC uses the language you pick below."
+msgstr "Izslēgts: JUNC lieto valodu, ko izvēlaties zemāk."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follows Omarchy. Turn off the switch above to pick one."
+msgstr "Seko Omarchy. Izslēdziet slēdzi augstāk, lai izvēlētos."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Shown by native name. Missing strings fall back to English."
+msgstr "Rādītas to pašu valodā. Trūkstošie teksti būs angliski."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Appearance"
+msgstr "Izskats"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy theme"
+msgstr "Sekot Omarchy motīvam"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
+msgstr "Pārkrāso ar omarchy-theme-set. Izslēgts: JUNC iebūvētais motīvs."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "About"
+msgstr "Par"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Version"
+msgstr "Versija"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "JUNC for Linux"
+msgstr "JUNC operētājsistēmai Linux"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "License"
+msgstr "Licence"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Free software under the GNU GPL."
+msgstr "Brīva programmatūra ar GNU GPL licenci."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Source code"
+msgstr "Pirmkods"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Existing setups"
+msgstr "Esošie iestatījumi"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Bring in null-sink and pw-loopback setups."
+msgstr "Pārņemt null-sink un pw-loopback iestatījumus."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Import…"
+msgstr "Importēt…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Versions, Junction graph and recent logs. No audio, no personal data."
+msgstr "Versijas, Junction grafs un nesenie žurnāli. Bez audio, bez personas datiem."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Copy bug report…"
+msgstr "Kopēt kļūdas ziņojumu…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Same checks as junc doctor."
+msgstr "Tās pašas pārbaudes, ko junc doctor."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Logs"
+msgstr "Žurnāli"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Search languages"
+msgstr "Meklēt valodas"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "{0} languages · type to filter · English is the fallback"
+msgstr "{0} valodas · rakstiet, lai filtrētu · rezerves valoda ir angļu"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Capturing: {0}"
+msgstr "Tver: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Open JUNC"
+msgstr "Atvērt JUNC"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Quit"
+msgstr "Iziet"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} of {1} channels"
+msgstr "{0} no {1} kanāliem"
+
+#: crates/junc-gui/ui/view.slint
+msgid "more in Pro Audio"
+msgstr "vairāk Pro Audio režīmā"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switches the device to the Pro Audio profile"
+msgstr "Pārslēdz ierīci uz Pro Audio profilu"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Use all channels"
+msgstr "Lietot visus kanālus"
+
+#: crates/junc-gui/ui/view.slint
+msgid "A2DP · hi-fi playback"
+msgstr "A2DP · hi-fi atskaņošana"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Its mic switches the headset to the call profile (HFP): playback drops to call quality."
+msgstr "Tā mikrofons pārslēdz austiņas zvana profilā (HFP): atskaņošana kritīsies līdz zvana kvalitātei."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add anyway"
+msgstr "Tomēr pievienot"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another mic"
+msgstr "Izvēlēties citu mikrofonu"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Built-in"
+msgstr "Iebūvētās"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Your presets"
+msgstr "Jūsu sagataves"
+
+#: crates/junc-gui/ui/view.slint
+msgid "preset"
+msgstr "sagatave"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Links"
+msgstr "Savienojumi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link between Inputs, Bus and Listen"
+msgid_plural "{n} Links between Inputs, Bus and Listen"
+msgstr[0] "{n} savienojums starp ieejām, Bus un klausīšanos"
+msgstr[1] "{n} savienojumi starp ieejām, Bus un klausīšanos"
+msgstr[2] "{n} savienojumu starp ieejām, Bus un klausīšanos"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Exported to {0}"
+msgstr "Eksportēts uz {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Could not export: {0}"
+msgstr "Neizdevās eksportēt: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware input"
+msgstr "Aparatūras ieeja"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An app that is playing"
+msgstr "Lietotne, kas atskaņo"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An output device"
+msgstr "Izvades ierīce"
+
+#: crates/junc-gui/ui/view.slint
+msgid "What an output plays"
+msgstr "Ko atskaņo izeja"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware inputs"
+msgstr "Aparatūras ieejas"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Running apps"
+msgstr "Darbojošās lietotnes"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Output devices"
+msgstr "Izvades ierīces"
+
+#: crates/junc-gui/ui/view.slint
+msgid "System audio"
+msgstr "Sistēmas audio"
+
+#: crates/junc-gui/ui/view.slint
+msgid "JUNC updated to {0} · audio kept running"
+msgstr "JUNC atjaunināts uz {0} · audio turpināja skanēt"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error in {0} line {1}: {2}. Using last good config."
+msgstr "Konfigurācijas kļūda {0}, rinda {1}: {2}. Tiek lietota pēdējā derīgā konfigurācija."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error: {0}. Using last good config."
+msgstr "Konfigurācijas kļūda: {0}. Tiek lietota pēdējā derīgā konfigurācija."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default input restored to {0}"
+msgstr "Noklusējuma ieeja atjaunota uz {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output restored to {0}"
+msgstr "Noklusējuma izeja atjaunota uz {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Another app removed the link {0} → {1}"
+msgstr "Cita lietotne noņēma savienojumu {0} → {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1} ({2})"
+msgstr "{0} {1} ({2})"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Current"
+msgstr "Pašreizējā"
+
+#: crates/junc-gui/ui/view.slint
+msgid "All languages"
+msgstr "Visas valodas"
+
+#: crates/junc-gui/ui/view.slint
+msgid "current"
+msgstr "pašreizējā"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Monitor of {0}"
+msgstr "{0} monitors"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output (follows system)"
+msgstr "Noklusējuma izeja (seko sistēmai)"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} copy"
+msgstr "{0} kopija"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} and {1}"
+msgstr "{0} un {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Input"
+msgid_plural "{n} Inputs"
+msgstr[0] "{n} ieeja"
+msgstr[1] "{n} ieejas"
+msgstr[2] "{n} ieeju"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link"
+msgid_plural "{n} Links"
+msgstr[0] "{n} savienojums"
+msgstr[1] "{n} savienojumi"
+msgstr[2] "{n} savienojumu"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Bus {0}"
+msgstr "Bus {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Listen output"
+msgid_plural "{n} Listen outputs"
+msgstr[0] "{n} klausīšanās izeja"
+msgstr[1] "{n} klausīšanās izejas"
+msgstr[2] "{n} klausīšanās izeju"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} keeps playing as before."
+msgid_plural "{0} keep playing as before."
+msgstr[0] "{0} turpina skanēt kā iepriekš."
+msgstr[1] "{0} turpina skanēt kā iepriekš."
+msgstr[2] "{0} turpina skanēt kā iepriekš."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Noņemt klausīšanās izeju"

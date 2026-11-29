@@ -1,0 +1,801 @@
+# JUNC CLI messages, Irish.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: ga\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=5; plural=(n==1 ? 0 : n==2 ? 1 : n<7 ? 2 : n<11 ? 3 : 4);\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "níl sé ag rith"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "tá earráid sa chomhad cumraíochta ({at}{msg}); tá an chumraíocht mhaith dheireanach in úsáid"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "ag rith {v}, ceangailte le PipeWire, athbhreithniú cumraíochta {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "ag rith, ach {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "ag rith {v}; teastaíonn 1.0 nó níos nuaí ó JUNC"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "ag rith {v}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "suiteáilte ach níl sé ag rith"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "níl sé suiteáilte"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "ag rith"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "suiteáilte ach níl sé ag rith; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "níl sé suiteáilte; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: téann aipeanna JACK trí PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "tá jack2 suiteáilte: seachnaíonn aipeanna JACK PipeWire agus ní féidir iad a ródú; cuir pipewire-jack ina áit (tairgeann pacman jack2 a bhaint)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "níl aon leabharlann JACK ann; ní theastaíonn ceann ach ó aipeanna JACK"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "ní féidir a rá cén leabharlann JACK atá suiteáilte (gan pacman)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "ní féidir socruithe PipeWire a léamh"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "níor aimsíodh aon socruithe cloig"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, quantum {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; brúite le pw-metadata"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "ní féidir rátaí samplála na ngléasanna a léamh"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "níor aimsíodh ráta cloig"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; gan gléasanna crua-earraí"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "is féidir le gach gléas crua-earraí rith ag {rate}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "ritheann {device} ag {own}, an graf ag {rate}: athshamplaítear an fhuaim"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "níl Asahi DSP roimh na callairí: fuaimníonn siad tanaí agus ciúin"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "níl speakersafetyd ag rith: fanann na callairí ciúin chun iad a chosaint"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "níl speakersafetyd suiteáilte: fanann na callairí ciúin chun iad a chosaint"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "seinneann na callairí tríd an Asahi DSP ({dsp}); speakersafetyd ag rith"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "ní cheanglaítear aon rud gan é"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "ní féidir aipeanna a úsáideann PulseAudio a ródú"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "An é '{s}' a bhí i gceist agat?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "Níl aon Junction darb ainm '{name}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "Tá roinnt Junctions darb ainm '{name}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "Níl ionchur '{id}' ag '{j}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "Níl aschur éisteachta '{id}' ag '{j}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} go {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "Cóip de {name}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "Tá ionchur '{id}' ag '{j}' cheana."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "Tá aschur éisteachta '{id}' ag '{j}' cheana."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "Tá cainéil 1 go {n} ag '{j}'; níl cainéal {ch} ann."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "Teastaíonn cainéal Bus amháin ar a laghad ó '{j}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "Ní uimhir chainéil é '{t}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "Tá cainéil Bus 1 go {n} ag '{j}'; níl cainéal {b} ann."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "Níl aon nasc {a} → {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "Fanann {other} mar {role} réamhshocraithe; déan réamhshocrú de seo le: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "Ní aip amháin isteach i gceann eile é '{id}', mar sin ní féidir gur cábla é."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "gníomhach"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "ag fanacht"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "as"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "anaithnid"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "ionchur réamhshocraithe"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "aschur réamhshocraithe"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "Níl aon Junction fós. Cruthaigh ceann: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "AINM"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "STÁDAS"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "IONCHUIR"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "RÉAMHSHOCRÚ"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "Tá earráidí sa chomhad cumraíochta; tá an chumraíocht mhaith dheireanach in úsáid. Féach: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, athbhreithniú cumraíochta {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} Junction"
+msgstr[1] "{n} Junction"
+msgstr[2] "{n} Junction"
+msgstr[3] "{n} Junction"
+msgstr[4] "{n} Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "Cumraíocht: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "Ag gabháil: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "leid: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "aip"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "gléas"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "monatóir"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "airde {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} chainéal Bus"
+msgstr[1] "{n} chainéal Bus"
+msgstr[2] "{n} chainéal Bus"
+msgstr[3] "{n} gcainéal Bus"
+msgstr[4] "{n} cainéal Bus"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "nód {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "Seachadann chuig {app}: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "Ionchuir:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "Éisteacht:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "ag {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "Triail; níor athraíodh aon rud. Dhéanfadh cur i bhfeidhm:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "Curtha i bhfeidhm:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "{n} ghníomh grafa sa chéad chéim"
+msgstr[1] "{n} ghníomh grafa sa chéad chéim"
+msgstr[2] "{n} ghníomh grafa sa chéad chéim"
+msgstr[3] "{n} ngníomh grafa sa chéad chéim"
+msgstr[4] "{n} gníomh grafa sa chéad chéim"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; leanann naisc nuair a bhíonn na nóid nua ann"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "réiteach: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "Níor aimsíodh fillteáin scileanna gníomhairí (~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "nasctha"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "gan nascadh"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "do junc féin, coimeádta"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "air"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "fillteán de do chuid féin le haitheantas JUNC, coimeádta"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "Modúl barra"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "Líne roghchláir"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "Leid: ceangail {key} le junc-gui in ~/.config/hypr/bindings.lua chun JUNC a oscailt ó áit ar bith."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "ó {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "chuig {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "taifeadta ag {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "molta: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "Ní airde é '{t}'."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "ní féidir {f} a léamh: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: bailí"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "Níl leagan scéime cumraíochta {v} ann."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "Níor chríochnaigh {editor} go glan"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "Cruthaíodh {name} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "Cruthaíodh cábla ó {from} go {to} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "Athainmníodh {old} go {new}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "Cruthaíodh {id} mar chóip de {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "Scrios {name}? Stopann a ródú."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "Ní scriosfar {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "Scriosadh {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "Aistrithe go {name} mar {role} réamhshocraithe."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "Ní gléas réamhshocraithe é {name} a thuilleadh."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "Is é {name} an {role} réamhshocraithe anois."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "Tá {n} cainéal Bus ag {name} anois."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "Seinneann {name} chuig {output} anois ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "Baineadh aschur éisteachta {id} de {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "Casadh {name} air."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "Múchadh {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "Airde {name} {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "Airde aschuir éisteachta {id} {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "Airde ionchuir {id} {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "Cuireadh ionchur {id} le {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "Nóta: is micreafón cluasáin Bluetooth é seo. Má úsáidtear é, aistrítear an cluasán go dtí a phróifíl glaonna, mar sin titeann an seinm go cáilíocht glao fad is atá an micreafón in úsáid."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "Baineadh ionchur {id} de {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "Casadh ionchur {id} air."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "Múchadh ionchur {id}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "Nascadh {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "Bhí {from} → {to} nasctha cheana."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "Dínascadh {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "Ní raibh sé ceangailte, mar sin ní raibh a naisc réamhshocraithe ar eolas: níl aige anois ach na naisc a shocraigh tú."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "Níl aon null sink ná loopback le hiompórtáil."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "Níl aon socrú '{id}' le hiompórtáil."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "Iompórtáilte mar {ids}. Tá na seanshocruithe fós ag rith; bain iad nuair a oibríonn na cinn nua."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "Bain gach gléas agus nasc JUNC agus stop juncd? Fanann do chumraíocht."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "Níor baineadh aon rud."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "Tá juncd fós ag rith (tosaíodh é lasmuigh de systemd)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "ní féidir {juncd} a rith: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "Níorbh fhéidir roinnt réad JUNC a bhaint."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "Tá JUNC bainte den chóras fuaime. Coimeádtar do chumraíocht in ~/.config/junc."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "níl breiseán barra JUNC ag {dir}"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "ní féidir {f} a athrú: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "níl socruithe Omarchy ag {dir}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "Ní le JUNC {path}; fágadh mar a bhí é"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "Ródú fuaime · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "ní féidir an áit a aimsiú chun an líne roghchláir a chur le {path}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "Níl aon teimpléad '{id}'."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "Ní ID=LUACH é '{a}'."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "Cruthaíodh {name} ({id}) ó {source}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "ní féidir {f} a scríobh: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "Easpórtáladh {name} chuig {file}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "Ceangailte le gléasanna an ríomhaire seo: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "ní féidir systemctl a rith: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "Níl {unit} suiteáilte"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "theip ar systemctl: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "tosaíonn sé ag logáil isteach"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "ní thosaíonn sé ag logáil isteach (tosaíonn sé nuair is gá)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; seirbhís {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", deamhan {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "níl scil JUNC ag {dir}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "ag gabháil: dada"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "ag gabháil: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: bainte"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "athraíodh an graf ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "Tá juncd ag rith"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "Stopadh juncd"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "a seinneann {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "an t-aschur réamhshocraithe"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "Cas “{name}” air"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "Múch “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "Stop “{name}” a úsáid mar ghléas réamhshocraithe"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "Déan ionchur réamhshocraithe de “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "Déan aschur réamhshocraithe de “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} ag {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, eisiach (ní chloistear ar na callairí a thuilleadh é)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "Cuir {src} le “{name}”, múchta"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "Cuir {src} le “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "Cuir {src} le “{name}” (ródaítear é nuair a thagann sé)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "Cruthaigh cábla “{name}” ó {from} go {to}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "Cruthaigh Junction “{name}” ({n} chainéal)"
+msgstr[1] "Cruthaigh Junction “{name}” ({n} chainéal)"
+msgstr[2] "Cruthaigh Junction “{name}” ({n} chainéal)"
+msgstr[3] "Cruthaigh Junction “{name}” ({n} gcainéal)"
+msgstr[4] "Cruthaigh Junction “{name}” ({n} cainéal)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "Seinn “{name}” ar {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "Athainmnigh “{old}” go “{new}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "Socraigh airde “{name}” go {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "Tabhair {n} chainéal Bus do “{name}”"
+msgstr[1] "Tabhair {n} chainéal Bus do “{name}”"
+msgstr[2] "Tabhair {n} chainéal Bus do “{name}”"
+msgstr[3] "Tabhair {n} gcainéal Bus do “{name}”"
+msgstr[4] "Tabhair {n} cainéal Bus do “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "Athraigh socruithe “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "Cas ionchur {src} de “{name}” air"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "Múch ionchur {src} de “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "Socraigh ionchur {src} de “{name}” go {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "Athraigh an chaoi a ródaítear {src} isteach i “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "Bain {src} de “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "Athraigh an chaoi a seinneann “{name}” ar {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "Stop “{name}” a sheinm ar {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "Scrios “{name}” agus a ródú"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "Gan athruithe"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "Tabhair an graf fuaime ar aon dul leis an gcumraíocht"

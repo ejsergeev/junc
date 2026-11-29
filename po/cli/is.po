@@ -1,0 +1,786 @@
+# JUNC CLI messages, Icelandic.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: is\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n%10 != 1 || n%100 == 11);\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "ekki í gangi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "stillingaskráin er með villu ({at}{msg}); síðustu gildu stillingar eru í notkun"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "í gangi {v}, tengt við PipeWire, stillingaútgáfa {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "í gangi, en {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "í gangi {v}; JUNC þarf 1.0 eða nýrra"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "í gangi {v}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "uppsett en ekki í gangi"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "ekki uppsett"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "í gangi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "uppsett en ekki í gangi; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "ekki uppsett; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: JACK-forrit fara í gegnum PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "jack2 er uppsett: JACK-forrit sniðganga PipeWire og ekki er hægt að beina þeim; skiptu því út fyrir pipewire-jack (pacman býðst til að fjarlægja jack2)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "ekkert JACK-safn; aðeins JACK-forrit þurfa það"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "ekki hægt að sjá hvaða JACK-safn er uppsett (ekkert pacman)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "ekki hægt að lesa PipeWire-stillingarnar"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "engar klukkustillingar fundust"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, quantum {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; þvingað með pw-metadata"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "ekki hægt að lesa tökutíðni tækjanna"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "engin klukkutíðni fannst"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; engin vélbúnaðartæki"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "öll vélbúnaðartæki geta keyrt á {rate}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device} keyrir á {own}, grafið á {rate}: hljóðið er umreiknað"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "enginn Asahi-DSP á undan hátölurunum: þeir hljóma þunnt og lágt"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "speakersafetyd er ekki í gangi: hátalararnir eru hafðir lágir til að verja þá"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "speakersafetyd er ekki uppsett: hátalararnir eru hafðir lágir til að verja þá"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "hátalararnir spila í gegnum Asahi-DSP ({dsp}); speakersafetyd í gangi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "ekkert er tengt án hans"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "ekki er hægt að beina forritum sem nota PulseAudio"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "Áttirðu við „{s}“?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "Engin Junction heitir „{name}“."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "Margar Junctions heita „{name}“."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "„{j}“ hefur ekkert inntak „{id}“."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "„{j}“ hefur ekkert hlustunarúttak „{id}“."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} í {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "{name} afrit"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "„{j}“ hefur þegar inntak „{id}“."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "„{j}“ hefur þegar hlustunarúttak „{id}“."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "„{j}“ hefur rásir 1 til {n}; það er engin rás {ch}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "„{j}“ þarf að minnsta kosti eina Bus-rás."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "„{t}“ er ekki rásarnúmer."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "„{j}“ hefur Bus-rásir 1 til {n}; það er engin rás {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "Það er engin tenging {a} → {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other} er áfram sjálfgefið {role}; gerðu þessa sjálfgefna með: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "„{id}“ er ekki eitt forrit inn í annað, svo það getur ekki verið snúra."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "virkt"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "bíður"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "slökkt"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "óþekkt"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "sjálfgefið inntak"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "sjálfgefið úttak"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "Engar Junctions enn. Búðu til eina: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "NAFN"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "STAÐA"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "INNTÖK"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "SJÁLFGEFIÐ"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "Stillingaskráin er með villur; síðustu gildu stillingar eru í notkun. Sjá: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, stillingaútgáfa {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} Junction"
+msgstr[1] "{n} Junctions"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "Stillingar: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "Tekur upp: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "ábending: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "forrit"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "tæki"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "vöktun"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "hljóðstyrkur {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} Bus-rás"
+msgstr[1] "{n} Bus-rásir"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "hnútur {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "Sendir til {app}: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "Inntök:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "Hlustun:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "í {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "Prufukeyrsla; engu var breytt. Framkvæmd myndi:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "Framkvæmt:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "{n} aðgerð á grafi í fyrsta skrefi"
+msgstr[1] "{n} aðgerðir á grafi í fyrsta skrefi"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; tengingar fylgja þegar nýju hnútarnir eru til"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "lausn: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "Engar skill-möppur fyrir gervigreindarfulltrúa fundust (~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "tengt"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "ekki tengt"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "þitt eigið junc, haldið"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "kveikt"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "eigin mappa með auðkenni JUNC, haldið"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "Stikueining"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "Valmyndarlína"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "Ábending: tengdu {key} við junc-gui í ~/.config/hypr/bindings.lua til að opna JUNC hvaðan sem er."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "frá {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "til {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "tekið upp af {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "tillaga: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "„{t}“ er ekki hljóðstyrkur."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "get ekki lesið {f}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: gilt"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "Það er engin útgáfa {v} af stillingaskema."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor} lauk ekki eðlilega"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "Bjó til {name} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "Bjó til snúru frá {from} til {to} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "Endurnefndi {old} í {new}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "Bjó til {id} sem afrit af {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "Eyða {name}? Beining þess stöðvast."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "{name} ekki eytt."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "{name} eytt."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "Skipti yfir í {name} sem sjálfgefið {role}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name} er ekki lengur sjálfgefið tæki."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name} er nú sjálfgefið {role}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "{name} hefur nú {n} Bus-rásir."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name} spilar nú á {output} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "Fjarlægði hlustunarúttak {id} úr {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "Kveikti á {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "Slökkti á {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name} hljóðstyrkur {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "Hlustunarúttak {id} hljóðstyrkur {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "Inntak {id} hljóðstyrkur {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "Bætti inntaki {id} við {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "Athugaðu: þetta er hljóðnemi á Bluetooth-heyrnartólum. Notkun hans skiptir heyrnartólunum yfir á símtalssnið, svo spilun fellur niður í símtalsgæði á meðan hljóðneminn er í notkun."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "Fjarlægði inntak {id} úr {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "Kveikti á inntaki {id}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "Slökkti á inntaki {id}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "Tengdi {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to} var þegar tengt."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "Aftengdi {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "Það var ekki tengt, svo sjálfgefnar tengingar þess voru óþekktar: það hefur nú aðeins tengingarnar sem þú settir."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "Engir null-sinks eða loopbacks til að flytja inn."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "Engin uppsetning „{id}“ til að flytja inn."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "Flutt inn sem {ids}. Gömlu uppsetningarnar keyra enn; fjarlægðu þær þegar þær nýju virka."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "Fjarlægja öll JUNC-tæki og tengingar og stöðva juncd? Stillingarnar þínar haldast."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "Engu fjarlægt."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "juncd keyrir enn (það var ræst utan systemd)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "get ekki keyrt {juncd}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "Ekki tókst að fjarlægja suma JUNC-hluti."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "JUNC hefur verið fjarlægt úr hljóðkerfinu. Stillingarnar þínar eru geymdar í ~/.config/junc."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "engin JUNC-stikuviðbót í {dir}"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "get ekki breytt {f}: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "engar Omarchy-stillingar í {dir}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path} tilheyrir ekki JUNC; það var látið óhreyft"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "Hljóðbeining · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "finn ekki hvar á að bæta valmyndarlínunni við í {path}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "Ekkert sniðmát „{id}“."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "„{a}“ er ekki ID=GILDI."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "Bjó til {name} ({id}) úr {source}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "get ekki skrifað {f}: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "Flutti {name} út í {file}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "Bundið tækjum þessarar tölvu: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "get ekki keyrt systemctl: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit} er ekki uppsett"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "systemctl mistókst: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "ræsist við innskráningu"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "ræsist ekki við innskráningu (það ræsist eftir þörfum)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; þjónusta {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", þjónn {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "engin JUNC-skill í {dir}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "tekur upp: ekkert"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "tekur upp: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: fjarlægt"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "graf breyttist ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "juncd er í gangi"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "juncd stöðvað"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "það sem {out} spilar"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "sjálfgefna úttakið"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "Kveikja á „{name}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "Slökkva á „{name}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "Hætta að nota „{name}“ sem sjálfgefið tæki"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "Gera „{name}“ að sjálfgefnu inntaki"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "Gera „{name}“ að sjálfgefnu úttaki"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} á {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, einkanot (heyrist ekki lengur í hátölurunum)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "Bæta {src} við „{name}“, slökkt"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "Bæta {src} við „{name}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "Bæta {src} við „{name}“ (beint þegar það birtist)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "Búa til snúru „{name}“ frá {from} til {to}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "Búa til Junction „{name}“ ({n} rás)"
+msgstr[1] "Búa til Junction „{name}“ ({n} rásir)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "Spila „{name}“ á {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "Endurnefna „{old}“ í „{new}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "Stilla hljóðstyrk „{name}“ á {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "Gefa „{name}“ {n} Bus-rás"
+msgstr[1] "Gefa „{name}“ {n} Bus-rásir"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "Breyta stillingum „{name}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "Kveikja á inntaki {src} í „{name}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "Slökkva á inntaki {src} í „{name}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "Stilla inntak {src} í „{name}“ á {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "Breyta hvernig {src} er beint í „{name}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "Fjarlægja {src} úr „{name}“"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "Breyta hvernig „{name}“ spilar á {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "Hætta að spila „{name}“ á {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "Eyða „{name}“ og beiningu þess"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "Engar breytingar"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "Samræma hljóðgrafið við stillingarnar"

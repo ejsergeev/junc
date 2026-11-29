@@ -1,0 +1,13 @@
+{
+  "popup.capturing": "Đang thu: %1",
+  "popup.empty": "Chưa có Junction. Mở JUNC để tạo một cái.",
+  "popup.notRunning": "JUNC không chạy.",
+  "popup.on": "%1 bật",
+  "popup.open": "Mở JUNC",
+  "row.cable": "Cáp",
+  "row.defaultInput": "Đầu vào mặc định",
+  "row.defaultOutput": "Đầu ra mặc định",
+  "row.junction": {
+    "other": "Junction · %1 đầu vào"
+  }
+}

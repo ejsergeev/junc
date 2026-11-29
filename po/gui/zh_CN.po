@@ -1,0 +1,1366 @@
+# JUNC GUI messages, Chinese (Simplified).
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc-gui\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default input"
+msgstr "默认输入"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default output"
+msgstr "默认输出"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Off · apps see silence"
+msgstr "关闭 · 应用只收到静音"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Cable"
+msgstr "线缆"
+
+#: crates/junc-gui/ui/app.slint
+msgid "not set up"
+msgstr "未设置"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "No inputs yet"
+msgstr "还没有输入"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} offline"
+msgstr "{0} 离线"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} waiting"
+msgstr "{0} 等待中"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint
+msgid "{0} volume"
+msgstr "{0} 音量"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
+msgid "Junctions"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Settings"
+msgstr "设置"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Audio service down"
+msgstr "音频服务已停止"
+
+#: crates/junc-gui/ui/app.slint
+msgid "routing paused"
+msgstr "路由已暂停"
+
+#: crates/junc-gui/ui/app.slint
+msgid "juncd is not running"
+msgstr "juncd 未运行"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No Junctions or Cables yet."
+msgstr "还没有 Junction 或线缆。"
+
+#: crates/junc-gui/ui/app.slint
+msgid "New"
+msgstr "新建"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Rename"
+msgstr "重命名"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Duplicate"
+msgstr "创建副本"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Turn off"
+msgstr "关闭"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Turn on"
+msgstr "开启"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Export preset…"
+msgstr "导出预设…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Import preset…"
+msgstr "导入预设…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Delete…"
+msgstr "删除…"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Mix apps and mics into one input"
+msgstr "把应用和麦克风混合成一个输入"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Send one app straight into another"
+msgstr "把一个应用直接送入另一个应用"
+
+#: crates/junc-gui/ui/app.slint
+msgid "From template…"
+msgstr "从模板…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Search templates and presets"
+msgstr "搜索模板和预设"
+
+#: crates/junc-gui/ui/app.slint
+msgid "use"
+msgstr "使用"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "撤销"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "新功能"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No presets yet: export one with Ctrl+E."
+msgstr "还没有预设：按 Ctrl+E 导出一个。"
+
+#: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
+msgid "Dismiss"
+msgstr "关闭"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/components/switch.slint
+msgid "off"
+msgstr "关"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Offline"
+msgstr "离线"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Not running"
+msgstr "未运行"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Exclusive"
+msgstr "独占"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
+msgid "Options"
+msgstr "选项"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for device…"
+msgstr "正在等待设备…"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for {0}…"
+msgstr "正在等待 {0}…"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} ch"
+msgstr "{0} 声道"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} of {1} linked"
+msgstr "已连接 {0}/{1}"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "音频服务器"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "会话管理器"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "PulseAudio 应用可以看到 Junction"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "JACK 应用可以看到 Junction"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "未运行"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "ok"
+msgstr "正常"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
+msgid "waiting"
+msgstr "等待中"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "missing"
+msgstr "缺失"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "mismatch"
+msgstr "不匹配"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/report.slint
+msgid "Copy"
+msgstr "复制"
+
+#: crates/junc-gui/ui/components/confirm.slint crates/junc-gui/ui/components/export.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/main.slint
+msgid "Cancel"
+msgstr "取消"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export preset"
+msgstr "导出预设"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "File name"
+msgstr "文件名"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Save to"
+msgstr "保存到"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "device-specific"
+msgstr "设备相关"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in."
+msgstr "导入时按名称匹配设备相关项。不在的设备显示为离线，直到你插入它们。"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export"
+msgstr "导出"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "capture {0}, playback to {1}"
+msgstr "从 {0} 录音，播放到 {1}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "no apps connected"
+msgstr "没有已连接的应用"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "loaded with {0}"
+msgstr "已用 {0} 加载"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "from a PipeWire config file"
+msgstr "来自 PipeWire 配置文件"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "{n} connected"
+msgid_plural "{n} connected"
+msgstr[0] "已连接 {n} 个"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import as"
+msgstr "导入为"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import existing setups"
+msgstr "导入现有设置"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Found in the running PipeWire graph. Imported setups become Junctions or Cables that JUNC keeps alive; remove the old modules yourself when you're happy."
+msgstr "在正在运行的 PipeWire 图中找到。导入的设置会成为由 JUNC 维持的 Junction 或线缆；确认无误后请自行移除旧模块。"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Looking for setups…"
+msgstr "正在查找设置…"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "No null sinks or loopbacks to import."
+msgstr "没有可导入的 null-sink 或环回。"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import {0}"
+msgstr "导入 {0}"
+
+#: crates/junc-gui/ui/components/inline-field.slint
+msgid "save"
+msgstr "保存"
+
+#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "取消"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy (Setup > Language)"
+msgstr "跟随 Omarchy（Setup > Language）"
+
+#: crates/junc-gui/ui/components/language-row.slint
+msgid "Current: {0}"
+msgstr "当前：{0}"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Language"
+msgstr "语言"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add"
+msgstr "添加"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "added"
+msgstr "已添加"
+
+#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "move"
+msgstr "移动"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "添加 {0} 声道"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "close"
+msgstr "关闭"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "linked"
+msgstr "已连接"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "offline"
+msgstr "离线"
+
+#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint
+msgid "Copy bug report"
+msgstr "复制错误报告"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Paste it into an issue. JUNC sends nothing by itself."
+msgstr "把它粘贴到 issue 中。JUNC 不会自行发送任何内容。"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Versions"
+msgstr "版本"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "JUNC, PipeWire, WirePlumber, kernel"
+msgstr "JUNC、PipeWire、WirePlumber、内核"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junction graph"
+msgstr "Junction 图"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junctions, Cables, Links, sample rate, quantum"
+msgstr "Junction、线缆、连接、采样率、quantum"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Recent logs"
+msgstr "最近日志"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Last {0} lines of {1}"
+msgstr "{1} 的最后 {0} 行"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Audio"
+msgstr "音频"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Never included"
+msgstr "从不包含"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Personal data"
+msgstr "个人数据"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "User name and home paths replaced with ~"
+msgstr "用户名和主目录路径替换为 ~"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Collecting…"
+msgstr "正在收集…"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Same report in a terminal:"
+msgstr "在终端中生成相同报告："
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Save to file…"
+msgstr "保存到文件…"
+
+#: crates/junc-gui/ui/components/switch.slint
+msgid "on"
+msgstr "开"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Change app…"
+msgstr "更换应用…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Name"
+msgstr "名称"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "From"
+msgstr "来源"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose an app"
+msgstr "选择应用"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · playing"
+msgstr "应用 · 正在播放"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · not running"
+msgstr "应用 · 未运行"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "To"
+msgstr "目标"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · hears this Cable as its input"
+msgstr "应用 · 把此线缆当作输入"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "No app yet"
+msgstr "还没有应用"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "The app whose sound goes in."
+msgstr "发出声音的应用。"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Choose app"
+msgstr "选择应用"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Pick the app that should hear it."
+msgstr "选择应听到它的应用。"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "output"
+msgstr "输出"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "input"
+msgstr "输入"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} channel {1}"
+msgstr "{0} 声道 {1}"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Volume"
+msgstr "音量"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Listen"
+msgstr "监听"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Listen output"
+msgstr "监听输出"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Hear the Cable on an output"
+msgstr "在输出设备上听此线缆"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} is muted in your speakers while the Cable carries it"
+msgstr "线缆传送 {0} 时，扬声器中的 {0} 被静音"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete"
+msgstr "删除"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "toggle"
+msgstr "切换"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "rename"
+msgstr "重命名"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App that hears the Cable"
+msgstr "听此线缆的应用"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App the Cable takes from"
+msgstr "线缆的来源应用"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Search apps"
+msgstr "搜索应用"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Only apps that are playing or have played this session."
+msgstr "仅显示正在播放或本次会话中播放过的应用。"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "pick"
+msgstr "选择"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete “{0}”?"
+msgstr "删除“{0}”？"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} goes back to its own input."
+msgstr "{0} 恢复使用自己的输入。"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Delete Cable"
+msgstr "删除线缆"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Run checks"
+msgstr "运行检查"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "System check"
+msgstr "系统检查"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "Checking…"
+msgstr "正在检查…"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Everything checks out."
+msgstr "一切正常。"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{n} issue found."
+msgid_plural "{n} issues found."
+msgstr[0] "发现 {n} 个问题。"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "音频可以工作，但这会损失音质并增加少许延迟。"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Quantum"
+msgstr "Quantum"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Sample rate"
+msgstr "采样率"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Speakers"
+msgstr "扬声器"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "junc daemon"
+msgstr "junc 守护进程"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "运行中"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{0}，{1} kHz · 每个缓冲区约 {2} ms"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Run again"
+msgstr "再次运行"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Back to Settings"
+msgstr "返回设置"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "No Junctions yet"
+msgstr "还没有 Junction"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Junction mixes apps and inputs into one virtual mic that any app can pick."
+msgstr "Junction 把应用和输入混合成一个虚拟麦克风，任何应用都可以选择它。"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Junction"
+msgstr "新建 Junction"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Cable"
+msgstr "新建线缆"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Cable sends one app straight into another."
+msgstr "线缆把一个应用直接送入另一个应用。"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "Import existing setups…"
+msgstr "导入现有设置…"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}"
+msgstr "声道 {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} ({1})"
+msgstr "声道 {0}（{1}）"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ({1})"
+msgstr "{0}（{1}）"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ← Ch {1}"
+msgstr "{0} ← 声道 {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Bus channels"
+msgstr "添加 Bus 声道"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Stereo pair"
+msgstr "立体声对"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mono"
+msgstr "单声道"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}–{1}"
+msgstr "声道 {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that pick this Junction see {0} channels."
+msgstr "选择此 Junction 的应用会看到 {0} 个声道。"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A Bus has at most 64 channels."
+msgstr "一个 Bus 最多 64 个声道。"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add"
+msgstr "添加"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} options"
+msgstr "{0} 选项"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mute {0} in your speakers while JUNC captures it."
+msgstr "JUNC 采集 {0} 时，在扬声器中将其静音。"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "FEEDS BUS"
+msgstr "送入 BUS"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Channel {0} feeds"
+msgstr "声道 {0} 送入"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove input"
+msgstr "移除输入"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default device"
+msgstr "默认设备"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default input"
+msgstr "用作默认输入"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default output"
+msgstr "用作默认输出"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default."
+msgstr "跟随系统默认设置的应用会使用此 Junction。关闭或删除它会恢复之前的默认设置。"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} App"
+msgid_plural "{n} Apps"
+msgstr[0] "{n} 个应用"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Device"
+msgid_plural "{n} Devices"
+msgstr[0] "{n} 个设备"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "{0}, {1}"
+msgstr "{0}、{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "None yet"
+msgstr "还没有"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} off"
+msgstr "{0} 关"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Channel"
+msgid_plural "{n} Channels"
+msgstr[0] "{n} 个声道"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "None"
+msgstr "无"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stacked"
+msgstr "叠加"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default"
+msgstr "默认"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Open file"
+msgstr "打开文件"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Restore"
+msgstr "恢复"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Leave as is"
+msgstr "保持不变"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Junction is off — apps see silence"
+msgstr "Junction 已关闭 — 应用只收到静音"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Inputs"
+msgstr "输入"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add input"
+msgstr "添加输入"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Bus"
+msgstr "Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Listen output"
+msgstr "添加监听输出"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pick an app, a mic or system audio."
+msgstr "选择应用、麦克风或系统音频。"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Not listening"
+msgstr "未监听"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Hear this Junction on an output."
+msgstr "在输出设备上听此 Junction。"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add listen output"
+msgstr "添加监听输出"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stereo"
+msgstr "立体声"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "mono"
+msgstr "单声道"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pro Audio"
+msgstr "Pro Audio"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} linked"
+msgstr "已连接 {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}–{1}"
+msgstr "输入 {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}"
+msgstr "输入 {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} in"
+msgstr "Bus 声道 {0} 输入"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} out"
+msgstr "Bus 声道 {0} 输出"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} → {1} {2}"
+msgstr "声道 {0} → {1} {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} {1} → Ch {2}"
+msgstr "{0} {1} → 声道 {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Click to unlink"
+msgstr "点击断开"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Release to link · Esc cancels"
+msgstr "松开以连接 · Esc 取消"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Enter connects · Esc cancels"
+msgstr "Enter 连接 · Esc 取消"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel link"
+msgstr "取消连接"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "target"
+msgstr "目标"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "connect"
+msgstr "连接"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "link"
+msgstr "连接"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "unlink"
+msgstr "断开"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Show Listen"
+msgstr "显示监听"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search output devices"
+msgstr "搜索输出设备"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search apps, inputs, system audio"
+msgstr "搜索应用、输入、系统音频"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Plug in headphones or a USB device to see it here."
+msgstr "插入耳机或 USB 设备后，它会显示在这里。"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that record from it hear silence until you pick another input there."
+msgstr "从它录音的应用会收到静音，直到你在那里选择另一个输入。"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "REMOVED WITH IT"
+msgstr "将一并移除"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Delete Junction"
+msgstr "删除 Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Step {0} of {1}"
+msgstr "第 {0} 步，共 {1} 步"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Welcome to JUNC"
+msgstr "欢迎使用 JUNC"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
+msgstr "JUNC 基于 PipeWire。正在检查所需组件是否已安装并运行。"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "junc doctor did not answer."
+msgstr "junc doctor 没有响应。"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Re-check"
+msgstr "重新检查"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Continue"
+msgstr "继续"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Install the missing package, then Re-check"
+msgstr "安装缺失的软件包，然后重新检查"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Send one app's sound straight into another app."
+msgstr "把一个应用的声音直接送入另一个应用。"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "e.g. {0}"
+msgstr "例如 {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Mic + App"
+msgstr "麦克风 + 应用"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Your mic and one app mixed into one input."
+msgstr "你的麦克风和一个应用混合成一个输入。"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Combine Inputs"
+msgstr "合并输入"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Two or more hardware inputs as one device."
+msgstr "把两个或更多硬件输入合成一个设备。"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Separate tracks"
+msgstr "分离音轨"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic and one app on separate Bus channels, for editing later."
+msgstr "麦克风和一个应用位于不同的 Bus 声道，便于后期编辑。"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Stream mix"
+msgstr "直播混音"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic, game and voice chat mixed into one input for streaming."
+msgstr "麦克风、游戏和语音聊天混合成一个输入，用于直播。"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Start empty"
+msgstr "从空白开始"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "A blank Junction. Add inputs yourself."
+msgstr "空白 Junction。自行添加输入。"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Bus Ch 1–2, nothing linked"
+msgstr "Bus 声道 1–2，未连接"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Start"
+msgstr "开始"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick a starting point"
+msgstr "选择起点"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Everything is editable afterwards. Your audio stack checked out."
+msgstr "之后一切都可以编辑。你的音频栈检查通过。"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Back"
+msgstr "返回"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "choose"
+msgstr "选择"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create {0}"
+msgstr "创建 {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "选择麦克风和应用。两者之后都可以更改。"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick what the template needs. You can change everything later."
+msgstr "选择模板所需内容。之后一切都可以更改。"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose"
+msgstr "选择"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "创建一个 Junction，两者位于 Bus 声道 1–2，没有监听输出。"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create Junction"
+msgstr "创建 Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "搜索正在运行的应用"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search"
+msgstr "搜索"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Can't reach the audio service"
+msgstr "无法连接音频服务"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Your Junctions are saved. Nothing is routed until PipeWire answers again."
+msgstr "你的 Junction 已保存。在 PipeWire 再次响应之前不会路由任何音频。"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Audio service"
+msgstr "音频服务"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Stopped with PipeWire"
+msgstr "随 PipeWire 停止"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "{0} is not running"
+msgstr "{0} 未运行"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "无响应"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Running · waiting for PipeWire"
+msgstr "运行中 · 等待 PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Retry"
+msgstr "重试"
+
+#: crates/junc-gui/ui/screens/service-down.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Open logs"
+msgstr "打开日志"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Opens {0}"
+msgstr "打开 {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Close"
+msgstr "关闭"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "General"
+msgstr "常规"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Start at login"
+msgstr "登录时启动"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
+msgstr "将 juncd 作为 systemd 用户服务运行，这样在打开应用之前 Junction 就已存在。"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Default sample rate"
+msgstr "默认采样率"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Used for new Junctions and Cables."
+msgstr "用于新的 Junction 和线缆。"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow PipeWire"
+msgstr "跟随 PipeWire"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Current language: {0}"
+msgstr "当前语言：{0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Off: JUNC uses the language you pick below."
+msgstr "关闭：JUNC 使用你在下方选择的语言。"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follows Omarchy. Turn off the switch above to pick one."
+msgstr "跟随 Omarchy。关闭上方开关即可自行选择。"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Shown by native name. Missing strings fall back to English."
+msgstr "以语言本身的名称显示。缺失的文本将显示为英语。"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Appearance"
+msgstr "外观"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy theme"
+msgstr "跟随 Omarchy 主题"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
+msgstr "通过 omarchy-theme-set 重新着色。关闭：使用 JUNC 自带的主题。"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "About"
+msgstr "关于"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Version"
+msgstr "版本"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "JUNC for Linux"
+msgstr "适用于 Linux 的 JUNC"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "License"
+msgstr "许可证"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Free software under the GNU GPL."
+msgstr "GNU GPL 下的自由软件。"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Source code"
+msgstr "源代码"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Existing setups"
+msgstr "现有设置"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Bring in null-sink and pw-loopback setups."
+msgstr "导入 null-sink 和 pw-loopback 设置。"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Import…"
+msgstr "导入…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Diagnostics"
+msgstr "诊断"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Versions, Junction graph and recent logs. No audio, no personal data."
+msgstr "版本、Junction 图和最近日志。不含音频，不含个人数据。"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Copy bug report…"
+msgstr "复制错误报告…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Same checks as junc doctor."
+msgstr "与 junc doctor 相同的检查。"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Logs"
+msgstr "日志"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Search languages"
+msgstr "搜索语言"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "{0} languages · type to filter · English is the fallback"
+msgstr "{0} 种语言 · 输入以筛选 · 英语为后备语言"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Capturing: {0}"
+msgstr "正在采集：{0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Open JUNC"
+msgstr "打开 JUNC"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Quit"
+msgstr "退出"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} of {1} channels"
+msgstr "{0}/{1} 个声道"
+
+#: crates/junc-gui/ui/view.slint
+msgid "more in Pro Audio"
+msgstr "Pro Audio 中有更多"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switches the device to the Pro Audio profile"
+msgstr "将设备切换到 Pro Audio 配置文件"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Use all channels"
+msgstr "使用所有声道"
+
+#: crates/junc-gui/ui/view.slint
+msgid "A2DP · hi-fi playback"
+msgstr "A2DP · 高保真播放"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Its mic switches the headset to the call profile (HFP): playback drops to call quality."
+msgstr "它的麦克风会把耳机切换到通话配置文件（HFP）：播放降为通话音质。"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add anyway"
+msgstr "仍然添加"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another mic"
+msgstr "选择其他麦克风"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Built-in"
+msgstr "内置"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Your presets"
+msgstr "你的预设"
+
+#: crates/junc-gui/ui/view.slint
+msgid "preset"
+msgstr "预设"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Links"
+msgstr "连接"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link between Inputs, Bus and Listen"
+msgid_plural "{n} Links between Inputs, Bus and Listen"
+msgstr[0] "输入、Bus 和监听之间的 {n} 个连接"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Exported to {0}"
+msgstr "已导出到 {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Could not export: {0}"
+msgstr "无法导出：{0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware input"
+msgstr "硬件输入"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An app that is playing"
+msgstr "正在播放的应用"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An output device"
+msgstr "输出设备"
+
+#: crates/junc-gui/ui/view.slint
+msgid "What an output plays"
+msgstr "输出设备播放的内容"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware inputs"
+msgstr "硬件输入"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Running apps"
+msgstr "正在运行的应用"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Output devices"
+msgstr "输出设备"
+
+#: crates/junc-gui/ui/view.slint
+msgid "System audio"
+msgstr "系统音频"
+
+#: crates/junc-gui/ui/view.slint
+msgid "JUNC updated to {0} · audio kept running"
+msgstr "JUNC 已更新到 {0} · 音频未中断"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error in {0} line {1}: {2}. Using last good config."
+msgstr "{0} 第 {1} 行配置错误：{2}。正在使用上一个有效配置。"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error: {0}. Using last good config."
+msgstr "配置错误：{0}。正在使用上一个有效配置。"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default input restored to {0}"
+msgstr "默认输入已恢复为 {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output restored to {0}"
+msgstr "默认输出已恢复为 {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Another app removed the link {0} → {1}"
+msgstr "另一个应用移除了连接 {0} → {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1} ({2})"
+msgstr "{0} {1}（{2}）"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Current"
+msgstr "当前"
+
+#: crates/junc-gui/ui/view.slint
+msgid "All languages"
+msgstr "所有语言"
+
+#: crates/junc-gui/ui/view.slint
+msgid "current"
+msgstr "当前"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Monitor of {0}"
+msgstr "{0} 的监视器"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output (follows system)"
+msgstr "默认输出（跟随系统）"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} copy"
+msgstr "{0} 副本"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} and {1}"
+msgstr "{0} 和 {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Input"
+msgid_plural "{n} Inputs"
+msgstr[0] "{n} 个输入"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link"
+msgid_plural "{n} Links"
+msgstr[0] "{n} 个连接"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Bus {0}"
+msgstr "Bus {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Listen output"
+msgid_plural "{n} Listen outputs"
+msgstr[0] "{n} 个监听输出"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} keeps playing as before."
+msgid_plural "{0} keep playing as before."
+msgstr[0] "{0} 照常播放。"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "移除监听输出"

@@ -1,0 +1,1386 @@
+# JUNC GUI messages, Lithuanian.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc-gui\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default input"
+msgstr "Numatytoji įvestis"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default output"
+msgstr "Numatytoji išvestis"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Off · apps see silence"
+msgstr "Išjungta · programos girdi tylą"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Cable"
+msgstr "Kabelis"
+
+#: crates/junc-gui/ui/app.slint
+msgid "not set up"
+msgstr "nesukonfigūruota"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "No inputs yet"
+msgstr "Įvesčių dar nėra"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} offline"
+msgstr "{0} neprisijungę"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} waiting"
+msgstr "{0} laukia"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint
+msgid "{0} volume"
+msgstr "{0} garsumas"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
+msgid "Junctions"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Settings"
+msgstr "Nustatymai"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Audio service down"
+msgstr "Garso tarnyba neveikia"
+
+#: crates/junc-gui/ui/app.slint
+msgid "routing paused"
+msgstr "nukreipimas pristabdytas"
+
+#: crates/junc-gui/ui/app.slint
+msgid "juncd is not running"
+msgstr "juncd neveikia"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No Junctions or Cables yet."
+msgstr "Junction ar kabelių dar nėra."
+
+#: crates/junc-gui/ui/app.slint
+msgid "New"
+msgstr "Nauja"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Rename"
+msgstr "Pervadinti"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Duplicate"
+msgstr "Dubliuoti"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Turn off"
+msgstr "Išjungti"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Turn on"
+msgstr "Įjungti"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Export preset…"
+msgstr "Eksportuoti išankstinę nuostatą…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Import preset…"
+msgstr "Importuoti išankstinę nuostatą…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Delete…"
+msgstr "Ištrinti…"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Mix apps and mics into one input"
+msgstr "Sumaišyti programas ir mikrofonus į vieną įvestį"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Send one app straight into another"
+msgstr "Siųsti vieną programą tiesiai į kitą"
+
+#: crates/junc-gui/ui/app.slint
+msgid "From template…"
+msgstr "Iš šablono…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Search templates and presets"
+msgstr "Ieškoti šablonų ir išankstinių nuostatų"
+
+#: crates/junc-gui/ui/app.slint
+msgid "use"
+msgstr "naudoti"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "Atšaukti"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "Kas naujo"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No presets yet: export one with Ctrl+E."
+msgstr "Išankstinių nuostatų dar nėra: eksportuokite su Ctrl+E."
+
+#: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
+msgid "Dismiss"
+msgstr "Uždaryti"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/components/switch.slint
+msgid "off"
+msgstr "išjungta"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Offline"
+msgstr "Neprisijungęs"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Not running"
+msgstr "Neveikia"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Exclusive"
+msgstr "Išskirtinis"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
+msgid "Options"
+msgstr "Parinktys"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for device…"
+msgstr "Laukiama įrenginio…"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for {0}…"
+msgstr "Laukiama {0}…"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} ch"
+msgstr "{0} kan."
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} of {1} linked"
+msgstr "Sujungta {0} iš {1}"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "Garso serveris"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "Seanso tvarkytuvė"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "PulseAudio programos mato Junction"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "JACK programos mato Junction"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "neveikia"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "ok"
+msgstr "gerai"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
+msgid "waiting"
+msgstr "laukia"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "missing"
+msgstr "trūksta"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "mismatch"
+msgstr "neatitinka"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/report.slint
+msgid "Copy"
+msgstr "Kopijuoti"
+
+#: crates/junc-gui/ui/components/confirm.slint crates/junc-gui/ui/components/export.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/main.slint
+msgid "Cancel"
+msgstr "Atšaukti"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export preset"
+msgstr "Eksportuoti išankstinę nuostatą"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "File name"
+msgstr "Failo pavadinimas"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Save to"
+msgstr "Įrašyti į"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "device-specific"
+msgstr "priklauso nuo įrenginio"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in."
+msgstr "Nuo įrenginio priklausantys elementai importuojant susiejami pagal pavadinimą. Trūkstami įrenginiai rodomi kaip neprisijungę, kol juos prijungsite."
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export"
+msgstr "Eksportuoti"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "capture {0}, playback to {1}"
+msgstr "įrašymas iš {0}, atkūrimas į {1}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "no apps connected"
+msgstr "neprijungta jokių programų"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "loaded with {0}"
+msgstr "įkelta su {0}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "from a PipeWire config file"
+msgstr "iš PipeWire konfigūracijos failo"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "{n} connected"
+msgid_plural "{n} connected"
+msgstr[0] "{n} prijungta"
+msgstr[1] "{n} prijungtos"
+msgstr[2] "{n} prijungta"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import as"
+msgstr "Importuoti kaip"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import existing setups"
+msgstr "Importuoti esamas sąrankas"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Found in the running PipeWire graph. Imported setups become Junctions or Cables that JUNC keeps alive; remove the old modules yourself when you're happy."
+msgstr "Rasta veikiančiame PipeWire grafe. Importuotos sąrankos tampa Junction arba kabeliais, kuriuos JUNC palaiko veikiančius; senus modulius pašalinkite patys, kai būsite patenkinti."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Looking for setups…"
+msgstr "Ieškoma sąrankų…"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "No null sinks or loopbacks to import."
+msgstr "Nėra null-sink ar loopback importavimui."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import {0}"
+msgstr "Importuoti {0}"
+
+#: crates/junc-gui/ui/components/inline-field.slint
+msgid "save"
+msgstr "įrašyti"
+
+#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "atšaukti"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy (Setup > Language)"
+msgstr "Sekti Omarchy (Setup > Language)"
+
+#: crates/junc-gui/ui/components/language-row.slint
+msgid "Current: {0}"
+msgstr "Dabartinė: {0}"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Language"
+msgstr "Kalba"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add"
+msgstr "pridėti"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "added"
+msgstr "pridėta"
+
+#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "move"
+msgstr "perkelti"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "pridėti {0} kan."
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "close"
+msgstr "uždaryti"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "linked"
+msgstr "sujungta"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "offline"
+msgstr "neprisijungęs"
+
+#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint
+msgid "Copy bug report"
+msgstr "Kopijuoti klaidos ataskaitą"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Paste it into an issue. JUNC sends nothing by itself."
+msgstr "Įklijuokite ją į pranešimą apie problemą. JUNC pats nieko nesiunčia."
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Versions"
+msgstr "Versijos"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "JUNC, PipeWire, WirePlumber, kernel"
+msgstr "JUNC, PipeWire, WirePlumber, branduolys"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junction graph"
+msgstr "Junction grafas"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junctions, Cables, Links, sample rate, quantum"
+msgstr "Junction, kabeliai, jungtys, diskretizavimo dažnis, kvantas"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Recent logs"
+msgstr "Naujausi žurnalai"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Last {0} lines of {1}"
+msgstr "Paskutinės {0} eilutės iš {1}"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Audio"
+msgstr "Garsas"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Never included"
+msgstr "Niekada neįtraukiama"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Personal data"
+msgstr "Asmens duomenys"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "User name and home paths replaced with ~"
+msgstr "Naudotojo vardas ir namų katalogo keliai pakeisti į ~"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Collecting…"
+msgstr "Renkama…"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Same report in a terminal:"
+msgstr "Ta pati ataskaita terminale:"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Save to file…"
+msgstr "Įrašyti į failą…"
+
+#: crates/junc-gui/ui/components/switch.slint
+msgid "on"
+msgstr "įjungta"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Change app…"
+msgstr "Keisti programą…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Name"
+msgstr "Pavadinimas"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "From"
+msgstr "Iš"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose an app"
+msgstr "Pasirinkite programą"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · playing"
+msgstr "Programa · groja"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · not running"
+msgstr "Programa · neveikia"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "To"
+msgstr "Į"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · hears this Cable as its input"
+msgstr "Programa · girdi šį kabelį kaip savo įvestį"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "No app yet"
+msgstr "Programos dar nėra"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "The app whose sound goes in."
+msgstr "Programa, kurios garsas patenka."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Choose app"
+msgstr "Pasirinkti programą"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Pick the app that should hear it."
+msgstr "Pasirinkite programą, kuri turi tai girdėti."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "output"
+msgstr "išvestis"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "input"
+msgstr "įvestis"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} channel {1}"
+msgstr "{0} kanalas {1}"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Volume"
+msgstr "Garsumas"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Listen"
+msgstr "Klausytis"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Listen output"
+msgstr "Klausymosi išvestis"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Hear the Cable on an output"
+msgstr "Girdėti kabelį per išvestį"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} is muted in your speakers while the Cable carries it"
+msgstr "{0} jūsų garsiakalbiuose nutildyta, kol kabelis ją perduoda"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete"
+msgstr "Ištrinti"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "toggle"
+msgstr "perjungti"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "rename"
+msgstr "pervadinti"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App that hears the Cable"
+msgstr "Programa, kuri girdi kabelį"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App the Cable takes from"
+msgstr "Programa, iš kurios kabelis ima garsą"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Search apps"
+msgstr "Ieškoti programų"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Only apps that are playing or have played this session."
+msgstr "Tik programos, kurios groja arba grojo šiame seanse."
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "pick"
+msgstr "pasirinkti"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete “{0}”?"
+msgstr "Ištrinti „{0}“?"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} goes back to its own input."
+msgstr "{0} grįžta prie savo įvesties."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Delete Cable"
+msgstr "Ištrinti kabelį"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Run checks"
+msgstr "Tikrinti"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "System check"
+msgstr "Sistemos patikra"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "Checking…"
+msgstr "Tikrinama…"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Everything checks out."
+msgstr "Viskas tvarkoje."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{n} issue found."
+msgid_plural "{n} issues found."
+msgstr[0] "Rasta {n} problema."
+msgstr[1] "Rastos {n} problemos."
+msgstr[2] "Rasta {n} problemų."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "Garsas veikia, bet tai kainuoja kokybę ir šiek tiek delsos."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Quantum"
+msgstr "Kvantas"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Sample rate"
+msgstr "Diskretizavimo dažnis"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Speakers"
+msgstr "Garsiakalbiai"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "junc daemon"
+msgstr "junc tarnyba"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "veikia"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{0} esant {1} kHz · apie {2} ms buferiui"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Run again"
+msgstr "Tikrinti dar kartą"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Back to Settings"
+msgstr "Atgal į nustatymus"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "No Junctions yet"
+msgstr "Junction dar nėra"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Junction mixes apps and inputs into one virtual mic that any app can pick."
+msgstr "Junction sumaišo programas ir įvestis į vieną virtualų mikrofoną, kurį gali pasirinkti bet kuri programa."
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Junction"
+msgstr "Nauja Junction"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Cable"
+msgstr "Naujas kabelis"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Cable sends one app straight into another."
+msgstr "Kabelis siunčia vieną programą tiesiai į kitą."
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "Import existing setups…"
+msgstr "Importuoti esamas sąrankas…"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}"
+msgstr "Kan. {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} ({1})"
+msgstr "Kan. {0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ← Ch {1}"
+msgstr "{0} ← kan. {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Bus channels"
+msgstr "Pridėti Bus kanalų"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Stereo pair"
+msgstr "Stereo pora"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mono"
+msgstr "Mono"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}–{1}"
+msgstr "Kan. {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that pick this Junction see {0} channels."
+msgstr "Programos, pasirinkusios šią Junction, mato {0} kan."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A Bus has at most 64 channels."
+msgstr "Bus turi daugiausia 64 kanalus."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add"
+msgstr "Pridėti"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} options"
+msgstr "{0} parinktys"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mute {0} in your speakers while JUNC captures it."
+msgstr "Nutildyti {0} garsiakalbiuose, kol JUNC tai įrašo."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "FEEDS BUS"
+msgstr "MAITINA BUS"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Channel {0} feeds"
+msgstr "Kanalas {0} maitina"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove input"
+msgstr "Pašalinti įvestį"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default device"
+msgstr "Numatytasis įrenginys"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default input"
+msgstr "Naudoti kaip numatytąją įvestį"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default output"
+msgstr "Naudoti kaip numatytąją išvestį"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default."
+msgstr "Sistemos numatytąjį įrenginį sekančios programos naudoja šią Junction. Išjungus ar ištrynus atkuriamas ankstesnis numatytasis."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} App"
+msgid_plural "{n} Apps"
+msgstr[0] "{n} programa"
+msgstr[1] "{n} programos"
+msgstr[2] "{n} programų"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Device"
+msgid_plural "{n} Devices"
+msgstr[0] "{n} įrenginys"
+msgstr[1] "{n} įrenginiai"
+msgstr[2] "{n} įrenginių"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "None yet"
+msgstr "Dar nėra"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} off"
+msgstr "{0} išjungta"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Channel"
+msgid_plural "{n} Channels"
+msgstr[0] "{n} kanalas"
+msgstr[1] "{n} kanalai"
+msgstr[2] "{n} kanalų"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "None"
+msgstr "Nėra"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stacked"
+msgstr "sudėta"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default"
+msgstr "Numatytasis"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Open file"
+msgstr "Atverti failą"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Restore"
+msgstr "Atkurti"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Leave as is"
+msgstr "Palikti kaip yra"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Junction is off — apps see silence"
+msgstr "Junction išjungta — programos girdi tylą"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Inputs"
+msgstr "Įvestys"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add input"
+msgstr "Pridėti įvestį"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Bus"
+msgstr "Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Listen output"
+msgstr "Pridėti klausymosi išvestį"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pick an app, a mic or system audio."
+msgstr "Pasirinkite programą, mikrofoną ar sistemos garsą."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Not listening"
+msgstr "Neklausoma"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Hear this Junction on an output."
+msgstr "Girdėti šią Junction per išvestį."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add listen output"
+msgstr "Pridėti klausymosi išvestį"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stereo"
+msgstr "stereo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "mono"
+msgstr "mono"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pro Audio"
+msgstr "Pro Audio"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} linked"
+msgstr "{0} sujungta"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}–{1}"
+msgstr "Įv. {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}"
+msgstr "Įv. {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} in"
+msgstr "Bus kanalas {0} įv."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} out"
+msgstr "Bus kanalas {0} išv."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} → {1} {2}"
+msgstr "Kan. {0} → {1} {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} {1} → Ch {2}"
+msgstr "{0} {1} → kan. {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Click to unlink"
+msgstr "Spustelėkite, kad atjungtumėte"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Release to link · Esc cancels"
+msgstr "Atleiskite, kad sujungtumėte · Esc atšaukia"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Enter connects · Esc cancels"
+msgstr "Enter sujungia · Esc atšaukia"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel link"
+msgstr "atšaukti sujungimą"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "target"
+msgstr "tikslas"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "connect"
+msgstr "prijungti"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "link"
+msgstr "sujungti"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "unlink"
+msgstr "atjungti"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Show Listen"
+msgstr "Rodyti klausymąsi"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search output devices"
+msgstr "Ieškoti išvesties įrenginių"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search apps, inputs, system audio"
+msgstr "Ieškoti programų, įvesčių, sistemos garso"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Plug in headphones or a USB device to see it here."
+msgstr "Prijunkite ausines ar USB įrenginį, kad jis atsirastų čia."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that record from it hear silence until you pick another input there."
+msgstr "Iš jos įrašančios programos girdės tylą, kol ten pasirinksite kitą įvestį."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "REMOVED WITH IT"
+msgstr "PAŠALINAMA KARTU"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Delete Junction"
+msgstr "Ištrinti Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Step {0} of {1}"
+msgstr "{0} žingsnis iš {1}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Welcome to JUNC"
+msgstr "Sveiki atvykę į JUNC"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
+msgstr "JUNC veikia PipeWire pagrindu. Tikrinama, ar reikalingos dalys įdiegtos ir veikia."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "junc doctor did not answer."
+msgstr "junc doctor neatsakė."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Re-check"
+msgstr "Tikrinti dar kartą"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Continue"
+msgstr "Tęsti"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Install the missing package, then Re-check"
+msgstr "Įdiekite trūkstamą paketą, tada tikrinkite dar kartą"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Send one app's sound straight into another app."
+msgstr "Siųsti vienos programos garsą tiesiai į kitą programą."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "e.g. {0}"
+msgstr "pvz., {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Mic + App"
+msgstr "Mikrofonas + programa"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Your mic and one app mixed into one input."
+msgstr "Jūsų mikrofonas ir viena programa, sumaišyti į vieną įvestį."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Combine Inputs"
+msgstr "Sujungti įvestis"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Two or more hardware inputs as one device."
+msgstr "Dvi ar daugiau aparatinių įvesčių kaip vienas įrenginys."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Separate tracks"
+msgstr "Atskiri takeliai"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic and one app on separate Bus channels, for editing later."
+msgstr "Mikrofonas ir viena programa atskiruose Bus kanaluose, vėlesniam redagavimui."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Stream mix"
+msgstr "Transliacijos miksas"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic, game and voice chat mixed into one input for streaming."
+msgstr "Mikrofonas, žaidimas ir balso pokalbis, sumaišyti į vieną įvestį transliacijai."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Start empty"
+msgstr "Pradėti tuščią"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "A blank Junction. Add inputs yourself."
+msgstr "Tuščia Junction. Įvestis pridėkite patys."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Bus Ch 1–2, nothing linked"
+msgstr "Bus kan. 1–2, niekas nesujungta"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Start"
+msgstr "Pradėti"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick a starting point"
+msgstr "Pasirinkite pradžios tašką"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Everything is editable afterwards. Your audio stack checked out."
+msgstr "Vėliau viską galima keisti. Jūsų garso sistema tvarkoje."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Back"
+msgstr "Atgal"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "choose"
+msgstr "pasirinkti"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create {0}"
+msgstr "Sukurti {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "Pasirinkite mikrofoną ir programą. Abu galėsite pakeisti vėliau."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick what the template needs. You can change everything later."
+msgstr "Pasirinkite, ko reikia šablonui. Viską galėsite pakeisti vėliau."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose"
+msgstr "Pasirinkti"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "Sukuria Junction su abiem Bus kan. 1–2 ir be klausymosi išvesties."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create Junction"
+msgstr "Sukurti Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "Ieškoti veikiančių programų"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search"
+msgstr "Ieškoti"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Can't reach the audio service"
+msgstr "Nepavyksta pasiekti garso tarnybos"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Your Junctions are saved. Nothing is routed until PipeWire answers again."
+msgstr "Jūsų Junction įrašytos. Niekas nenukreipiama, kol PipeWire vėl neatsakys."
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Audio service"
+msgstr "Garso tarnyba"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Stopped with PipeWire"
+msgstr "Sustabdyta kartu su PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "{0} is not running"
+msgstr "{0} neveikia"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "neatsako"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Running · waiting for PipeWire"
+msgstr "Veikia · laukia PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Retry"
+msgstr "Bandyti dar kartą"
+
+#: crates/junc-gui/ui/screens/service-down.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Open logs"
+msgstr "Atverti žurnalus"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Opens {0}"
+msgstr "Atveria {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Close"
+msgstr "Uždaryti"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "General"
+msgstr "Bendra"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Start at login"
+msgstr "Paleisti prisijungus"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
+msgstr "Paleidžia juncd kaip systemd naudotojo tarnybą, kad Junction egzistuotų dar prieš atveriant programą."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Default sample rate"
+msgstr "Numatytasis diskretizavimo dažnis"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Used for new Junctions and Cables."
+msgstr "Naudojamas naujoms Junction ir kabeliams."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow PipeWire"
+msgstr "Sekti PipeWire"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Current language: {0}"
+msgstr "Dabartinė kalba: {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Off: JUNC uses the language you pick below."
+msgstr "Išjungta: JUNC naudoja žemiau pasirinktą kalbą."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follows Omarchy. Turn off the switch above to pick one."
+msgstr "Seka Omarchy. Išjunkite jungiklį viršuje, kad pasirinktumėte."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Shown by native name. Missing strings fall back to English."
+msgstr "Rodoma gimtuoju pavadinimu. Trūkstami tekstai rodomi angliškai."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Appearance"
+msgstr "Išvaizda"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy theme"
+msgstr "Sekti Omarchy temą"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
+msgstr "Perdažo su omarchy-theme-set. Išjungta: naudojama JUNC pateikiama tema."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "About"
+msgstr "Apie"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Version"
+msgstr "Versija"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "JUNC for Linux"
+msgstr "JUNC Linux sistemai"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "License"
+msgstr "Licencija"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Free software under the GNU GPL."
+msgstr "Laisva programinė įranga pagal GNU GPL."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Source code"
+msgstr "Pirminis kodas"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Existing setups"
+msgstr "Esamos sąrankos"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Bring in null-sink and pw-loopback setups."
+msgstr "Perkelti null-sink ir pw-loopback sąrankas."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Import…"
+msgstr "Importuoti…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Versions, Junction graph and recent logs. No audio, no personal data."
+msgstr "Versijos, Junction grafas ir naujausi žurnalai. Jokio garso, jokių asmens duomenų."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Copy bug report…"
+msgstr "Kopijuoti klaidos ataskaitą…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Same checks as junc doctor."
+msgstr "Tos pačios patikros kaip junc doctor."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Logs"
+msgstr "Žurnalai"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Search languages"
+msgstr "Ieškoti kalbų"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "{0} languages · type to filter · English is the fallback"
+msgstr "{0} kalbos · rašykite filtravimui · atsarginė kalba – anglų"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Capturing: {0}"
+msgstr "Įrašoma: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Open JUNC"
+msgstr "Atverti JUNC"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Quit"
+msgstr "Išeiti"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} of {1} channels"
+msgstr "{0} iš {1} kanalų"
+
+#: crates/junc-gui/ui/view.slint
+msgid "more in Pro Audio"
+msgstr "daugiau per Pro Audio"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switches the device to the Pro Audio profile"
+msgstr "Perjungia įrenginį į Pro Audio profilį"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Use all channels"
+msgstr "Naudoti visus kanalus"
+
+#: crates/junc-gui/ui/view.slint
+msgid "A2DP · hi-fi playback"
+msgstr "A2DP · hi-fi atkūrimas"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Its mic switches the headset to the call profile (HFP): playback drops to call quality."
+msgstr "Jo mikrofonas perjungia ausines į skambučio profilį (HFP): atkūrimas nukrenta iki skambučio kokybės."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add anyway"
+msgstr "Vis tiek pridėti"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another mic"
+msgstr "Pasirinkti kitą mikrofoną"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Built-in"
+msgstr "Integruoti"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Your presets"
+msgstr "Jūsų išankstinės nuostatos"
+
+#: crates/junc-gui/ui/view.slint
+msgid "preset"
+msgstr "išankstinė nuostata"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Links"
+msgstr "Jungtys"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link between Inputs, Bus and Listen"
+msgid_plural "{n} Links between Inputs, Bus and Listen"
+msgstr[0] "{n} jungtis tarp įvesčių, Bus ir klausymosi"
+msgstr[1] "{n} jungtys tarp įvesčių, Bus ir klausymosi"
+msgstr[2] "{n} jungčių tarp įvesčių, Bus ir klausymosi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Exported to {0}"
+msgstr "Eksportuota į {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Could not export: {0}"
+msgstr "Nepavyko eksportuoti: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware input"
+msgstr "Aparatinė įvestis"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An app that is playing"
+msgstr "Grojanti programa"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An output device"
+msgstr "Išvesties įrenginys"
+
+#: crates/junc-gui/ui/view.slint
+msgid "What an output plays"
+msgstr "Ką groja išvestis"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware inputs"
+msgstr "Aparatinės įvestys"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Running apps"
+msgstr "Veikiančios programos"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Output devices"
+msgstr "Išvesties įrenginiai"
+
+#: crates/junc-gui/ui/view.slint
+msgid "System audio"
+msgstr "Sistemos garsas"
+
+#: crates/junc-gui/ui/view.slint
+msgid "JUNC updated to {0} · audio kept running"
+msgstr "JUNC atnaujinta į {0} · garsas nenutrūko"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error in {0} line {1}: {2}. Using last good config."
+msgstr "Konfigūracijos klaida {0}, eilutė {1}: {2}. Naudojama paskutinė veikianti konfigūracija."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error: {0}. Using last good config."
+msgstr "Konfigūracijos klaida: {0}. Naudojama paskutinė veikianti konfigūracija."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default input restored to {0}"
+msgstr "Numatytoji įvestis atkurta į {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output restored to {0}"
+msgstr "Numatytoji išvestis atkurta į {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Another app removed the link {0} → {1}"
+msgstr "Kita programa pašalino jungtį {0} → {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1} ({2})"
+msgstr "{0} {1} ({2})"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Current"
+msgstr "Dabartinė"
+
+#: crates/junc-gui/ui/view.slint
+msgid "All languages"
+msgstr "Visos kalbos"
+
+#: crates/junc-gui/ui/view.slint
+msgid "current"
+msgstr "dabartinė"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Monitor of {0}"
+msgstr "{0} monitorius"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output (follows system)"
+msgstr "Numatytoji išvestis (seka sistemą)"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} copy"
+msgstr "{0} kopija"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} and {1}"
+msgstr "{0} ir {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Input"
+msgid_plural "{n} Inputs"
+msgstr[0] "{n} įvestis"
+msgstr[1] "{n} įvestys"
+msgstr[2] "{n} įvesčių"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link"
+msgid_plural "{n} Links"
+msgstr[0] "{n} jungtis"
+msgstr[1] "{n} jungtys"
+msgstr[2] "{n} jungčių"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Bus {0}"
+msgstr "Bus {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Listen output"
+msgid_plural "{n} Listen outputs"
+msgstr[0] "{n} klausymosi išvestis"
+msgstr[1] "{n} klausymosi išvestys"
+msgstr[2] "{n} klausymosi išvesčių"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} keeps playing as before."
+msgid_plural "{0} keep playing as before."
+msgstr[0] "{0} toliau groja kaip anksčiau."
+msgstr[1] "{0} toliau groja kaip anksčiau."
+msgstr[2] "{0} toliau groja kaip anksčiau."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Pašalinti klausymosi išvestį"

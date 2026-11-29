@@ -1,0 +1,1376 @@
+# JUNC GUI messages, Uzbek.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc-gui\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default input"
+msgstr "Standart kirish"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default output"
+msgstr "Standart chiqish"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Off · apps see silence"
+msgstr "Oʻchiq · ilovalar sukunatni eshitadi"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Cable"
+msgstr "Kabel"
+
+#: crates/junc-gui/ui/app.slint
+msgid "not set up"
+msgstr "sozlanmagan"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "No inputs yet"
+msgstr "Hali kirishlar yoʻq"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} offline"
+msgstr "{0} oflayn"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} waiting"
+msgstr "{0} kutmoqda"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint
+msgid "{0} volume"
+msgstr "{0} ovozi"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
+msgid "Junctions"
+msgstr "Junctions"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Settings"
+msgstr "Sozlamalar"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Audio service down"
+msgstr "Audio xizmati ishlamayapti"
+
+#: crates/junc-gui/ui/app.slint
+msgid "routing paused"
+msgstr "marshrutlash toʻxtatilgan"
+
+#: crates/junc-gui/ui/app.slint
+msgid "juncd is not running"
+msgstr "juncd ishlamayapti"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No Junctions or Cables yet."
+msgstr "Hali Junction yoki kabellar yoʻq."
+
+#: crates/junc-gui/ui/app.slint
+msgid "New"
+msgstr "Yangi"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Rename"
+msgstr "Qayta nomlash"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Duplicate"
+msgstr "Nusxalash"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Turn off"
+msgstr "Oʻchirish"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Turn on"
+msgstr "Yoqish"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Export preset…"
+msgstr "Presetni eksport qilish…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Import preset…"
+msgstr "Presetni import qilish…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Delete…"
+msgstr "Oʻchirib tashlash…"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Mix apps and mics into one input"
+msgstr "Ilova va mikrofonlarni bitta kirishga aralashtirish"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Send one app straight into another"
+msgstr "Bir ilovani toʻgʻridan-toʻgʻri boshqasiga yuborish"
+
+#: crates/junc-gui/ui/app.slint
+msgid "From template…"
+msgstr "Shablondan…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Search templates and presets"
+msgstr "Shablon va presetlarni qidirish"
+
+#: crates/junc-gui/ui/app.slint
+msgid "use"
+msgstr "ishlatish"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "Ortga qaytarish"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "Yangiliklar"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No presets yet: export one with Ctrl+E."
+msgstr "Hali presetlar yoʻq: Ctrl+E bilan birini eksport qiling."
+
+#: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
+msgid "Dismiss"
+msgstr "Yopish"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/components/switch.slint
+msgid "off"
+msgstr "oʻchiq"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Offline"
+msgstr "Oflayn"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Not running"
+msgstr "Ishlamayapti"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Exclusive"
+msgstr "Eksklyuziv"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
+msgid "Options"
+msgstr "Parametrlar"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for device…"
+msgstr "Qurilma kutilmoqda…"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for {0}…"
+msgstr "{0} kutilmoqda…"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} ch"
+msgstr "{0} kanal"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} of {1} linked"
+msgstr "{1} tadan {0} tasi ulangan"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "Audio server"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "Seans menejeri"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "PulseAudio ilovalari Junctionlarni koʻra oladi"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "JACK ilovalari Junctionlarni koʻra oladi"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "ishlamayapti"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "ok"
+msgstr "ok"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
+msgid "waiting"
+msgstr "kutmoqda"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "missing"
+msgstr "yoʻq"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "mismatch"
+msgstr "mos emas"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/report.slint
+msgid "Copy"
+msgstr "Nusxa olish"
+
+#: crates/junc-gui/ui/components/confirm.slint crates/junc-gui/ui/components/export.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/main.slint
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export preset"
+msgstr "Presetni eksport qilish"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "File name"
+msgstr "Fayl nomi"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Save to"
+msgstr "Saqlash joyi"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "device-specific"
+msgstr "qurilmaga xos"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in."
+msgstr "Qurilmaga xos elementlar import paytida nomi boʻyicha moslanadi. Mavjud boʻlmagan qurilmalar ulanmaguncha oflayn koʻrinadi."
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export"
+msgstr "Eksport qilish"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "capture {0}, playback to {1}"
+msgstr "{0} dan yozib olish, {1} ga ijro"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "no apps connected"
+msgstr "hech qanday ilova ulanmagan"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "loaded with {0}"
+msgstr "{0} bilan yuklangan"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "from a PipeWire config file"
+msgstr "PipeWire konfiguratsiya faylidan"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "{n} connected"
+msgid_plural "{n} connected"
+msgstr[0] "{n} ta ulangan"
+msgstr[1] "{n} ta ulangan"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import as"
+msgstr "Quyidagicha import qilish"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import existing setups"
+msgstr "Mavjud sozlamalarni import qilish"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Found in the running PipeWire graph. Imported setups become Junctions or Cables that JUNC keeps alive; remove the old modules yourself when you're happy."
+msgstr "Ishlayotgan PipeWire grafida topildi. Import qilingan sozlamalar JUNC ishlatib turadigan Junction yoki kabellarga aylanadi; hammasi joyida boʻlsa, eski modullarni oʻzingiz olib tashlang."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Looking for setups…"
+msgstr "Sozlamalar qidirilmoqda…"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "No null sinks or loopbacks to import."
+msgstr "Import qilish uchun null sink yoki loopback yoʻq."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import {0}"
+msgstr "{0} ni import qilish"
+
+#: crates/junc-gui/ui/components/inline-field.slint
+msgid "save"
+msgstr "saqlash"
+
+#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "bekor qilish"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy (Setup > Language)"
+msgstr "Omarchy’ga ergashish (Setup > Language)"
+
+#: crates/junc-gui/ui/components/language-row.slint
+msgid "Current: {0}"
+msgstr "Joriy: {0}"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Language"
+msgstr "Til"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add"
+msgstr "qoʻshish"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "added"
+msgstr "qoʻshildi"
+
+#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "move"
+msgstr "surish"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "{0} kanal qoʻshish"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "close"
+msgstr "yopish"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "linked"
+msgstr "ulangan"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "offline"
+msgstr "oflayn"
+
+#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint
+msgid "Copy bug report"
+msgstr "Xato hisobotidan nusxa olish"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Paste it into an issue. JUNC sends nothing by itself."
+msgstr "Uni issue’ga joylashtiring. JUNC oʻzi hech narsa yubormaydi."
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Versions"
+msgstr "Versiyalar"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "JUNC, PipeWire, WirePlumber, kernel"
+msgstr "JUNC, PipeWire, WirePlumber, yadro"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junction graph"
+msgstr "Junction grafi"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junctions, Cables, Links, sample rate, quantum"
+msgstr "Junctionlar, kabellar, ulanishlar, diskretlash chastotasi, kvant"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Recent logs"
+msgstr "Soʻnggi loglar"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Last {0} lines of {1}"
+msgstr "{1} ning oxirgi {0} qatori"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Audio"
+msgstr "Audio"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Never included"
+msgstr "Hech qachon kiritilmaydi"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Personal data"
+msgstr "Shaxsiy maʼlumotlar"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "User name and home paths replaced with ~"
+msgstr "Foydalanuvchi nomi va uy yoʻllari ~ bilan almashtirilgan"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Collecting…"
+msgstr "Yigʻilmoqda…"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Same report in a terminal:"
+msgstr "Terminalda xuddi shu hisobot:"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Save to file…"
+msgstr "Faylga saqlash…"
+
+#: crates/junc-gui/ui/components/switch.slint
+msgid "on"
+msgstr "yoqiq"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Change app…"
+msgstr "Ilovani almashtirish…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Name"
+msgstr "Nomi"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "From"
+msgstr "Manba"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose an app"
+msgstr "Ilovani tanlang"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · playing"
+msgstr "Ilova · ijro etmoqda"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · not running"
+msgstr "Ilova · ishlamayapti"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "To"
+msgstr "Manzil"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · hears this Cable as its input"
+msgstr "Ilova · bu kabelni oʻz kirishi sifatida eshitadi"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "No app yet"
+msgstr "Hali ilova yoʻq"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "The app whose sound goes in."
+msgstr "Ovozi kiradigan ilova."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Choose app"
+msgstr "Ilovani tanlash"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Pick the app that should hear it."
+msgstr "Buni eshitishi kerak boʻlgan ilovani tanlang."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "output"
+msgstr "chiqish"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "input"
+msgstr "kirish"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} channel {1}"
+msgstr "{0} kanal {1}"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Volume"
+msgstr "Ovoz balandligi"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Listen"
+msgstr "Tinglash"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Listen output"
+msgstr "Tinglash chiqishi"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Hear the Cable on an output"
+msgstr "Kabelni chiqish qurilmasida eshitish"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} is muted in your speakers while the Cable carries it"
+msgstr "Kabel {0} ni uzatayotganda u karnaylaringizda ovozsiz boʻladi"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete"
+msgstr "Oʻchirib tashlash"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "toggle"
+msgstr "almashtirish"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "rename"
+msgstr "qayta nomlash"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App that hears the Cable"
+msgstr "Kabelni eshitadigan ilova"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App the Cable takes from"
+msgstr "Kabel oladigan ilova"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Search apps"
+msgstr "Ilovalarni qidirish"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Only apps that are playing or have played this session."
+msgstr "Faqat hozir ijro etayotgan yoki shu seansda ijro etgan ilovalar."
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "pick"
+msgstr "tanlash"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete “{0}”?"
+msgstr "“{0}” oʻchirib tashlansinmi?"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} goes back to its own input."
+msgstr "{0} oʻz kirishiga qaytadi."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Delete Cable"
+msgstr "Kabelni oʻchirib tashlash"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Run checks"
+msgstr "Tekshirish"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "System check"
+msgstr "Tizim tekshiruvi"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "Checking…"
+msgstr "Tekshirilmoqda…"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Everything checks out."
+msgstr "Hammasi joyida."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{n} issue found."
+msgid_plural "{n} issues found."
+msgstr[0] "{n} ta muammo topildi."
+msgstr[1] "{n} ta muammo topildi."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "Audio ishlaydi, lekin bu sifatni pasaytiradi va biroz kechikish qoʻshadi."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Quantum"
+msgstr "Kvant"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Sample rate"
+msgstr "Diskretlash chastotasi"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Speakers"
+msgstr "Karnaylar"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "junc daemon"
+msgstr "junc demoni"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "ishlamoqda"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{1} kHz da {0} · har bir buferga taxminan {2} ms"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Run again"
+msgstr "Qayta tekshirish"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Back to Settings"
+msgstr "Sozlamalarga qaytish"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "No Junctions yet"
+msgstr "Hali Junctionlar yoʻq"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Junction mixes apps and inputs into one virtual mic that any app can pick."
+msgstr "Junction ilova va kirishlarni istalgan ilova tanlay oladigan bitta virtual mikrofonga aralashtiradi."
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Junction"
+msgstr "Yangi Junction"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Cable"
+msgstr "Yangi kabel"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Cable sends one app straight into another."
+msgstr "Kabel bir ilovani toʻgʻridan-toʻgʻri boshqasiga yuboradi."
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "Import existing setups…"
+msgstr "Mavjud sozlamalarni import qilish…"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}"
+msgstr "Kanal {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} ({1})"
+msgstr "Kanal {0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ← Ch {1}"
+msgstr "{0} ← Kanal {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Bus channels"
+msgstr "Bus kanallarini qoʻshish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Stereo pair"
+msgstr "Stereo juftlik"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mono"
+msgstr "Mono"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}–{1}"
+msgstr "Kanal {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that pick this Junction see {0} channels."
+msgstr "Bu Junctionni tanlagan ilovalar {0} ta kanalni koʻradi."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A Bus has at most 64 channels."
+msgstr "Bus’da koʻpi bilan 64 ta kanal boʻladi."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add"
+msgstr "Qoʻshish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} options"
+msgstr "{0} parametrlari"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mute {0} in your speakers while JUNC captures it."
+msgstr "JUNC {0} ni yozib olayotganda uni karnaylaringizda ovozsiz qilish."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "FEEDS BUS"
+msgstr "BUS’GA UZATADI"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Channel {0} feeds"
+msgstr "Kanal {0} uzatadi"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove input"
+msgstr "Kirishni olib tashlash"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default device"
+msgstr "Standart qurilma"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default input"
+msgstr "Standart kirish sifatida ishlatish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default output"
+msgstr "Standart chiqish sifatida ishlatish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default."
+msgstr "Tizim standartiga ergashadigan ilovalar shu Junctionni ishlatadi. Uni oʻchirish yoki oʻchirib tashlash oldingi standartni tiklaydi."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} App"
+msgid_plural "{n} Apps"
+msgstr[0] "{n} ta ilova"
+msgstr[1] "{n} ta ilova"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Device"
+msgid_plural "{n} Devices"
+msgstr[0] "{n} ta qurilma"
+msgstr[1] "{n} ta qurilma"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "None yet"
+msgstr "Hali yoʻq"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} off"
+msgstr "{0} oʻchiq"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Channel"
+msgid_plural "{n} Channels"
+msgstr[0] "{n} ta kanal"
+msgstr[1] "{n} ta kanal"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "None"
+msgstr "Yoʻq"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stacked"
+msgstr "ustma-ust"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default"
+msgstr "Standart"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Open file"
+msgstr "Faylni ochish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Restore"
+msgstr "Tiklash"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Leave as is"
+msgstr "Oʻz holicha qoldirish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Junction is off — apps see silence"
+msgstr "Junction oʻchiq — ilovalar sukunatni eshitadi"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Inputs"
+msgstr "Kirishlar"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add input"
+msgstr "Kirish qoʻshish"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Bus"
+msgstr "Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Listen output"
+msgstr "Tinglash chiqishini qoʻshish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pick an app, a mic or system audio."
+msgstr "Ilova, mikrofon yoki tizim ovozini tanlang."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Not listening"
+msgstr "Tinglanmayapti"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Hear this Junction on an output."
+msgstr "Bu Junctionni chiqish qurilmasida eshitish."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add listen output"
+msgstr "Tinglash chiqishini qoʻshish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stereo"
+msgstr "stereo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "mono"
+msgstr "mono"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pro Audio"
+msgstr "Pro Audio"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} linked"
+msgstr "{0} ulangan"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}–{1}"
+msgstr "Kirish {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}"
+msgstr "Kirish {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} in"
+msgstr "Bus kanali {0} kirish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} out"
+msgstr "Bus kanali {0} chiqish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} → {1} {2}"
+msgstr "Kanal {0} → {1} {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} {1} → Ch {2}"
+msgstr "{0} {1} → Kanal {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Click to unlink"
+msgstr "Uzish uchun bosing"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Release to link · Esc cancels"
+msgstr "Qoʻyib yuborsangiz ulanadi · Esc bekor qiladi"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Enter connects · Esc cancels"
+msgstr "Enter ulaydi · Esc bekor qiladi"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel link"
+msgstr "ulashni bekor qilish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "target"
+msgstr "nishon"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "connect"
+msgstr "ulash"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "link"
+msgstr "ulash"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "unlink"
+msgstr "uzish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Show Listen"
+msgstr "Tinglashni koʻrsatish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search output devices"
+msgstr "Chiqish qurilmalarini qidirish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search apps, inputs, system audio"
+msgstr "Ilovalar, kirishlar, tizim ovozini qidirish"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Plug in headphones or a USB device to see it here."
+msgstr "Bu yerda koʻrinishi uchun quloqchin yoki USB qurilmani ulang."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that record from it hear silence until you pick another input there."
+msgstr "Undan yozib oladigan ilovalar u yerda boshqa kirishni tanlamaguningizcha sukunatni eshitadi."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "REMOVED WITH IT"
+msgstr "U BILAN BIRGA OLIB TASHLANADI"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Delete Junction"
+msgstr "Junctionni oʻchirib tashlash"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Step {0} of {1}"
+msgstr "{0}/{1}-qadam"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Welcome to JUNC"
+msgstr "JUNC’ga xush kelibsiz"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
+msgstr "JUNC PipeWire asosida ishlaydi. Kerakli qismlar oʻrnatilgan va ishlayotganini tekshirmoqda."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "junc doctor did not answer."
+msgstr "junc doctor javob bermadi."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Re-check"
+msgstr "Qayta tekshirish"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Continue"
+msgstr "Davom etish"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Install the missing package, then Re-check"
+msgstr "Yetishmayotgan paketni oʻrnating, soʻng qayta tekshiring"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Send one app's sound straight into another app."
+msgstr "Bir ilova ovozini toʻgʻridan-toʻgʻri boshqa ilovaga yuborish."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "e.g. {0}"
+msgstr "masalan, {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Mic + App"
+msgstr "Mikrofon + ilova"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Your mic and one app mixed into one input."
+msgstr "Mikrofoningiz va bitta ilova bitta kirishga aralashtirilgan."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Combine Inputs"
+msgstr "Kirishlarni birlashtirish"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Two or more hardware inputs as one device."
+msgstr "Ikki yoki undan ortiq apparat kirishi bitta qurilma sifatida."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Separate tracks"
+msgstr "Alohida treklar"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic and one app on separate Bus channels, for editing later."
+msgstr "Mikrofon va bitta ilova alohida Bus kanallarida, keyinroq tahrirlash uchun."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Stream mix"
+msgstr "Strim miksi"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic, game and voice chat mixed into one input for streaming."
+msgstr "Strim uchun mikrofon, oʻyin va ovozli chat bitta kirishga aralashtirilgan."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Start empty"
+msgstr "Boʻsh boshlash"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "A blank Junction. Add inputs yourself."
+msgstr "Boʻsh Junction. Kirishlarni oʻzingiz qoʻshing."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Bus Ch 1–2, nothing linked"
+msgstr "Bus kanal 1–2, hech narsa ulanmagan"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Start"
+msgstr "Boshlash"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick a starting point"
+msgstr "Boshlangʻich nuqtani tanlang"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Everything is editable afterwards. Your audio stack checked out."
+msgstr "Keyin hammasini tahrirlash mumkin. Audio stekingiz joyida."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Back"
+msgstr "Orqaga"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "choose"
+msgstr "tanlash"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create {0}"
+msgstr "{0} yaratish"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "Mikrofon va ilovani tanlang. Ikkalasini keyin oʻzgartirish mumkin."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick what the template needs. You can change everything later."
+msgstr "Shablonga keraklisini tanlang. Keyin hammasini oʻzgartirish mumkin."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose"
+msgstr "Tanlash"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "Ikkalasi Bus kanal 1–2 da boʻlgan, tinglash chiqishisiz Junction yaratadi."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create Junction"
+msgstr "Junction yaratish"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "Ishlayotgan ilovalarni qidirish"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search"
+msgstr "Qidirish"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Can't reach the audio service"
+msgstr "Audio xizmatiga ulanib boʻlmayapti"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Your Junctions are saved. Nothing is routed until PipeWire answers again."
+msgstr "Junctionlaringiz saqlangan. PipeWire yana javob bermaguncha hech narsa yoʻnaltirilmaydi."
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Audio service"
+msgstr "Audio xizmati"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Stopped with PipeWire"
+msgstr "PipeWire bilan birga toʻxtadi"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "{0} is not running"
+msgstr "{0} ishlamayapti"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "javob bermayapti"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Running · waiting for PipeWire"
+msgstr "Ishlamoqda · PipeWire kutilmoqda"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Retry"
+msgstr "Qayta urinish"
+
+#: crates/junc-gui/ui/screens/service-down.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Open logs"
+msgstr "Loglarni ochish"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Opens {0}"
+msgstr "{0} ni ochadi"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Close"
+msgstr "Yopish"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "General"
+msgstr "Umumiy"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Start at login"
+msgstr "Tizimga kirishda ishga tushirish"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
+msgstr "juncd ni systemd foydalanuvchi xizmati sifatida ishga tushiradi, shunda Junctionlar ilovani ochishingizdan oldin mavjud boʻladi."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Default sample rate"
+msgstr "Standart diskretlash chastotasi"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Used for new Junctions and Cables."
+msgstr "Yangi Junction va kabellar uchun."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow PipeWire"
+msgstr "PipeWire boʻyicha"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Current language: {0}"
+msgstr "Joriy til: {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Off: JUNC uses the language you pick below."
+msgstr "Oʻchiq: JUNC quyida siz tanlagan tilni ishlatadi."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follows Omarchy. Turn off the switch above to pick one."
+msgstr "Omarchy’ga ergashadi. Til tanlash uchun yuqoridagi kalitni oʻchiring."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Shown by native name. Missing strings fall back to English."
+msgstr "Oʻz nomi bilan koʻrsatiladi. Yetishmayotgan matnlar inglizcha chiqadi."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Appearance"
+msgstr "Koʻrinish"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy theme"
+msgstr "Omarchy mavzusiga ergashish"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
+msgstr "omarchy-theme-set bilan qayta boʻyaydi. Oʻchiq: JUNC bilan keladigan mavzu."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "About"
+msgstr "Haqida"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Version"
+msgstr "Versiya"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "JUNC for Linux"
+msgstr "Linux uchun JUNC"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "License"
+msgstr "Litsenziya"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Free software under the GNU GPL."
+msgstr "GNU GPL ostidagi erkin dasturiy taʼminot."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Source code"
+msgstr "Manba kodi"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Existing setups"
+msgstr "Mavjud sozlamalar"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Bring in null-sink and pw-loopback setups."
+msgstr "null-sink va pw-loopback sozlamalarini olib kirish."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Import…"
+msgstr "Import qilish…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Versions, Junction graph and recent logs. No audio, no personal data."
+msgstr "Versiyalar, Junction grafi va soʻnggi loglar. Audio yoʻq, shaxsiy maʼlumot yoʻq."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Copy bug report…"
+msgstr "Xato hisobotidan nusxa olish…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Same checks as junc doctor."
+msgstr "junc doctor bilan bir xil tekshiruvlar."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Logs"
+msgstr "Loglar"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Search languages"
+msgstr "Tillarni qidirish"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "{0} languages · type to filter · English is the fallback"
+msgstr "{0} ta til · filtrlash uchun yozing · zaxira til inglizcha"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Capturing: {0}"
+msgstr "Yozib olinmoqda: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Open JUNC"
+msgstr "JUNC’ni ochish"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Quit"
+msgstr "Dasturdan chiqish"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} of {1} channels"
+msgstr "{1} tadan {0} ta kanal"
+
+#: crates/junc-gui/ui/view.slint
+msgid "more in Pro Audio"
+msgstr "Pro Audio’da yana"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switches the device to the Pro Audio profile"
+msgstr "Qurilmani Pro Audio profiliga oʻtkazadi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Use all channels"
+msgstr "Barcha kanallarni ishlatish"
+
+#: crates/junc-gui/ui/view.slint
+msgid "A2DP · hi-fi playback"
+msgstr "A2DP · hi-fi ijro"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Its mic switches the headset to the call profile (HFP): playback drops to call quality."
+msgstr "Uning mikrofoni garniturani qoʻngʻiroq profiliga (HFP) oʻtkazadi: ijro qoʻngʻiroq sifatiga tushadi."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add anyway"
+msgstr "Baribir qoʻshish"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another mic"
+msgstr "Boshqa mikrofon tanlash"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Built-in"
+msgstr "Oʻrnatilgan"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Your presets"
+msgstr "Presetlaringiz"
+
+#: crates/junc-gui/ui/view.slint
+msgid "preset"
+msgstr "preset"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Links"
+msgstr "Ulanishlar"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link between Inputs, Bus and Listen"
+msgid_plural "{n} Links between Inputs, Bus and Listen"
+msgstr[0] "Kirishlar, Bus va Tinglash orasida {n} ta ulanish"
+msgstr[1] "Kirishlar, Bus va Tinglash orasida {n} ta ulanish"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Exported to {0}"
+msgstr "{0} ga eksport qilindi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Could not export: {0}"
+msgstr "Eksport qilib boʻlmadi: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware input"
+msgstr "Apparat kirishi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An app that is playing"
+msgstr "Ijro etayotgan ilova"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An output device"
+msgstr "Chiqish qurilmasi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "What an output plays"
+msgstr "Chiqish qurilmasi ijro etayotgan ovoz"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware inputs"
+msgstr "Apparat kirishlari"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Running apps"
+msgstr "Ishlayotgan ilovalar"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Output devices"
+msgstr "Chiqish qurilmalari"
+
+#: crates/junc-gui/ui/view.slint
+msgid "System audio"
+msgstr "Tizim ovozi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "JUNC updated to {0} · audio kept running"
+msgstr "JUNC {0} ga yangilandi · audio toʻxtamadi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error in {0} line {1}: {2}. Using last good config."
+msgstr "{0} fayli {1}-qatorida konfiguratsiya xatosi: {2}. Oxirgi toʻgʻri konfiguratsiya ishlatilmoqda."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error: {0}. Using last good config."
+msgstr "Konfiguratsiya xatosi: {0}. Oxirgi toʻgʻri konfiguratsiya ishlatilmoqda."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default input restored to {0}"
+msgstr "Standart kirish yana {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output restored to {0}"
+msgstr "Standart chiqish yana {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Another app removed the link {0} → {1}"
+msgstr "Boshqa ilova {0} → {1} ulanishini olib tashladi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1} ({2})"
+msgstr "{0} {1} ({2})"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Current"
+msgstr "Joriy"
+
+#: crates/junc-gui/ui/view.slint
+msgid "All languages"
+msgstr "Barcha tillar"
+
+#: crates/junc-gui/ui/view.slint
+msgid "current"
+msgstr "joriy"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Monitor of {0}"
+msgstr "{0} monitori"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output (follows system)"
+msgstr "Standart chiqish (tizimga ergashadi)"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} copy"
+msgstr "{0} nusxasi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} and {1}"
+msgstr "{0} va {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Input"
+msgid_plural "{n} Inputs"
+msgstr[0] "{n} ta kirish"
+msgstr[1] "{n} ta kirish"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link"
+msgid_plural "{n} Links"
+msgstr[0] "{n} ta ulanish"
+msgstr[1] "{n} ta ulanish"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Bus {0}"
+msgstr "Bus {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Listen output"
+msgid_plural "{n} Listen outputs"
+msgstr[0] "{n} ta tinglash chiqishi"
+msgstr[1] "{n} ta tinglash chiqishi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} keeps playing as before."
+msgid_plural "{0} keep playing as before."
+msgstr[0] "{0} avvalgidek ijro etishda davom etadi."
+msgstr[1] "{0} avvalgidek ijro etishda davom etadi."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Tinglash chiqishini olib tashlash"

@@ -1,0 +1,786 @@
+# JUNC CLI messages, Greek.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "δεν εκτελείται"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "το αρχείο ρυθμίσεων έχει σφάλμα ({at}{msg})· χρησιμοποιούνται οι τελευταίες έγκυρες ρυθμίσεις"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "εκτελείται {v}, συνδεδεμένο στο PipeWire, αναθεώρηση ρυθμίσεων {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "εκτελείται, αλλά {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "εκτελείται {v}· το JUNC χρειάζεται 1.0 ή νεότερη"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "εκτελείται {v}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "εγκατεστημένο αλλά δεν εκτελείται"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "δεν είναι εγκατεστημένο"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "εκτελείται"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "εγκατεστημένο αλλά δεν εκτελείται· {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "δεν είναι εγκατεστημένο· {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: οι εφαρμογές JACK περνούν από το PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "το jack2 είναι εγκατεστημένο: οι εφαρμογές JACK παρακάμπτουν το PipeWire και δεν δρομολογούνται· αντικαταστήστε το με pipewire-jack (το pacman προσφέρεται να αφαιρέσει το jack2)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "καμία βιβλιοθήκη JACK· μόνο οι εφαρμογές JACK χρειάζονται μία"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "δεν είναι δυνατό να βρεθεί ποια βιβλιοθήκη JACK είναι εγκατεστημένη (χωρίς pacman)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "δεν είναι δυνατή η ανάγνωση των ρυθμίσεων του PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "δεν βρέθηκαν ρυθμίσεις ρολογιού"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, quantum {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "· επιβλήθηκε με pw-metadata"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "δεν είναι δυνατή η ανάγνωση των ρυθμών δειγματοληψίας των συσκευών"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "δεν βρέθηκε ρυθμός ρολογιού"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}· καμία συσκευή υλικού"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "κάθε συσκευή υλικού μπορεί να λειτουργήσει στα {rate}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "το {device} λειτουργεί στα {own}, το γράφημα στα {rate}: ο ήχος επαναδειγματοληπτείται"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "κανένα Asahi DSP μπροστά από τα ηχεία: ακούγονται λεπτά και σιγανά"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "το speakersafetyd δεν εκτελείται: τα ηχεία μένουν σιγανά για προστασία"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "το speakersafetyd δεν είναι εγκατεστημένο: τα ηχεία μένουν σιγανά για προστασία"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "τα ηχεία παίζουν μέσω του Asahi DSP ({dsp})· το speakersafetyd εκτελείται"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "χωρίς αυτό δεν συνδέεται τίποτα"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "οι εφαρμογές που χρησιμοποιούν PulseAudio δεν μπορούν να δρομολογηθούν"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "Μήπως εννοούσατε '{s}';"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "Κανένα Junction με όνομα '{name}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "Πολλά Junctions ονομάζονται '{name}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "Το '{j}' δεν έχει είσοδο '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "Το '{j}' δεν έχει έξοδο ακρόασης '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} προς {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "{name} αντίγραφο"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "Το '{j}' έχει ήδη είσοδο '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "Το '{j}' έχει ήδη έξοδο ακρόασης '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "Το '{j}' έχει κανάλια 1 έως {n}· δεν υπάρχει κανάλι {ch}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "Το '{j}' χρειάζεται τουλάχιστον ένα κανάλι Bus."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "Το '{t}' δεν είναι αριθμός καναλιού."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "Το '{j}' έχει κανάλια Bus 1 έως {n}· δεν υπάρχει κανάλι {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "Δεν υπάρχει σύνδεση {a} → {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "Το {other} παραμένει η προεπιλογή ({role})· κάντε αυτό προεπιλογή με: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "Το '{id}' δεν στέλνει μία εφαρμογή σε άλλη, οπότε δεν μπορεί να είναι καλώδιο."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "ενεργό"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "σε αναμονή"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "ανενεργό"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "άγνωστο"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "προεπιλεγμένη είσοδος"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "προεπιλεγμένη έξοδος"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "Κανένα Junction ακόμη. Δημιουργήστε ένα: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "ΟΝΟΜΑ"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "ΚΑΤΑΣΤΑΣΗ"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "ΕΙΣΟΔΟΙ"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "ΠΡΟΕΠΙΛΟΓΗ"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "Το αρχείο ρυθμίσεων έχει σφάλματα· χρησιμοποιούνται οι τελευταίες έγκυρες ρυθμίσεις. Δείτε: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, αναθεώρηση ρυθμίσεων {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} Junction"
+msgstr[1] "{n} Junctions"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "Ρυθμίσεις: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "Καταγραφή: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "υπόδειξη: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "εφαρμογή"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "συσκευή"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "monitor"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "ένταση {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} κανάλι Bus"
+msgstr[1] "{n} κανάλια Bus"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "κόμβος {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "Παραδίδει στο {app}: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "Είσοδοι:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "Ακρόαση:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "στο {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "Δοκιμαστική εκτέλεση· δεν άλλαξε τίποτα. Η εφαρμογή θα έκανε:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "Εφαρμόστηκαν:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "{n} ενέργεια γραφήματος στο πρώτο βήμα"
+msgstr[1] "{n} ενέργειες γραφήματος στο πρώτο βήμα"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "· οι συνδέσεις ακολουθούν μόλις υπάρξουν οι νέοι κόμβοι"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "λύση: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "Δεν βρέθηκαν φάκελοι δεξιοτήτων agent (~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "συνδεδεμένο"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "μη συνδεδεμένο"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "το δικό σας junc, διατηρήθηκε"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "ενεργό"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "δικός σας φάκελος με το ID του JUNC, διατηρήθηκε"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "Module γραμμής"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "Γραμμή μενού"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "Συμβουλή: αντιστοιχίστε το {key} στο junc-gui στο ~/.config/hypr/bindings.lua για να ανοίγετε το JUNC από παντού."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "από {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "προς {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "καταγράφεται από {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "προτεινόμενο: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "Το '{t}' δεν είναι ένταση."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "δεν είναι δυνατή η ανάγνωση του {f}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: έγκυρο"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "Δεν υπάρχει έκδοση σχήματος ρυθμίσεων {v}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "Το {editor} δεν τερμάτισε σωστά"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "Δημιουργήθηκε το {name} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "Δημιουργήθηκε καλώδιο από {from} προς {to} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "Το {old} μετονομάστηκε σε {new}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "Δημιουργήθηκε το {id} ως αντίγραφο του {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "Διαγραφή του {name}; Η δρομολόγησή του σταματά."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "Το {name} δεν διαγράφεται."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "Το {name} διαγράφηκε."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "Έγινε εναλλαγή στο {name} ως προεπιλογή ({role})."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "Το {name} δεν είναι πλέον προεπιλεγμένη συσκευή."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "Το {name} είναι τώρα η προεπιλογή ({role})."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "Το {name} έχει τώρα {n} κανάλια Bus."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "Το {name} παίζει τώρα στο {output} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "Η έξοδος ακρόασης {id} αφαιρέθηκε από το {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "Το {name} ενεργοποιήθηκε."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "Το {name} απενεργοποιήθηκε."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name} ένταση {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "Έξοδος ακρόασης {id} ένταση {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "Είσοδος {id} ένταση {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "Η είσοδος {id} προστέθηκε στο {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "Σημείωση: αυτό είναι μικρόφωνο ακουστικών Bluetooth. Η χρήση του αλλάζει τα ακουστικά στο προφίλ κλήσης, οπότε η αναπαραγωγή πέφτει σε ποιότητα κλήσης όσο χρησιμοποιείται το μικρόφωνο."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "Η είσοδος {id} αφαιρέθηκε από το {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "Η είσοδος {id} ενεργοποιήθηκε."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "Η είσοδος {id} απενεργοποιήθηκε."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "Συνδέθηκε {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "Το {from} → {to} ήταν ήδη συνδεδεμένο."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "Αποσυνδέθηκε {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "Δεν ήταν συνδεδεμένο, οπότε οι προεπιλεγμένες συνδέσεις του ήταν άγνωστες: τώρα έχει μόνο τις συνδέσεις που ορίσατε."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "Δεν υπάρχουν null sinks ή loopbacks για εισαγωγή."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "Καμία διάταξη '{id}' για εισαγωγή."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "Εισήχθη ως {ids}. Οι παλιές διατάξεις εκτελούνται ακόμη· αφαιρέστε τες όταν λειτουργούν οι νέες."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "Αφαίρεση όλων των συσκευών και συνδέσεων του JUNC και διακοπή του juncd; Οι ρυθμίσεις σας μένουν."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "Δεν αφαιρέθηκε τίποτα."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "Το juncd εκτελείται ακόμη (ξεκίνησε εκτός systemd)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "δεν είναι δυνατή η εκτέλεση του {juncd}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "Ορισμένα αντικείμενα του JUNC δεν μπόρεσαν να αφαιρεθούν."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "Το JUNC αφαιρέθηκε από το σύστημα ήχου. Οι ρυθμίσεις σας διατηρούνται στο ~/.config/junc."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "κανένα πρόσθετο γραμμής JUNC στο {dir}"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "δεν είναι δυνατή η αλλαγή του {f}: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "καμία ρύθμιση Omarchy στο {dir}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "Το {path} δεν ανήκει στο JUNC· έμεινε ανέγγιχτο"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "Δρομολόγηση ήχου · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "δεν βρέθηκε πού να προστεθεί η γραμμή μενού στο {path}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "Κανένα πρότυπο '{id}'."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "Το '{a}' δεν είναι ID=ΤΙΜΗ."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "Δημιουργήθηκε το {name} ({id}) από {source}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "δεν είναι δυνατή η εγγραφή του {f}: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "Το {name} εξήχθη στο {file}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "Δεμένο με τις συσκευές αυτού του υπολογιστή: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "δεν είναι δυνατή η εκτέλεση του systemctl: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "Το {unit} δεν είναι εγκατεστημένο"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "το systemctl απέτυχε: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "ξεκινά κατά τη σύνδεση"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "δεν ξεκινά κατά τη σύνδεση (ξεκινά όταν χρειάζεται)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}· υπηρεσία {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", δαίμονας {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "καμία δεξιότητα JUNC στο {dir}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "καταγραφή: τίποτα"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "καταγραφή: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: αφαιρέθηκε"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "το γράφημα άλλαξε ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "Το juncd εκτελείται"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "Το juncd σταμάτησε"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "ό,τι παίζει το {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "η προεπιλεγμένη έξοδος"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "Ενεργοποίηση «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "Απενεργοποίηση «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "Διακοπή χρήσης του «{name}» ως προεπιλεγμένης συσκευής"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "Ορισμός του «{name}» ως προεπιλεγμένης εισόδου"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "Ορισμός του «{name}» ως προεπιλεγμένης εξόδου"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} στο {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, αποκλειστικό (δεν ακούγεται πλέον στα ηχεία)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "Προσθήκη {src} στο «{name}», απενεργοποιημένο"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "Προσθήκη {src} στο «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "Προσθήκη {src} στο «{name}» (δρομολογείται όταν εμφανιστεί)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "Δημιουργία καλωδίου «{name}» από {from} προς {to}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "Δημιουργία Junction «{name}» ({n} κανάλι)"
+msgstr[1] "Δημιουργία Junction «{name}» ({n} κανάλια)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "Αναπαραγωγή «{name}» στο {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "Μετονομασία «{old}» σε «{new}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "Ορισμός έντασης «{name}» στο {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "Ορισμός {n} καναλιού Bus στο «{name}»"
+msgstr[1] "Ορισμός {n} καναλιών Bus στο «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "Αλλαγή ρυθμίσεων του «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "Ενεργοποίηση εισόδου {src} του «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "Απενεργοποίηση εισόδου {src} του «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "Ορισμός εισόδου {src} του «{name}» στο {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "Αλλαγή του πώς δρομολογείται το {src} στο «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "Αφαίρεση {src} από το «{name}»"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "Αλλαγή του πώς παίζει το «{name}» στο {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "Διακοπή αναπαραγωγής «{name}» στο {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "Διαγραφή «{name}» και της δρομολόγησής του"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "Καμία αλλαγή"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "Ευθυγράμμιση του γραφήματος ήχου με τις ρυθμίσεις"

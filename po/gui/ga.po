@@ -1,0 +1,1406 @@
+# JUNC GUI messages, Irish.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc-gui\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: ga\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=5; plural=(n==1 ? 0 : n==2 ? 1 : n<7 ? 2 : n<11 ? 3 : 4);\n"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default input"
+msgstr "Ionchur réamhshocraithe"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default output"
+msgstr "Aschur réamhshocraithe"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Off · apps see silence"
+msgstr "As · cloiseann aipeanna ciúnas"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Cable"
+msgstr "Cábla"
+
+#: crates/junc-gui/ui/app.slint
+msgid "not set up"
+msgstr "gan socrú"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "No inputs yet"
+msgstr "Níl aon ionchur fós"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} offline"
+msgstr "{0} as líne"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} waiting"
+msgstr "{0} ag fanacht"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint
+msgid "{0} volume"
+msgstr "Airde {0}"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
+msgid "Junctions"
+msgstr "Junctions"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Settings"
+msgstr "Socruithe"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Audio service down"
+msgstr "Seirbhís fuaime síos"
+
+#: crates/junc-gui/ui/app.slint
+msgid "routing paused"
+msgstr "ródú curtha ar sos"
+
+#: crates/junc-gui/ui/app.slint
+msgid "juncd is not running"
+msgstr "Níl juncd ag rith"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No Junctions or Cables yet."
+msgstr "Níl aon Junction ná cábla fós."
+
+#: crates/junc-gui/ui/app.slint
+msgid "New"
+msgstr "Nua"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Rename"
+msgstr "Athainmnigh"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Duplicate"
+msgstr "Dúblaigh"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Turn off"
+msgstr "Múch"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Turn on"
+msgstr "Cas air"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Export preset…"
+msgstr "Easpórtáil réamhshocrú…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Import preset…"
+msgstr "Iompórtáil réamhshocrú…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Delete…"
+msgstr "Scrios…"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Mix apps and mics into one input"
+msgstr "Measc aipeanna agus micreafóin in aon ionchur amháin"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Send one app straight into another"
+msgstr "Seol aip amháin díreach isteach i gceann eile"
+
+#: crates/junc-gui/ui/app.slint
+msgid "From template…"
+msgstr "Ó theimpléad…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Search templates and presets"
+msgstr "Cuardaigh teimpléid agus réamhshocruithe"
+
+#: crates/junc-gui/ui/app.slint
+msgid "use"
+msgstr "úsáid"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "Cealaigh"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "Cad atá nua"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No presets yet: export one with Ctrl+E."
+msgstr "Níl aon réamhshocrú fós: easpórtáil ceann le Ctrl+E."
+
+#: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
+msgid "Dismiss"
+msgstr "Ruaig"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/components/switch.slint
+msgid "off"
+msgstr "as"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Offline"
+msgstr "As líne"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Not running"
+msgstr "Níl sé ag rith"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Exclusive"
+msgstr "Eisiach"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
+msgid "Options"
+msgstr "Roghanna"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for device…"
+msgstr "Ag fanacht le gléas…"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for {0}…"
+msgstr "Ag fanacht le {0}…"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} ch"
+msgstr "{0} cain."
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} of {1} linked"
+msgstr "{0} as {1} nasctha"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "Freastalaí fuaime"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "Bainisteoir seisiúin"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "Feiceann aipeanna PulseAudio Junctions"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "Feiceann aipeanna JACK Junctions"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "níl sé ag rith"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "ok"
+msgstr "ceart go leor"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
+msgid "waiting"
+msgstr "ag fanacht"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "missing"
+msgstr "ar iarraidh"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "mismatch"
+msgstr "mímheaitseáil"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/report.slint
+msgid "Copy"
+msgstr "Cóipeáil"
+
+#: crates/junc-gui/ui/components/confirm.slint crates/junc-gui/ui/components/export.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/main.slint
+msgid "Cancel"
+msgstr "Cealaigh"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export preset"
+msgstr "Easpórtáil réamhshocrú"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "File name"
+msgstr "Ainm comhaid"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Save to"
+msgstr "Sábháil i"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "device-specific"
+msgstr "sainiúil don ghléas"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in."
+msgstr "Meaitseáiltear míreanna atá sainiúil don ghléas de réir ainm ar iompórtáil. Taispeántar gléasanna nach bhfuil ann as líne go dtí go gceanglaíonn tú iad."
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export"
+msgstr "Easpórtáil"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "capture {0}, playback to {1}"
+msgstr "gabháil ó {0}, seinm chuig {1}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "no apps connected"
+msgstr "níl aon aip ceangailte"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "loaded with {0}"
+msgstr "lódáilte le {0}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "from a PipeWire config file"
+msgstr "ó chomhad cumraíochta PipeWire"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "{n} connected"
+msgid_plural "{n} connected"
+msgstr[0] "{n} ceangailte"
+msgstr[1] "{n} ceangailte"
+msgstr[2] "{n} ceangailte"
+msgstr[3] "{n} ceangailte"
+msgstr[4] "{n} ceangailte"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import as"
+msgstr "Iompórtáil mar"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import existing setups"
+msgstr "Iompórtáil socruithe atá ann"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Found in the running PipeWire graph. Imported setups become Junctions or Cables that JUNC keeps alive; remove the old modules yourself when you're happy."
+msgstr "Aimsithe sa ghraf PipeWire atá ag rith. Déantar Junctions nó cáblaí de na socruithe iompórtáilte, agus coimeádann JUNC beo iad; bain na seanmhodúil tú féin nuair atá tú sásta."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Looking for setups…"
+msgstr "Ag cuardach socruithe…"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "No null sinks or loopbacks to import."
+msgstr "Níl aon null sink ná loopback le hiompórtáil."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import {0}"
+msgstr "Iompórtáil {0}"
+
+#: crates/junc-gui/ui/components/inline-field.slint
+msgid "save"
+msgstr "sábháil"
+
+#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "cealaigh"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy (Setup > Language)"
+msgstr "Lean Omarchy (Setup > Language)"
+
+#: crates/junc-gui/ui/components/language-row.slint
+msgid "Current: {0}"
+msgstr "Reatha: {0}"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Language"
+msgstr "Teanga"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add"
+msgstr "cuir leis"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "added"
+msgstr "curtha leis"
+
+#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "move"
+msgstr "bog"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "cuir {0} cain. leis"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "close"
+msgstr "dún"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "linked"
+msgstr "nasctha"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "offline"
+msgstr "as líne"
+
+#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint
+msgid "Copy bug report"
+msgstr "Cóipeáil tuairisc fabht"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Paste it into an issue. JUNC sends nothing by itself."
+msgstr "Greamaigh in issue í. Ní sheolann JUNC aon rud as a stuaim féin."
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Versions"
+msgstr "Leaganacha"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "JUNC, PipeWire, WirePlumber, kernel"
+msgstr "JUNC, PipeWire, WirePlumber, eithne"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junction graph"
+msgstr "Graf Junction"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junctions, Cables, Links, sample rate, quantum"
+msgstr "Junctions, cáblaí, naisc, ráta samplála, quantum"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Recent logs"
+msgstr "Logaí le déanaí"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Last {0} lines of {1}"
+msgstr "Na {0} líne dheireanacha de {1}"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Audio"
+msgstr "Fuaim"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Never included"
+msgstr "Ní chuirtear san áireamh riamh"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Personal data"
+msgstr "Sonraí pearsanta"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "User name and home paths replaced with ~"
+msgstr "Ainm úsáideora agus cosáin bhaile curtha in ionad ~"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Collecting…"
+msgstr "Á bhailiú…"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Same report in a terminal:"
+msgstr "An tuairisc chéanna i dteirminéal:"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Save to file…"
+msgstr "Sábháil i gcomhad…"
+
+#: crates/junc-gui/ui/components/switch.slint
+msgid "on"
+msgstr "air"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Change app…"
+msgstr "Athraigh aip…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Name"
+msgstr "Ainm"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "From"
+msgstr "Ó"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose an app"
+msgstr "Roghnaigh aip"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · playing"
+msgstr "Aip · ag seinm"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · not running"
+msgstr "Aip · níl sí ag rith"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "To"
+msgstr "Chuig"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · hears this Cable as its input"
+msgstr "Aip · cloiseann sí an cábla seo mar ionchur"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "No app yet"
+msgstr "Níl aon aip fós"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "The app whose sound goes in."
+msgstr "An aip a dtéann a fuaim isteach."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Choose app"
+msgstr "Roghnaigh aip"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Pick the app that should hear it."
+msgstr "Roghnaigh an aip ar cheart di é a chloisteáil."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "output"
+msgstr "aschur"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "input"
+msgstr "ionchur"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} channel {1}"
+msgstr "{0} cainéal {1}"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Volume"
+msgstr "Airde"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Listen"
+msgstr "Éist"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Listen output"
+msgstr "Aschur éisteachta"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Hear the Cable on an output"
+msgstr "Cloisteáil an cábla ar aschur"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} is muted in your speakers while the Cable carries it"
+msgstr "Tá {0} balbhaithe i do challairí fad is a iompraíonn an cábla é"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete"
+msgstr "Scrios"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "toggle"
+msgstr "scoránaigh"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "rename"
+msgstr "athainmnigh"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App that hears the Cable"
+msgstr "Aip a chloiseann an cábla"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App the Cable takes from"
+msgstr "Aip óna dtógann an cábla"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Search apps"
+msgstr "Cuardaigh aipeanna"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Only apps that are playing or have played this session."
+msgstr "Aipeanna atá ag seinm nó a sheinn sa seisiún seo amháin."
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "pick"
+msgstr "roghnaigh"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete “{0}”?"
+msgstr "Scrios “{0}”?"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} goes back to its own input."
+msgstr "Filleann {0} ar a ionchur féin."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Delete Cable"
+msgstr "Scrios cábla"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Run checks"
+msgstr "Seiceáil"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "System check"
+msgstr "Seiceáil chórais"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "Checking…"
+msgstr "Ag seiceáil…"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Everything checks out."
+msgstr "Tá gach rud i gceart."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{n} issue found."
+msgid_plural "{n} issues found."
+msgstr[0] "Aimsíodh {n} fhadhb."
+msgstr[1] "Aimsíodh {n} fhadhb."
+msgstr[2] "Aimsíodh {n} fhadhb."
+msgstr[3] "Aimsíodh {n} bhfadhb."
+msgstr[4] "Aimsíodh {n} fadhb."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "Oibríonn fuaim, ach cailltear cáilíocht agus beagán aga folaigh leis seo."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Quantum"
+msgstr "Quantum"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Sample rate"
+msgstr "Ráta samplála"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Speakers"
+msgstr "Callairí"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "junc daemon"
+msgstr "Deamhan junc"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "ag rith"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{0} ag {1} kHz · thart ar {2} ms an maolán"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Run again"
+msgstr "Seiceáil arís"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Back to Settings"
+msgstr "Ar ais chuig Socruithe"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "No Junctions yet"
+msgstr "Níl aon Junction fós"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Junction mixes apps and inputs into one virtual mic that any app can pick."
+msgstr "Measann Junction aipeanna agus ionchuir in aon mhicreafón fíorúil amháin ar féidir le haip ar bith é a roghnú."
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Junction"
+msgstr "Junction nua"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Cable"
+msgstr "Cábla nua"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Cable sends one app straight into another."
+msgstr "Seolann cábla aip amháin díreach isteach i gceann eile."
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "Import existing setups…"
+msgstr "Iompórtáil socruithe atá ann…"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}"
+msgstr "Cain. {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} ({1})"
+msgstr "Cain. {0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ← Ch {1}"
+msgstr "{0} ← Cain. {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Bus channels"
+msgstr "Cuir cainéil Bus leis"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Stereo pair"
+msgstr "Péire steiréó"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mono"
+msgstr "Monó"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}–{1}"
+msgstr "Cain. {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that pick this Junction see {0} channels."
+msgstr "Feiceann aipeanna a roghnaíonn an Junction seo {0} cainéal."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A Bus has at most 64 channels."
+msgstr "Tá 64 cainéal ar a mhéad ag Bus."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add"
+msgstr "Cuir leis"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} options"
+msgstr "Roghanna {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mute {0} in your speakers while JUNC captures it."
+msgstr "Balbhaigh {0} i do challairí fad is a ghabhann JUNC é."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "FEEDS BUS"
+msgstr "BEATHAÍONN BUS"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Channel {0} feeds"
+msgstr "Beathaíonn cainéal {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove input"
+msgstr "Bain ionchur"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default device"
+msgstr "Gléas réamhshocraithe"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default input"
+msgstr "Úsáid mar ionchur réamhshocraithe"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default output"
+msgstr "Úsáid mar aschur réamhshocraithe"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default."
+msgstr "Úsáideann aipeanna a leanann réamhshocrú an chórais an Junction seo. Má mhúchtar nó má scriostar é, cuirtear an réamhshocrú roimhe ar ais."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} App"
+msgid_plural "{n} Apps"
+msgstr[0] "{n} aip"
+msgstr[1] "{n} aip"
+msgstr[2] "{n} aip"
+msgstr[3] "{n} n-aip"
+msgstr[4] "{n} aip"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Device"
+msgid_plural "{n} Devices"
+msgstr[0] "{n} ghléas"
+msgstr[1] "{n} ghléas"
+msgstr[2] "{n} ghléas"
+msgstr[3] "{n} ngléas"
+msgstr[4] "{n} gléas"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "None yet"
+msgstr "Níl aon cheann fós"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} off"
+msgstr "{0} as"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Channel"
+msgid_plural "{n} Channels"
+msgstr[0] "{n} chainéal"
+msgstr[1] "{n} chainéal"
+msgstr[2] "{n} chainéal"
+msgstr[3] "{n} gcainéal"
+msgstr[4] "{n} cainéal"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "None"
+msgstr "Dada"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stacked"
+msgstr "cruachta"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default"
+msgstr "Mainneachtain"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Open file"
+msgstr "Oscail comhad"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Restore"
+msgstr "Athchóirigh"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Leave as is"
+msgstr "Fág mar atá"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Junction is off — apps see silence"
+msgstr "Tá an Junction as — cloiseann aipeanna ciúnas"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Inputs"
+msgstr "Ionchuir"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add input"
+msgstr "Cuir ionchur leis"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Bus"
+msgstr "Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Listen output"
+msgstr "Cuir aschur éisteachta leis"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pick an app, a mic or system audio."
+msgstr "Roghnaigh aip, micreafón nó fuaim chórais."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Not listening"
+msgstr "Gan éisteacht"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Hear this Junction on an output."
+msgstr "Cloisteáil an Junction seo ar aschur."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add listen output"
+msgstr "Cuir aschur éisteachta leis"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stereo"
+msgstr "steiréó"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "mono"
+msgstr "monó"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pro Audio"
+msgstr "Pro Audio"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} linked"
+msgstr "{0} nasctha"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}–{1}"
+msgstr "Isteach {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}"
+msgstr "Isteach {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} in"
+msgstr "Cainéal Bus {0} isteach"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} out"
+msgstr "Cainéal Bus {0} amach"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} → {1} {2}"
+msgstr "Cain. {0} → {1} {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} {1} → Ch {2}"
+msgstr "{0} {1} → Cain. {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Click to unlink"
+msgstr "Cliceáil chun dínascadh"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Release to link · Esc cancels"
+msgstr "Scaoil chun nascadh · Esc chun cealú"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Enter connects · Esc cancels"
+msgstr "Enter chun nascadh · Esc chun cealú"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel link"
+msgstr "cealaigh nasc"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "target"
+msgstr "sprioc"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "connect"
+msgstr "ceangail"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "link"
+msgstr "nasc"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "unlink"
+msgstr "dínasc"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Show Listen"
+msgstr "Taispeáin éisteacht"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search output devices"
+msgstr "Cuardaigh gléasanna aschuir"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search apps, inputs, system audio"
+msgstr "Cuardaigh aipeanna, ionchuir, fuaim chórais"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Plug in headphones or a USB device to see it here."
+msgstr "Ceangail cluasáin nó gléas USB lena fheiceáil anseo."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that record from it hear silence until you pick another input there."
+msgstr "Cloiseann aipeanna a thaifeadann uaidh ciúnas go dtí go roghnaíonn tú ionchur eile ansin."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "REMOVED WITH IT"
+msgstr "BAINTE LEIS"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Delete Junction"
+msgstr "Scrios Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Step {0} of {1}"
+msgstr "Céim {0} as {1}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Welcome to JUNC"
+msgstr "Fáilte go JUNC"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
+msgstr "Tá JUNC tógtha ar PipeWire. Ag seiceáil go bhfuil na codanna atá de dhíth air suiteáilte agus ag rith."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "junc doctor did not answer."
+msgstr "Níor fhreagair junc doctor."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Re-check"
+msgstr "Athsheiceáil"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Continue"
+msgstr "Lean ar aghaidh"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Install the missing package, then Re-check"
+msgstr "Suiteáil an pacáiste atá ar iarraidh, ansin athsheiceáil"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Send one app's sound straight into another app."
+msgstr "Seol fuaim aip amháin díreach isteach in aip eile."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "e.g. {0}"
+msgstr "m.sh. {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Mic + App"
+msgstr "Micreafón + aip"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Your mic and one app mixed into one input."
+msgstr "Do mhicreafón agus aip amháin measctha in aon ionchur amháin."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Combine Inputs"
+msgstr "Comhcheangail ionchuir"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Two or more hardware inputs as one device."
+msgstr "Dhá ionchur crua-earraí nó níos mó mar ghléas amháin."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Separate tracks"
+msgstr "Rianta ar leith"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic and one app on separate Bus channels, for editing later."
+msgstr "Micreafón agus aip amháin ar chainéil Bus ar leith, le haghaidh eagarthóireachta níos déanaí."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Stream mix"
+msgstr "Meascán sruthaithe"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic, game and voice chat mixed into one input for streaming."
+msgstr "Micreafón, cluiche agus comhrá gutha measctha in aon ionchur amháin le haghaidh sruthaithe."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Start empty"
+msgstr "Tosaigh folamh"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "A blank Junction. Add inputs yourself."
+msgstr "Junction bán. Cuir ionchuir leis tú féin."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Bus Ch 1–2, nothing linked"
+msgstr "Bus Cain. 1–2, dada nasctha"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Start"
+msgstr "Tosaigh"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick a starting point"
+msgstr "Roghnaigh pointe tosaigh"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Everything is editable afterwards. Your audio stack checked out."
+msgstr "Is féidir gach rud a chur in eagar ina dhiaidh. Tá do chruach fuaime i gceart."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Back"
+msgstr "Siar"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "choose"
+msgstr "roghnaigh"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create {0}"
+msgstr "Cruthaigh {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "Roghnaigh an micreafón agus an aip. Is féidir an dá cheann a athrú níos déanaí."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick what the template needs. You can change everything later."
+msgstr "Roghnaigh a bhfuil de dhíth ar an teimpléad. Is féidir gach rud a athrú níos déanaí."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose"
+msgstr "Roghnaigh"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "Cruthaíonn sé Junction leis an dá cheann ar Bus Cain. 1–2 agus gan aschur éisteachta."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create Junction"
+msgstr "Cruthaigh Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "Cuardaigh aipeanna atá ag rith"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search"
+msgstr "Cuardaigh"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Can't reach the audio service"
+msgstr "Ní féidir teacht ar an tseirbhís fuaime"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Your Junctions are saved. Nothing is routed until PipeWire answers again."
+msgstr "Tá do Junctions sábháilte. Ní ródaítear aon rud go dtí go bhfreagraíonn PipeWire arís."
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Audio service"
+msgstr "Seirbhís fuaime"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Stopped with PipeWire"
+msgstr "Stoptha in éineacht le PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "{0} is not running"
+msgstr "Níl {0} ag rith"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "gan freagra"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Running · waiting for PipeWire"
+msgstr "Ag rith · ag fanacht le PipeWire"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Retry"
+msgstr "Bain triail eile as"
+
+#: crates/junc-gui/ui/screens/service-down.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Open logs"
+msgstr "Oscail logaí"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Opens {0}"
+msgstr "Osclaíonn sé {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Close"
+msgstr "Dún"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "General"
+msgstr "Ginearálta"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Start at login"
+msgstr "Tosaigh ag logáil isteach"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
+msgstr "Ritheann sé juncd mar sheirbhís úsáideora systemd, ionas go mbíonn Junctions ann sula n-osclaíonn tú an aip."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Default sample rate"
+msgstr "Ráta samplála réamhshocraithe"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Used for new Junctions and Cables."
+msgstr "Úsáidtear é do Junctions agus cáblaí nua."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow PipeWire"
+msgstr "Lean PipeWire"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Current language: {0}"
+msgstr "Teanga reatha: {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Off: JUNC uses the language you pick below."
+msgstr "As: úsáideann JUNC an teanga a roghnaíonn tú thíos."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follows Omarchy. Turn off the switch above to pick one."
+msgstr "Leanann sé Omarchy. Múch an lasc thuas chun ceann a roghnú."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Shown by native name. Missing strings fall back to English."
+msgstr "Taispeántar de réir ainm dúchais. Taispeántar téacsanna atá ar iarraidh i mBéarla."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Appearance"
+msgstr "Cuma"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy theme"
+msgstr "Lean téama Omarchy"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
+msgstr "Athdhathaíonn sé le omarchy-theme-set. As: úsáid an téama a thagann le JUNC."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "About"
+msgstr "Maidir le"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Version"
+msgstr "Leagan"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "JUNC for Linux"
+msgstr "JUNC do Linux"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "License"
+msgstr "Ceadúnas"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Free software under the GNU GPL."
+msgstr "Bogearraí saora faoin GNU GPL."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Source code"
+msgstr "Cód foinseach"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Existing setups"
+msgstr "Socruithe atá ann"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Bring in null-sink and pw-loopback setups."
+msgstr "Tabhair isteach socruithe null-sink agus pw-loopback."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Import…"
+msgstr "Iompórtáil…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Diagnostics"
+msgstr "Diagnóisic"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Versions, Junction graph and recent logs. No audio, no personal data."
+msgstr "Leaganacha, graf Junction agus logaí le déanaí. Gan fuaim, gan sonraí pearsanta."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Copy bug report…"
+msgstr "Cóipeáil tuairisc fabht…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Same checks as junc doctor."
+msgstr "Na seiceálacha céanna le junc doctor."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Logs"
+msgstr "Logaí"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Search languages"
+msgstr "Cuardaigh teangacha"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "{0} languages · type to filter · English is the fallback"
+msgstr "{0} teanga · clóscríobh chun scagadh · is é an Béarla an cúltaca"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Capturing: {0}"
+msgstr "Ag gabháil: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Open JUNC"
+msgstr "Oscail JUNC"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Quit"
+msgstr "Scoir"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} of {1} channels"
+msgstr "{0} as {1} cainéal"
+
+#: crates/junc-gui/ui/view.slint
+msgid "more in Pro Audio"
+msgstr "tuilleadh i Pro Audio"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switches the device to the Pro Audio profile"
+msgstr "Aistríonn sé an gléas go próifíl Pro Audio"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Use all channels"
+msgstr "Úsáid gach cainéal"
+
+#: crates/junc-gui/ui/view.slint
+msgid "A2DP · hi-fi playback"
+msgstr "A2DP · seinm hi-fi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Its mic switches the headset to the call profile (HFP): playback drops to call quality."
+msgstr "Aistríonn a mhicreafón an cluasán go próifíl glaonna (HFP): titeann an seinm go cáilíocht glao."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add anyway"
+msgstr "Cuir leis mar sin féin"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another mic"
+msgstr "Roghnaigh micreafón eile"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Built-in"
+msgstr "Ionsuite"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Your presets"
+msgstr "Do réamhshocruithe"
+
+#: crates/junc-gui/ui/view.slint
+msgid "preset"
+msgstr "réamhshocrú"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Links"
+msgstr "Naisc"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link between Inputs, Bus and Listen"
+msgid_plural "{n} Links between Inputs, Bus and Listen"
+msgstr[0] "{n} nasc idir ionchuir, Bus agus éisteacht"
+msgstr[1] "{n} nasc idir ionchuir, Bus agus éisteacht"
+msgstr[2] "{n} nasc idir ionchuir, Bus agus éisteacht"
+msgstr[3] "{n} nasc idir ionchuir, Bus agus éisteacht"
+msgstr[4] "{n} nasc idir ionchuir, Bus agus éisteacht"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Exported to {0}"
+msgstr "Easpórtáilte chuig {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Could not export: {0}"
+msgstr "Níorbh fhéidir easpórtáil: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware input"
+msgstr "Ionchur crua-earraí"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An app that is playing"
+msgstr "Aip atá ag seinm"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An output device"
+msgstr "Gléas aschuir"
+
+#: crates/junc-gui/ui/view.slint
+msgid "What an output plays"
+msgstr "A seinneann aschur"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware inputs"
+msgstr "Ionchuir crua-earraí"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Running apps"
+msgstr "Aipeanna atá ag rith"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Output devices"
+msgstr "Gléasanna aschuir"
+
+#: crates/junc-gui/ui/view.slint
+msgid "System audio"
+msgstr "Fuaim chórais"
+
+#: crates/junc-gui/ui/view.slint
+msgid "JUNC updated to {0} · audio kept running"
+msgstr "JUNC nuashonraithe go {0} · lean an fhuaim ar aghaidh"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error in {0} line {1}: {2}. Using last good config."
+msgstr "Earráid chumraíochta i {0} líne {1}: {2}. An chumraíocht mhaith dheireanach in úsáid."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error: {0}. Using last good config."
+msgstr "Earráid chumraíochta: {0}. An chumraíocht mhaith dheireanach in úsáid."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default input restored to {0}"
+msgstr "Ionchur réamhshocraithe athchóirithe go {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output restored to {0}"
+msgstr "Aschur réamhshocraithe athchóirithe go {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Another app removed the link {0} → {1}"
+msgstr "Bhain aip eile an nasc {0} → {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1} ({2})"
+msgstr "{0} {1} ({2})"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Current"
+msgstr "Reatha"
+
+#: crates/junc-gui/ui/view.slint
+msgid "All languages"
+msgstr "Gach teanga"
+
+#: crates/junc-gui/ui/view.slint
+msgid "current"
+msgstr "reatha"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Monitor of {0}"
+msgstr "Monatóir {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output (follows system)"
+msgstr "Aschur réamhshocraithe (leanann an córas)"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} copy"
+msgstr "Cóip de {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} and {1}"
+msgstr "{0} agus {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Input"
+msgid_plural "{n} Inputs"
+msgstr[0] "{n} ionchur"
+msgstr[1] "{n} ionchur"
+msgstr[2] "{n} ionchur"
+msgstr[3] "{n} n-ionchur"
+msgstr[4] "{n} ionchur"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link"
+msgid_plural "{n} Links"
+msgstr[0] "{n} nasc"
+msgstr[1] "{n} nasc"
+msgstr[2] "{n} nasc"
+msgstr[3] "{n} nasc"
+msgstr[4] "{n} nasc"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Bus {0}"
+msgstr "Bus {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Listen output"
+msgid_plural "{n} Listen outputs"
+msgstr[0] "{n} aschur éisteachta"
+msgstr[1] "{n} aschur éisteachta"
+msgstr[2] "{n} aschur éisteachta"
+msgstr[3] "{n} n-aschur éisteachta"
+msgstr[4] "{n} aschur éisteachta"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} keeps playing as before."
+msgid_plural "{0} keep playing as before."
+msgstr[0] "Leanann {0} ag seinm mar a bhí."
+msgstr[1] "Leanann {0} ag seinm mar a bhí."
+msgstr[2] "Leanann {0} ag seinm mar a bhí."
+msgstr[3] "Leanann {0} ag seinm mar a bhí."
+msgstr[4] "Leanann {0} ag seinm mar a bhí."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Bain aschur éisteachta"

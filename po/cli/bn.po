@@ -1,0 +1,786 @@
+# JUNC CLI messages, Bengali.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "চলছে না"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "কনফিগ ফাইলে একটি ত্রুটি আছে ({at}{msg}); শেষ সঠিক কনফিগ ব্যবহার হচ্ছে"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "{v} চলছে, PipeWire-এর সাথে যুক্ত, কনফিগ সংশোধন {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "চলছে, কিন্তু {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "{v} চলছে; JUNC-এর 1.0 বা নতুন দরকার"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "{v} চলছে"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "ইনস্টল করা আছে কিন্তু চলছে না"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "ইনস্টল করা নেই"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "চলছে"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "ইনস্টল করা আছে কিন্তু চলছে না; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "ইনস্টল করা নেই; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: JACK অ্যাপগুলো PipeWire দিয়ে চলে"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "jack2 ইনস্টল করা আছে: JACK অ্যাপগুলো PipeWire এড়িয়ে যায় এবং রাউট করা যায় না; এটিকে pipewire-jack দিয়ে বদলান (pacman jack2 সরানোর প্রস্তাব দেয়)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "কোনো JACK লাইব্রেরি নেই; শুধু JACK অ্যাপের এটি দরকার"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "কোন JACK লাইব্রেরি ইনস্টল করা আছে বোঝা যাচ্ছে না (pacman নেই)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "PipeWire সেটিংস পড়া যাচ্ছে না"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "কোনো ক্লক সেটিং পাওয়া যায়নি"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, কোয়ান্টাম {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; pw-metadata দিয়ে বাধ্য করা"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "ডিভাইসগুলোর স্যাম্পল রেট পড়া যাচ্ছে না"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "কোনো ক্লক রেট পাওয়া যায়নি"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; কোনো হার্ডওয়্যার ডিভাইস নেই"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "প্রতিটি হার্ডওয়্যার ডিভাইস {rate}-এ চলতে পারে"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device} {own}-এ চলে, গ্রাফ {rate}-এ: অডিও রিস্যাম্পল করা হয়"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "স্পিকারের সামনে কোনো Asahi DSP নেই: সেগুলো পাতলা ও মৃদু শোনায়"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "speakersafetyd চলছে না: সুরক্ষার জন্য স্পিকার মৃদু থাকে"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "speakersafetyd ইনস্টল করা নেই: সুরক্ষার জন্য স্পিকার মৃদু থাকে"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "স্পিকার Asahi DSP ({dsp}) দিয়ে বাজে; speakersafetyd চলছে"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "এটি ছাড়া কিছুই যুক্ত হয় না"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "PulseAudio ব্যবহারকারী অ্যাপ রাউট করা যায় না"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "আপনি কি '{s}' বোঝাতে চেয়েছেন?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "'{name}' নামে কোনো Junction নেই।"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "একাধিক Junction-এর নাম '{name}'।"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "'{j}'-এ কোনো ইনপুট '{id}' নেই।"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "'{j}'-এ কোনো শোনার আউটপুট '{id}' নেই।"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} থেকে {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "{name} কপি"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "'{j}'-এ আগে থেকেই ইনপুট '{id}' আছে।"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "'{j}'-এ আগে থেকেই শোনার আউটপুট '{id}' আছে।"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "'{j}'-এ চ্যানেল 1 থেকে {n} আছে; চ্যানেল {ch} নেই।"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "'{j}'-এর অন্তত একটি Bus চ্যানেল দরকার।"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "'{t}' কোনো চ্যানেল নম্বর নয়।"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "'{j}'-এ Bus চ্যানেল 1 থেকে {n} আছে; চ্যানেল {b} নেই।"
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "কোনো লিংক {a} → {b} নেই।"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other} ডিফল্ট {role} থাকে; এটিকে ডিফল্ট করতে: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "'{id}' একটি অ্যাপ থেকে অন্য অ্যাপে নয়, তাই এটি কেবল হতে পারে না।"
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "সক্রিয়"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "অপেক্ষায়"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "বন্ধ"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "অজানা"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "ডিফল্ট ইনপুট"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "ডিফল্ট আউটপুট"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "এখনও কোনো Junction নেই। একটি তৈরি করুন: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "নাম"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "অবস্থা"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "ইনপুট"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "ডিফল্ট"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "কনফিগ ফাইলে ত্রুটি আছে; শেষ সঠিক কনফিগ ব্যবহার হচ্ছে। দেখুন: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, কনফিগ সংশোধন {rev}, {count}।"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n}টি Junction"
+msgstr[1] "{n}টি Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "কনফিগ: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "ক্যাপচার হচ্ছে: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "ইঙ্গিত: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "অ্যাপ"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "ডিভাইস"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "মনিটর"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "ভলিউম {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n}টি Bus চ্যানেল"
+msgstr[1] "{n}টি Bus চ্যানেল"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "নোড {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "{app}-কে পৌঁছে দেয়: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "ইনপুট:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "শোনা:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "{file}:{line}:{col}-এ"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "ড্রাই রান; কিছুই বদলানো হয়নি। প্রয়োগ করলে যা হবে:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "প্রয়োগ করা হয়েছে:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "প্রথম ধাপে {n}টি গ্রাফ কাজ"
+msgstr[1] "প্রথম ধাপে {n}টি গ্রাফ কাজ"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; নতুন নোড তৈরি হলে লিংক যুক্ত হয়"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "সমাধান: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "কোনো এজেন্ট skills ফোল্ডার পাওয়া যায়নি (~/.claude/skills, ~/.codex/skills, …)।"
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "লিংক করা"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "লিংক করা নয়"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "আপনার নিজের junc, রাখা হয়েছে"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "চালু"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "JUNC-এর id সহ আপনার নিজের ফোল্ডার, রাখা হয়েছে"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "বার মডিউল"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "মেনু সারি"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "টিপ: যেকোনো জায়গা থেকে JUNC খুলতে ~/.config/hypr/bindings.lua-তে {key}-কে junc-gui-তে বাঁধুন।"
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "{list} থেকে"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "{list}-এ"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "{list} দ্বারা রেকর্ড করা"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "প্রস্তাবিত: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "'{t}' কোনো ভলিউম নয়।"
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "{f} পড়া যাচ্ছে না: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: বৈধ"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "কনফিগ স্কিমা সংস্করণ {v} নেই।"
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor} ঠিকভাবে শেষ হয়নি"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "{name} ({id}) তৈরি হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "{from} থেকে {to} পর্যন্ত একটি কেবল তৈরি হয়েছে ({id})।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "{old}-এর নাম বদলে {new} করা হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "{name}-এর কপি হিসেবে {id} তৈরি হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "{name} মুছবেন? এর রাউটিং থেমে যাবে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "{name} মোছা হচ্ছে না।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "{name} মোছা হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "ডিফল্ট {role} হিসেবে {name}-এ বদলানো হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name} আর ডিফল্ট ডিভাইস নয়।"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name} এখন ডিফল্ট {role}।"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "{name}-এ এখন {n}টি Bus চ্যানেল আছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name} এখন {output}-এ বাজে ({id})।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "{name} থেকে শোনার আউটপুট {id} সরানো হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "{name} চালু করা হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "{name} বন্ধ করা হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name} ভলিউম {p}%।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "শোনার আউটপুট {id} ভলিউম {p}%।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "ইনপুট {id} ভলিউম {p}%।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "{name}-এ ইনপুট {id} যোগ করা হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "দ্রষ্টব্য: এটি একটি Bluetooth হেডসেট মাইক। এটি ব্যবহার করলে হেডসেট তার কল প্রোফাইলে চলে যায়, তাই মাইক ব্যবহারের সময় প্লেব্যাক কল মানে নেমে যায়।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "{name} থেকে ইনপুট {id} সরানো হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "ইনপুট {id} চালু করা হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "ইনপুট {id} বন্ধ করা হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "{from} → {to} লিংক করা হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to} আগে থেকেই লিংক করা ছিল।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "{from} → {to} আনলিংক করা হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "এটি সংযুক্ত ছিল না, তাই এর ডিফল্ট লিংক অজানা ছিল: এখন এতে শুধু আপনার সেট করা লিংকগুলো আছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "আমদানি করার মতো কোনো null sink বা loopback নেই।"
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "আমদানি করার মতো কোনো সেটআপ '{id}' নেই।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "{ids} হিসেবে আমদানি করা হয়েছে। পুরোনো সেটআপ এখনও চলছে; নতুনগুলো কাজ করলে সেগুলো সরিয়ে দিন।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "সব JUNC ডিভাইস ও লিংক সরিয়ে juncd থামাবেন? আপনার কনফিগ থেকে যাবে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "কিছুই সরানো হয়নি।"
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "juncd এখনও চলছে (এটি systemd-এর বাইরে চালু করা হয়েছিল)।"
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "{juncd} চালানো যাচ্ছে না: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "কিছু JUNC অবজেক্ট সরানো যায়নি।"
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "অডিও সিস্টেম থেকে JUNC সরানো হয়েছে। আপনার কনফিগ ~/.config/junc-এ রাখা আছে।"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "{dir}-এ কোনো JUNC বার প্লাগইন নেই"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "{f} বদলানো যাচ্ছে না: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "{dir}-এ কোনো Omarchy সেটিংস নেই"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path} JUNC-এর নয়; এটিতে হাত দেওয়া হয়নি"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "অডিও রাউটিং · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "{path}-এ মেনু সারি যোগ করার জায়গা পাওয়া যায়নি"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "কোনো টেমপ্লেট '{id}' নেই।"
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "'{a}' ID=VALUE নয়।"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "{source} থেকে {name} ({id}) তৈরি হয়েছে।"
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "{f} লেখা যাচ্ছে না: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "{name} {file}-এ রপ্তানি হয়েছে।"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "এই কম্পিউটারের ডিভাইসের সাথে বাঁধা: {list}।"
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "systemctl চালানো যাচ্ছে না: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit} ইনস্টল করা নেই"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "systemctl ব্যর্থ: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "লগইনের সময় চালু হয়"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "লগইনের সময় চালু হয় না (প্রয়োজনে চালু হয়)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; পরিষেবা {active}{daemon}।"
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", ডেমন {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "{dir}-এ কোনো JUNC skill নেই"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "ক্যাপচার হচ্ছে: কিছুই না"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "ক্যাপচার হচ্ছে: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: সরানো হয়েছে"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "গ্রাফ বদলেছে ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "juncd চলছে"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "juncd থেমেছে"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "{out} যা বাজায়"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "ডিফল্ট আউটপুট"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "“{name}” চালু করুন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "“{name}” বন্ধ করুন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "“{name}”-কে ডিফল্ট ডিভাইস হিসেবে ব্যবহার বন্ধ করুন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "“{name}”-কে ডিফল্ট ইনপুট করুন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "“{name}”-কে ডিফল্ট আউটপুট করুন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} {p}%-এ"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, একচেটিয়া (আর স্পিকারে শোনা যায় না)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "“{name}”-এ {src} যোগ করুন, বন্ধ অবস্থায়"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "“{name}”-এ {src} যোগ করুন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "“{name}”-এ {src} যোগ করুন (দেখা দিলেই রাউট হবে)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "{from} থেকে {to} পর্যন্ত কেবল “{name}” তৈরি করুন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "Junction “{name}” তৈরি করুন ({n}টি চ্যানেল)"
+msgstr[1] "Junction “{name}” তৈরি করুন ({n}টি চ্যানেল)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "“{name}” {out}-এ বাজান"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "“{old}”-এর নাম বদলে “{new}” করুন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "“{name}”-এর ভলিউম {p}% করুন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "“{name}”-কে {n}টি Bus চ্যানেল দিন"
+msgstr[1] "“{name}”-কে {n}টি Bus চ্যানেল দিন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "“{name}”-এর সেটিংস বদলান"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "“{name}”-এর ইনপুট {src} চালু করুন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "“{name}”-এর ইনপুট {src} বন্ধ করুন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "“{name}”-এর ইনপুট {src} {p}%-এ সেট করুন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "“{name}”-এ {src} কীভাবে রাউট হয় তা বদলান"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "“{name}” থেকে {src} সরান"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "{out}-এ “{name}” কীভাবে বাজে তা বদলান"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "{out}-এ “{name}” বাজানো বন্ধ করুন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "“{name}” ও এর রাউটিং মুছুন"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "কোনো পরিবর্তন নেই"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "অডিও গ্রাফকে কনফিগের সাথে মিলিয়ে নিন"

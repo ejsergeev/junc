@@ -1,0 +1,15 @@
+{
+  "popup.capturing": "Снима: %1",
+  "popup.empty": "Још нема Junction-а. Отворите JUNC да бисте га направили.",
+  "popup.notRunning": "JUNC није покренут.",
+  "popup.on": "Укључено: %1",
+  "popup.open": "Отвори JUNC",
+  "row.cable": "Кабл",
+  "row.defaultInput": "Подразумевани улаз",
+  "row.defaultOutput": "Подразумевани излаз",
+  "row.junction": {
+    "few": "Junction · %1 улаза",
+    "many": "Junction · %1 улаза",
+    "one": "Junction · %1 улаз"
+  }
+}

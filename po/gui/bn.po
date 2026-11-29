@@ -1,0 +1,1376 @@
+# JUNC GUI messages, Bengali.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc-gui\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default input"
+msgstr "ডিফল্ট ইনপুট"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default output"
+msgstr "ডিফল্ট আউটপুট"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Off · apps see silence"
+msgstr "বন্ধ · অ্যাপগুলো নীরবতা শোনে"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Cable"
+msgstr "কেবল"
+
+#: crates/junc-gui/ui/app.slint
+msgid "not set up"
+msgstr "সেট আপ করা হয়নি"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "No inputs yet"
+msgstr "এখনও কোনো ইনপুট নেই"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} offline"
+msgstr "{0} অফলাইন"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} waiting"
+msgstr "{0} অপেক্ষায়"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint
+msgid "{0} volume"
+msgstr "{0} ভলিউম"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
+msgid "Junctions"
+msgstr "Junctions"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Settings"
+msgstr "সেটিংস"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Audio service down"
+msgstr "অডিও পরিষেবা বন্ধ"
+
+#: crates/junc-gui/ui/app.slint
+msgid "routing paused"
+msgstr "রাউটিং থেমে আছে"
+
+#: crates/junc-gui/ui/app.slint
+msgid "juncd is not running"
+msgstr "juncd চলছে না"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No Junctions or Cables yet."
+msgstr "এখনও কোনো Junction বা কেবল নেই।"
+
+#: crates/junc-gui/ui/app.slint
+msgid "New"
+msgstr "নতুন"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Rename"
+msgstr "নাম বদলান"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Duplicate"
+msgstr "ডুপ্লিকেট করুন"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Turn off"
+msgstr "বন্ধ করুন"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Turn on"
+msgstr "চালু করুন"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Export preset…"
+msgstr "প্রিসেট রপ্তানি করুন…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Import preset…"
+msgstr "প্রিসেট আমদানি করুন…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Delete…"
+msgstr "মুছুন…"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Mix apps and mics into one input"
+msgstr "অ্যাপ ও মাইক একটি ইনপুটে মেশান"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Send one app straight into another"
+msgstr "একটি অ্যাপ সরাসরি অন্যটিতে পাঠান"
+
+#: crates/junc-gui/ui/app.slint
+msgid "From template…"
+msgstr "টেমপ্লেট থেকে…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Search templates and presets"
+msgstr "টেমপ্লেট ও প্রিসেট খুঁজুন"
+
+#: crates/junc-gui/ui/app.slint
+msgid "use"
+msgstr "ব্যবহার করুন"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "পূর্বাবস্থায় ফেরান"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "নতুন কী আছে"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No presets yet: export one with Ctrl+E."
+msgstr "এখনও কোনো প্রিসেট নেই: Ctrl+E দিয়ে একটি রপ্তানি করুন।"
+
+#: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
+msgid "Dismiss"
+msgstr "বাতিল করুন"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/components/switch.slint
+msgid "off"
+msgstr "বন্ধ"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Offline"
+msgstr "অফলাইন"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Not running"
+msgstr "চলছে না"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Exclusive"
+msgstr "একচেটিয়া"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
+msgid "Options"
+msgstr "বিকল্প"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for device…"
+msgstr "ডিভাইসের অপেক্ষায়…"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for {0}…"
+msgstr "{0}-এর অপেক্ষায়…"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} ch"
+msgstr "{0} চ্যানেল"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} of {1} linked"
+msgstr "{1}টির মধ্যে {0}টি যুক্ত"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "অডিও সার্ভার"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "সেশন ম্যানেজার"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "PulseAudio অ্যাপ Junctions দেখতে পায়"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "JACK অ্যাপ Junctions দেখতে পায়"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "চলছে না"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "ok"
+msgstr "ঠিক আছে"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
+msgid "waiting"
+msgstr "অপেক্ষায়"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "missing"
+msgstr "নেই"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "mismatch"
+msgstr "মিলছে না"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/report.slint
+msgid "Copy"
+msgstr "কপি করুন"
+
+#: crates/junc-gui/ui/components/confirm.slint crates/junc-gui/ui/components/export.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/main.slint
+msgid "Cancel"
+msgstr "বাতিল"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export preset"
+msgstr "প্রিসেট রপ্তানি করুন"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "File name"
+msgstr "ফাইলের নাম"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Save to"
+msgstr "এখানে সংরক্ষণ"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "device-specific"
+msgstr "ডিভাইস-নির্দিষ্ট"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in."
+msgstr "আমদানির সময় ডিভাইস-নির্দিষ্ট আইটেম নাম দিয়ে মেলানো হয়। যে ডিভাইসগুলো নেই সেগুলো প্লাগ ইন না করা পর্যন্ত অফলাইন দেখায়।"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export"
+msgstr "রপ্তানি করুন"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "capture {0}, playback to {1}"
+msgstr "{0} থেকে ক্যাপচার, {1}-এ প্লেব্যাক"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "no apps connected"
+msgstr "কোনো অ্যাপ যুক্ত নেই"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "loaded with {0}"
+msgstr "{0} দিয়ে লোড করা"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "from a PipeWire config file"
+msgstr "একটি PipeWire কনফিগ ফাইল থেকে"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "{n} connected"
+msgid_plural "{n} connected"
+msgstr[0] "{n}টি যুক্ত"
+msgstr[1] "{n}টি যুক্ত"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import as"
+msgstr "এভাবে আমদানি করুন"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import existing setups"
+msgstr "বিদ্যমান সেটআপ আমদানি করুন"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Found in the running PipeWire graph. Imported setups become Junctions or Cables that JUNC keeps alive; remove the old modules yourself when you're happy."
+msgstr "চলমান PipeWire গ্রাফে পাওয়া গেছে। আমদানি করা সেটআপ Junction বা কেবল হয়ে যায়, যা JUNC চালু রাখে; সব ঠিক থাকলে পুরোনো মডিউলগুলো নিজে সরিয়ে দিন।"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Looking for setups…"
+msgstr "সেটআপ খোঁজা হচ্ছে…"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "No null sinks or loopbacks to import."
+msgstr "আমদানি করার মতো কোনো null sink বা loopback নেই।"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import {0}"
+msgstr "{0} আমদানি করুন"
+
+#: crates/junc-gui/ui/components/inline-field.slint
+msgid "save"
+msgstr "সংরক্ষণ"
+
+#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "বাতিল"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy (Setup > Language)"
+msgstr "Omarchy অনুসরণ করুন (Setup > Language)"
+
+#: crates/junc-gui/ui/components/language-row.slint
+msgid "Current: {0}"
+msgstr "বর্তমান: {0}"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Language"
+msgstr "ভাষা"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add"
+msgstr "যোগ করুন"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "added"
+msgstr "যোগ হয়েছে"
+
+#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "move"
+msgstr "সরান"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "{0} চ্যানেল যোগ করুন"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "close"
+msgstr "বন্ধ করুন"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "linked"
+msgstr "যুক্ত"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "offline"
+msgstr "অফলাইন"
+
+#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint
+msgid "Copy bug report"
+msgstr "বাগ রিপোর্ট কপি করুন"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Paste it into an issue. JUNC sends nothing by itself."
+msgstr "এটি একটি issue-তে পেস্ট করুন। JUNC নিজে থেকে কিছু পাঠায় না।"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Versions"
+msgstr "সংস্করণ"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "JUNC, PipeWire, WirePlumber, kernel"
+msgstr "JUNC, PipeWire, WirePlumber, কার্নেল"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junction graph"
+msgstr "Junction গ্রাফ"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junctions, Cables, Links, sample rate, quantum"
+msgstr "Junctions, কেবল, লিংক, স্যাম্পল রেট, কোয়ান্টাম"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Recent logs"
+msgstr "সাম্প্রতিক লগ"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Last {0} lines of {1}"
+msgstr "{1}-এর শেষ {0}টি লাইন"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Audio"
+msgstr "অডিও"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Never included"
+msgstr "কখনো অন্তর্ভুক্ত নয়"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Personal data"
+msgstr "ব্যক্তিগত তথ্য"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "User name and home paths replaced with ~"
+msgstr "ব্যবহারকারীর নাম ও হোম পাথ ~ দিয়ে বদলানো"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Collecting…"
+msgstr "সংগ্রহ করা হচ্ছে…"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Same report in a terminal:"
+msgstr "টার্মিনালে একই রিপোর্ট:"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Save to file…"
+msgstr "ফাইলে সংরক্ষণ করুন…"
+
+#: crates/junc-gui/ui/components/switch.slint
+msgid "on"
+msgstr "চালু"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Change app…"
+msgstr "অ্যাপ বদলান…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Name"
+msgstr "নাম"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "From"
+msgstr "উৎস"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose an app"
+msgstr "একটি অ্যাপ বেছে নিন"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · playing"
+msgstr "অ্যাপ · বাজছে"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · not running"
+msgstr "অ্যাপ · চলছে না"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "To"
+msgstr "গন্তব্য"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · hears this Cable as its input"
+msgstr "অ্যাপ · এই কেবলকে নিজের ইনপুট হিসেবে শোনে"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "No app yet"
+msgstr "এখনও কোনো অ্যাপ নেই"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "The app whose sound goes in."
+msgstr "যে অ্যাপের শব্দ ভেতরে যায়।"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Choose app"
+msgstr "অ্যাপ বেছে নিন"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Pick the app that should hear it."
+msgstr "যে অ্যাপ এটি শুনবে সেটি বেছে নিন।"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "output"
+msgstr "আউটপুট"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "input"
+msgstr "ইনপুট"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} channel {1}"
+msgstr "{0} চ্যানেল {1}"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Volume"
+msgstr "ভলিউম"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Listen"
+msgstr "শুনুন"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Listen output"
+msgstr "শোনার আউটপুট"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Hear the Cable on an output"
+msgstr "কেবলটি একটি আউটপুটে শুনুন"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} is muted in your speakers while the Cable carries it"
+msgstr "কেবল যতক্ষণ {0} বহন করছে, ততক্ষণ আপনার স্পিকারে এটি মিউট থাকে"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete"
+msgstr "মুছুন"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "toggle"
+msgstr "টগল করুন"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "rename"
+msgstr "নাম বদলান"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App that hears the Cable"
+msgstr "যে অ্যাপ কেবলটি শোনে"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App the Cable takes from"
+msgstr "যে অ্যাপ থেকে কেবল নেয়"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Search apps"
+msgstr "অ্যাপ খুঁজুন"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Only apps that are playing or have played this session."
+msgstr "শুধু যে অ্যাপগুলো বাজছে বা এই সেশনে বেজেছে।"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "pick"
+msgstr "বেছে নিন"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete “{0}”?"
+msgstr "“{0}” মুছবেন?"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} goes back to its own input."
+msgstr "{0} তার নিজের ইনপুটে ফিরে যায়।"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Delete Cable"
+msgstr "কেবল মুছুন"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Run checks"
+msgstr "পরীক্ষা চালান"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "System check"
+msgstr "সিস্টেম পরীক্ষা"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "Checking…"
+msgstr "পরীক্ষা করা হচ্ছে…"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Everything checks out."
+msgstr "সব ঠিক আছে।"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{n} issue found."
+msgid_plural "{n} issues found."
+msgstr[0] "{n}টি সমস্যা পাওয়া গেছে।"
+msgstr[1] "{n}টি সমস্যা পাওয়া গেছে।"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "অডিও কাজ করে, কিন্তু এতে মান কমে ও সামান্য লেটেন্সি বাড়ে।"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Quantum"
+msgstr "কোয়ান্টাম"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Sample rate"
+msgstr "স্যাম্পল রেট"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Speakers"
+msgstr "স্পিকার"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "junc daemon"
+msgstr "junc ডেমন"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "চলছে"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{1} kHz-এ {0} · প্রতি বাফারে প্রায় {2} ms"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Run again"
+msgstr "আবার চালান"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Back to Settings"
+msgstr "সেটিংসে ফিরুন"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "No Junctions yet"
+msgstr "এখনও কোনো Junction নেই"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Junction mixes apps and inputs into one virtual mic that any app can pick."
+msgstr "একটি Junction অ্যাপ ও ইনপুট মিশিয়ে একটি ভার্চুয়াল মাইক বানায়, যা যেকোনো অ্যাপ বেছে নিতে পারে।"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Junction"
+msgstr "নতুন Junction"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Cable"
+msgstr "নতুন কেবল"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Cable sends one app straight into another."
+msgstr "একটি কেবল একটি অ্যাপকে সরাসরি অন্যটিতে পাঠায়।"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "Import existing setups…"
+msgstr "বিদ্যমান সেটআপ আমদানি করুন…"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}"
+msgstr "চ্যানেল {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} ({1})"
+msgstr "চ্যানেল {0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ← Ch {1}"
+msgstr "{0} ← চ্যানেল {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Bus channels"
+msgstr "Bus চ্যানেল যোগ করুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Stereo pair"
+msgstr "স্টেরিও জোড়া"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mono"
+msgstr "মোনো"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}–{1}"
+msgstr "চ্যানেল {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that pick this Junction see {0} channels."
+msgstr "যে অ্যাপগুলো এই Junction বেছে নেয় সেগুলো {0}টি চ্যানেল দেখে।"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A Bus has at most 64 channels."
+msgstr "একটি Bus-এ সর্বোচ্চ 64টি চ্যানেল থাকে।"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add"
+msgstr "যোগ করুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} options"
+msgstr "{0}-এর বিকল্প"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mute {0} in your speakers while JUNC captures it."
+msgstr "JUNC যতক্ষণ {0} ক্যাপচার করে, ততক্ষণ আপনার স্পিকারে এটি মিউট রাখুন।"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "FEEDS BUS"
+msgstr "BUS-এ পাঠায়"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Channel {0} feeds"
+msgstr "চ্যানেল {0} পাঠায়"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove input"
+msgstr "ইনপুট সরান"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default device"
+msgstr "ডিফল্ট ডিভাইস"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default input"
+msgstr "ডিফল্ট ইনপুট হিসেবে ব্যবহার করুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default output"
+msgstr "ডিফল্ট আউটপুট হিসেবে ব্যবহার করুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default."
+msgstr "যে অ্যাপগুলো সিস্টেম ডিফল্ট অনুসরণ করে সেগুলো এই Junction ব্যবহার করে। এটি বন্ধ করলে বা মুছলে আগের ডিফল্ট ফিরে আসে।"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} App"
+msgid_plural "{n} Apps"
+msgstr[0] "{n}টি অ্যাপ"
+msgstr[1] "{n}টি অ্যাপ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Device"
+msgid_plural "{n} Devices"
+msgstr[0] "{n}টি ডিভাইস"
+msgstr[1] "{n}টি ডিভাইস"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "None yet"
+msgstr "এখনও নেই"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} off"
+msgstr "{0} বন্ধ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Channel"
+msgid_plural "{n} Channels"
+msgstr[0] "{n}টি চ্যানেল"
+msgstr[1] "{n}টি চ্যানেল"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "None"
+msgstr "কিছু না"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stacked"
+msgstr "স্তূপীকৃত"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default"
+msgstr "ডিফল্ট"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Open file"
+msgstr "ফাইল খুলুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Restore"
+msgstr "পুনরুদ্ধার করুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Leave as is"
+msgstr "যেমন আছে রাখুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Junction is off — apps see silence"
+msgstr "Junction বন্ধ — অ্যাপগুলো নীরবতা শোনে"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Inputs"
+msgstr "ইনপুট"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add input"
+msgstr "ইনপুট যোগ করুন"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Bus"
+msgstr "Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Listen output"
+msgstr "শোনার আউটপুট যোগ করুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pick an app, a mic or system audio."
+msgstr "একটি অ্যাপ, মাইক বা সিস্টেম অডিও বেছে নিন।"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Not listening"
+msgstr "শোনা হচ্ছে না"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Hear this Junction on an output."
+msgstr "এই Junction একটি আউটপুটে শুনুন।"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add listen output"
+msgstr "শোনার আউটপুট যোগ করুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stereo"
+msgstr "স্টেরিও"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "mono"
+msgstr "মোনো"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pro Audio"
+msgstr "Pro Audio"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} linked"
+msgstr "{0}টি যুক্ত"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}–{1}"
+msgstr "ইন {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}"
+msgstr "ইন {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} in"
+msgstr "Bus চ্যানেল {0} ইন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} out"
+msgstr "Bus চ্যানেল {0} আউট"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} → {1} {2}"
+msgstr "চ্যানেল {0} → {1} {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} {1} → Ch {2}"
+msgstr "{0} {1} → চ্যানেল {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Click to unlink"
+msgstr "সংযোগ ছিন্ন করতে ক্লিক করুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Release to link · Esc cancels"
+msgstr "ছাড়লে যুক্ত হবে · Esc বাতিল করে"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Enter connects · Esc cancels"
+msgstr "Enter যুক্ত করে · Esc বাতিল করে"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel link"
+msgstr "লিংক বাতিল করুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "target"
+msgstr "লক্ষ্য"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "connect"
+msgstr "সংযুক্ত করুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "link"
+msgstr "লিংক করুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "unlink"
+msgstr "আনলিংক করুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Show Listen"
+msgstr "শোনা দেখান"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search output devices"
+msgstr "আউটপুট ডিভাইস খুঁজুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search apps, inputs, system audio"
+msgstr "অ্যাপ, ইনপুট, সিস্টেম অডিও খুঁজুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Plug in headphones or a USB device to see it here."
+msgstr "এখানে দেখতে হেডফোন বা একটি USB ডিভাইস প্লাগ ইন করুন।"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that record from it hear silence until you pick another input there."
+msgstr "যে অ্যাপগুলো এটি থেকে রেকর্ড করে, সেখানে অন্য ইনপুট বেছে না নেওয়া পর্যন্ত সেগুলো নীরবতা শোনে।"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "REMOVED WITH IT"
+msgstr "এর সাথে সরানো হবে"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Delete Junction"
+msgstr "Junction মুছুন"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Step {0} of {1}"
+msgstr "ধাপ {0} / {1}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Welcome to JUNC"
+msgstr "JUNC-এ স্বাগতম"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
+msgstr "JUNC, PipeWire-এর ওপর তৈরি। প্রয়োজনীয় অংশগুলো ইনস্টল করা ও চালু আছে কিনা দেখা হচ্ছে।"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "junc doctor did not answer."
+msgstr "junc doctor উত্তর দেয়নি।"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Re-check"
+msgstr "আবার পরীক্ষা করুন"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Continue"
+msgstr "চালিয়ে যান"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Install the missing package, then Re-check"
+msgstr "অনুপস্থিত প্যাকেজ ইনস্টল করুন, তারপর আবার পরীক্ষা করুন"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Send one app's sound straight into another app."
+msgstr "একটি অ্যাপের শব্দ সরাসরি অন্য অ্যাপে পাঠান।"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "e.g. {0}"
+msgstr "যেমন {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Mic + App"
+msgstr "মাইক + অ্যাপ"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Your mic and one app mixed into one input."
+msgstr "আপনার মাইক ও একটি অ্যাপ একটি ইনপুটে মেশানো।"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Combine Inputs"
+msgstr "ইনপুট একত্র করুন"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Two or more hardware inputs as one device."
+msgstr "দুই বা ততোধিক হার্ডওয়্যার ইনপুট একটি ডিভাইস হিসেবে।"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Separate tracks"
+msgstr "আলাদা ট্র্যাক"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic and one app on separate Bus channels, for editing later."
+msgstr "মাইক ও একটি অ্যাপ আলাদা Bus চ্যানেলে, পরে এডিট করার জন্য।"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Stream mix"
+msgstr "স্ট্রিম মিক্স"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic, game and voice chat mixed into one input for streaming."
+msgstr "স্ট্রিমিংয়ের জন্য মাইক, গেম ও ভয়েস চ্যাট একটি ইনপুটে মেশানো।"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Start empty"
+msgstr "খালি দিয়ে শুরু"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "A blank Junction. Add inputs yourself."
+msgstr "একটি খালি Junction। ইনপুট নিজে যোগ করুন।"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Bus Ch 1–2, nothing linked"
+msgstr "Bus চ্যানেল 1–2, কিছুই যুক্ত নয়"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Start"
+msgstr "শুরু"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick a starting point"
+msgstr "একটি শুরুর বিন্দু বেছে নিন"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Everything is editable afterwards. Your audio stack checked out."
+msgstr "পরে সবকিছু বদলানো যায়। আপনার অডিও স্ট্যাক ঠিক আছে।"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Back"
+msgstr "পেছনে"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "choose"
+msgstr "বেছে নিন"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create {0}"
+msgstr "{0} তৈরি করুন"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "মাইক ও অ্যাপ বেছে নিন। দুটোই পরে বদলাতে পারবেন।"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick what the template needs. You can change everything later."
+msgstr "টেমপ্লেটের যা দরকার তা বেছে নিন। পরে সবকিছু বদলাতে পারবেন।"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose"
+msgstr "বেছে নিন"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "দুটোকে Bus চ্যানেল 1–2-এ রেখে, শোনার আউটপুট ছাড়া একটি Junction তৈরি করে।"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create Junction"
+msgstr "Junction তৈরি করুন"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "চলমান অ্যাপ খুঁজুন"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search"
+msgstr "খুঁজুন"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Can't reach the audio service"
+msgstr "অডিও পরিষেবায় পৌঁছানো যাচ্ছে না"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Your Junctions are saved. Nothing is routed until PipeWire answers again."
+msgstr "আপনার Junctions সংরক্ষিত আছে। PipeWire আবার সাড়া না দেওয়া পর্যন্ত কিছুই রাউট হবে না।"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Audio service"
+msgstr "অডিও পরিষেবা"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Stopped with PipeWire"
+msgstr "PipeWire-এর সাথে থেমেছে"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "{0} is not running"
+msgstr "{0} চলছে না"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "সাড়া দিচ্ছে না"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Running · waiting for PipeWire"
+msgstr "চলছে · PipeWire-এর অপেক্ষায়"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Retry"
+msgstr "আবার চেষ্টা করুন"
+
+#: crates/junc-gui/ui/screens/service-down.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Open logs"
+msgstr "লগ খুলুন"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Opens {0}"
+msgstr "{0} খোলে"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "General"
+msgstr "সাধারণ"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Start at login"
+msgstr "লগইনের সময় চালু করুন"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
+msgstr "juncd-কে systemd ব্যবহারকারী পরিষেবা হিসেবে চালায়, যাতে অ্যাপ খোলার আগেই Junctions থাকে।"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Default sample rate"
+msgstr "ডিফল্ট স্যাম্পল রেট"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Used for new Junctions and Cables."
+msgstr "নতুন Junctions ও কেবলের জন্য।"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow PipeWire"
+msgstr "PipeWire অনুযায়ী"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Current language: {0}"
+msgstr "বর্তমান ভাষা: {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Off: JUNC uses the language you pick below."
+msgstr "বন্ধ: নিচে আপনি যে ভাষা বেছে নেন JUNC সেটি ব্যবহার করে।"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follows Omarchy. Turn off the switch above to pick one."
+msgstr "Omarchy অনুসরণ করে। একটি বেছে নিতে ওপরের সুইচ বন্ধ করুন।"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Shown by native name. Missing strings fall back to English."
+msgstr "নিজস্ব নামে দেখানো। অনুপস্থিত লেখা ইংরেজিতে দেখায়।"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Appearance"
+msgstr "চেহারা"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy theme"
+msgstr "Omarchy থিম অনুসরণ করুন"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
+msgstr "omarchy-theme-set দিয়ে রং বদলায়। বন্ধ: JUNC-এর নিজস্ব থিম।"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "About"
+msgstr "সম্পর্কে"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Version"
+msgstr "সংস্করণ"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "JUNC for Linux"
+msgstr "Linux-এর জন্য JUNC"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "License"
+msgstr "লাইসেন্স"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Free software under the GNU GPL."
+msgstr "GNU GPL-এর অধীনে মুক্ত সফটওয়্যার।"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Source code"
+msgstr "সোর্স কোড"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Existing setups"
+msgstr "বিদ্যমান সেটআপ"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Bring in null-sink and pw-loopback setups."
+msgstr "null-sink ও pw-loopback সেটআপ নিয়ে আসুন।"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Import…"
+msgstr "আমদানি করুন…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Diagnostics"
+msgstr "ডায়াগনস্টিকস"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Versions, Junction graph and recent logs. No audio, no personal data."
+msgstr "সংস্করণ, Junction গ্রাফ ও সাম্প্রতিক লগ। কোনো অডিও নয়, কোনো ব্যক্তিগত তথ্য নয়।"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Copy bug report…"
+msgstr "বাগ রিপোর্ট কপি করুন…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Same checks as junc doctor."
+msgstr "junc doctor-এর মতোই পরীক্ষা।"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Logs"
+msgstr "লগ"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Search languages"
+msgstr "ভাষা খুঁজুন"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "{0} languages · type to filter · English is the fallback"
+msgstr "{0}টি ভাষা · ফিল্টার করতে টাইপ করুন · ইংরেজি বিকল্প ভাষা"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Capturing: {0}"
+msgstr "ক্যাপচার হচ্ছে: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Open JUNC"
+msgstr "JUNC খুলুন"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Quit"
+msgstr "প্রস্থান"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} of {1} channels"
+msgstr "{1}টির মধ্যে {0}টি চ্যানেল"
+
+#: crates/junc-gui/ui/view.slint
+msgid "more in Pro Audio"
+msgstr "Pro Audio-তে আরও"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switches the device to the Pro Audio profile"
+msgstr "ডিভাইসটিকে Pro Audio প্রোফাইলে বদলায়"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Use all channels"
+msgstr "সব চ্যানেল ব্যবহার করুন"
+
+#: crates/junc-gui/ui/view.slint
+msgid "A2DP · hi-fi playback"
+msgstr "A2DP · হাই-ফাই প্লেব্যাক"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Its mic switches the headset to the call profile (HFP): playback drops to call quality."
+msgstr "এর মাইক হেডসেটকে কল প্রোফাইলে (HFP) বদলে দেয়: প্লেব্যাক কল মানে নেমে যায়।"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add anyway"
+msgstr "তবুও যোগ করুন"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another mic"
+msgstr "অন্য মাইক বেছে নিন"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Built-in"
+msgstr "বিল্ট-ইন"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Your presets"
+msgstr "আপনার প্রিসেট"
+
+#: crates/junc-gui/ui/view.slint
+msgid "preset"
+msgstr "প্রিসেট"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Links"
+msgstr "লিংক"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link between Inputs, Bus and Listen"
+msgid_plural "{n} Links between Inputs, Bus and Listen"
+msgstr[0] "ইনপুট, Bus ও শোনার মধ্যে {n}টি লিংক"
+msgstr[1] "ইনপুট, Bus ও শোনার মধ্যে {n}টি লিংক"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Exported to {0}"
+msgstr "{0}-এ রপ্তানি হয়েছে"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Could not export: {0}"
+msgstr "রপ্তানি করা যায়নি: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware input"
+msgstr "হার্ডওয়্যার ইনপুট"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An app that is playing"
+msgstr "চলমান একটি অ্যাপ"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An output device"
+msgstr "একটি আউটপুট ডিভাইস"
+
+#: crates/junc-gui/ui/view.slint
+msgid "What an output plays"
+msgstr "একটি আউটপুট যা বাজায়"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware inputs"
+msgstr "হার্ডওয়্যার ইনপুট"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Running apps"
+msgstr "চলমান অ্যাপ"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Output devices"
+msgstr "আউটপুট ডিভাইস"
+
+#: crates/junc-gui/ui/view.slint
+msgid "System audio"
+msgstr "সিস্টেম অডিও"
+
+#: crates/junc-gui/ui/view.slint
+msgid "JUNC updated to {0} · audio kept running"
+msgstr "JUNC {0}-এ আপডেট হয়েছে · অডিও চালু ছিল"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error in {0} line {1}: {2}. Using last good config."
+msgstr "{0}-এর লাইন {1}-এ কনফিগ ত্রুটি: {2}। শেষ সঠিক কনফিগ ব্যবহার হচ্ছে।"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error: {0}. Using last good config."
+msgstr "কনফিগ ত্রুটি: {0}। শেষ সঠিক কনফিগ ব্যবহার হচ্ছে।"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default input restored to {0}"
+msgstr "ডিফল্ট ইনপুট আবার {0}-এ"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output restored to {0}"
+msgstr "ডিফল্ট আউটপুট আবার {0}-এ"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Another app removed the link {0} → {1}"
+msgstr "অন্য একটি অ্যাপ {0} → {1} লিংকটি সরিয়ে দিয়েছে"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1} ({2})"
+msgstr "{0} {1} ({2})"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Current"
+msgstr "বর্তমান"
+
+#: crates/junc-gui/ui/view.slint
+msgid "All languages"
+msgstr "সব ভাষা"
+
+#: crates/junc-gui/ui/view.slint
+msgid "current"
+msgstr "বর্তমান"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Monitor of {0}"
+msgstr "{0}-এর মনিটর"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output (follows system)"
+msgstr "ডিফল্ট আউটপুট (সিস্টেম অনুসরণ করে)"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} copy"
+msgstr "{0} কপি"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} and {1}"
+msgstr "{0} ও {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Input"
+msgid_plural "{n} Inputs"
+msgstr[0] "{n}টি ইনপুট"
+msgstr[1] "{n}টি ইনপুট"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link"
+msgid_plural "{n} Links"
+msgstr[0] "{n}টি লিংক"
+msgstr[1] "{n}টি লিংক"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Bus {0}"
+msgstr "Bus {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Listen output"
+msgid_plural "{n} Listen outputs"
+msgstr[0] "{n}টি শোনার আউটপুট"
+msgstr[1] "{n}টি শোনার আউটপুট"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} keeps playing as before."
+msgid_plural "{0} keep playing as before."
+msgstr[0] "{0} আগের মতোই বাজতে থাকে।"
+msgstr[1] "{0} আগের মতোই বাজতে থাকে।"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "শোনার আউটপুট সরান"

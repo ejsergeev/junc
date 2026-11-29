@@ -1,0 +1,786 @@
+# JUNC CLI messages, Hungarian.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "nem fut"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "a konfigurációs fájl hibás ({at}{msg}); az utolsó jó konfiguráció van használatban"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "fut: {v}, csatlakozva a PipeWire-hez, konfigurációs revízió: {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "fut, de {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "fut: {v}; a JUNC-nak 1.0 vagy újabb kell"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "fut: {v}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "telepítve, de nem fut"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "nincs telepítve"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "fut"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "telepítve, de nem fut; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "nincs telepítve; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: a JACK-alkalmazások a PipeWire-en keresztül futnak"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "a jack2 telepítve van: a JACK-alkalmazások megkerülik a PipeWire-t, és nem irányíthatók; cseréld le pipewire-jackre (a pacman felajánlja a jack2 eltávolítását)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "nincs JACK-könyvtár; csak a JACK-alkalmazásoknak kell"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "nem állapítható meg, melyik JACK-könyvtár van telepítve (nincs pacman)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "a PipeWire beállításai nem olvashatók"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "nem található órajel-beállítás"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, kvantum: {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; pw-metadata által kényszerítve"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "az eszközök mintavételi frekvenciái nem olvashatók"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "nem található órajel-frekvencia"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; nincsenek hardvereszközök"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "minden hardvereszköz képes ezen futni: {rate}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device} ezen fut: {own}, a gráf ezen: {rate}: a hang át van mintavételezve"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "nincs Asahi DSP a hangszórók előtt: vékonyan és halkan szólnak"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "a speakersafetyd nem fut: a hangszórók a védelmük érdekében halkak maradnak"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "a speakersafetyd nincs telepítve: a hangszórók a védelmük érdekében halkak maradnak"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "a hangszórók az Asahi DSP-n keresztül szólnak ({dsp}); a speakersafetyd fut"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "nélküle semmi sem kapcsolódik össze"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "a PulseAudiót használó alkalmazások nem irányíthatók"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "Erre gondoltál: „{s}”?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "Nincs „{name}” nevű Junction."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "Több Junction neve is „{name}”."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "„{j}” nem rendelkezik „{id}” bemenettel."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "„{j}” nem rendelkezik „{id}” belehallgató kimenettel."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} → {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "{name} másolat"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "„{j}” már rendelkezik „{id}” bemenettel."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "„{j}” már rendelkezik „{id}” belehallgató kimenettel."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "„{j}” csatornái: 1–{n}; nincs {ch}. csatorna."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "„{j}” legalább egy Bus-csatornát igényel."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "„{t}” nem csatornaszám."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "„{j}” Bus-csatornái: 1–{n}; nincs {b}. csatorna."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "Nincs ilyen kapcsolat: {a} → {b}."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other} marad az alapértelmezett eszköz ({role}); ezt így teheted alapértelmezetté: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "„{id}” nem egy alkalmazást vezet egy másikba, így nem lehet kábel."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "aktív"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "várakozik"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "ki"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "ismeretlen"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "alapértelmezett bemenet"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "alapértelmezett kimenet"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "Még nincsenek Junctionok. Hozz létre egyet: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "NÉV"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "ÁLLAPOT"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "BEMENETEK"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "ALAPÉRT."
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "A konfigurációs fájl hibás; az utolsó jó konfiguráció van használatban. Lásd: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, konfigurációs revízió: {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} Junction"
+msgstr[1] "{n} Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "Konfiguráció: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "Rögzít: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "tipp: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "alkalmazás"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "eszköz"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "monitor"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "hangerő: {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} Bus-csatorna"
+msgstr[1] "{n} Bus-csatorna"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "csomópont: {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "Ide továbbít: {app}: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "Bemenetek:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "Belehallgatás:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "itt: {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "Próbafuttatás; semmi sem változott. Az alkalmazás ezt tenné:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "Alkalmazva:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "{n} gráfművelet az első lépésben"
+msgstr[1] "{n} gráfművelet az első lépésben"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; a kapcsolatok követik, amint az új csomópontok létrejönnek"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "javítás: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "Nem található ügynöki skill-mappa (~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "összekötve"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "nincs összekötve"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "a saját junc-od, megtartva"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "be"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "saját mappa a JUNC azonosítójával, megtartva"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "Sávmodul"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "Menüsor"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "Tipp: rendeld a(z) {key} billentyűt a junc-gui-hoz a ~/.config/hypr/bindings.lua fájlban, hogy bárhonnan megnyithasd a JUNC-ot."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "innen: {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "ide: {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "rögzíti: {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "javasolt: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "„{t}” nem hangerő."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "nem olvasható: {f}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: érvényes"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "Nincs {v} verziójú konfigurációs séma."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor} nem zárult be rendben"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "Létrehozva: {name} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "Kábel létrehozva: {from} → {to} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "Átnevezve: {old} → {new}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "{id} létrehozva {name} másolataként."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "Törlöd: {name}? Az útválasztása leáll."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "{name} nem lesz törölve."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "Törölve: {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "Átváltva erre alapértelmezett eszközként ({role}): {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name} már nem alapértelmezett eszköz."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name} mostantól az alapértelmezett eszköz ({role})."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "{name} most {n} Bus-csatornás."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name} most ide játszik: {output} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "{id} belehallgató kimenet eltávolítva innen: {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "{name} bekapcsolva."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "{name} kikapcsolva."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name}: hangerő {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "{id} belehallgató kimenet: hangerő {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "{id} bemenet: hangerő {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "{id} bemenet hozzáadva ehhez: {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "Megjegyzés: ez egy Bluetooth-headset mikrofonja. Használata hívásprofilra váltja a headsetet, így a lejátszás hívásminőségre esik vissza, amíg a mikrofon használatban van."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "{id} bemenet eltávolítva innen: {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "{id} bemenet bekapcsolva."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "{id} bemenet kikapcsolva."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "Összekötve: {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to} már össze volt kötve."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "Bontva: {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "Nem volt csatlakoztatva, ezért az alapértelmezett kapcsolatai ismeretlenek voltak: most csak az általad beállított kapcsolatai vannak."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "Nincs importálható null-sink vagy loopback."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "Nincs importálható „{id}” beállítás."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "Importálva mint {ids}. A régi beállítások még futnak; távolítsd el őket, ha az újak működnek."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "Eltávolítod az összes JUNC-eszközt és -kapcsolatot, és leállítod a juncd-t? A konfigurációd megmarad."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "Semmi sem lett eltávolítva."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "A juncd még fut (a systemd-n kívül indították)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "nem futtatható: {juncd}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "Néhány JUNC-objektumot nem sikerült eltávolítani."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "A JUNC eltávolítva a hangrendszerből. A konfigurációd megmarad itt: ~/.config/junc."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "nincs JUNC sávbővítmény itt: {dir}"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "nem módosítható: {f}: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "nincsenek Omarchy-beállítások itt: {dir}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path} nem a JUNC-é; érintetlen maradt"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "Hangútválasztás · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "nem található a menüsor helye itt: {path}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "Nincs „{id}” sablon."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "„{a}” nem ID=ÉRTÉK alakú."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "Létrehozva: {name} ({id}), forrás: {source}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "nem írható: {f}: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "{name} exportálva ide: {file}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "Ennek a számítógépnek az eszközeihez kötve: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "a systemctl nem futtatható: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit} nincs telepítve"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "a systemctl hibát jelzett: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "bejelentkezéskor indul"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "bejelentkezéskor nem indul (szükség esetén indul)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; szolgáltatás: {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", démon: {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "nincs JUNC skill itt: {dir}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "rögzít: semmit"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "rögzít: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: eltávolítva"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "a gráf megváltozott ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "a juncd fut"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "a juncd leállt"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "amit {out} lejátszik"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "az alapértelmezett kimenet"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "„{name}” bekapcsolása"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "„{name}” kikapcsolása"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "„{name}” ne legyen többé alapértelmezett eszköz"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "„{name}” legyen az alapértelmezett bemenet"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "„{name}” legyen az alapértelmezett kimenet"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} {p}%-on"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, kizárólagos (a hangszórókon már nem hallható)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "{src} hozzáadása ehhez: „{name}”, kikapcsolva"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "{src} hozzáadása ehhez: „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "{src} hozzáadása ehhez: „{name}” (megjelenésekor lesz útválasztva)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "„{name}” kábel létrehozása: {from} → {to}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "„{name}” Junction létrehozása ({n} csatorna)"
+msgstr[1] "„{name}” Junction létrehozása ({n} csatorna)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "„{name}” lejátszása itt: {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "„{old}” átnevezése erre: „{new}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "„{name}” hangerejének beállítása: {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "„{name}” kapjon {n} Bus-csatornát"
+msgstr[1] "„{name}” kapjon {n} Bus-csatornát"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "„{name}” beállításainak módosítása"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "„{name}” {src} bemenetének bekapcsolása"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "„{name}” {src} bemenetének kikapcsolása"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "„{name}” {src} bemenetének beállítása: {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "{src} „{name}” felé irányításának módosítása"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "{src} eltávolítása innen: „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "„{name}” lejátszásának módosítása itt: {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "„{name}” lejátszásának leállítása itt: {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "„{name}” és útválasztásának törlése"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "Nincs változás"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "A hanggráf összehangolása a konfigurációval"

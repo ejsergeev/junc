@@ -1,0 +1,13 @@
+{
+  "popup.capturing": "正在采集：%1",
+  "popup.empty": "还没有 Junction。打开 JUNC 来创建一个。",
+  "popup.notRunning": "JUNC 未运行。",
+  "popup.on": "%1 开",
+  "popup.open": "打开 JUNC",
+  "row.cable": "线缆",
+  "row.defaultInput": "默认输入",
+  "row.defaultOutput": "默认输出",
+  "row.junction": {
+    "other": "Junction · %1 个输入"
+  }
+}

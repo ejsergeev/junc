@@ -1,0 +1,1376 @@
+# JUNC GUI messages, Finnish.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc-gui\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default input"
+msgstr "Oletustulo"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Default output"
+msgstr "Oletuslähtö"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Off · apps see silence"
+msgstr "Pois · sovellukset kuulevat hiljaisuutta"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Cable"
+msgstr "Kaapeli"
+
+#: crates/junc-gui/ui/app.slint
+msgid "not set up"
+msgstr "ei määritetty"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "No inputs yet"
+msgstr "Ei vielä tuloja"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} offline"
+msgstr "{0} ei yhteyttä"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} waiting"
+msgstr "{0} odottaa"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint
+msgid "{0} volume"
+msgstr "{0}: äänenvoimakkuus"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
+msgid "Junctions"
+msgstr "Junctionit"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Settings"
+msgstr "Asetukset"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Audio service down"
+msgstr "Äänipalvelu ei toimi"
+
+#: crates/junc-gui/ui/app.slint
+msgid "routing paused"
+msgstr "reititys keskeytetty"
+
+#: crates/junc-gui/ui/app.slint
+msgid "juncd is not running"
+msgstr "juncd ei ole käynnissä"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No Junctions or Cables yet."
+msgstr "Ei vielä Junctioneita tai kaapeleita."
+
+#: crates/junc-gui/ui/app.slint
+msgid "New"
+msgstr "Uusi"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Rename"
+msgstr "Nimeä uudelleen"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Duplicate"
+msgstr "Monista"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Turn off"
+msgstr "Kytke pois"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/main.slint
+msgid "Turn on"
+msgstr "Kytke päälle"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Export preset…"
+msgstr "Vie esiasetus…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Import preset…"
+msgstr "Tuo esiasetus…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Delete…"
+msgstr "Poista…"
+
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/components/import.slint
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Mix apps and mics into one input"
+msgstr "Miksaa sovellukset ja mikrofonit yhdeksi tuloksi"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Send one app straight into another"
+msgstr "Lähetä sovellus suoraan toiseen"
+
+#: crates/junc-gui/ui/app.slint
+msgid "From template…"
+msgstr "Mallista…"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Search templates and presets"
+msgstr "Hae malleja ja esiasetuksia"
+
+#: crates/junc-gui/ui/app.slint
+msgid "use"
+msgstr "käytä"
+
+#: crates/junc-gui/ui/app.slint
+msgid "Undo"
+msgstr "Kumoa"
+
+#: crates/junc-gui/ui/app.slint
+msgid "What's new"
+msgstr "Uutta"
+
+#: crates/junc-gui/ui/app.slint
+msgid "No presets yet: export one with Ctrl+E."
+msgstr "Ei vielä esiasetuksia: vie sellainen näppäimillä Ctrl+E."
+
+#: crates/junc-gui/ui/components/banner.slint crates/junc-gui/ui/components/toast.slint crates/junc-gui/ui/screens/main.slint
+msgid "Dismiss"
+msgstr "Sulje"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/components/switch.slint
+msgid "off"
+msgstr "pois"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Offline"
+msgstr "Ei yhteyttä"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Not running"
+msgstr "Ei käynnissä"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Exclusive"
+msgstr "Yksinomainen"
+
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
+msgid "Options"
+msgstr "Valinnat"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for device…"
+msgstr "Odotetaan laitetta…"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Waiting for {0}…"
+msgstr "Odotetaan: {0}…"
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} ch"
+msgstr "{0} kan."
+
+#: crates/junc-gui/ui/components/channel-group.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} of {1} linked"
+msgstr "{0}/{1} yhdistetty"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Audio server"
+msgstr "Äänipalvelin"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "Session manager"
+msgstr "Istunnonhallinta"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "PulseAudio apps can see Junctions"
+msgstr "PulseAudio-sovellukset näkevät Junctionit"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "JACK apps can see Junctions"
+msgstr "JACK-sovellukset näkevät Junctionit"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "not running"
+msgstr "ei käynnissä"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "ok"
+msgstr "ok"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/port.slint
+msgid "waiting"
+msgstr "odottaa"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "missing"
+msgstr "puuttuu"
+
+#: crates/junc-gui/ui/components/check-row.slint
+msgid "mismatch"
+msgstr "ei täsmää"
+
+#: crates/junc-gui/ui/components/check-row.slint crates/junc-gui/ui/components/report.slint
+msgid "Copy"
+msgstr "Kopioi"
+
+#: crates/junc-gui/ui/components/confirm.slint crates/junc-gui/ui/components/export.slint crates/junc-gui/ui/components/import.slint crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/main.slint
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export preset"
+msgstr "Vie esiasetus"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "File name"
+msgstr "Tiedostonimi"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Save to"
+msgstr "Tallenna kohteeseen"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "device-specific"
+msgstr "laitekohtainen"
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in."
+msgstr "Laitekohtaiset kohteet yhdistetään tuonnissa nimen perusteella. Puuttuvat laitteet näkyvät ilman yhteyttä, kunnes kytket ne."
+
+#: crates/junc-gui/ui/components/export.slint
+msgid "Export"
+msgstr "Vie"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "capture {0}, playback to {1}"
+msgstr "nauhoitus: {0}, toisto: {1}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "no apps connected"
+msgstr "ei yhdistettyjä sovelluksia"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "loaded with {0}"
+msgstr "ladattu: {0}"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "from a PipeWire config file"
+msgstr "PipeWire-asetustiedostosta"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "{n} connected"
+msgid_plural "{n} connected"
+msgstr[0] "{n} yhdistetty"
+msgstr[1] "{n} yhdistetty"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import as"
+msgstr "Tuo nimellä"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import existing setups"
+msgstr "Tuo olemassa olevat kokoonpanot"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Found in the running PipeWire graph. Imported setups become Junctions or Cables that JUNC keeps alive; remove the old modules yourself when you're happy."
+msgstr "Löytyi käynnissä olevasta PipeWire-graafista. Tuoduista kokoonpanoista tulee Junctioneita tai kaapeleita, joita JUNC pitää käynnissä; poista vanhat moduulit itse, kun kaikki toimii."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Looking for setups…"
+msgstr "Etsitään kokoonpanoja…"
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "No null sinks or loopbacks to import."
+msgstr "Ei tuotavia null-sinkkejä tai loopbackeja."
+
+#: crates/junc-gui/ui/components/import.slint
+msgid "Import {0}"
+msgstr "Tuo {0}"
+
+#: crates/junc-gui/ui/components/inline-field.slint
+msgid "save"
+msgstr "tallenna"
+
+#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "peruuta"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy (Setup > Language)"
+msgstr "Seuraa Omarchya (Setup > Language)"
+
+#: crates/junc-gui/ui/components/language-row.slint
+msgid "Current: {0}"
+msgstr "Nykyinen: {0}"
+
+#: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Language"
+msgstr "Kieli"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add"
+msgstr "lisää"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "added"
+msgstr "lisätty"
+
+#: crates/junc-gui/ui/components/picker.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "move"
+msgstr "siirrä"
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "add {0} ch"
+msgstr "lisää {0} kan."
+
+#: crates/junc-gui/ui/components/picker.slint
+msgid "close"
+msgstr "sulje"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "linked"
+msgstr "yhdistetty"
+
+#: crates/junc-gui/ui/components/port.slint
+msgid "offline"
+msgstr "ei yhteyttä"
+
+#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint
+msgid "Copy bug report"
+msgstr "Kopioi vikaraportti"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Paste it into an issue. JUNC sends nothing by itself."
+msgstr "Liitä se issueen. JUNC ei lähetä mitään itse."
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Versions"
+msgstr "Versiot"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "JUNC, PipeWire, WirePlumber, kernel"
+msgstr "JUNC, PipeWire, WirePlumber, ydin"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junction graph"
+msgstr "Junction-graafi"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Junctions, Cables, Links, sample rate, quantum"
+msgstr "Junctionit, kaapelit, yhteydet, näytteenottotaajuus, kvantti"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Recent logs"
+msgstr "Viimeisimmät lokit"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Last {0} lines of {1}"
+msgstr "{1}: viimeiset {0} riviä"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Audio"
+msgstr "Ääni"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Never included"
+msgstr "Ei koskaan mukana"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Personal data"
+msgstr "Henkilötiedot"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "User name and home paths replaced with ~"
+msgstr "Käyttäjänimi ja kotipolut korvattu merkillä ~"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Collecting…"
+msgstr "Kerätään…"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Same report in a terminal:"
+msgstr "Sama raportti päätteessä:"
+
+#: crates/junc-gui/ui/components/report.slint
+msgid "Save to file…"
+msgstr "Tallenna tiedostoon…"
+
+#: crates/junc-gui/ui/components/switch.slint
+msgid "on"
+msgstr "päällä"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Change app…"
+msgstr "Vaihda sovellus…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Name"
+msgstr "Nimi"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "From"
+msgstr "Mistä"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose an app"
+msgstr "Valitse sovellus"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · playing"
+msgstr "Sovellus · soittaa"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · not running"
+msgstr "Sovellus · ei käynnissä"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "To"
+msgstr "Mihin"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App · hears this Cable as its input"
+msgstr "Sovellus · kuulee tämän kaapelin tulonaan"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "No app yet"
+msgstr "Ei vielä sovellusta"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "The app whose sound goes in."
+msgstr "Sovellus, jonka ääni menee sisään."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Choose app"
+msgstr "Valitse sovellus"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Pick the app that should hear it."
+msgstr "Valitse sovellus, jonka pitää kuulla se."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "output"
+msgstr "lähtö"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "input"
+msgstr "tulo"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "{0} channel {1}"
+msgstr "{0} kanava {1}"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Volume"
+msgstr "Äänenvoimakkuus"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Listen"
+msgstr "Kuuntelu"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Listen output"
+msgstr "Kuuntelulähtö"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Hear the Cable on an output"
+msgstr "Kuuntele kaapelia lähdössä"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} is muted in your speakers while the Cable carries it"
+msgstr "{0} on mykistetty kaiuttimistasi, kun kaapeli välittää sen"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete"
+msgstr "Poista"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "toggle"
+msgstr "vaihda"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "rename"
+msgstr "nimeä uudelleen"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App that hears the Cable"
+msgstr "Kaapelia kuunteleva sovellus"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "App the Cable takes from"
+msgstr "Sovellus, josta kaapeli ottaa äänen"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Search apps"
+msgstr "Hae sovelluksia"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Only apps that are playing or have played this session."
+msgstr "Vain sovellukset, jotka soittavat tai ovat soittaneet tässä istunnossa."
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/onboarding.slint
+msgid "pick"
+msgstr "valitse"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Delete “{0}”?"
+msgstr "Poistetaanko ”{0}”?"
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "{0} goes back to its own input."
+msgstr "{0} palaa omaan tuloonsa."
+
+#: crates/junc-gui/ui/screens/cable.slint
+msgid "Delete Cable"
+msgstr "Poista kaapeli"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Run checks"
+msgstr "Tarkista"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "System check"
+msgstr "Järjestelmän tarkistus"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "Checking…"
+msgstr "Tarkistetaan…"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Everything checks out."
+msgstr "Kaikki kunnossa."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{n} issue found."
+msgid_plural "{n} issues found."
+msgstr[0] "{n} ongelma löytyi."
+msgstr[1] "{n} ongelmaa löytyi."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Audio works, but this one costs quality and a little latency."
+msgstr "Ääni toimii, mutta tämä heikentää laatua ja lisää hieman viivettä."
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Quantum"
+msgstr "Kvantti"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Sample rate"
+msgstr "Näytteenottotaajuus"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Speakers"
+msgstr "Kaiuttimet"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "junc daemon"
+msgstr "junc-taustaprosessi"
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
+msgid "running"
+msgstr "käynnissä"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "{0} at {1} kHz · about {2} ms per buffer"
+msgstr "{0} taajuudella {1} kHz · noin {2} ms puskuria kohden"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Run again"
+msgstr "Tarkista uudelleen"
+
+#: crates/junc-gui/ui/screens/doctor.slint
+msgid "Back to Settings"
+msgstr "Takaisin asetuksiin"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "No Junctions yet"
+msgstr "Ei vielä Junctioneita"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Junction mixes apps and inputs into one virtual mic that any app can pick."
+msgstr "Junction miksaa sovellukset ja tulot yhdeksi virtuaaliseksi mikrofoniksi, jonka mikä tahansa sovellus voi valita."
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Junction"
+msgstr "Uusi Junction"
+
+#: crates/junc-gui/ui/screens/empty.slint crates/junc-gui/ui/view.slint
+msgid "New Cable"
+msgstr "Uusi kaapeli"
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "A Cable sends one app straight into another."
+msgstr "Kaapeli lähettää sovelluksen äänen suoraan toiseen."
+
+#: crates/junc-gui/ui/screens/empty.slint
+msgid "Import existing setups…"
+msgstr "Tuo olemassa olevat kokoonpanot…"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}"
+msgstr "Kan. {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} ({1})"
+msgstr "Kan. {0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} ← Ch {1}"
+msgstr "{0} ← kan. {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Bus channels"
+msgstr "Lisää Bus-kanavia"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Stereo pair"
+msgstr "Stereopari"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mono"
+msgstr "Mono"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Ch {0}–{1}"
+msgstr "Kan. {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that pick this Junction see {0} channels."
+msgstr "Tämän Junctionin valitsevat sovellukset näkevät {0} kanavaa."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A Bus has at most 64 channels."
+msgstr "Bus voi sisältää enintään 64 kanavaa."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add"
+msgstr "Lisää"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} options"
+msgstr "{0}: valinnat"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Mute {0} in your speakers while JUNC captures it."
+msgstr "Mykistä {0} kaiuttimistasi, kun JUNC kaappaa sen."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "FEEDS BUS"
+msgstr "SYÖTTÄÄ BUSIA"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Channel {0} feeds"
+msgstr "Kanava {0} syöttää"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove input"
+msgstr "Poista tulo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default device"
+msgstr "Oletuslaite"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default input"
+msgstr "Käytä oletustulona"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Use as default output"
+msgstr "Käytä oletuslähtönä"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default."
+msgstr "Järjestelmän oletusta seuraavat sovellukset käyttävät tätä Junctionia. Sen kytkeminen pois tai poistaminen palauttaa edellisen oletuksen."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} App"
+msgid_plural "{n} Apps"
+msgstr[0] "{n} sovellus"
+msgstr[1] "{n} sovellusta"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Device"
+msgid_plural "{n} Devices"
+msgstr[0] "{n} laite"
+msgstr[1] "{n} laitetta"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "None yet"
+msgstr "Ei vielä yhtään"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} off"
+msgstr "{0} pois"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{n} Channel"
+msgid_plural "{n} Channels"
+msgstr[0] "{n} kanava"
+msgstr[1] "{n} kanavaa"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "None"
+msgstr "Ei mitään"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stacked"
+msgstr "pinottu"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Default"
+msgstr "Oletus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Open file"
+msgstr "Avaa tiedosto"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Restore"
+msgstr "Palauta"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Leave as is"
+msgstr "Jätä ennalleen"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Junction is off — apps see silence"
+msgstr "Junction on pois päältä – sovellukset kuulevat hiljaisuutta"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Inputs"
+msgstr "Tulot"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add input"
+msgstr "Lisää tulo"
+
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+msgid "Bus"
+msgstr "Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add Listen output"
+msgstr "Lisää kuuntelulähtö"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pick an app, a mic or system audio."
+msgstr "Valitse sovellus, mikrofoni tai järjestelmän ääni."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Not listening"
+msgstr "Ei kuuntelua"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Hear this Junction on an output."
+msgstr "Kuuntele tätä Junctionia lähdössä."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Add listen output"
+msgstr "Lisää kuuntelulähtö"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "stereo"
+msgstr "stereo"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "mono"
+msgstr "mono"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pro Audio"
+msgstr "Pro Audio"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} linked"
+msgstr "{0} yhdistetty"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}–{1}"
+msgstr "Tulo {0}–{1}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}"
+msgstr "Tulo {0}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} in"
+msgstr "Bus-kanava {0} sisään"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Bus channel {0} out"
+msgstr "Bus-kanava {0} ulos"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Ch {0} → {1} {2}"
+msgstr "Kan. {0} → {1} {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} {1} → Ch {2}"
+msgstr "{0} {1} → kan. {2}"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Click to unlink"
+msgstr "Napsauta katkaistaksesi"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Release to link · Esc cancels"
+msgstr "Vapauta yhdistääksesi · Esc peruuttaa"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Enter connects · Esc cancels"
+msgstr "Enter yhdistää · Esc peruuttaa"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel link"
+msgstr "peruuta yhdistäminen"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "target"
+msgstr "kohde"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "connect"
+msgstr "yhdistä"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "link"
+msgstr "yhdistä"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "unlink"
+msgstr "katkaise"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Show Listen"
+msgstr "Näytä kuuntelu"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search output devices"
+msgstr "Hae lähtölaitteita"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Search apps, inputs, system audio"
+msgstr "Hae sovelluksia, tuloja, järjestelmän ääntä"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Plug in headphones or a USB device to see it here."
+msgstr "Kytke kuulokkeet tai USB-laite nähdäksesi sen täällä."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Apps that record from it hear silence until you pick another input there."
+msgstr "Siitä nauhoittavat sovellukset kuulevat hiljaisuutta, kunnes valitset niissä toisen tulon."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "REMOVED WITH IT"
+msgstr "POISTETAAN SAMALLA"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Delete Junction"
+msgstr "Poista Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Step {0} of {1}"
+msgstr "Vaihe {0}/{1}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Welcome to JUNC"
+msgstr "Tervetuloa JUNCiin"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "JUNC builds on PipeWire. Checking that the pieces it needs are installed and running."
+msgstr "JUNC perustuu PipeWireen. Tarkistetaan, että tarvittavat osat on asennettu ja käynnissä."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "junc doctor did not answer."
+msgstr "junc doctor ei vastannut."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Re-check"
+msgstr "Tarkista uudelleen"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Continue"
+msgstr "Jatka"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Install the missing package, then Re-check"
+msgstr "Asenna puuttuva paketti ja tarkista uudelleen"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Send one app's sound straight into another app."
+msgstr "Lähetä sovelluksen ääni suoraan toiseen sovellukseen."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "e.g. {0}"
+msgstr "esim. {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Mic + App"
+msgstr "Mikki + sovellus"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Your mic and one app mixed into one input."
+msgstr "Mikrofonisi ja yksi sovellus miksattuna yhdeksi tuloksi."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Combine Inputs"
+msgstr "Yhdistä tulot"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Two or more hardware inputs as one device."
+msgstr "Kaksi tai useampi laitteistotulo yhtenä laitteena."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Separate tracks"
+msgstr "Erilliset raidat"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic and one app on separate Bus channels, for editing later."
+msgstr "Mikrofoni ja yksi sovellus erillisillä Bus-kanavilla myöhempää editointia varten."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Stream mix"
+msgstr "Striimimiksaus"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Mic, game and voice chat mixed into one input for streaming."
+msgstr "Mikrofoni, peli ja puhechat miksattuna yhdeksi tuloksi striimausta varten."
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
+msgid "Start empty"
+msgstr "Aloita tyhjästä"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "A blank Junction. Add inputs yourself."
+msgstr "Tyhjä Junction. Lisää tulot itse."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Bus Ch 1–2, nothing linked"
+msgstr "Bus kan. 1–2, ei yhteyksiä"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Start"
+msgstr "Aloita"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick a starting point"
+msgstr "Valitse lähtökohta"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Everything is editable afterwards. Your audio stack checked out."
+msgstr "Kaikkea voi muokata myöhemmin. Äänijärjestelmäsi on kunnossa."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Back"
+msgstr "Takaisin"
+
+#: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+msgid "choose"
+msgstr "valitse"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create {0}"
+msgstr "Luo {0}"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick the mic and the app. You can change both later."
+msgstr "Valitse mikrofoni ja sovellus. Voit vaihtaa molemmat myöhemmin."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Pick what the template needs. You can change everything later."
+msgstr "Valitse, mitä malli tarvitsee. Voit muuttaa kaikkea myöhemmin."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Choose"
+msgstr "Valitse"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
+msgstr "Luo Junctionin, jossa molemmat ovat Bus-kanavilla 1–2, ilman kuuntelulähtöä."
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Create Junction"
+msgstr "Luo Junction"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search running apps"
+msgstr "Hae käynnissä olevia sovelluksia"
+
+#: crates/junc-gui/ui/screens/onboarding.slint
+msgid "Search"
+msgstr "Hae"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Can't reach the audio service"
+msgstr "Äänipalveluun ei saada yhteyttä"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Your Junctions are saved. Nothing is routed until PipeWire answers again."
+msgstr "Junctionisi on tallennettu. Mitään ei reititetä, ennen kuin PipeWire vastaa taas."
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Audio service"
+msgstr "Äänipalvelu"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Stopped with PipeWire"
+msgstr "Pysähtyi PipeWiren mukana"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "{0} is not running"
+msgstr "{0} ei ole käynnissä"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "not responding"
+msgstr "ei vastaa"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Running · waiting for PipeWire"
+msgstr "Käynnissä · odottaa PipeWirea"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Retry"
+msgstr "Yritä uudelleen"
+
+#: crates/junc-gui/ui/screens/service-down.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Open logs"
+msgstr "Avaa lokit"
+
+#: crates/junc-gui/ui/screens/service-down.slint
+msgid "Opens {0}"
+msgstr "Avaa {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Close"
+msgstr "Sulje"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "General"
+msgstr "Yleiset"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Start at login"
+msgstr "Käynnistä kirjautuessa"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
+msgstr "Ajaa juncd:tä systemd-käyttäjäpalveluna, joten Junctionit ovat olemassa ennen kuin avaat sovelluksen."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Default sample rate"
+msgstr "Oletusnäytteenottotaajuus"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Used for new Junctions and Cables."
+msgstr "Käytetään uusille Junctioneille ja kaapeleille."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow PipeWire"
+msgstr "Seuraa PipeWirea"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Current language: {0}"
+msgstr "Nykyinen kieli: {0}"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Off: JUNC uses the language you pick below."
+msgstr "Pois: JUNC käyttää alla valitsemaasi kieltä."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follows Omarchy. Turn off the switch above to pick one."
+msgstr "Seuraa Omarchya. Kytke yllä oleva kytkin pois valitaksesi kielen."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Shown by native name. Missing strings fall back to English."
+msgstr "Näytetään omalla nimellään. Puuttuvat tekstit näytetään englanniksi."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Follow Omarchy theme"
+msgstr "Seuraa Omarchyn teemaa"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
+msgstr "Värittyy omarchy-theme-setin mukaan. Pois: JUNCin oma teema."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "About"
+msgstr "Tietoja"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Version"
+msgstr "Versio"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "JUNC for Linux"
+msgstr "JUNC Linuxille"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "License"
+msgstr "Lisenssi"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Free software under the GNU GPL."
+msgstr "Vapaa ohjelmisto, GNU GPL -lisenssi."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Source code"
+msgstr "Lähdekoodi"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Existing setups"
+msgstr "Olemassa olevat kokoonpanot"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Bring in null-sink and pw-loopback setups."
+msgstr "Tuo null-sink- ja pw-loopback-kokoonpanot."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Import…"
+msgstr "Tuo…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Diagnostics"
+msgstr "Diagnostiikka"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Versions, Junction graph and recent logs. No audio, no personal data."
+msgstr "Versiot, Junction-graafi ja viimeisimmät lokit. Ei ääntä, ei henkilötietoja."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Copy bug report…"
+msgstr "Kopioi vikaraportti…"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Same checks as junc doctor."
+msgstr "Samat tarkistukset kuin junc doctor."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Logs"
+msgstr "Lokit"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Search languages"
+msgstr "Hae kieliä"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "{0} languages · type to filter · English is the fallback"
+msgstr "{0} kieltä · kirjoita suodattaaksesi · varakielenä englanti"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Capturing: {0}"
+msgstr "Kaapataan: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Open JUNC"
+msgstr "Avaa JUNC"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Quit"
+msgstr "Lopeta"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} of {1} channels"
+msgstr "{0}/{1} kanavaa"
+
+#: crates/junc-gui/ui/view.slint
+msgid "more in Pro Audio"
+msgstr "lisää Pro Audiossa"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Switches the device to the Pro Audio profile"
+msgstr "Vaihtaa laitteen Pro Audio -profiiliin"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Use all channels"
+msgstr "Käytä kaikkia kanavia"
+
+#: crates/junc-gui/ui/view.slint
+msgid "A2DP · hi-fi playback"
+msgstr "A2DP · hifi-toisto"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Its mic switches the headset to the call profile (HFP): playback drops to call quality."
+msgstr "Sen mikrofoni vaihtaa kuulokkeet puheluprofiiliin (HFP): toisto putoaa puhelulaatuun."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Add anyway"
+msgstr "Lisää silti"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another mic"
+msgstr "Valitse toinen mikrofoni"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Built-in"
+msgstr "Sisäänrakennetut"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Your presets"
+msgstr "Omat esiasetukset"
+
+#: crates/junc-gui/ui/view.slint
+msgid "preset"
+msgstr "esiasetus"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Links"
+msgstr "Yhteydet"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link between Inputs, Bus and Listen"
+msgid_plural "{n} Links between Inputs, Bus and Listen"
+msgstr[0] "{n} yhteys tulojen, Busin ja kuuntelun välillä"
+msgstr[1] "{n} yhteyttä tulojen, Busin ja kuuntelun välillä"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Exported to {0}"
+msgstr "Viety: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Could not export: {0}"
+msgstr "Vienti epäonnistui: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware input"
+msgstr "Laitteistotulo"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An app that is playing"
+msgstr "Soittava sovellus"
+
+#: crates/junc-gui/ui/view.slint
+msgid "An output device"
+msgstr "Lähtölaite"
+
+#: crates/junc-gui/ui/view.slint
+msgid "What an output plays"
+msgstr "Mitä lähtö soittaa"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Hardware inputs"
+msgstr "Laitteistotulot"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Running apps"
+msgstr "Käynnissä olevat sovellukset"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Output devices"
+msgstr "Lähtölaitteet"
+
+#: crates/junc-gui/ui/view.slint
+msgid "System audio"
+msgstr "Järjestelmän ääni"
+
+#: crates/junc-gui/ui/view.slint
+msgid "JUNC updated to {0} · audio kept running"
+msgstr "JUNC päivitetty versioon {0} · ääni jatkui"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error in {0} line {1}: {2}. Using last good config."
+msgstr "Asetusvirhe: {0}, rivi {1}: {2}. Käytetään viimeisintä toimivaa asetusta."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Config error: {0}. Using last good config."
+msgstr "Asetusvirhe: {0}. Käytetään viimeisintä toimivaa asetusta."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default input restored to {0}"
+msgstr "Oletustulo palautettu: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output restored to {0}"
+msgstr "Oletuslähtö palautettu: {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Another app removed the link {0} → {1}"
+msgstr "Toinen sovellus poisti yhteyden {0} → {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} {1} ({2})"
+msgstr "{0} {1} ({2})"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Current"
+msgstr "Nykyinen"
+
+#: crates/junc-gui/ui/view.slint
+msgid "All languages"
+msgstr "Kaikki kielet"
+
+#: crates/junc-gui/ui/view.slint
+msgid "current"
+msgstr "nykyinen"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Monitor of {0}"
+msgstr "{0}: monitori"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Default output (follows system)"
+msgstr "Oletuslähtö (seuraa järjestelmää)"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} copy"
+msgstr "{0} kopio"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} and {1}"
+msgstr "{0} ja {1}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Input"
+msgid_plural "{n} Inputs"
+msgstr[0] "{n} tulo"
+msgstr[1] "{n} tuloa"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Link"
+msgid_plural "{n} Links"
+msgstr[0] "{n} yhteys"
+msgstr[1] "{n} yhteyttä"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Bus {0}"
+msgstr "Bus {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{n} Listen output"
+msgid_plural "{n} Listen outputs"
+msgstr[0] "{n} kuuntelulähtö"
+msgstr[1] "{n} kuuntelulähtöä"
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} keeps playing as before."
+msgid_plural "{0} keep playing as before."
+msgstr[0] "{0} soi kuten ennenkin."
+msgstr[1] "{0} soivat kuten ennenkin."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Poista kuuntelulähtö"

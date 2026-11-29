@@ -1,0 +1,13 @@
+{
+  "popup.capturing": "캡처 중: %1",
+  "popup.empty": "아직 Junction이 없습니다. JUNC를 열어 만드세요.",
+  "popup.notRunning": "JUNC가 실행 중이 아닙니다.",
+  "popup.on": "%1 켜짐",
+  "popup.open": "JUNC 열기",
+  "row.cable": "케이블",
+  "row.defaultInput": "기본 입력",
+  "row.defaultOutput": "기본 출력",
+  "row.junction": {
+    "other": "Junction · 입력 %1개"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "Inanasa: %1",
+  "popup.empty": "Bado hakuna Junction. Fungua JUNC ili kuunda moja.",
+  "popup.notRunning": "JUNC haifanyi kazi.",
+  "popup.on": "%1 imewashwa",
+  "popup.open": "Fungua JUNC",
+  "row.cable": "Kebo",
+  "row.defaultInput": "Ingizo chaguomsingi",
+  "row.defaultOutput": "Towe chaguomsingi",
+  "row.junction": {
+    "one": "Junction · Ingizo %1",
+    "other": "Junction · Maingizo %1"
+  }
+}

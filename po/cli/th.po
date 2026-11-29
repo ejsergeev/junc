@@ -1,0 +1,781 @@
+# JUNC CLI messages, Thai.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "ไม่ได้ทำงาน"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "ไฟล์กำหนดค่ามีข้อผิดพลาด ({at}{msg}); กำลังใช้การกำหนดค่าล่าสุดที่ใช้ได้"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "กำลังทำงาน {v} เชื่อมต่อกับ PipeWire แล้ว รุ่นการกำหนดค่า {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "กำลังทำงาน แต่{state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "กำลังทำงาน {v}; JUNC ต้องการ 1.0 ขึ้นไป"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "กำลังทำงาน {v}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "ติดตั้งแล้วแต่ไม่ได้ทำงาน"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "ยังไม่ได้ติดตั้ง"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "กำลังทำงาน"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "ติดตั้งแล้วแต่ไม่ได้ทำงาน; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "ยังไม่ได้ติดตั้ง; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: แอป JACK ทำงานผ่าน PipeWire"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "ติดตั้ง jack2 อยู่: แอป JACK ข้าม PipeWire และกำหนดเส้นทางไม่ได้ ให้แทนที่ด้วย pipewire-jack (pacman จะเสนอให้ลบ jack2)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "ไม่มีไลบรารี JACK; เฉพาะแอป JACK เท่านั้นที่ต้องใช้"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "บอกไม่ได้ว่าติดตั้งไลบรารี JACK ตัวใด (ไม่มี pacman)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "อ่านการตั้งค่า PipeWire ไม่ได้"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "ไม่พบการตั้งค่าสัญญาณนาฬิกา"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, quantum {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; บังคับด้วย pw-metadata"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "อ่านอัตราสุ่มตัวอย่างของอุปกรณ์ไม่ได้"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "ไม่พบอัตราสัญญาณนาฬิกา"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; ไม่มีอุปกรณ์ฮาร์ดแวร์"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "อุปกรณ์ฮาร์ดแวร์ทุกตัวทำงานที่ {rate} ได้"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device} ทำงานที่ {own} กราฟทำงานที่ {rate}: เสียงถูกแปลงอัตราสุ่มตัวอย่าง"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "ไม่มี Asahi DSP หน้าลำโพง: เสียงบางและเบา"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "speakersafetyd ไม่ได้ทำงาน: ลำโพงถูกจำกัดให้เบาเพื่อป้องกัน"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "speakersafetyd ยังไม่ได้ติดตั้ง: ลำโพงถูกจำกัดให้เบาเพื่อป้องกัน"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "ลำโพงเล่นผ่าน Asahi DSP ({dsp}); speakersafetyd กำลังทำงาน"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "หากไม่มีสิ่งนี้จะไม่มีอะไรเชื่อมต่อ"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "แอปที่ใช้ PulseAudio กำหนดเส้นทางไม่ได้"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "หมายถึง '{s}' ใช่ไหม"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "ไม่มี Junction ชื่อ '{name}'"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "มี Junction หลายตัวชื่อ '{name}'"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "'{j}' ไม่มีอินพุต '{id}'"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "'{j}' ไม่มีเอาต์พุตสำหรับฟัง '{id}'"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} ไป {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "สำเนา {name}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "'{j}' มีอินพุต '{id}' อยู่แล้ว"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "'{j}' มีเอาต์พุตสำหรับฟัง '{id}' อยู่แล้ว"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "'{j}' มีช่อง 1 ถึง {n}; ไม่มีช่อง {ch}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "'{j}' ต้องมีช่อง Bus อย่างน้อยหนึ่งช่อง"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "'{t}' ไม่ใช่หมายเลขช่อง"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "'{j}' มีช่อง Bus 1 ถึง {n}; ไม่มีช่อง {b}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "ไม่มีการเชื่อมต่อ {a} → {b}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other} ยังเป็น{role}เริ่มต้น; ตั้งตัวนี้เป็นค่าเริ่มต้นด้วย: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "'{id}' ไม่ใช่การส่งจากแอปหนึ่งไปอีกแอป จึงเป็นเคเบิลไม่ได้"
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "ใช้งานอยู่"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "กำลังรอ"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "ปิด"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "ไม่ทราบ"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "อินพุตเริ่มต้น"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "เอาต์พุตเริ่มต้น"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "ยังไม่มี Junction สร้างได้ด้วย: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "ชื่อ"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "สถานะ"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "อินพุต"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "ค่าเริ่มต้น"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "ไฟล์กำหนดค่ามีข้อผิดพลาด; กำลังใช้การกำหนดค่าล่าสุดที่ใช้ได้ ดู: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, รุ่นการกำหนดค่า {rev}, {count}"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "การกำหนดค่า: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "กำลังจับเสียง: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "คำแนะนำ: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "แอป"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "อุปกรณ์"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "มอนิเตอร์"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "ระดับเสียง {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} ช่อง Bus"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "โหนด {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "ส่งไปที่ {app}: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "อินพุต:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "ฟัง:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "ที่ {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "ทดลองรัน; ไม่มีอะไรถูกเปลี่ยน หากนำไปใช้จะ:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "นำไปใช้แล้ว:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "{n} การดำเนินการกราฟในขั้นแรก"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; การเชื่อมต่อจะตามมาเมื่อโหนดใหม่มีอยู่แล้ว"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "วิธีแก้: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "ไม่พบโฟลเดอร์สกิลของเอเจนต์ (~/.claude/skills, ~/.codex/skills, …)"
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "ลิงก์แล้ว"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "ยังไม่ลิงก์"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "junc ของคุณเอง เก็บไว้"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "เปิด"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "โฟลเดอร์ของคุณเองที่ใช้ ID ของ JUNC เก็บไว้"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "โมดูลแถบ"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "รายการเมนู"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "เคล็ดลับ: ผูก {key} กับ junc-gui ใน ~/.config/hypr/bindings.lua เพื่อเปิด JUNC ได้จากทุกที่"
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "จาก {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "ไปยัง {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "บันทึกโดย {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "แนะนำ: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "'{t}' ไม่ใช่ระดับเสียง"
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "อ่าน {f} ไม่ได้: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: ถูกต้อง"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "ไม่มีสคีมาการกำหนดค่าเวอร์ชัน {v}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor} ปิดไม่เรียบร้อย"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "สร้าง {name} ({id}) แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "สร้างเคเบิลจาก {from} ไป {to} ({id}) แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "เปลี่ยนชื่อ {old} เป็น {new} แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "สร้าง {id} เป็นสำเนาของ {name} แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "ลบ {name} ใช่ไหม การกำหนดเส้นทางของมันจะหยุด"
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "ไม่ลบ {name}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "ลบ {name} แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "สลับไปใช้ {name} เป็น{role}เริ่มต้นแล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name} ไม่ใช่อุปกรณ์เริ่มต้นอีกต่อไป"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name} เป็น{role}เริ่มต้นแล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "{name} มี {n} ช่อง Bus แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name} เล่นไปที่ {output} ({id}) แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "นำเอาต์พุตสำหรับฟัง {id} ออกจาก {name} แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "เปิด {name} แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "ปิด {name} แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name} ระดับเสียง {p}%"
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "เอาต์พุตสำหรับฟัง {id} ระดับเสียง {p}%"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "อินพุต {id} ระดับเสียง {p}%"
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "เพิ่มอินพุต {id} ใน {name} แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "หมายเหตุ: นี่คือไมค์ของชุดหูฟัง Bluetooth การใช้ไมค์นี้จะสลับชุดหูฟังไปใช้โปรไฟล์โทร ทำให้คุณภาพการเล่นลดลงเป็นระดับการโทรขณะใช้ไมค์"
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "นำอินพุต {id} ออกจาก {name} แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "เปิดอินพุต {id} แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "ปิดอินพุต {id} แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "เชื่อมต่อ {from} → {to} แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to} เชื่อมต่ออยู่แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "ตัดการเชื่อมต่อ {from} → {to} แล้ว"
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "ตอนนั้นมันไม่ได้เชื่อมต่ออยู่ จึงไม่ทราบการเชื่อมต่อเริ่มต้น: ตอนนี้มันมีเฉพาะการเชื่อมต่อที่คุณตั้งไว้"
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "ไม่มี null-sink หรือลูปแบ็กให้นำเข้า"
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "ไม่มีการตั้งค่า '{id}' ให้นำเข้า"
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "นำเข้าเป็น {ids} แล้ว การตั้งค่าเก่ายังทำงานอยู่ ให้ลบออกเมื่อการตั้งค่าใหม่ใช้งานได้"
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "ลบอุปกรณ์และการเชื่อมต่อของ JUNC ทั้งหมดและหยุด juncd ใช่ไหม การกำหนดค่าของคุณจะยังอยู่"
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "ไม่ได้ลบอะไร"
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "juncd ยังทำงานอยู่ (เริ่มทำงานนอก systemd)"
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "เรียกใช้ {juncd} ไม่ได้: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "ลบออบเจกต์ของ JUNC บางรายการไม่ได้"
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "ลบ JUNC ออกจากระบบเสียงแล้ว การกำหนดค่าของคุณยังเก็บไว้ใน ~/.config/junc"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "ไม่มีปลั๊กอินแถบของ JUNC ที่ {dir}"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "เปลี่ยน {f} ไม่ได้: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "ไม่มีการตั้งค่า Omarchy ที่ {dir}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path} ไม่ใช่ของ JUNC จึงไม่ได้แตะต้อง"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "การกำหนดเส้นทางเสียง · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "หาตำแหน่งเพิ่มรายการเมนูใน {path} ไม่พบ"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "ไม่มีเทมเพลต '{id}'"
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "'{a}' ไม่ใช่รูปแบบ ID=ค่า"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "สร้าง {name} ({id}) จาก {source} แล้ว"
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "เขียน {f} ไม่ได้: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "ส่งออก {name} ไปที่ {file} แล้ว"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "ผูกกับอุปกรณ์ของคอมพิวเตอร์เครื่องนี้: {list}"
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "เรียกใช้ systemctl ไม่ได้: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit} ยังไม่ได้ติดตั้ง"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "systemctl ล้มเหลว: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "เริ่มเมื่อเข้าสู่ระบบ"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "ไม่เริ่มเมื่อเข้าสู่ระบบ (เริ่มเมื่อจำเป็น)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; บริการ {active}{daemon}"
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", เดมอน {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "ไม่มีสกิลของ JUNC ที่ {dir}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "กำลังจับเสียง: ไม่มี"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "กำลังจับเสียง: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: ลบแล้ว"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "กราฟเปลี่ยนแปลง ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "juncd กำลังทำงาน"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "juncd หยุดแล้ว"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "สิ่งที่ {out} กำลังเล่น"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "เอาต์พุตเริ่มต้น"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "เปิด “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "ปิด “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "เลิกใช้ “{name}” เป็นอุปกรณ์เริ่มต้น"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "ตั้ง “{name}” เป็นอินพุตเริ่มต้น"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "ตั้ง “{name}” เป็นเอาต์พุตเริ่มต้น"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} ที่ {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, เฉพาะตัว (ไม่ได้ยินจากลำโพงอีกต่อไป)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "เพิ่ม {src} ใน “{name}” โดยปิดไว้"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "เพิ่ม {src} ใน “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "เพิ่ม {src} ใน “{name}” (กำหนดเส้นทางเมื่อปรากฏ)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "สร้างเคเบิล “{name}” จาก {from} ไป {to}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "สร้าง Junction “{name}” ({n} ช่อง)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "เล่น “{name}” บน {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "เปลี่ยนชื่อ “{old}” เป็น “{new}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "ตั้งระดับเสียง “{name}” เป็น {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "ให้ “{name}” มี {n} ช่อง Bus"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "เปลี่ยนการตั้งค่าของ “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "เปิดอินพุต {src} ของ “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "ปิดอินพุต {src} ของ “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "ตั้งอินพุต {src} ของ “{name}” เป็น {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "เปลี่ยนวิธีกำหนดเส้นทาง {src} เข้า “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "นำ {src} ออกจาก “{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "เปลี่ยนวิธีที่ “{name}” เล่นบน {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "หยุดเล่น “{name}” บน {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "ลบ “{name}” และการกำหนดเส้นทางของมัน"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "ไม่มีการเปลี่ยนแปลง"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "ปรับกราฟเสียงให้ตรงกับการกำหนดค่า"

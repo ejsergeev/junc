@@ -1,0 +1,14 @@
+{
+  "popup.capturing": "Kinukuha: %1",
+  "popup.empty": "Wala pang Junction. Buksan ang JUNC para gumawa ng isa.",
+  "popup.notRunning": "Hindi tumatakbo ang JUNC.",
+  "popup.on": "%1 on",
+  "popup.open": "Buksan ang JUNC",
+  "row.cable": "Kable",
+  "row.defaultInput": "Default na input",
+  "row.defaultOutput": "Default na output",
+  "row.junction": {
+    "one": "Junction · %1 Input",
+    "other": "Junction · %1 Input"
+  }
+}

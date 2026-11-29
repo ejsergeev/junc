@@ -1,0 +1,786 @@
+# JUNC CLI messages, Estonian.
+# This file is distributed under the same license as the junc package
+# (GPL-3.0-or-later).
+# Machine-drafted; corrections welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: junc\n"
+"Report-Msgid-Bugs-To: https://github.com/ejsergeev/junc/issues\n"
+"Last-Translator: machine-drafted\n"
+"Language-Team: none\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not running"
+msgstr "ei tööta"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the config file has an error ({at}{msg}); the last good config is in use"
+msgstr "seadistusfailis on viga ({at}{msg}); kasutusel on viimane toimiv seadistus"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}, connected to PipeWire, config revision {rev}"
+msgstr "töötab {v}, ühendatud PipeWire'iga, seadistuse redaktsioon {rev}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running, but {state}"
+msgstr "töötab, kuid {state}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}; JUNC needs 1.0 or newer"
+msgstr "töötab {v}; JUNC vajab versiooni 1.0 või uuemat"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running {v}"
+msgstr "töötab {v}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running"
+msgstr "paigaldatud, kuid ei tööta"
+
+#: crates/junc-cli/src/doctor.rs crates/junc-cli/src/human.rs
+msgid "not installed"
+msgstr "pole paigaldatud"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "running"
+msgstr "töötab"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "installed but not running; {why}"
+msgstr "paigaldatud, kuid ei tööta; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "not installed; {why}"
+msgstr "pole paigaldatud; {why}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "pipewire-jack: JACK apps go through PipeWire"
+msgstr "pipewire-jack: JACK-rakendused käivad läbi PipeWire'i"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "jack2 is installed: JACK apps bypass PipeWire and cannot be routed; replace it with pipewire-jack (pacman offers to remove jack2)"
+msgstr "jack2 on paigaldatud: JACK-rakendused mööduvad PipeWire'ist ja neid ei saa suunata; asenda see paketiga pipewire-jack (pacman pakub jack2 eemaldamist)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no JACK library; only JACK apps need one"
+msgstr "JACK-teek puudub; seda vajavad ainult JACK-rakendused"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot tell which JACK library is installed (no pacman)"
+msgstr "ei saa kindlaks teha, milline JACK-teek on paigaldatud (pacman puudub)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the PipeWire settings"
+msgstr "PipeWire'i seadeid ei saa lugeda"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock settings found"
+msgstr "taktiseadeid ei leitud"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate} Hz, quantum {q} ({ms} ms)"
+msgstr "{rate} Hz, kvant {q} ({ms} ms)"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "; forced with pw-metadata"
+msgstr "; pw-metadata abil sunnitud"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "cannot read the devices' sample rates"
+msgstr "seadmete diskreetimissagedusi ei saa lugeda"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no clock rate found"
+msgstr "taktsagedust ei leitud"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{rate}; no hardware devices"
+msgstr "{rate}; riistvaraseadmeid pole"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "every hardware device can run at {rate}"
+msgstr "iga riistvaraseade suudab töötada sagedusel {rate}"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "{device} runs at {own}, the graph at {rate}: audio is resampled"
+msgstr "{device} töötab sagedusel {own}, graaf sagedusel {rate}: heli diskreeditakse ümber"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "no Asahi DSP in front of the speakers: they sound thin and quiet"
+msgstr "kõlarite ees pole Asahi DSP-d: need kõlavad õhukeselt ja vaikselt"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not running: the speakers stay quiet to protect them"
+msgstr "speakersafetyd ei tööta: kõlarid jäävad kaitseks vaikseks"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "speakersafetyd is not installed: the speakers stay quiet to protect them"
+msgstr "speakersafetyd pole paigaldatud: kõlarid jäävad kaitseks vaikseks"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "the speakers play through the Asahi DSP ({dsp}); speakersafetyd running"
+msgstr "kõlarid mängivad läbi Asahi DSP ({dsp}); speakersafetyd töötab"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "nothing gets connected without it"
+msgstr "ilma selleta ei ühendata midagi"
+
+#: crates/junc-cli/src/doctor.rs
+msgid "apps that use PulseAudio cannot be routed"
+msgstr "PulseAudiot kasutavaid rakendusi ei saa suunata"
+
+#: crates/junc-cli/src/edit.rs
+msgid "Did you mean '{s}'?"
+msgstr "Kas mõtlesid '{s}'?"
+
+#: crates/junc-cli/src/edit.rs crates/junc-cli/src/main.rs
+msgid "No Junction called '{name}'."
+msgstr "Junctionit nimega '{name}' pole."
+
+#: crates/junc-cli/src/edit.rs
+msgid "Several Junctions are called '{name}'."
+msgstr "Mitu Junctionit on nimega '{name}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Input '{id}'."
+msgstr "'{j}' ei oma sisendit '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has no Listen output '{id}'."
+msgstr "'{j}' ei oma kuulamisväljundit '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{from} to {to}"
+msgstr "{from} → {to}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "{name} copy"
+msgstr "{name} koopia"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has an Input '{id}'."
+msgstr "'{j}' omab juba sisendit '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr "'{j}' omab juba kuulamisväljundit '{id}'."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
+msgstr "'{j}' kanalid on 1 kuni {n}; kanalit {ch} pole."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' needs at least one Bus channel."
+msgstr "'{j}' vajab vähemalt ühte Bus-kanalit."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{t}' is not a channel number."
+msgstr "'{t}' pole kanali number."
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr "'{j}' Bus-kanalid on 1 kuni {n}; kanalit {b} pole."
+
+#: crates/junc-cli/src/edit.rs
+msgid "There is no link {a} → {b}."
+msgstr "Ühendust {a} → {b} pole."
+
+#: crates/junc-cli/src/edit.rs
+msgid "{other} stays the default {role}; make this one the default with: junc switch {id}"
+msgstr "{other} jääb vaikimisi {role}-ks; tee see vaikimisi käsuga: junc switch {id}"
+
+#: crates/junc-cli/src/edit.rs
+msgid "'{id}' is not one app into another, so it cannot be a Cable."
+msgstr "'{id}' ei suuna üht rakendust teise, seega ei saa see olla kaabel."
+
+#: crates/junc-cli/src/human.rs
+msgid "active"
+msgstr "aktiivne"
+
+#: crates/junc-cli/src/human.rs
+msgid "waiting"
+msgstr "ootab"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "off"
+msgstr "väljas"
+
+#: crates/junc-cli/src/human.rs
+msgid "unknown"
+msgstr "teadmata"
+
+#: crates/junc-cli/src/human.rs
+msgid "default input"
+msgstr "vaikesisend"
+
+#: crates/junc-cli/src/human.rs
+msgid "default output"
+msgstr "vaikeväljund"
+
+#: crates/junc-cli/src/human.rs
+msgid "No Junctions yet. Create one: junc create junction \"Zoom Mic\""
+msgstr "Junctioneid veel pole. Loo üks: junc create junction \"Zoom Mic\""
+
+#: crates/junc-cli/src/human.rs
+msgid "NAME"
+msgstr "NIMI"
+
+#: crates/junc-cli/src/human.rs
+msgid "ID"
+msgstr "ID"
+
+#: crates/junc-cli/src/human.rs
+msgid "STATUS"
+msgstr "OLEK"
+
+#: crates/junc-cli/src/human.rs
+msgid "INPUTS"
+msgstr "SISENDID"
+
+#: crates/junc-cli/src/human.rs
+msgid "DEFAULT"
+msgstr "VAIKIMISI"
+
+#: crates/junc-cli/src/human.rs
+msgid "The config file has errors; the last good config is in use. See: junc status"
+msgstr "Seadistusfailis on vigu; kasutusel on viimane toimiv seadistus. Vaata: junc status"
+
+#: crates/junc-cli/src/human.rs
+msgid "juncd {v}: {state}, config revision {rev}, {count}."
+msgstr "juncd {v}: {state}, seadistuse redaktsioon {rev}, {count}."
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Junction"
+msgid_plural "{n} Junctions"
+msgstr[0] "{n} Junction"
+msgstr[1] "{n} Junctionit"
+
+#: crates/junc-cli/src/human.rs
+msgid "Config: {file}"
+msgstr "Seadistus: {file}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Capturing: {apps}"
+msgstr "Salvestab: {apps}"
+
+#: crates/junc-cli/src/human.rs
+msgid "hint: {h}"
+msgstr "vihje: {h}"
+
+#: crates/junc-cli/src/human.rs
+msgid "app"
+msgstr "rakendus"
+
+#: crates/junc-cli/src/human.rs
+msgid "device"
+msgstr "seade"
+
+#: crates/junc-cli/src/human.rs
+msgid "monitor"
+msgstr "monitor"
+
+#: crates/junc-cli/src/human.rs
+msgid "Junction"
+msgstr "Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "volume {p}%"
+msgstr "helitugevus {p}%"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} Bus channel"
+msgid_plural "{n} Bus channels"
+msgstr[0] "{n} Bus-kanal"
+msgstr[1] "{n} Bus-kanalit"
+
+#: crates/junc-cli/src/human.rs
+msgid "node {node}"
+msgstr "sõlm {node}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Delivers to {app}: {st}"
+msgstr "Edastab rakendusele {app}: {st}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Inputs:"
+msgstr "Sisendid:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Listen:"
+msgstr "Kuulamine:"
+
+#: crates/junc-cli/src/human.rs
+msgid "at {file}:{line}:{col}"
+msgstr "asukohas {file}:{line}:{col}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Dry run; nothing was changed. Applying would:"
+msgstr "Proovikäivitus; midagi ei muudetud. Rakendamine teeks:"
+
+#: crates/junc-cli/src/human.rs
+msgid "Applied:"
+msgstr "Rakendatud:"
+
+#: crates/junc-cli/src/human.rs
+msgid "{n} graph action in the first step"
+msgid_plural "{n} graph actions in the first step"
+msgstr[0] "{n} graafitoiming esimeses sammus"
+msgstr[1] "{n} graafitoimingut esimeses sammus"
+
+#: crates/junc-cli/src/human.rs
+msgid "; links follow once the new nodes exist"
+msgstr "; ühendused järgnevad, kui uued sõlmed on olemas"
+
+#: crates/junc-cli/src/human.rs
+msgid "fix: {f}"
+msgstr "lahendus: {f}"
+
+#: crates/junc-cli/src/human.rs
+msgid "No agent skills folders found (~/.claude/skills, ~/.codex/skills, …)."
+msgstr "Agentide oskuste kaustu ei leitud (~/.claude/skills, ~/.codex/skills, …)."
+
+#: crates/junc-cli/src/human.rs
+msgid "linked"
+msgstr "lingitud"
+
+#: crates/junc-cli/src/human.rs
+msgid "not linked"
+msgstr "pole lingitud"
+
+#: crates/junc-cli/src/human.rs
+msgid "your own junc, kept"
+msgstr "sinu oma junc, alles jäetud"
+
+#: crates/junc-cli/src/human.rs crates/junc-cli/src/watch.rs
+msgid "on"
+msgstr "sees"
+
+#: crates/junc-cli/src/human.rs
+msgid "a folder of your own with JUNC's id, kept"
+msgstr "sinu oma kaust JUNCi ID-ga, alles jäetud"
+
+#: crates/junc-cli/src/human.rs
+msgid "Bar module"
+msgstr "Riba moodul"
+
+#: crates/junc-cli/src/human.rs
+msgid "Menu row"
+msgstr "Menüürida"
+
+#: crates/junc-cli/src/human.rs
+msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
+msgstr "Vihje: seo {key} failis ~/.config/hypr/bindings.lua käsuga junc-gui, et avada JUNC kõikjalt."
+
+#: crates/junc-cli/src/human.rs
+msgid "from {list}"
+msgstr "allikast {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "to {list}"
+msgstr "sihtkohta {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "recorded by {list}"
+msgstr "salvestavad {list}"
+
+#: crates/junc-cli/src/human.rs
+msgid "suggested: {kind}"
+msgstr "soovitatud: {kind}"
+
+#: crates/junc-cli/src/main.rs
+msgid "'{t}' is not a volume."
+msgstr "'{t}' pole helitugevus."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot read {f}: {e}"
+msgstr "ei saa lugeda {f}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "{file}: valid"
+msgstr "{file}: korras"
+
+#: crates/junc-cli/src/main.rs
+msgid "There is no config schema version {v}."
+msgstr "Seadistusskeemi versiooni {v} pole."
+
+#: crates/junc-cli/src/main.rs
+msgid "{editor} did not finish cleanly"
+msgstr "{editor} ei lõpetanud korrektselt"
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {name} ({id})."
+msgstr "Loodud {name} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created a Cable from {from} to {to} ({id})."
+msgstr "Loodud kaabel {from} → {to} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Renamed {old} to {new}."
+msgstr "{old} nimetati ümber: {new}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Created {id} as a copy of {name}."
+msgstr "Loodud {id} kui {name} koopia."
+
+#: crates/junc-cli/src/main.rs
+msgid "Delete {name}? Its routing stops."
+msgstr "Kas kustutada {name}? Selle suunamine lõpeb."
+
+#: crates/junc-cli/src/main.rs
+msgid "Not deleting {name}."
+msgstr "{name} jääb kustutamata."
+
+#: crates/junc-cli/src/main.rs
+msgid "Deleted {name}."
+msgstr "{name} kustutatud."
+
+#: crates/junc-cli/src/main.rs
+msgid "Switched to {name} as the default {role}."
+msgstr "Vaikimisi {role} on nüüd {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is no longer a default device."
+msgstr "{name} pole enam vaikeseade."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} is now the default {role}."
+msgstr "{name} on nüüd vaikimisi {role}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now has {n} Bus channels."
+msgstr "{name} omab nüüd {n} Bus-kanalit."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} now plays to {output} ({id})."
+msgstr "{name} mängib nüüd väljundisse {output} ({id})."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Listen output {id} from {name}."
+msgstr "Kuulamisväljund {id} eemaldati Junctionist {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} on."
+msgstr "{name} lülitati sisse."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned {name} off."
+msgstr "{name} lülitati välja."
+
+#: crates/junc-cli/src/main.rs
+msgid "{name} volume {p}%."
+msgstr "{name} helitugevus {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Listen output {id} volume {p}%."
+msgstr "Kuulamisväljundi {id} helitugevus {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} volume {p}%."
+msgstr "Sisendi {id} helitugevus {p}%."
+
+#: crates/junc-cli/src/main.rs
+msgid "Added Input {id} to {name}."
+msgstr "Sisend {id} lisati Junctionisse {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Note: this is a Bluetooth headset mic. Using it switches the headset to its call profile, so playback drops to call quality while the mic is in use."
+msgstr "Märkus: see on Bluetooth-peakomplekti mikrofon. Selle kasutamine lülitab peakomplekti kõneprofiilile, nii et taasesitus langeb mikrofoni kasutamise ajal kõnekvaliteedile."
+
+#: crates/junc-cli/src/main.rs
+msgid "Removed Input {id} from {name}."
+msgstr "Sisend {id} eemaldati Junctionist {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} on."
+msgstr "Sisend {id} lülitati sisse."
+
+#: crates/junc-cli/src/main.rs
+msgid "Turned Input {id} off."
+msgstr "Sisend {id} lülitati välja."
+
+#: crates/junc-cli/src/main.rs
+msgid "Linked {from} → {to}."
+msgstr "Ühendatud {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "{from} → {to} was already linked."
+msgstr "{from} → {to} oli juba ühendatud."
+
+#: crates/junc-cli/src/main.rs
+msgid "Unlinked {from} → {to}."
+msgstr "Lahti ühendatud {from} → {to}."
+
+#: crates/junc-cli/src/main.rs
+msgid "It was not connected, so its default links were unknown: it now has only the links you set."
+msgstr "See polnud ühendatud, seega polnud selle vaikeühendused teada: nüüd on sellel ainult sinu seatud ühendused."
+
+#: crates/junc-cli/src/main.rs
+msgid "No null sinks or loopbacks to import."
+msgstr "Pole null-sink'e ega loopback'e, mida importida."
+
+#: crates/junc-cli/src/main.rs
+msgid "No setup '{id}' to import."
+msgstr "Seadistust '{id}' importimiseks pole."
+
+#: crates/junc-cli/src/main.rs
+msgid "Imported as {ids}. The old setups still run; remove them when the new ones work."
+msgstr "Imporditud kui {ids}. Vanad seadistused töötavad edasi; eemalda need, kui uued töötavad."
+
+#: crates/junc-cli/src/main.rs
+msgid "Remove all JUNC devices and links and stop juncd? Your config stays."
+msgstr "Kas eemaldada kõik JUNCi seadmed ja ühendused ning peatada juncd? Sinu seadistus jääb alles."
+
+#: crates/junc-cli/src/main.rs
+msgid "Nothing removed."
+msgstr "Midagi ei eemaldatud."
+
+#: crates/junc-cli/src/main.rs
+msgid "juncd still runs (it was started outside systemd)."
+msgstr "juncd töötab endiselt (see käivitati väljaspool systemd-d)."
+
+#: crates/junc-cli/src/main.rs
+msgid "cannot run {juncd}: {e}"
+msgstr "ei saa käivitada {juncd}: {e}"
+
+#: crates/junc-cli/src/main.rs
+msgid "Some JUNC objects could not be removed."
+msgstr "Mõnda JUNCi objekti ei õnnestunud eemaldada."
+
+#: crates/junc-cli/src/main.rs
+msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
+msgstr "JUNC on helisüsteemist eemaldatud. Sinu seadistus on alles kaustas ~/.config/junc."
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no JUNC bar plugin at {dir}"
+msgstr "asukohas {dir} pole JUNCi riba pluginat"
+
+#: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
+msgid "cannot change {f}: {e}"
+msgstr "ei saa muuta {f}: {e}"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "no Omarchy settings at {dir}"
+msgstr "asukohas {dir} pole Omarchy seadeid"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "{path} is not JUNC's; it was left alone"
+msgstr "{path} ei kuulu JUNCile; see jäeti puutumata"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "Audio routing · JUNC"
+msgstr "Helisuunamine · JUNC"
+
+#: crates/junc-cli/src/omarchy.rs
+msgid "cannot find where to add the menu row in {path}"
+msgstr "ei leia failis {path} kohta menüürea lisamiseks"
+
+#: crates/junc-cli/src/preset.rs
+msgid "No template '{id}'."
+msgstr "Malli '{id}' pole."
+
+#: crates/junc-cli/src/preset.rs
+msgid "'{a}' is not ID=VALUE."
+msgstr "'{a}' pole kujul ID=VÄÄRTUS."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Created {name} ({id}) from {source}."
+msgstr "Loodud {name} ({id}) allikast {source}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "cannot write {f}: {e}"
+msgstr "ei saa kirjutada {f}: {e}"
+
+#: crates/junc-cli/src/preset.rs
+msgid "Exported {name} to {file}."
+msgstr "{name} eksporditi faili {file}."
+
+#: crates/junc-cli/src/preset.rs
+msgid "Tied to this computer's devices: {list}."
+msgstr "Seotud selle arvuti seadmetega: {list}."
+
+#: crates/junc-cli/src/service.rs
+msgid "cannot run systemctl: {e}"
+msgstr "ei saa käivitada systemctl: {e}"
+
+#: crates/junc-cli/src/service.rs
+msgid "{unit} is not installed"
+msgstr "{unit} pole paigaldatud"
+
+#: crates/junc-cli/src/service.rs
+msgid "systemctl failed: {m}"
+msgstr "systemctl ebaõnnestus: {m}"
+
+#: crates/junc-cli/src/service.rs
+msgid "starts at login"
+msgstr "käivitub sisselogimisel"
+
+#: crates/junc-cli/src/service.rs
+msgid "does not start at login (it starts when needed)"
+msgstr "ei käivitu sisselogimisel (käivitub vajadusel)"
+
+#: crates/junc-cli/src/service.rs
+msgid "juncd {login}; service {active}{daemon}."
+msgstr "juncd {login}; teenus {active}{daemon}."
+
+#: crates/junc-cli/src/service.rs
+msgid ", daemon {d}"
+msgstr ", deemon {d}"
+
+#: crates/junc-cli/src/skill.rs
+msgid "no JUNC skill at {dir}"
+msgstr "asukohas {dir} pole JUNCi oskust"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: nothing"
+msgstr "salvestab: mitte midagi"
+
+#: crates/junc-cli/src/watch.rs
+msgid "capturing: {apps}"
+msgstr "salvestab: {apps}"
+
+#: crates/junc-cli/src/watch.rs
+msgid "{id}: removed"
+msgstr "{id}: eemaldatud"
+
+#: crates/junc-cli/src/watch.rs
+msgid "graph changed ({g})"
+msgstr "graaf muutus ({g})"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd is running"
+msgstr "juncd töötab"
+
+#: crates/junc-cli/src/watch.rs
+msgid "juncd stopped"
+msgstr "juncd peatus"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "what {out} plays"
+msgstr "mida {out} mängib"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Junction {id}"
+msgstr "Junction {id}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "the default output"
+msgstr "vaikeväljund"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” on"
+msgstr "Lülita „{name}” sisse"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn “{name}” off"
+msgstr "Lülita „{name}” välja"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop using “{name}” as a default device"
+msgstr "Lõpeta „{name}” kasutamine vaikeseadmena"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default input"
+msgstr "Tee „{name}” vaikesisendiks"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Make “{name}” the default output"
+msgstr "Tee „{name}” vaikeväljundiks"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src} at {p}%"
+msgstr "{src} tasemel {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "{src}, exclusive (no longer heard on the speakers)"
+msgstr "{src}, eksklusiivne (kõlaritest enam ei kuule)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”, turned off"
+msgstr "Lisa {src} Junctionisse „{name}”, väljalülitatuna"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}”"
+msgstr "Lisa {src} Junctionisse „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Add {src} to “{name}” (routed when it appears)"
+msgstr "Lisa {src} Junctionisse „{name}” (suunatakse, kui see ilmub)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Cable “{name}” from {from} to {to}"
+msgstr "Loo kaabel „{name}” {from} → {to}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Create Junction “{name}” ({n} channel)"
+msgid_plural "Create Junction “{name}” ({n} channels)"
+msgstr[0] "Loo Junction „{name}” ({n} kanal)"
+msgstr[1] "Loo Junction „{name}” ({n} kanalit)"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Play “{name}” on {out}"
+msgstr "Mängi „{name}” väljundisse {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Rename “{old}” to “{new}”"
+msgstr "Nimeta „{old}” ümber: „{new}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set “{name}” volume to {p}%"
+msgstr "Sea „{name}” helitugevuseks {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Give “{name}” {n} Bus channel"
+msgid_plural "Give “{name}” {n} Bus channels"
+msgstr[0] "Anna „{name}” jaoks {n} Bus-kanal"
+msgstr[1] "Anna „{name}” jaoks {n} Bus-kanalit"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change the settings of “{name}”"
+msgstr "Muuda „{name}” seadeid"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” on"
+msgstr "Lülita „{name}” sisend {src} sisse"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Turn Input {src} of “{name}” off"
+msgstr "Lülita „{name}” sisend {src} välja"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Set Input {src} of “{name}” to {p}%"
+msgstr "Sea „{name}” sisend {src} tasemele {p}%"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how {src} is routed into “{name}”"
+msgstr "Muuda, kuidas {src} suunatakse Junctionisse „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Remove {src} from “{name}”"
+msgstr "Eemalda {src} Junctionist „{name}”"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Change how “{name}” plays on {out}"
+msgstr "Muuda, kuidas „{name}” mängib väljundisse {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop playing “{name}” on {out}"
+msgstr "Lõpeta „{name}” mängimine väljundisse {out}"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Delete “{name}” and its routing"
+msgstr "Kustuta „{name}” ja selle suunamine"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "No changes"
+msgstr "Muudatusi pole"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Bring the audio graph in line with the config"
+msgstr "Vii heligraaf seadistusega kooskõlla"

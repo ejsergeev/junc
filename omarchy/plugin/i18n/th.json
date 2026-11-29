@@ -1,0 +1,13 @@
+{
+  "popup.capturing": "กำลังจับเสียง: %1",
+  "popup.empty": "ยังไม่มี Junction เปิด JUNC เพื่อสร้าง",
+  "popup.notRunning": "JUNC ไม่ได้ทำงาน",
+  "popup.on": "%1 เปิด",
+  "popup.open": "เปิด JUNC",
+  "row.cable": "เคเบิล",
+  "row.defaultInput": "อินพุตเริ่มต้น",
+  "row.defaultOutput": "เอาต์พุตเริ่มต้น",
+  "row.junction": {
+    "other": "Junction · %1 อินพุต"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "popup.capturing": "Tver: %1",
+  "popup.empty": "Vēl nav Junctions. Atveriet JUNC, lai izveidotu.",
+  "popup.notRunning": "JUNC nedarbojas.",
+  "popup.on": "%1 ieslēgts",
+  "popup.open": "Atvērt JUNC",
+  "row.cable": "Kabelis",
+  "row.defaultInput": "Noklusējuma ieeja",
+  "row.defaultOutput": "Noklusējuma izeja",
+  "row.junction": {
+    "one": "Junction · %1 ieeja",
+    "other": "Junction · %1 ieejas",
+    "zero": "Junction · %1 ieeju"
+  }
+}

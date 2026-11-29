@@ -1,0 +1,15 @@
+{
+  "popup.capturing": "Įrašoma: %1",
+  "popup.empty": "Junction dar nėra. Atverkite JUNC, kad sukurtumėte.",
+  "popup.notRunning": "JUNC neveikia.",
+  "popup.on": "%1 įjungta",
+  "popup.open": "Atverti JUNC",
+  "row.cable": "Kabelis",
+  "row.defaultInput": "Numatytoji įvestis",
+  "row.defaultOutput": "Numatytoji išvestis",
+  "row.junction": {
+    "few": "Junction · %1 įvestys",
+    "one": "Junction · %1 įvestis",
+    "other": "Junction · %1 įvesčių"
+  }
+}

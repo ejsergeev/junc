@@ -1,0 +1,16 @@
+{
+  "popup.capturing": "Zajema: %1",
+  "popup.empty": "Še ni Junctionov. Odprite JUNC, da ga ustvarite.",
+  "popup.notRunning": "JUNC ne teče.",
+  "popup.on": "Vklopljeno: %1",
+  "popup.open": "Odpri JUNC",
+  "row.cable": "Kabel",
+  "row.defaultInput": "Privzeti vhod",
+  "row.defaultOutput": "Privzeti izhod",
+  "row.junction": {
+    "few": "Junction · %1 vhodi",
+    "one": "Junction · %1 vhod",
+    "other": "Junction · %1 vhodov",
+    "two": "Junction · %1 vhoda"
+  }
+}

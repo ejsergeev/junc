@@ -1,0 +1,13 @@
+{
+  "popup.capturing": "正在擷取：%1",
+  "popup.empty": "尚無 Junction。開啟 JUNC 來建立一個。",
+  "popup.notRunning": "JUNC 未執行。",
+  "popup.on": "%1 開",
+  "popup.open": "開啟 JUNC",
+  "row.cable": "連接線",
+  "row.defaultInput": "預設輸入",
+  "row.defaultOutput": "預設輸出",
+  "row.junction": {
+    "other": "Junction · %1 個輸入"
+  }
+}

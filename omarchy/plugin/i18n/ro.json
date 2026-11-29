@@ -1,0 +1,15 @@
+{
+  "popup.capturing": "Capturează: %1",
+  "popup.empty": "Niciun Junction încă. Deschide JUNC ca să creezi unul.",
+  "popup.notRunning": "JUNC nu rulează.",
+  "popup.on": "Pornit: %1",
+  "popup.open": "Deschide JUNC",
+  "row.cable": "Cablu",
+  "row.defaultInput": "Intrare implicită",
+  "row.defaultOutput": "Ieșire implicită",
+  "row.junction": {
+    "few": "Junction · %1 intrări",
+    "one": "Junction · %1 intrare",
+    "other": "Junction · %1 de intrări"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "popup.capturing": "Захват: %1",
+  "popup.empty": "Junction пока нет. Откройте JUNC, чтобы создать.",
+  "popup.notRunning": "JUNC не запущен.",
+  "popup.on": "%1 вкл.",
+  "popup.open": "Открыть JUNC",
+  "row.cable": "Кабель",
+  "row.defaultInput": "Вход по умолчанию",
+  "row.defaultOutput": "Выход по умолчанию",
+  "row.junction": {
+    "few": "Junction · %1 входа",
+    "many": "Junction · %1 входов",
+    "one": "Junction · %1 вход"
+  }
+}
