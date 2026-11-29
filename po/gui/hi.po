@@ -1374,3 +1374,11 @@ msgstr[1] "{0} पहले की तरह चलते रहते हैं
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "सुनने का आउटपुट हटाएँ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"

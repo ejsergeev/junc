@@ -1364,3 +1364,11 @@ msgstr[0] "{0} ยังเล่นต่อตามเดิม"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "นำเอาต์พุตสำหรับฟังออก"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"

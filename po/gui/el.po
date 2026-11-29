@@ -1374,3 +1374,11 @@ msgstr[1] "Τα {0} συνεχίζουν να παίζουν όπως πριν."
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Αφαίρεση εξόδου ακρόασης"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"

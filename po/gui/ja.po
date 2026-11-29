@@ -1362,3 +1362,11 @@ msgstr[0] "{0}はこれまでどおり再生されます。"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "試聴出力を削除"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"

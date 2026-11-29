@@ -1384,3 +1384,11 @@ msgstr[2] "{0} продолжают играть как раньше."
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Убрать выход прослушивания"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "Л"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "П"

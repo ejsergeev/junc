@@ -1364,3 +1364,11 @@ msgstr[0] "{0}은(는) 이전처럼 계속 재생됩니다."
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "모니터링 출력 제거"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"

@@ -1374,3 +1374,11 @@ msgstr[1] "{0} முன்புபோலவே இயங்கும்."
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "கேட்கும் வெளியீட்டை அகற்று"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"

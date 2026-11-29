@@ -1374,3 +1374,11 @@ msgstr[1] "{0} ugyanúgy szólnak tovább."
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Belehallgató kimenet eltávolítása"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"

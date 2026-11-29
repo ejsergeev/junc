@@ -1384,3 +1384,11 @@ msgstr[2] "{0} redau în continuare ca înainte."
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Elimină ieșirea de ascultare"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "S"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "D"

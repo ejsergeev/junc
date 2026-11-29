@@ -1374,3 +1374,11 @@ msgstr[1] "Patuloy na tumutugtog ang {0} gaya ng dati."
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Alisin ang output ng pakikinig"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"

@@ -1384,3 +1384,11 @@ msgstr[2] "{0} toliau groja kaip anksčiau."
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Pašalinti klausymosi išvestį"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"

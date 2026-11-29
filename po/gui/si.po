@@ -1374,3 +1374,11 @@ msgstr[1] "{0} පෙර පරිදිම වාදනය වේ."
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "සවන්දීමේ ප්‍රතිදානය ඉවත් කරන්න"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"

@@ -1384,3 +1384,11 @@ msgstr[2] "{0} turpina skanēt kā iepriekš."
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Noņemt klausīšanās izeju"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"

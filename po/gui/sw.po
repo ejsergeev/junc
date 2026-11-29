@@ -1374,3 +1374,11 @@ msgstr[1] "{0} zinaendelea kucheza kama awali."
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Ondoa towe la kusikiliza"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr "L"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr "R"
