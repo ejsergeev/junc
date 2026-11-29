@@ -1094,10 +1094,18 @@ export component MainScreen inherits Rectangle {
                 height: parent.height;
                 clicked => { root.options-closed(); }
             }
-            // Under its card; beside it on a narrow tile (board 30).
+            // Under its card; beside it on a narrow tile (board 30). Short of
+            // room under the card (the last Input near the window's bottom)
+            // it opens above it; beside the card it moves up to fit.
             if root.options-open: InputOptions {
+                property <length> view-top: -canvas.viewport-y;
+                property <length> view-bottom: self.view-top + canvas.height;
+                property <length> below: root.options-y + root.options-h + 4px * Tokens.scale;
+                property <length> above: root.options-y - self.height - 4px * Tokens.scale;
                 x: root.pad + root.options-x + (root.narrow ? root.options-w + 8px * Tokens.scale : 0);
-                y: root.options-y + (root.narrow ? 56px * Tokens.scale : root.options-h + 4px * Tokens.scale);
+                y: root.narrow
+                    ? max(self.view-top, min(root.options-y + 56px * Tokens.scale, self.view-bottom - self.height))
+                    : self.below + self.height <= self.view-bottom || self.above < self.view-top ? self.below : self.above;
                 width: root.narrow ? 270px * Tokens.scale : root.options-w;
                 height: self.preferred-height;
                 title: root.options-title;

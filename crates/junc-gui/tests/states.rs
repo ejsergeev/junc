@@ -1290,3 +1290,45 @@ fn link_modes_mark_their_ports_and_the_hovered_link_its_ends() {
     assert_eq!(count(&ports, &|p| p.0 == "hot"), 2);
     assert_eq!(count(&ports, &|p| p.1), 0);
 }
+
+/// The last Input's Options near the window's bottom open above its card,
+/// whole, not cut off by the bottom bar; a short window shows them all.
+#[test]
+fn the_last_inputs_options_fit_the_window() {
+    let (w, app, _mock) = open("default");
+    for (width, height) in [(1440.0, 900.0), (1256.0, 750.0), (1440.0, 640.0)] {
+        w.window().set_size(LogicalSize::new(width, height));
+        settle();
+        let last = w.global::<View>().get_cards().row_count();
+        let inputs = (0..last)
+            .filter(|&i| {
+                w.global::<View>()
+                    .get_cards()
+                    .row_data(i)
+                    .is_some_and(|c| c.column == 0)
+            })
+            .count();
+        app.borrow_mut()
+            .toggle_options(i32::try_from(inputs - 1).expect("index"));
+        settle();
+        let panel = ElementHandle::find_by_accessible_label(&w, "USB Microphone options")
+            .next()
+            .expect("the Options panel");
+        let (p, s) = (panel.absolute_position(), panel.size());
+        assert!(
+            p.y >= 0.0,
+            "{height}: the panel starts in the window ({})",
+            p.y
+        );
+        // The bottom bar is about 56 px high.
+        assert!(
+            p.y + s.height <= height - 56.0,
+            "{height}: the panel ends above the bottom bar ({} + {})",
+            p.y,
+            s.height
+        );
+        app.borrow_mut()
+            .toggle_options(i32::try_from(inputs - 1).expect("index"));
+        settle();
+    }
+}
