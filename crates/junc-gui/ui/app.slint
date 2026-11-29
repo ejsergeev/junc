@@ -3,6 +3,7 @@
 // Main screen of the selected one. Sizes follow docs/architecture.md §7.1:
 // sidebar 300 px (240 px when the tile is narrower than 1100 px).
 
+import { TipOverlay } from "components/tooltip.slint";
 import { Tokens } from "tokens.slint";
 import { JIcon, Icons } from "components/icon.slint";
 import { JMenu } from "components/menu.slint";
@@ -904,5 +905,11 @@ export component AppWindow inherits Window {
             save => { View.report-save(); }
             cancelled => { View.report-open = false; }
         }
+    }
+
+    // Tooltips, above everything else.
+    TipOverlay {
+        width: root.width;
+        height: root.height;
     }
 }

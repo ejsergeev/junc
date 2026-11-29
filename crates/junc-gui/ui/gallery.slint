@@ -10,7 +10,7 @@ import { JSwitch } from "components/switch.slint";
 import { JSlider } from "components/slider.slint";
 import { JKbd } from "components/kbd.slint";
 import { JBadge } from "components/badge.slint";
-import { JTooltip } from "components/tooltip.slint";
+import { JTooltip, TipOverlay } from "components/tooltip.slint";
 import { JCard } from "components/card.slint";
 import { JPort } from "components/port.slint";
 import { JLink } from "components/link.slint";
@@ -273,5 +273,11 @@ export component GalleryWindow inherits Window {
         Text { text: "Language"; color: Tokens.text-strong; }
         JLanguageRow { current: "Deutsch"; }
     }
+    }
+
+    // Tooltips, above everything else.
+    TipOverlay {
+        width: root.width;
+        height: root.height;
     }
 }

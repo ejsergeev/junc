@@ -11,7 +11,7 @@
 
 import { Tokens } from "../tokens.slint";
 import { ControlState } from "state.slint";
-import { JTooltip } from "tooltip.slint";
+import { TipLayer } from "tooltip.slint";
 import { JIcon } from "icon.slint";
 
 export component JButton inherits Rectangle {
@@ -221,17 +221,22 @@ export component JButton inherits Rectangle {
         size: root.icon-size;
         color: label.color;
     }
-    if root.show-tip && !root.show-key: JTooltip {
-        // Its own size, not the button's (an icon button is 28 px wide).
-        width: self.preferred-width;
-        height: self.preferred-height;
-        // An icon button's tip ends at its right edge: those buttons sit
-        // at the right of a column or the window.
-        x: root.icon-only ? root.width - self.width : 0;
-        y: root.height + 4px;
-        text: root.tooltip != "" ? root.tooltip : root.text;
-        shortcut: root.compact-tip ? "" : root.shortcut;
-        compact: root.compact-tip;
+    // The tip is drawn by the window's TipOverlay, above everything.
+    property <bool> tip-on: root.show-tip && !root.show-key;
+    changed tip-on => {
+        if root.tip-on {
+            TipLayer.text = root.tooltip != "" ? root.tooltip : root.text;
+            TipLayer.shortcut = root.compact-tip ? "" : root.shortcut;
+            TipLayer.compact = root.compact-tip;
+            TipLayer.anchor-x = root.absolute-position.x;
+            TipLayer.anchor-y = root.absolute-position.y;
+            TipLayer.anchor-width = root.width;
+            TipLayer.anchor-height = root.height;
+            TipLayer.align-end = root.icon-only;
+            TipLayer.shown = true;
+        } else if TipLayer.text == (root.tooltip != "" ? root.tooltip : root.text) {
+            TipLayer.shown = false;
+        }
     }
 }
 

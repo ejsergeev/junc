@@ -42,3 +42,35 @@ export component JTooltip inherits Rectangle {
         }
     }
 }
+
+// The one tooltip a button shows, drawn by `TipOverlay` above everything
+// else in the window: a tip drawn inside its button sat under whatever the
+// window draws later (the next card, a Junction row's switch).
+export global TipLayer {
+    in-out property <bool> shown;
+    in-out property <string> text;
+    in-out property <string> shortcut;
+    in-out property <bool> compact;
+    // The button's box in window coordinates.
+    in-out property <length> anchor-x;
+    in-out property <length> anchor-y;
+    in-out property <length> anchor-width;
+    in-out property <length> anchor-height;
+    // Ends at the button's right edge instead of starting at its left.
+    in-out property <bool> align-end;
+}
+
+// Put last in a window: draws `TipLayer`'s tip, kept inside the window.
+export component TipOverlay inherits Rectangle {
+    if TipLayer.shown: JTooltip {
+        width: self.preferred-width;
+        height: self.preferred-height;
+        property <length> want: TipLayer.align-end
+            ? TipLayer.anchor-x + TipLayer.anchor-width - self.width : TipLayer.anchor-x;
+        x: max(4px, min(self.want, root.width - self.width - 4px));
+        y: TipLayer.anchor-y + TipLayer.anchor-height + 4px;
+        text: TipLayer.text;
+        shortcut: TipLayer.shortcut;
+        compact: TipLayer.compact;
+    }
+}
