@@ -1295,6 +1295,7 @@ fn link_modes_mark_their_ports_and_the_hovered_link_its_ends() {
 /// whole, not cut off by the bottom bar; a short window shows them all.
 #[test]
 fn the_last_inputs_options_fit_the_window() {
+    i_slint_backend_testing::init_no_event_loop();
     let (w, app, _mock) = open("default");
     for (width, height) in [(1440.0, 900.0), (1256.0, 750.0), (1440.0, 640.0)] {
         w.window().set_size(LogicalSize::new(width, height));
