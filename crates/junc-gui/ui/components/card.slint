@@ -19,6 +19,8 @@ import { JIcon, Icons } from "icon.slint";
 export component JCard inherits Rectangle {
     forward-focus: focus;
     in property <string> title;
+    // Room for a status word beside the title (see the header).
+    property <bool> wide: root.width >= 180px * Tokens.scale;
     in property <string> glyph;
     in-out property <bool> on: true;
     // "ok", "offline", "not-running"
@@ -127,11 +129,16 @@ export component JCard inherits Rectangle {
                     color: focus.has-focus || root.source ? Tokens.accent : root.on ? Tokens.text-strong : Tokens.text-subtle;
                     accessible-role: none;
                 }
-                if root.exclusive && root.state == "ok": Text {
+                // Statuses give way when the card is narrow: they elide,
+                // and below 180 px only the dot stays (the footer says
+                // why); the title keeps the room and the switch always
+                // stays inside the card.
+                if root.wide && root.exclusive && root.state == "ok": Text {
                     text: @tr("Exclusive");
                     color: Tokens.accent;
                     font-size: Tokens.type-body-small;
                     vertical-alignment: center;
+                    overflow: elide;
                 }
                 if root.state == "offline": HorizontalLayout {
                     spacing: 4px;
@@ -142,11 +149,12 @@ export component JCard inherits Rectangle {
                         y: (parent.height - self.height) / 2;
                         background: Tokens.status-urgent;
                     }
-                    Text {
+                    if root.wide: Text {
                         text: @tr("Offline");
                         color: Tokens.status-urgent;
                         font-size: Tokens.type-body-small;
                         vertical-alignment: center;
+                        overflow: elide;
                     }
                 }
                 if root.state == "not-running": HorizontalLayout {
@@ -158,18 +166,20 @@ export component JCard inherits Rectangle {
                         y: (parent.height - self.height) / 2;
                         background: Tokens.text-subtle;
                     }
-                    Text {
+                    if root.wide: Text {
                         text: @tr("Not running");
                         color: Tokens.text-subtle;
                         font-size: Tokens.type-body-small;
                         vertical-alignment: center;
+                        overflow: elide;
                     }
                 }
-                if root.tag != "": Text {
+                if root.wide && root.tag != "": Text {
                     text: root.tag;
                     color: Tokens.text-subtle;
                     font-size: Tokens.type-body-small;
                     vertical-alignment: center;
+                    overflow: elide;
                 }
                 if root.switchable: JSwitch {
                     y: (parent.height - self.height) / 2;

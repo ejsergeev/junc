@@ -28,6 +28,8 @@ export component JEmptyState inherits JDashedBox {
             line-height-factor: Tokens.line-title;
             color: Tokens.text-strong;
             horizontal-alignment: center;
+            // A narrow column wraps the title too, never cuts it.
+            wrap: word-wrap;
         }
         Text {
             text: root.text;
