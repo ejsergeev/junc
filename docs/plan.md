@@ -548,6 +548,22 @@ Omarchy and packaging:
   juncd's bind/sync gating, measure with a lighter observer, and fix what is
   juncd's. Req: F10. Acceptance: live-session p95 < 100 ms with margin over
   five runs on the owner laptop.
+- [ ] **B30** [auto] Owner walkthrough findings (2026-11-29, local
+  packages r594–r598). Fixed locally: icon-only buttons drew their icon off
+  centre; linking one channel of a stereo app hid the other (cards sized
+  from the links, not the source) and replaced the drawn default links; a
+  mono app's card let Options out of its frame; button tooltips took the
+  button's size and the cards covered the columns' "+" tips. Open:
+  - Zoom in Chromium ignores its own microphone choice: it keeps Chromium's
+    default capture stream, so a Junction picked in Zoom stays silent
+    (Chromium itself opens the Junction when a page asks for it). Moving
+    the stream by hand worked, and WirePlumber then remembers it for every
+    Chromium capture. Proposal for the owner: "use this Junction as the
+    microphone of app X" in JUNC (F16 neighbour), set per app.
+  - An Input of an app that also records (a browser playing music and
+    running Zoom) feeds the call back into itself; Chromium stalled in that
+    loop. Proposal: warn in the Input picker and on the card when the app
+    captures from the Junction it feeds.
 - [ ] **B28** [auto] Beta exit review; [owner] go/no-go; tag `v0.x.0-beta`.
 
 ---
