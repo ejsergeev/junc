@@ -126,7 +126,6 @@ export component ServiceDown inherits Rectangle {
                     text: @tr("Retry");
                     icon: Icons.retry;
                     shortcut: "Enter";
-                    show-key: true;
                     primary: true;
                     enabled: !root.checking;
                     clicked => { root.retry(); }
@@ -135,7 +134,6 @@ export component ServiceDown inherits Rectangle {
                     text: @tr("Open logs");
                     icon: Icons.log;
                     shortcut: "L";
-                    show-key: true;
                     clicked => { root.open-logs(); }
                 }
                 Text {

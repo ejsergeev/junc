@@ -245,7 +245,22 @@ export component AppWindow inherits Window {
                 View.restore-link();
                 return accept;
             }
+            // Board 51: ? opens the palette as the full shortcut sheet.
+            if e.text == "?" && !e.modifiers.control {
+                View.open-palette(true);
+                return accept;
+            }
             if !e.modifiers.control { return reject; }
+            // Board 51: Ctrl+K, the command palette.
+            if !e.modifiers.shift && (e.text == "k" || e.text == "K") {
+                View.open-palette(false);
+                return accept;
+            }
+            // Ctrl+Shift+M shows or hides the Listen column.
+            if e.modifiers.shift && (e.text == "m" || e.text == "M") && View.selected != "" && View.listen-count > 0 {
+                View.show-listen = !View.show-listen;
+                return accept;
+            }
             // Board 38: Ctrl+Z undoes the restored default.
             if (e.text == "z" || e.text == "Z") && View.toast-undo && View.toast != "" {
                 View.undo-default();
@@ -626,6 +641,8 @@ export component AppWindow inherits Window {
             tip-pos: View.tip-pos;
             tip-bus: View.tip-bus;
             tip-listen: View.tip-listen;
+            tip-target: View.tip-target;
+            tip-targets: View.tip-targets;
             show-listen <=> View.show-listen;
             narrow: root.width < 1100px;
             changed canvas-width => { View.relayout(self.canvas-width); }
@@ -805,9 +822,7 @@ export component AppWindow inherits Window {
             title: @tr("From template…");
             placeholder: @tr("Search templates and presets");
             search-icon: Icons.search;
-            hints: true;
             flyout: true;
-            pick-word: @tr("use");
             max-list-height: min(360px * Tokens.scale, root.height - 200px * Tokens.scale);
             items: View.tpl-items;
             search <=> View.tpl-search;
@@ -890,8 +905,6 @@ export component AppWindow inherits Window {
             title: @tr("From template…");
             placeholder: @tr("Search templates and presets");
             search-icon: Icons.search;
-            hints: true;
-            pick-word: @tr("use");
             max-list-height: 360px * Tokens.scale;
             note: View.tpl-items.length == 0 ? @tr("No presets yet: export one with Ctrl+E.") : "";
             items: View.tpl-items;
@@ -901,6 +914,32 @@ export component AppWindow inherits Window {
             search-edited(t) => { View.tpl-search-edited(t); }
             picked(i) => { View.tpl-picked(i); shortcuts.focus(); }
             closed => { View.tpl-open = false; shortcuts.focus(); }
+        }
+    }
+
+    // Board 51: the command palette (Ctrl+K; ? for every shortcut),
+    // 560 wide (520 narrow), centred 64 from the top over a scrim on the
+    // whole window. A click outside closes it.
+    if View.palette-open: Rectangle {
+        background: Tokens.surface-window.with-alpha(0.5);
+        TouchArea { clicked => { View.palette-closed(); shortcuts.focus(); } }
+        JPicker {
+            panel-width: root.width < 1100px ? 520px : 560px;
+            x: max(0px, (parent.width - self.width) / 2);
+            y: 64px * Tokens.scale;
+            height: self.preferred-height;
+            title: Words.palette-label("commands");
+            placeholder: @tr("Type a command");
+            search-icon: Icons.search;
+            max-list-height: max(112px * Tokens.scale, root.height - 200px * Tokens.scale);
+            note: @tr("? shows every shortcut");
+            items: View.palette-items;
+            search <=> View.palette-search;
+            cursor <=> View.palette-cursor;
+            init => { self.open(); }
+            search-edited(t) => { View.palette-search-edited(t); }
+            picked(i) => { View.palette-picked(i); shortcuts.focus(); }
+            closed => { View.palette-closed(); shortcuts.focus(); }
         }
     }
 

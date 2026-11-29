@@ -133,6 +133,14 @@ pub mod paths {
     pub const REC: &str =
         "M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0z M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0z";
     pub const THRU: &str = "M3 12h16 M13 6l6 6-6 6";
+    pub const PENCIL: &str = "M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4";
+    pub const TRASH: &str = "M4 7h16 M10 11v6 M14 11v6 M6 7l1 13h10l1-13 M9 7V4h6v3";
+    pub const EYE: &str =
+        "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0z";
+    pub const DASH: &str = "M6 12h12";
+    pub const GEAR: &str = "M19.08 9.84 L21.88 10.44 L21.88 13.56 L19.08 14.16 L18.53 15.47 L20.09 17.88 L17.88 20.09 L15.47 18.53 L14.16 19.08 L13.56 21.88 L10.44 21.88 L9.84 19.08 L8.53 18.53 L6.12 20.09 L3.91 17.88 L5.47 15.47 L4.92 14.16 L2.12 13.56 L2.12 10.44 L4.92 9.84 L5.47 8.53 L3.91 6.12 L6.12 3.91 L8.53 5.47 L9.84 4.92 L10.44 2.12 L13.56 2.12 L14.16 4.92 L15.47 5.47 L17.88 3.91 L20.09 6.12 L18.53 8.53z M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0z";
+    pub const COPY: &str = "M8 8h12v12H8z M4 16V4h12";
+    pub const LOG: &str = "M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5";
     pub const IMP: &str = "M12 3v12 M7 10l5 5 5-5 M4 21h16";
     pub const COMBINE: &str = "M4 6h6l4 6h6 M4 18h6l4-6";
     pub const TRACKS: &str = "M4 8h16 M4 16h16 M8 5v6 M15 13v6";

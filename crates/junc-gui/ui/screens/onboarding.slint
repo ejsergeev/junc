@@ -9,7 +9,6 @@ import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "../components/icon.slint";
 import { JButton } from "../components/button.slint";
 import { JCheckRow, CheckWords } from "../components/check-row.slint";
-import { JKbd } from "../components/kbd.slint";
 import { JLogo } from "../components/logo.slint";
 import { CheckItem, SlotItem } from "../view.slint";
 import { JPicker, PickerItem } from "../components/picker.slint";
@@ -109,7 +108,6 @@ export component OnboardingCheck inherits Rectangle {
                 text: @tr("Re-check");
                 icon: Icons.retry;
                 shortcut: "R";
-                show-key: true;
                 primary: !root.passed;
                 enabled: !root.checking;
                 clicked => { root.recheck(); }
@@ -118,7 +116,6 @@ export component OnboardingCheck inherits Rectangle {
                 text: @tr("Continue");
                 icon: Icons.chevR;
                 shortcut: "Enter";
-                show-key: true;
                 primary: root.passed;
                 enabled: root.passed;
                 clicked => { root.continue(); }
@@ -299,7 +296,6 @@ export component OnboardingTemplates inherits Rectangle {
             JButton {
                 text: @tr("Back");
                 shortcut: "Esc";
-                show-key: true;
                 clicked => { root.back(); }
             }
             Text {
@@ -313,7 +309,6 @@ export component OnboardingTemplates inherits Rectangle {
             JButton {
                 text: @tr("Create {0}", root.templates[root.cursor].title);
                 shortcut: "Enter";
-                show-key: true;
                 filled: true;
                 clicked => { root.create(); }
             }
@@ -446,14 +441,12 @@ export component OnboardingSlots inherits Rectangle {
             JButton {
                 text: @tr("Back");
                 shortcut: "Esc";
-                show-key: true;
                 clicked => { root.back(); }
             }
             Rectangle { horizontal-stretch: 1; }
             JButton {
                 text: @tr("Create Junction");
                 shortcut: "Enter";
-                show-key: true;
                 filled: true;
                 enabled: root.ready;
                 clicked => { root.create(); }
@@ -473,8 +466,6 @@ export component OnboardingSlots inherits Rectangle {
             placeholder: root.picking >= 0 && root.picking < root.slots.length && root.slots[root.picking].app
                 ? @tr("Search running apps") : @tr("Search");
             search-icon: Icons.search;
-            hints: true;
-            pick-word: @tr("pick");
             max-list-height: 300px * Tokens.scale;
             items: root.picker-items;
             search <=> root.picker-search;

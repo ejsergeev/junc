@@ -249,7 +249,6 @@ export component SettingsScreen inherits Rectangle {
                         y: (parent.height - self.height) / 2;
                         text: @tr("Close");
                         shortcut: "Esc";
-                        show-key: true;
                         clicked => { root.close(); }
                     }
                 }
@@ -430,8 +429,6 @@ export component SettingsScreen inherits Rectangle {
             title: @tr("Language");
             placeholder: @tr("Search languages");
             search-icon: Icons.search;
-            hints: true;
-            pick-word: @tr("choose");
             max-list-height: max(112px * Tokens.scale, min(300px * Tokens.scale, root.height - self.y - 170px * Tokens.scale));
             note: @tr("{0} languages · type to filter · English is the fallback", root.lang-count);
             items: root.lang-items;

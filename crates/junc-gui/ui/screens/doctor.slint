@@ -108,7 +108,6 @@ export component DoctorScreen inherits Rectangle {
                     icon: Icons.retry;
                     primary: true;
                     shortcut: "R";
-                    show-key: true;
                     enabled: !root.checking;
                     clicked => { root.again(); }
                 }
@@ -116,14 +115,12 @@ export component DoctorScreen inherits Rectangle {
                     text: @tr("Copy bug report");
                     icon: Icons.copy;
                     shortcut: "Ctrl+Shift+C";
-                    show-key: true;
                     clicked => { root.report(); }
                 }
                 JButton {
                     text: @tr("Back to Settings");
                     icon: Icons.chevR;
                     shortcut: "Esc";
-                    show-key: true;
                     clicked => { root.back(); }
                 }
             }

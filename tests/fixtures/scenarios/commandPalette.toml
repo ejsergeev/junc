@@ -1,0 +1,6 @@
+# GUI scenario: design board 51, "Command palette" — Ctrl+K over a scrim:
+# what can be done now, each with its shortcut; typing filters, Enter runs.
+board = 51
+title = "Command palette"
+base = "default"
+palette = true

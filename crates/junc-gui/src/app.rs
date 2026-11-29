@@ -13,6 +13,7 @@ use crate::linking;
 use crate::main_view::{self, End, Icon, Main};
 use crate::meter_service::{Levels, MeterService};
 use crate::onboarding::{self, Step};
+use crate::palette;
 use crate::picker::{self, Entry, Pick};
 use crate::state::{self, Snapshot};
 use crate::ui::{self, AppWindow, View, Words};
@@ -59,6 +60,9 @@ pub struct App {
     picker: Option<(Vec<Entry>, Vec<usize>)>,
     /// What the open picker picks.
     picking: Picking,
+    /// The command palette's rows and those the search shows, when open
+    /// (board 51); `true` for the full shortcut sheet.
+    palette: Option<(Vec<palette::Row>, Vec<usize>, bool)>,
     /// The Input card whose Options panel is open (boards 15, 30).
     options: Option<usize>,
     /// A link being made (boards 13, 14).
@@ -353,6 +357,7 @@ pub fn install(
         dismissed_error: None,
         picker: None,
         picking: Picking::Input,
+        palette: None,
         options: None,
         linking: None,
     }));
@@ -695,6 +700,16 @@ pub fn install(
     {
         let c = call.clone();
         view.on_picker_closed(move || c(&App::close_picker));
+    }
+    {
+        let c = call.clone();
+        view.on_open_palette(move |sheet| c(&|a| a.open_palette(sheet)));
+        let c = call.clone();
+        view.on_palette_search_edited(move |_| c(&App::load_palette));
+        let c = call.clone();
+        view.on_palette_picked(move |i| c(&|a| a.palette_pick(i)));
+        let c = call.clone();
+        view.on_palette_closed(move || c(&App::close_palette));
     }
     {
         let c = call.clone();
@@ -2143,6 +2158,128 @@ impl App {
         self.close_picker();
     }
 
+    /// Board 51: the command palette, or with `sheet` every shortcut.
+    pub fn open_palette(&mut self, sheet: bool) {
+        let Some(w) = self.window.upgrade() else {
+            return;
+        };
+        let view = w.global::<View>();
+        let c = palette::Context {
+            selected: self.selected.is_some(),
+            cable: view.get_cable(),
+            on: view.get_junction_on(),
+            listen: view.get_listen_count() > 0,
+            listen_shown: view.get_show_listen(),
+        };
+        self.palette = Some((palette::rows(c, sheet), Vec::new(), sheet));
+        view.set_palette_search("".into());
+        view.set_palette_cursor(0);
+        self.load_palette();
+        view.set_palette_open(true);
+    }
+
+    /// The palette's rows that match its search.
+    fn load_palette(&mut self) {
+        let (Some((rows, shown, _)), Some(w)) = (self.palette.as_mut(), self.window.upgrade())
+        else {
+            return;
+        };
+        let view = w.global::<View>();
+        let words = w.global::<Words>();
+        let labels: Vec<String> = rows
+            .iter()
+            .map(|r| words.invoke_palette_label(r.label.into()).to_string())
+            .collect();
+        *shown = palette::filter(rows, &labels, view.get_palette_search().as_str());
+        let mut last = None;
+        let items: Vec<ui::PickerItem> = shown
+            .iter()
+            .map(|&i| {
+                let r = &rows[i];
+                let group = if last == Some(r.group) {
+                    String::new()
+                } else {
+                    last = Some(r.group);
+                    match r.group {
+                        palette::Group::This if view.get_cable() => {
+                            words.invoke_palette_label("this-cable".into()).to_string()
+                        }
+                        palette::Group::This => words
+                            .invoke_palette_label("this-junction".into())
+                            .to_string(),
+                        palette::Group::Junc => "JUNC".to_owned(),
+                        palette::Group::Keyboard => {
+                            words.invoke_palette_label("keyboard".into()).to_string()
+                        }
+                    }
+                    .to_uppercase()
+                };
+                ui::PickerItem {
+                    group: group.into(),
+                    text: labels[i].as_str().into(),
+                    detail: r.key.into(),
+                    icon: r.icon.into(),
+                    ..ui::PickerItem::default()
+                }
+            })
+            .collect();
+        let cursor = view.get_palette_cursor();
+        view.set_palette_cursor(
+            cursor.clamp(0, i32::try_from(items.len().max(1) - 1).unwrap_or(0)),
+        );
+        view.set_palette_items(ModelRc::new(VecModel::from(items)));
+    }
+
+    /// Runs the palette's row `i` (of those shown) and closes it.
+    fn palette_pick(&mut self, i: i32) {
+        let cmd = self.palette.as_ref().and_then(|(rows, shown, _)| {
+            let i = usize::try_from(i).ok()?;
+            Some(rows.get(*shown.get(i)?)?.cmd)
+        });
+        let Some(cmd) = cmd else { return };
+        if cmd == palette::Cmd::Key {
+            return;
+        }
+        self.close_palette();
+        let Some(w) = self.window.upgrade() else {
+            return;
+        };
+        let view = w.global::<View>();
+        let selected = self.selected.clone();
+        match cmd {
+            palette::Cmd::AddInput => self.open_picker(),
+            palette::Cmd::AddBus => self.open_add_bus(),
+            palette::Cmd::AddListen => self.open_listen_picker(),
+            palette::Cmd::Rename => self.start_rename(),
+            palette::Cmd::Toggle => {
+                if let Some(path) = selected.as_deref().and_then(|id| self.path(id)) {
+                    let on = !view.get_junction_on();
+                    self.actions.send(Command::Enabled { path, on });
+                }
+            }
+            palette::Cmd::Delete => self.start_delete(),
+            palette::Cmd::Duplicate => {
+                if let Some(id) = selected {
+                    self.duplicate(&id);
+                }
+            }
+            palette::Cmd::Export => self.open_export(),
+            palette::Cmd::NewJunction => self.new_junction(),
+            palette::Cmd::NewCable => self.new_cable(),
+            palette::Cmd::Import => self.open_templates(true),
+            palette::Cmd::Listen => view.set_show_listen(!view.get_show_listen()),
+            palette::Cmd::Settings => self.open_settings(),
+            palette::Cmd::Key => {}
+        }
+    }
+
+    fn close_palette(&mut self) {
+        self.palette = None;
+        if let Some(w) = self.window.upgrade() {
+            w.global::<View>().set_palette_open(false);
+        }
+    }
+
     fn close_picker(&mut self) {
         self.picker = None;
         if let Some(w) = self.window.upgrade() {
@@ -2595,6 +2732,11 @@ impl App {
         view.set_tip_pos(pos.into());
         view.set_tip_bus(i32::from(bus));
         view.set_tip_listen(listen);
+        // Board 14: which of the targets the keys are on.
+        let t = linking::targets(m, l, k.from);
+        let n = t.iter().position(|x| *x == to).map_or(0, |i| i + 1);
+        view.set_tip_target(i32::try_from(n).unwrap_or(0));
+        view.set_tip_targets(i32::try_from(t.len()).unwrap_or(0));
         view.set_tip_x(at.x);
         view.set_tip_y(at.y);
         view.set_tip_visible(true);

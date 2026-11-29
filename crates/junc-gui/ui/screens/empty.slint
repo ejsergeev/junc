@@ -45,7 +45,6 @@ export component EmptyNone inherits Rectangle {
                 text: @tr("New Junction");
                 icon: Icons.plus;
                 shortcut: "Ctrl+Shift+J";
-                show-key: true;
                 primary: true;
                 clicked => { root.new-junction(); }
             }
@@ -53,7 +52,6 @@ export component EmptyNone inherits Rectangle {
                 text: @tr("New Cable");
                 icon: Icons.plus;
                 shortcut: "Ctrl+Shift+K";
-                show-key: true;
             }
         }
         Text {

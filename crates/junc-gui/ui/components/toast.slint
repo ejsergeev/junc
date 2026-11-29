@@ -71,7 +71,6 @@ export component JToast inherits Rectangle {
             y: (parent.height - self.height) / 2;
             text: root.action;
             shortcut: root.action-key;
-            show-key: root.action-key != "";
             clicked => { root.activated(); }
         }
         // A plain ×: no fill or border.

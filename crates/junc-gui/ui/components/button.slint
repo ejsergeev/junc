@@ -43,8 +43,6 @@ export component JButton inherits Rectangle {
     in property <bool> destructive;
     // Destructive confirmations: only Ctrl+Enter (or a click) runs it.
     in property <bool> needs-ctrl;
-    // The shortcut as a key chip after the text (onboarding, empty states).
-    in property <bool> show-key;
     // A link-like button: no fill or border until hovered or focused.
     in property <bool> flat;
     // Toggle buttons (Show Listen).
@@ -62,27 +60,19 @@ export component JButton inherits Rectangle {
     property <bool> tip-armed: touch.has-hover;
 
     height: Tokens.size-control;
-    // Sized to its content, never past its parent: short of room it drops
-    // its key chip, then elides its words. An icon-only button centres its
-    // icon in its square.
+    // Sized to its content, never past its parent: short of room it elides
+    // its words. An icon-only button centres its icon in its square.
     property <bool> icon-only: root.text == "" && root.trailing-icon == "";
     property <length> pad-start: root.icon-only ? 0 : root.padding-start;
     property <length> pad-end: root.icon-only ? 0 : root.padding-end;
     property <length> icon-w: root.icon != "" ? root.icon-size + (root.text != "" ? root.gap : 0) : 0;
     property <length> trail-w: root.trailing-icon != "" ? 12px * Tokens.scale + root.gap : 0;
-    property <length> key-w: root.show-key && root.shortcut != ""
-        ? root.gap + key-measure.preferred-width + 8px + 2 * Tokens.border : 0;
     property <length> bare-width: root.pad-start + root.pad-end + root.icon-w + label.preferred-width + root.trail-w;
-    property <bool> key-fits: root.width >= root.bare-width + root.key-w - 0.5px;
-    preferred-width: root.bare-width + root.key-w;
+    preferred-width: root.bare-width;
+    // Its own width in a row unless the owner stretches it.
+    horizontal-stretch: 0;
     min-width: root.pad-start + root.pad-end + root.icon-w + root.trail-w
         + min(label.preferred-width, 3 * Tokens.type-body);
-    key-measure := Text {
-        visible: false;
-        text: root.shortcut;
-        font-size: Tokens.type-body-small;
-        accessible-role: none;
-    }
     background: root.destructive ? Tokens.status-urgent.with-alpha(0.08)
         : root.filled ? (root.hover && root.enabled ? Tokens.accent.mix(Tokens.text-strong, 0.85) : Tokens.accent)
         : root.quiet ? (root.checked ? Tokens.control-selected-fill : root.hover || focus.has-focus ? Tokens.control-hover-fill : transparent)
@@ -191,26 +181,6 @@ export component JButton inherits Rectangle {
             size: 12px * Tokens.scale;
             color: label.color;
         }
-        // A key chip drawn in place (a JKbd would add a node to the
-        // accessible tree; the shortcut is the button's description).
-        if root.show-key && root.shortcut != "" && root.key-fits: Rectangle {
-            horizontal-stretch: 0;
-            y: (parent.height - self.height) / 2;
-            height: Tokens.type-body-small * 16 / 11 + 2 * Tokens.border;
-            width: key.preferred-width + 8px + 2 * Tokens.border;
-            border-width: Tokens.border;
-            // In the button's own colour on a filled or destructive one.
-            border-color: root.filled ? Tokens.surface-window
-                : root.destructive ? Tokens.status-urgent.with-alpha(0.4) : Tokens.control-normal-border;
-            key := Text {
-                text: root.shortcut;
-                color: root.filled || root.destructive ? label.color : Tokens.text-subtle;
-                font-size: Tokens.type-body-small;
-                horizontal-alignment: center;
-                vertical-alignment: center;
-                accessible-role: none;
-            }
-        }
     }
     // An icon-only button centres its icon in its square itself: in the
     // row the empty label still took room and pushed the icon aside.
@@ -222,7 +192,7 @@ export component JButton inherits Rectangle {
         color: label.color;
     }
     // The tip is drawn by the window's TipOverlay, above everything.
-    property <bool> tip-on: root.show-tip && !root.show-key;
+    property <bool> tip-on: root.show-tip;
     changed tip-on => {
         if root.tip-on {
             TipLayer.text = root.tooltip != "" ? root.tooltip : root.text;

@@ -63,14 +63,12 @@ export component JBanner inherits Rectangle {
             text: root.action;
             primary: root.action-primary;
             shortcut: root.action-key;
-            show-key: root.action-key != "";
             clicked => { root.activated(); }
         }
         if root.secondary != "": JButton {
             y: (parent.height - self.height) / 2;
             text: root.secondary;
             shortcut: root.secondary-key;
-            show-key: root.secondary-key != "";
             clicked => { root.secondary-activated(); }
         }
         if root.dismissible: JButton {

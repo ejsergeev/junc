@@ -6,9 +6,10 @@
 // adds, Esc closes. The owner filters the rows as the search text changes.
 // A11y fixes from the validation: the root is exposed as a labelled group
 // (Slint has no dialog role; the best available), the search field is
-// labelled, focus stays inside until it closes. With `hints` a footer
-// under a divider names the keys (board 7); a `note` under the rows says
-// what to do when the one sought is missing (board 17).
+// labelled, focus stays inside until it closes. A `note` under the rows
+// says what to do when the one sought is missing (board 17). The keys
+// show nowhere in it (Spec: shortcuts live in menus, tooltips and the
+// command palette).
 
 import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "icon.slint";
@@ -42,10 +43,7 @@ export component JPicker inherits Rectangle {
     in property <[PickerItem]> items;
     // An icon in the search field, one of `Icons`; "" for none.
     in property <string> search-icon;
-    // The footer naming ↑↓, Enter and Esc.
-    in property <bool> hints;
     in property <string> note;
-    in property <string> pick-word: @tr("add");
     // A long list (the languages) scrolls past this height, keeping the
     // cursor's row in view; 0 shows every row.
     in property <length> max-list-height: 0;
@@ -60,7 +58,9 @@ export component JPicker inherits Rectangle {
     callback closed();
     callback search-edited(string);
 
-    width: 320px * Tokens.scale;
+    // 320 (Spec); the command palette is 560, 520 narrow.
+    in property <length> panel-width: 320px;
+    width: root.panel-width * Tokens.scale;
     background: Tokens.surface-window;
     border-width: Tokens.border-popover;
     border-color: Tokens.accent;
@@ -246,7 +246,6 @@ export component JPicker inherits Rectangle {
                         JButton {
                             text: item.alt;
                             shortcut: "Shift+Enter";
-                            show-key: true;
                             clicked => { root.picked-alt(i); }
                         }
                     }
@@ -255,7 +254,6 @@ export component JPicker inherits Rectangle {
                         JButton {
                             text: item.back;
                             shortcut: "↑";
-                            show-key: true;
                             clicked => { root.step(-1); field.focus(); }
                         }
                     }
@@ -264,42 +262,15 @@ export component JPicker inherits Rectangle {
         }
         }
         }
-        if root.note != "": Text {
-            text: root.note;
-            color: Tokens.text-subtle;
-            font-size: Tokens.type-body-small;
-            wrap: word-wrap;
-        }
-        if root.hints: VerticalLayout {
-            spacing: Tokens.space-row-gap;
-            Rectangle {
-                height: Tokens.border;
-                background: Tokens.line-divider;
-            }
-            HorizontalLayout {
-                spacing: 6px;
-                alignment: start;
-                for hint in [
-                    { key: "↑↓", text: @tr("move") },
-                    { key: "Enter", text: root.cursor < root.items.length && root.items[root.cursor].channels > 0
-                        ? @tr("add {0} ch", root.items[root.cursor].channels) : root.pick-word },
-                    { key: "Esc", text: @tr("close") },
-                ]: HorizontalLayout {
-                    spacing: 4px;
-                    padding-right: 6px;
-                    Text {
-                        text: hint.key;
-                        color: Tokens.text-subtle;
-                        font-size: Tokens.type-body-small;
-                        vertical-alignment: center;
-                    }
-                    Text {
-                        text: hint.text;
-                        color: Tokens.text-subtle;
-                        font-size: Tokens.type-body-small;
-                        vertical-alignment: center;
-                    }
-                }
+        // In line with the rows' text (design: 10 px in).
+        if root.note != "": HorizontalLayout {
+            padding-left: Tokens.space-row-pad-x;
+            padding-right: Tokens.space-row-pad-x;
+            Text {
+                text: root.note;
+                color: Tokens.text-subtle;
+                font-size: Tokens.type-body-small;
+                wrap: word-wrap;
             }
         }
     }

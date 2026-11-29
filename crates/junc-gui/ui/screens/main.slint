@@ -266,13 +266,11 @@ component AddBus inherits Rectangle {
                 JButton {
                     text: @tr("Cancel");
                     shortcut: "Esc";
-                    show-key: true;
                     clicked => { root.closed(); }
                 }
                 JButton {
                     text: @tr("Add");
                     shortcut: "Enter";
-                    show-key: true;
                     filled: true;
                     enabled: root.room;
                     clicked => { root.run(); }
@@ -395,7 +393,6 @@ component InputOptions inherits Rectangle {
                 text: @tr("Remove input");
                 icon: Icons.trash;
                 shortcut: "Del";
-                show-key: true;
                 spread: true;
                 destructive: true;
                 clicked => { root.remove(); }
@@ -525,6 +522,8 @@ export component MainScreen inherits Rectangle {
     in property <string> tip-pos;
     in property <int> tip-bus;
     in property <bool> tip-listen;
+    in property <int> tip-target;
+    in property <int> tip-targets;
     // A link being made: 0 none, 1 by the pointer, 2 by the keys.
     in property <int> linking;
     // The card (index into `cards`) to take the focus; -1 none.
@@ -1133,12 +1132,14 @@ export component MainScreen inherits Rectangle {
                 // one: the link, then how to finish (boards 13, 14).
                 text: root.linking > 0 ? self.route : @tr("Click to unlink");
                 shortcut: root.linking == 1 ? "Esc" : root.linking == 2 ? "Enter" : "Del";
-                detail: root.linking == 1 ? @tr("Release to link · Esc cancels")
-                    : root.linking == 2 ? @tr("Enter connects · Esc cancels")
+                // TRANSLATORS: linking by keys: which target the keys are
+                // on, e.g. "Target 1 of 4".
+                detail: root.linking == 1 ? @tr("Release to link")
+                    : root.linking == 2 ? @tr("Target {0} of {1}", root.tip-target, root.tip-targets)
                     : self.route;
             }
         }
-        // Bottom bar: delete, keyboard hints, Show Listen.
+        // Bottom bar: delete, the Ctrl+K hint, Show Listen.
         Rectangle {
             height: 44px * Tokens.scale;
             Rectangle {
@@ -1151,7 +1152,8 @@ export component MainScreen inherits Rectangle {
                 padding-right: root.pad;
                 padding-top: Tokens.border;
                 spacing: Tokens.space-row-gap;
-                alignment: space-between;
+                // The hints take the room between the buttons.
+                alignment: stretch;
                 // The buttons keep their words; the hints give way first.
                 JButton {
                     y: (parent.height - self.height) / 2;
@@ -1161,18 +1163,21 @@ export component MainScreen inherits Rectangle {
                     shortcut: "Ctrl+Delete";
                     clicked => { root.confirming = true; }
                 }
+                if root.narrow: Rectangle { horizontal-stretch: 1; }
                 // The design's Narrow board has no room for the hints.
                 if !root.narrow: Rectangle {
                   min-width: 0;
-                  preferred-width: hint-row.preferred-width;
+                  horizontal-stretch: 1;
                   clip: true;
                   hint-row := HorizontalLayout {
                     // Shown whole or not at all (long languages, a narrower
-                    // window).
+                    // window), at the end beside Show Listen.
+                    width: parent.width;
                     visible: parent.width >= self.preferred-width - 0.5px;
                     spacing: 14px * Tokens.scale;
-                    alignment: center;
-                    // While a link is made, only its keys (boards 13, 14).
+                    alignment: end;
+                    // One hint, Ctrl+K; while a link is made, its keys
+                    // instead (boards 13, 14; Spec "Where shortcuts show").
                     for hint in root.linking == 1 ? [
                         { key: "Esc", text: @tr("cancel link") },
                     ] : root.linking == 2 ? [
@@ -1180,14 +1185,10 @@ export component MainScreen inherits Rectangle {
                         { key: "Enter", text: @tr("connect") },
                         { key: "Esc", text: @tr("cancel") },
                     ] : [
-                        { key: "Tab", text: @tr("move") },
-                        { key: "Space", text: @tr("toggle") },
-                        { key: "Enter", text: @tr("link") },
-                        { key: "Del", text: @tr("unlink") },
-                        { key: "F2", text: @tr("rename") },
+                        { key: "Ctrl+K", text: @tr("commands") },
                     ]: HorizontalLayout {
                         spacing: 4px;
-                        JKbd { y: (parent.height - self.height) / 2; text: hint.key; ink: Tokens.text-default; }
+                        JKbd { y: (parent.height - self.height) / 2; text: hint.key; }
                         Text {
                             text: hint.text;
                             color: Tokens.text-subtle;
@@ -1243,7 +1244,6 @@ export component MainScreen inherits Rectangle {
             placeholder: root.picker-listen ? @tr("Search output devices") : @tr("Search apps, inputs, system audio");
             note: root.picker-listen ? @tr("Plug in headphones or a USB device to see it here.") : "";
             search-icon: Icons.search;
-            hints: true;
             // Its rows scroll rather than run past the window.
             max-list-height: max(112px * Tokens.scale, root.height - self.y - 170px * Tokens.scale);
             items: root.picker-items;
@@ -1309,7 +1309,6 @@ export component MainScreen inherits Rectangle {
             x: max(Tokens.space-panel-pad, (parent.width - root.overlay-left - self.width) / 2);
             y: (parent.height - self.height) / 2;
             height: self.preferred-height;
-            show-keys: true;
             title: @tr("Delete “{0}”?", root.title);
             lead: @tr("Apps that record from it hear silence until you pick another input there.");
             // TRANSLATORS: heading of the list of what a deleted Junction takes along.

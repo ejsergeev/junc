@@ -85,6 +85,9 @@ struct Fixture {
     /// The header's name field open (board 26).
     #[serde(default)]
     rename: bool,
+    /// Board 51: the command palette is open.
+    #[serde(default)]
+    palette: bool,
     /// The delete confirmation open (board 22).
     #[serde(default)]
     delete: bool,
@@ -263,6 +266,7 @@ pub struct Scenario {
     pub listen_picker: bool,
     pub add_bus: bool,
     pub rename: bool,
+    pub palette: bool,
     pub delete: bool,
     pub menu: Option<i32>,
     pub new_cable: bool,
@@ -454,6 +458,7 @@ pub fn load(name: &str) -> Result<Scenario, String> {
         listen_picker: f.listen_picker,
         add_bus: f.add_bus,
         rename: f.rename,
+        palette: f.palette,
         delete: f.delete,
         menu: f.menu,
         new_cable: f.new_cable,
@@ -937,6 +942,9 @@ pub fn open(
     }
     if s.rename {
         app.borrow().start_rename();
+    }
+    if s.palette {
+        app.borrow_mut().open_palette(false);
     }
     if s.delete {
         app.borrow().start_delete();

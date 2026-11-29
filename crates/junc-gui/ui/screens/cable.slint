@@ -438,25 +438,17 @@ export component CableScreen inherits Rectangle {
                     shortcut: "Ctrl+Delete";
                     clicked => { root.confirming = true; }
                 }
+                // The one hint (Spec "Where shortcuts show").
                 HorizontalLayout {
-                    spacing: 14px * Tokens.scale;
-                    alignment: center;
-                    for hint in [
-                        { key: "Tab", text: @tr("move") },
-                        { key: "Space", text: @tr("toggle") },
-                        { key: "F2", text: @tr("rename") },
-                    ]: HorizontalLayout {
-                        spacing: 4px;
-                        JKbd { y: (parent.height - self.height) / 2; text: hint.key; ink: Tokens.text-default; }
-                        Text {
-                            text: hint.text;
-                            color: Tokens.text-subtle;
-                            font-size: Tokens.type-body-small;
-                            vertical-alignment: center;
-                        }
+                    spacing: 4px;
+                    JKbd { y: (parent.height - self.height) / 2; text: "Ctrl+K"; }
+                    Text {
+                        text: @tr("commands");
+                        color: Tokens.text-subtle;
+                        font-size: Tokens.type-body-small;
+                        vertical-alignment: center;
                     }
                 }
-                Rectangle { width: 80px * Tokens.scale; }
             }
         }
     }
@@ -472,8 +464,6 @@ export component CableScreen inherits Rectangle {
             placeholder: @tr("Search apps");
             note: @tr("Only apps that are playing or have played this session.");
             search-icon: Icons.search;
-            hints: true;
-            pick-word: @tr("pick");
             // Its rows scroll rather than run past the window.
             max-list-height: max(112px * Tokens.scale, root.height - self.y - 170px * Tokens.scale);
             items: root.picker-items;
@@ -496,7 +486,6 @@ export component CableScreen inherits Rectangle {
             x: max(Tokens.space-panel-pad, (parent.width - root.overlay-left - self.width) / 2);
             y: (parent.height - self.height) / 2;
             height: self.preferred-height;
-            show-keys: true;
             title: @tr("Delete “{0}”?", root.title);
             consequences: [@tr("{0} goes back to its own input.", root.to)];
             confirm-text: @tr("Delete Cable");

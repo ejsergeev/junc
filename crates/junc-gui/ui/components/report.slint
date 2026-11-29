@@ -145,7 +145,6 @@ export component JReport inherits Rectangle {
             JButton {
                 text: @tr("Cancel");
                 shortcut: "Esc";
-                show-key: true;
                 clicked => { root.cancelled(); }
             }
             JButton {
@@ -156,7 +155,6 @@ export component JReport inherits Rectangle {
             JButton {
                 text: @tr("Copy");
                 shortcut: "Enter";
-                show-key: true;
                 filled: true;
                 enabled: root.ready;
                 clicked => { root.copy(); }

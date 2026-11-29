@@ -7,7 +7,7 @@ import { Tokens } from "../tokens.slint";
 
 export component JKbd inherits Rectangle {
     in property <string> text;
-    // The footer's hints name their keys in text.default (design).
+    // The rename field names its keys in text.default (design).
     in property <brush> ink: Tokens.text-subtle;
     // The design's 11 px key on its 16 px line, 4 px each side, 1 px border.
     height: Tokens.type-body-small * 16 / 11 + 2 * Tokens.border;

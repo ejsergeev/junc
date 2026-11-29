@@ -155,13 +155,11 @@ export component JExport inherits Rectangle {
             JButton {
                 text: @tr("Cancel");
                 shortcut: "Esc";
-                show-key: true;
                 clicked => { root.cancelled(); }
             }
             JButton {
                 text: @tr("Export");
                 shortcut: "Enter";
-                show-key: true;
                 filled: true;
                 enabled: root.file != "";
                 clicked => { root.export(); }

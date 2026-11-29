@@ -51,6 +51,24 @@ export struct CheckItem {
 // Words Rust needs in the UI language (it has no translations of its own).
 export global Words {
     public pure function new-junction() -> string { @tr("New Junction") }
+    // TRANSLATORS: the command palette (design board 51): its rows,
+    // group captions and the shortcut sheet's keys (opened with ?).
+    public pure function palette-label(id: string) -> string {
+        id == "add-input" ? @tr("Add input") : id == "add-bus" ? @tr("Add bus channel")
+        : id == "add-listen" ? @tr("Add listen output") : id == "rename" ? @tr("Rename")
+        : id == "turn-off" ? @tr("Turn off") : id == "turn-on" ? @tr("Turn on")
+        : id == "duplicate" ? @tr("Duplicate") : id == "export" ? @tr("Export preset…")
+        : id == "delete" ? @tr("Delete") : id == "new-junction" ? @tr("New Junction")
+        : id == "new-cable" ? @tr("New Cable") : id == "import" ? @tr("Import preset…")
+        : id == "show-listen" ? @tr("Show Listen") : id == "hide-listen" ? @tr("Hide Listen")
+        : id == "settings" ? @tr("Settings") : id == "commands" ? @tr("Commands")
+        : id == "move-columns" ? @tr("Move between columns") : id == "move-around" ? @tr("Move around")
+        : id == "toggle" ? @tr("Turn on or off") : id == "start-link" ? @tr("Start a link")
+        : id == "unlink" ? @tr("Unlink or remove") : id == "switch" ? @tr("Switch Junction")
+        : id == "undo" ? @tr("Undo") : id == "every-shortcut" ? @tr("Every shortcut")
+        : id == "this-junction" ? @tr("This Junction") : id == "this-cable" ? @tr("This Cable")
+        : id == "keyboard" ? @tr("Keyboard") : id
+    }
     public pure function new-cable() -> string { @tr("New Cable") }
     // TRANSLATORS: the tray's menu (design board 19).
     public pure function capturing(apps: string) -> string { @tr("Capturing: {0}", apps) }
@@ -235,6 +253,9 @@ export global View {
     in-out property <string> tip-pos;
     in-out property <int> tip-bus;
     in-out property <bool> tip-listen;
+    // Linking by keys (board 14): target n of how many.
+    in-out property <int> tip-target;
+    in-out property <int> tip-targets;
     in-out property <bool> show-listen: true;
     // A link being made (boards 13, 14): 0 none, 1 by the pointer, 2 by
     // the keys; its line from the port to the target or the pointer.
@@ -366,6 +387,11 @@ export global View {
     in-out property <[int]> options-feeds;
     in-out property <[string]> bus-options;
     in-out property <[PickerItem]> picker-items;
+    // The command palette's rows (board 51).
+    in-out property <bool> palette-open;
+    in-out property <[PickerItem]> palette-items;
+    in-out property <string> palette-search;
+    in-out property <int> palette-cursor;
     in-out property <string> picker-search;
     in-out property <int> picker-cursor;
     // Meters, by index.
@@ -483,4 +509,9 @@ export global View {
     // Boards 35, 40: the row's alternative (Shift+Enter).
     callback picker-picked-alt(int);
     callback picker-closed();
+    // The command palette (board 51): Ctrl+K, or ? for every shortcut.
+    callback open-palette(bool);
+    callback palette-search-edited(string);
+    callback palette-picked(int);
+    callback palette-closed();
 }

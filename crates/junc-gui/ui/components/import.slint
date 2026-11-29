@@ -191,13 +191,11 @@ export component JImport inherits Rectangle {
             JButton {
                 text: @tr("Cancel");
                 shortcut: "Esc";
-                show-key: true;
                 clicked => { root.cancelled(); }
             }
             JButton {
                 text: @tr("Import {0}", root.count);
                 shortcut: "Enter";
-                show-key: true;
                 filled: true;
                 enabled: root.count > 0;
                 clicked => { root.import(); }
