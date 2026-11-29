@@ -1087,6 +1087,14 @@ export component MainScreen inherits Rectangle {
                     closed => { root.card-menu-column = -1; }
                 }
             }
+            // A click anywhere else on the canvas closes Options.
+            if root.options-open: TouchArea {
+                x: 0;
+                y: 0;
+                width: parent.width;
+                height: parent.height;
+                clicked => { root.options-closed(); }
+            }
             // Under its card; beside it on a narrow tile (board 30).
             if root.options-open: InputOptions {
                 x: root.pad + root.options-x + (root.narrow ? root.options-w + 8px * Tokens.scale : 0);
