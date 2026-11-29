@@ -575,6 +575,14 @@ Omarchy and packaging:
   high-water heap). quickshell 0.3.2 crashes when a PipeWire node it
   watches goes away ("no global N any more", then a QML binding write);
   upstream bug, not reported for now.
+  Design revision (owner, 2026-11-29): the key chips left buttons, pickers
+  and the bottom bar, which keeps one Ctrl+K hint; the command palette
+  (board 51, Ctrl+K, ? for every shortcut) lists every shortcut. Built,
+  with Ctrl+Shift+M for Show Listen. A waiting Input's card is back to the
+  design's footer (only "Waiting for…"); right-click and Del remove it.
+  The tray registers its item again when the shell restarts (quickshell
+  crashes left JUNC out of the tray), and the GUI writes the app icon in
+  the theme's colours for the launcher.
 - [ ] **B28** [auto] Beta exit review; [owner] go/no-go; tag `v0.x.0-beta`.
 
 ---

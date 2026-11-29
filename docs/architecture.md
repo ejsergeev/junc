@@ -1170,7 +1170,7 @@ the fontconfig `monospace` alias, `[popups]` styling, StatusNotifierItem tray,
 the Omarchy bar plugin (separate QML, §10.4).
 
 Screens in `ui/screens/`: `Main` (sidebar + header + routing canvas + footer
-hints), `CableView`, `Onboarding` (check, templates, slots), `Checks`
+hint), `CableView`, `Onboarding` (check, templates, slots), `Checks`
 (doctor/service down), `Settings`, `EmptyNone`; overlays: pickers, menus,
 dialogs (delete, import, export, bug report), banner, toast.
 
@@ -1227,8 +1227,7 @@ add` makes it). Words Rust needs in the UI language (group captions,
 "Monitor of …", the New Junction name) come from the `Words` global's
 functions, so Rust stays without catalogs. Not built: the picker's
 "playing" detail, since the graph keeps no node state. Components gained
-what the boards use: `JButton.show-key` (the shortcut chip inside the
-button) and `flat`, `JPicker` icons, search icon and key hints, a
+what the boards use: `JButton` `flat`, `JPicker` icons and search icon, a
 `down` state in `JCheckRow`, `JLogo`.
 
 As built (B18, Junction off): a Junction that is off (board 18) keeps its
@@ -1519,7 +1518,7 @@ As built (B16): `layout.rs` uses the Spec sizes (card header 33, rows 28 +
 4, padding 10, footer 28, 16 between cards, gutters 120 down to 72, cards
 at least 200); below 780 px Listen stacks under the Bus without ports or
 links and its rows read "L ← Ch 1" (design Narrow); the window hides the
-footer hints in a tile under 1100 px. The link under the pointer is the
+footer hint in a tile under 1100 px. The link under the pointer is the
 nearest within 5 px of the curve (Slint paths take no pointer events);
 its tooltip names it ("USB Microphone 1 (L) → Ch 1").
 
@@ -1544,7 +1543,30 @@ to unlink (`wireHover`). Valid targets and cycle checks come from
 | Ctrl+D · Ctrl+E · Ctrl+I · Ctrl+Delete | duplicate · export preset · import preset · delete |
 | Ctrl+Shift+E | expand all channel groups |
 | Ctrl+Z | Undo on toast |
+| Ctrl+K · ? | command palette · the full shortcut sheet (board 51) |
+| Ctrl+Shift+M | show or hide the Listen column |
 | Shift+Enter (picker) | Use all channels / Add anyway |
+
+Where shortcuts show (design revision of 2026-11-29, Spec "Where
+shortcuts show"): in menus (right column), tooltips and the command
+palette only. The bottom bar shows one hint, Ctrl+K "commands", at its
+end beside Show Listen; while a link is made its keys replace it. Buttons,
+pickers, dialogs, toasts and empty states carry no key chips; a button's
+shortcut is in its tooltip and its accessible description.
+
+As built (board 51): the palette is `JPicker` at 560 px (520 under
+1100 px), centred 64 px from the top over a scrim on the whole window; a
+click outside or Esc closes it. `junc-gui::palette` decides the rows from
+the selection: "This Junction" (Add input, Add bus channel, Add listen
+output, Rename, Turn off/on, Delete; a Cable gets "This Cable" with
+Rename, Turn off/on and Delete), then "JUNC" (New Junction, New Cable,
+Show/Hide Listen when there are Listen outputs, Settings). Each row shows
+its shortcut where a picker row shows its detail. Typing filters by the
+row's words and its key; Enter runs the row through the same calls as its
+shortcut. ? opens the same palette as the full sheet: it adds Duplicate,
+Export preset…, Import preset… and a "Keyboard" group naming the keys that
+are not commands (Tab, arrows, Space, Enter, Del, Ctrl+1…9, Ctrl+Z, Ctrl+K,
+?); picking one of those does nothing.
 
 ### 7.5 How each design state is reached
 
@@ -1605,6 +1627,7 @@ server fed by the fixture; screenshot and AT-SPI tests use it (§11).
 | 48 | New menu | `newMenu` | "+ New" › From template… |
 | 49 | Template slots | `templateSlots` | Choose a template with slots |
 | 50 | App icon | — | Assets exported to `packaging/icons` (SVG + hicolor PNGs, symbolic, Omarchy template) |
+| 51 | Command palette | `commandPalette` | Ctrl+K; ? opens it as the full shortcut sheet |
 
 The Spec sheet board is the component reference, not a state.
 

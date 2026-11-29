@@ -1,7 +1,7 @@
 # Design reference renders
 
 PNG renders of every board of the design canvas "JUNC for Omarchy"
-(design canvas artifact `FLgCesoEBfmAa1N1uDwmJf`, version 1795592639-9476),
+(design canvas artifact `FLgCesoEBfmAa1N1uDwmJf`, version 1795964331-8114),
 numbered in canvas order. They are the visual spec for the Slint GUI
 (`docs/architecture.md` §7.5 maps each board to a scenario). The canvas
 stays the source of truth; these files are for sessions that cannot open it.
