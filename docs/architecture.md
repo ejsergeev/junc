@@ -938,7 +938,9 @@ Rules (enforced by the validator, all with file, line and column):
   1–64 since device channels are only known live; Bus side ≤ `bus.channels`);
   a missing `links` uses the default mapping (F4). `suppressed` lists pairs
   another tool removed and the user left as is (F17).
-- Bus channels 1–64 (F3); volumes 0–150 %; fixed rates 44100–192000 Hz.
+- Bus channels 1–64 (F3); volumes 0–150 % (the GUI's sliders show 0–100 %;
+  a boost above 100 % is set with the CLI or the config); fixed rates
+  44100–192000 Hz.
   More than 32 Inputs on one Junction is a warning.
 - A `match` uses exactly one kind of key: app keys (`app`, `binary`,
   `role`, `node`), `device`, `monitor`, `junction`, or `slot` (presets only);

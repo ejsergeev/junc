@@ -656,3 +656,4 @@ decisions log once the owner answers.
 | 2026-11-27 | The debug-build latency tests (`enable_stays_fast`, `calls_answer_within_50_ms`) measure a slow round once more before failing (aarch64 runners stalled whole rounds); the gates stay | owner |
 | 2026-11-27 | The tray's StatusNotifierItem and DBusMenu are written on zbus 6 instead of using `ksni` (Unlicense, not allowed by `deny.toml`; it brings zbus 5 and tokio) | owner |
 | 2026-11-28 | The hidden-window CPU gate stays at 0 ticks for the whole process; a rare single tick, from library threads (zbus 5 in Slint's winit backend, winit's clipboard, Mesa), is rerun, and the 2 Hz library wakeup is reported upstream ([slint-ui/slint#15234](https://github.com/slint-ui/slint/issues/15234)) | owner |
+| 2026-11-29 | The GUI's volume sliders show 0–100 %; volumes up to 150 % stay in the config and the CLI (a boost above 100 % shows as its value with the thumb at the end) | owner |
