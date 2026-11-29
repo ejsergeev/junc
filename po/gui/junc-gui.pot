@@ -152,7 +152,7 @@ msgstr ""
 msgid "Exclusive"
 msgstr ""
 
-#: crates/junc-gui/ui/components/card.slint
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
 msgid "Options"
 msgstr ""
 
@@ -804,6 +804,10 @@ msgstr ""
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Bus channel {0} out"
+msgstr ""
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
 msgstr ""
 
 #: crates/junc-gui/ui/screens/main.slint
