@@ -198,6 +198,7 @@ component ColumnHeading inherits Rectangle {
         icon: Icons.plus;
         tooltip: root.add-tip;
         shortcut: root.add-key;
+        compact-tip: true;
         controlled: true;
         checked: root.open;
         clicked => { root.add(); }

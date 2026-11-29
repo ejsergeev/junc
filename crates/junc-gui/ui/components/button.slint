@@ -26,6 +26,9 @@ export component JButton inherits Rectangle {
     in property <string> trailing-icon;
     in property <string> tooltip;
     in property <string> shortcut;
+    // The compact tooltip (design: the columns' "+" buttons), words only,
+    // short enough to clear the cards below.
+    in property <bool> compact-tip;
     in property <bool> enabled: true;
     in property <bool> primary;
     // The dialog's action (design: Add, Export, Import, Copy, Create).
@@ -219,10 +222,16 @@ export component JButton inherits Rectangle {
         color: label.color;
     }
     if root.show-tip && !root.show-key: JTooltip {
-        x: 0;
+        // Its own size, not the button's (an icon button is 28 px wide).
+        width: self.preferred-width;
+        height: self.preferred-height;
+        // An icon button's tip ends at its right edge: those buttons sit
+        // at the right of a column or the window.
+        x: root.icon-only ? root.width - self.width : 0;
         y: root.height + 4px;
         text: root.tooltip != "" ? root.tooltip : root.text;
-        shortcut: root.shortcut;
+        shortcut: root.compact-tip ? "" : root.shortcut;
+        compact: root.compact-tip;
     }
 }
 
