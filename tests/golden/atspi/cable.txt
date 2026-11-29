@@ -6,12 +6,12 @@ application name='junc-gui' states=[]
       toggle button name='Virtual Mic for Zoom' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='Spotify, Soundux, USB Microphone' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
-      slider name='Virtual Mic for Zoom volume' states=[focusable,enabled,sensitive,showing,visible] value=50 [0..150] step=1
+      slider name='Virtual Mic for Zoom volume' states=[focusable,enabled,sensitive,showing,visible] value=50 [0..100] step=1
     list item name='Firefox → OBS' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
       toggle button name='Firefox → OBS' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='Cable' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
-      slider name='Firefox → OBS volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..150] step=1
+      slider name='Firefox → OBS volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..100] step=1
     button name='New' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Rename' desc='F2' states=[focusable,enabled,sensitive,showing,visible] actions=click
     label name='Cable · junc.firefox_to_obs · 2 ch' states=[enabled,sensitive,showing,visible]
@@ -38,7 +38,7 @@ application name='junc-gui' states=[]
     button name='Firefox channel 2' desc='linked' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='OBS channel 2' desc='linked' states=[focusable,enabled,sensitive,showing,visible] actions=click
     label name='Volume' states=[enabled,sensitive,showing,visible]
-    slider name='Firefox → OBS volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..150] step=1
+    slider name='Firefox → OBS volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..100] step=1
     label name='Listen' states=[enabled,sensitive,showing,visible]
     toggle button name='Listen' desc='off' states=[enabled,sensitive,showing,visible] actions=click
     combo box name='Listen output' states=[focusable,enabled,sensitive,showing,visible]

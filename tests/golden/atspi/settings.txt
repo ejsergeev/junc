@@ -6,12 +6,12 @@ application name='junc-gui' states=[]
       toggle button name='Virtual Mic for Zoom' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='Spotify, Soundux, USB Microphone' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
-      slider name='Virtual Mic for Zoom volume' states=[focusable,enabled,sensitive,showing,visible] value=50 [0..150] step=1
+      slider name='Virtual Mic for Zoom volume' states=[focusable,enabled,sensitive,showing,visible] value=50 [0..100] step=1
     list item name='Firefox → OBS' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       toggle button name='Firefox → OBS' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='Cable' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
-      slider name='Firefox → OBS volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..150] step=1
+      slider name='Firefox → OBS volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..100] step=1
     button name='New' states=[focusable,enabled,sensitive,showing,visible] actions=click
     label name='Settings' states=[enabled,sensitive,showing,visible]
     button name='Close' desc='Esc' states=[focusable,enabled,sensitive,showing,visible] actions=click

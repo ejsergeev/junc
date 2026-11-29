@@ -23,22 +23,24 @@ application name='junc-gui' states=[]
       label name='Ch 1   L' states=[enabled,sensitive,showing,visible]
       label name='Ch 2   R' states=[enabled,sensitive,showing,visible]
       toggle button name='Options' states=[focusable,enabled,sensitive,showing,visible] actions=click
-      slider name='Spotify volume' states=[focusable,enabled,sensitive,showing,visible] value=70 [0..150] step=1
+      slider name='Spotify volume' states=[focusable,enabled,sensitive,showing,visible] value=70 [0..100] step=1
     panel name='USB Microphone' desc='Offline' states=[enabled,sensitive,showing,visible]
       label name='Offline' states=[enabled,sensitive,showing,visible]
       toggle button name='USB Microphone' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='Ch 1' states=[enabled,sensitive,showing,visible]
+      toggle button name='Options' states=[focusable,enabled,sensitive,showing,visible] actions=click
       label name='Waiting for device…' states=[enabled,sensitive,showing,visible]
     panel name='Firefox' desc='Not running' states=[enabled,sensitive,showing,visible]
       label name='Not running' states=[enabled,sensitive,showing,visible]
       toggle button name='Firefox' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='Ch 1   L' states=[enabled,sensitive,showing,visible]
+      toggle button name='Options' states=[focusable,enabled,sensitive,showing,visible] actions=click
       label name='Waiting for Firefox…' states=[enabled,sensitive,showing,visible]
     panel name='Soundux' desc='off' states=[enabled,sensitive,showing,visible]
       toggle button name='Soundux' desc='off' states=[enabled,sensitive,showing,visible] actions=click
       label name='Ch 1   L' states=[enabled,sensitive,showing,visible]
       toggle button name='Options' states=[focusable,enabled,sensitive,showing,visible] actions=click
-      slider name='Soundux volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..150] step=1
+      slider name='Soundux volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..100] step=1
     button name='Ch 1 free' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Ch 2 linked' desc='linked' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Ch 3 offline' desc='offline' states=[focusable,enabled,sensitive,showing,visible] actions=click
