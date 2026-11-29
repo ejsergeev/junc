@@ -161,7 +161,7 @@ msgstr "未実行"
 msgid "Exclusive"
 msgstr "排他"
 
-#: crates/junc-gui/ui/components/card.slint
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
 msgid "Options"
 msgstr "オプション"
 
@@ -1358,3 +1358,7 @@ msgstr[0] "試聴出力 {n} 件"
 msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0}はこれまでどおり再生されます。"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "試聴出力を削除"

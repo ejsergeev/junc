@@ -161,7 +161,7 @@ msgstr "Läuft nicht"
 msgid "Exclusive"
 msgstr "Exklusiv"
 
-#: crates/junc-gui/ui/components/card.slint
+#: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/main.slint
 msgid "Options"
 msgstr "Optionen"
 
@@ -1368,3 +1368,7 @@ msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} spielt weiter wie bisher."
 msgstr[1] "{0} spielen weiter wie bisher."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Remove listen output"
+msgstr "Abhörausgang entfernen"
