@@ -36,6 +36,7 @@ export component JCard inherits Rectangle {
     // 0–100 % on screen (owner decision 2026-11-29); a boost above 100 %
     // set with the CLI or the config shows as its value, thumb at the end.
     in property <int> volume-max: 100;
+    property <bool> narrow-footer: root.width < 260px * Tokens.scale;
     // The owner shows the Options panel (board 15) and says so here.
     in property <bool> options-open;
     out property <bool> has-focus: focus.has-focus;
@@ -203,15 +204,19 @@ export component JCard inherits Rectangle {
                     size: 14px * Tokens.scale;
                     color: Tokens.text-subtle;
                 }
-                // Also while the Input waits: Options holds Remove.
+                // Also while the Input waits: Options holds Remove. On a
+                // narrow card only its chevron, so the volume track keeps
+                // room to drag (the word left it ~25 px at 1256 px wide).
                 if root.options: JButton {
+                    width: root.narrow-footer ? Tokens.size-control : self.preferred-width;
+                    tooltip: root.narrow-footer ? @tr("Options") : "";
                     quiet: true;
                     padding-start: 10px * Tokens.scale;
                     padding-end: 8px * Tokens.scale;
                     gap: 6px * Tokens.scale;
                     icon: root.options-open ? Icons.chevD : Icons.chevR;
                     icon-size: 12px * Tokens.scale;
-                    text: @tr("Options");
+                    text: root.narrow-footer ? "" : @tr("Options");
                     checkable: true;
                     controlled: true;
                     checked: root.options-open;

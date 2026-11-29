@@ -100,10 +100,12 @@ export component JSlider inherits Rectangle {
         accessible-role: none;
     }
     touch := TouchArea {
-        width: root.track-width;
+        // The thumb hangs half past the track's ends: it is grabbable too.
+        x: -5px * Tokens.scale;
+        width: root.track-width + 10px * Tokens.scale;
         enabled: root.enabled;
         function at(x: length) -> int {
-            return round(root.minimum + clamp(x / root.track-width, 0, 1) * (root.maximum - root.minimum));
+            return round(root.minimum + clamp((x - 5px * Tokens.scale) / root.track-width, 0, 1) * (root.maximum - root.minimum));
         }
         pointer-event(e) => {
             if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
