@@ -191,7 +191,11 @@ export component AppWindow inherits Window {
 
     forward-focus: shortcuts;
     // Window-wide shortcuts (architecture §7.4): keys nothing focused took.
+    // A Junction row was the last thing clicked: Del deletes it (asking
+    // first), as Ctrl+Delete does anywhere.
+    property <bool> sidebar-active;
     shortcuts := FocusScope {
+        changed has-focus => { if !self.has-focus { root.sidebar-active = false; } }
         x: 0;
         y: 0;
         width: root.width;
@@ -215,6 +219,10 @@ export component AppWindow inherits Window {
             // Del with the pointer on a link unlinks it (§7.4).
             if e.text == Key.Delete && View.tip-visible && View.linking == 0 && !e.modifiers.control {
                 View.link-clicked();
+                return accept;
+            }
+            if e.text == Key.Delete && root.sidebar-active && View.selected != "" && !e.modifiers.control {
+                View.confirming = true;
                 return accept;
             }
             // Board 21: the Menu key or Shift+F10 opens the selected row's menu.
@@ -434,7 +442,11 @@ export component AppWindow inherits Window {
                             item: j;
                             selected: j.selected && !View.settings-open && !View.doctor-open;
                             levels: View.levels;
-                            select => { View.select(j.id); }
+                            select => {
+                                View.select(j.id);
+                                root.sidebar-active = true;
+                                shortcuts.focus();
+                            }
                             toggled(v) => { View.junction-toggled(j.id, v); }
                             volume(v) => { View.junction-volume(j.id, v); }
                             menu => { root.open-menu(i); }
