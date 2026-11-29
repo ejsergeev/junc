@@ -604,6 +604,14 @@ msgstr ""
 msgid "Import existing setups…"
 msgstr ""
 
+#: crates/junc-gui/ui/screens/main.slint
+msgid "L"
+msgstr ""
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "R"
+msgstr ""
+
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Ch {0}"
 msgstr ""
