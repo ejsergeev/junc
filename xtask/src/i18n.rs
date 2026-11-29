@@ -690,13 +690,19 @@ pub fn build_plugin(root: &Path) -> Result<Vec<(String, String)>, String> {
                         forms.len()
                     ));
                 }
-                serde_json::Value::Object(
-                    forms
-                        .iter()
-                        .zip(&e.msgstr)
-                        .map(|(c, s)| ((*c).to_owned(), serde_json::Value::String(s.clone())))
-                        .collect(),
-                )
+                let mut obj: serde_json::Map<String, serde_json::Value> = forms
+                    .iter()
+                    .zip(&e.msgstr)
+                    .map(|(c, s)| ((*c).to_owned(), serde_json::Value::String(s.clone())))
+                    .collect();
+                // QML falls back to `other`; languages whose integers never
+                // need it (Russian: one, few, many) get their last form.
+                if !obj.contains_key("other")
+                    && let Some(last) = e.msgstr.last()
+                {
+                    obj.insert("other".to_owned(), serde_json::Value::String(last.clone()));
+                }
+                serde_json::Value::Object(obj)
             } else {
                 serde_json::Value::String(e.msgstr[0].clone())
             };
