@@ -386,31 +386,6 @@ fn churn(
     Ok(out)
 }
 
-/// Re-link times of an already running juncd (the owner's laptop, A19):
-/// `junction`'s Input `input` must match the app `app`. Returns
-/// (p50, p95, max) in ms.
-pub fn relink_only(
-    app: &str,
-    junction: &str,
-    input: &str,
-    n: usize,
-) -> Result<(f64, f64, f64), String> {
-    let (tx, rx) = channel();
-    let _observer = PwBackend::spawn(move |e| {
-        let _ = tx.send(e);
-    })
-    .map_err(|e| e.to_string())?;
-    let mut g = Graph::default();
-    wait_for(&rx, &mut g, Duration::from_secs(5), |g| !g.nodes.is_empty())
-        .ok_or("no PipeWire graph")?;
-    let mut v = churn(&rx, &mut g, app, junction, input, n)?;
-    Ok((
-        percentile(&mut v, 0.5),
-        percentile(&mut v, 0.95),
-        percentile(&mut v, 1.0),
-    ))
-}
-
 /// Runs everything and returns the metrics.
 pub fn run(o: &Opts) -> Result<Metrics, String> {
     let mut m = Metrics::new();

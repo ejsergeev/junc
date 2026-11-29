@@ -16,7 +16,9 @@
 mod gate;
 mod gui;
 mod latency;
+mod light;
 mod run;
+mod trace;
 
 use gate::{Metrics, Thresholds};
 use serde::{Deserialize, Serialize};
@@ -33,7 +35,8 @@ fn usage() -> ExitCode {
     eprintln!(
         "usage: junc-bench run [--out FILE] [--quick]\n       \
          junc-bench compare RESULTS --baseline FILE --thresholds FILE [--inject metric=factor]…\n       \
-         junc-bench relink APP JUNCTION INPUT [N]"
+         junc-bench relink APP [N]\n       \
+         junc-bench relink-trace JUNCD [N]"
     );
     ExitCode::from(2)
 }
@@ -179,19 +182,37 @@ fn compare_cmd(args: &[String]) -> Result<bool, String> {
     Ok(verdicts.iter().all(|v| v.ok))
 }
 
-/// `junc-bench relink APP JUNCTION INPUT [N]`: re-link times against the
-/// juncd already running in this session (the owner's laptop).
+/// `junc-bench relink APP [N]`: re-link times of the juncd already running
+/// in this session (the owner's laptop), seen by the light observer; `APP`
+/// must match one of its Junctions' Inputs.
 fn relink_cmd(args: &[String]) -> Result<bool, String> {
-    let [app, junction, input, rest @ ..] = args else {
-        return Err("usage: junc-bench relink APP JUNCTION INPUT [N]".into());
+    let [app, rest @ ..] = args else {
+        return Err("usage: junc-bench relink APP [N]".into());
     };
     let n = rest
         .first()
         .map_or(Ok(30), |s| s.parse())
         .map_err(|_| "N must be a number")?;
-    let (p50, p95, max) = run::relink_only(app, junction, input, n)?;
-    println!("re-link over {n} app restarts: p50 {p50:.1} ms, p95 {p95:.1} ms, max {max:.1} ms");
+    let (p50, p95, max, ports_p95) = trace::live(app, n)?;
+    println!(
+        "re-link over {n} app restarts: p50 {p50:.1} ms, p95 {p95:.1} ms, max {max:.1} ms \
+         (p95 {ports_p95:.1} ms from the app's ports)"
+    );
     Ok(p95 < 100.0)
+}
+
+/// `junc-bench relink-trace JUNCD [N]`: where re-link time goes, with an
+/// isolated juncd on the session's PipeWire (B29).
+fn trace_cmd(args: &[String]) -> Result<bool, String> {
+    let [juncd, rest @ ..] = args else {
+        return Err("usage: junc-bench relink-trace JUNCD [N]".into());
+    };
+    let n = rest
+        .first()
+        .map_or(Ok(30), |s| s.parse())
+        .map_err(|_| "N must be a number")?;
+    let v = trace::run(std::path::Path::new(juncd), n)?;
+    Ok(!v.is_empty())
 }
 
 fn main() -> ExitCode {
@@ -201,6 +222,7 @@ fn main() -> ExitCode {
         Some("gui") => gui_cmd(&args[1..]),
         Some("compare") => compare_cmd(&args[1..]),
         Some("relink") => relink_cmd(&args[1..]),
+        Some("relink-trace") => trace_cmd(&args[1..]),
         _ => return usage(),
     };
     match result {
