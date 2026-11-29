@@ -23,6 +23,8 @@ pub const ROW: f32 = 28.0;
 pub const ROW_GAP: f32 = 4.0;
 pub const PAD: f32 = 10.0;
 pub const FOOTER: f32 = 29.0;
+/// The icon tile beside an Input card's channels.
+pub const TILE: f32 = 40.0;
 pub const CARD_GAP: f32 = 14.0;
 pub const GUTTER: f32 = 120.0;
 pub const GUTTER_MIN: f32 = 72.0;
@@ -144,6 +146,17 @@ pub const INFO: f32 = 20.0;
 pub const GROUP_ROW: f32 = 24.0;
 pub const CHANNEL_ROW: f32 = 20.0;
 
+/// Height of Input card `c`: as [`height_of`], and never shorter than its
+/// icon tile (a mono app has one row, lower than the tile).
+pub fn input_height(c: &crate::main_view::Card) -> f32 {
+    let h = height_of(c);
+    if c.groups.is_empty() {
+        h.max(card_height(1, true) - ROW + TILE)
+    } else {
+        h
+    }
+}
+
 /// Height of Input or Listen card `c`: one row per channel, or its
 /// groups of eight (board 36).
 pub fn height_of(c: &crate::main_view::Card) -> f32 {
@@ -229,7 +242,7 @@ pub fn layout(m: &Main, width: f32, listen: bool) -> Layout {
     } else {
         [(x(0.0), w), (x(1.0), w), (x(1.0), w)]
     };
-    let (inputs, in_bottom) = stack(columns[0].0, w, 0.0, m.inputs.iter().map(height_of));
+    let (inputs, in_bottom) = stack(columns[0].0, w, 0.0, m.inputs.iter().map(input_height));
     let (bus, bus_bottom) = stack(
         columns[1].0,
         w,
@@ -378,8 +391,10 @@ mod tests {
         assert_eq!(first.from, Point { x: 270.0, y: 58.0 });
         assert_eq!(first.to, Point { x: 390.0, y: 58.0 });
         assert!((l.bus[1].h - 115.0).abs() < 0.01, "no footer");
-        // Inputs: 144 + 14 + 144 + 14 + 112 (the mono mic) is the tallest.
-        assert!((l.height - 428.0).abs() < 0.01, "{}", l.height);
+        // Inputs: 144 + 14 + 144 + 14 + 124 (the mono mic, as tall as its
+        // icon tile) is the tallest.
+        assert!((l.inputs[2].h - 124.0).abs() < 0.01, "{}", l.inputs[2].h);
+        assert!((l.height - 440.0).abs() < 0.01, "{}", l.height);
     }
 
     #[test]

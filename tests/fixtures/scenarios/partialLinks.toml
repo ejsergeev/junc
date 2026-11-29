@@ -1,0 +1,43 @@
+# GUI scenario: owner walkthrough 2026-11-29. A stereo app with one of its
+# channels linked keeps both ports on its card (the second can still be
+# linked), and a mono app's card is as tall as its icon tile.
+board = 0
+title = "Partial links · mono app"
+theme = "dark"
+size = [1440, 900]
+daemon = "connected"
+default_output = "alsa_output.platform-builtin.analog-stereo"
+config = """
+schema = 1
+
+[[junction]]
+id = "browser-mic"
+name = "Browser Mic"
+
+[[junction.input]]
+id = "chromium"
+match = { binary = "chromium" }
+links = [[1, 1]]
+
+[[junction.input]]
+id = "voice"
+match = { binary = "voice" }
+"""
+
+[[node]]
+name = "chromium"
+class = "Stream/Output/Audio"
+app = "Chromium"
+binary = "chromium"
+
+[[node]]
+name = "voice"
+class = "Stream/Output/Audio"
+app = "Voice"
+binary = "voice"
+channels = 1
+
+[[node]]
+name = "alsa_output.platform-builtin.analog-stereo"
+class = "Audio/Sink"
+description = "Built-in Audio Analog Stereo"
