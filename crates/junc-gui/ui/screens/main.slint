@@ -116,9 +116,11 @@ component ChannelLabel inherits Text {
     in property <int> number;
     in property <string> position;
     in property <bool> bus;
+    // Left and right as the language writes them (Russian Л, П).
+    property <string> side: root.position == "L" ? @tr("L") : root.position == "R" ? @tr("R") : root.position;
     text: root.bus
-        ? (root.position == "" ? @tr("Ch {0}", root.number) : @tr("Ch {0} ({1})", root.number, root.position))
-        : (root.position == "" ? root.number : @tr("{0} ({1})", root.number, root.position));
+        ? (root.position == "" ? @tr("Ch {0}", root.number) : @tr("Ch {0} ({1})", root.number, root.side))
+        : (root.position == "" ? root.number : @tr("{0} ({1})", root.number, root.side));
     color: Tokens.text-subtle;
     font-size: Tokens.type-body;
     vertical-alignment: center;
