@@ -145,6 +145,55 @@ fn an_app_quitting_is_not_an_override() {
 }
 
 #[test]
+fn an_app_taking_its_ports_away_one_by_one_is_not_an_override() {
+    // A JACK client (REAPER) quits port by port: a port's links, the port,
+    // a snapshot, the next port, and its node only at the end. Each link went
+    // with its port: the app leaving, not another tool. The links must come
+    // back when it starts again, not stay held.
+    let (mut b, cfg, mut r) = setup();
+    let firefox: Vec<u32> = b
+        .graph()
+        .nodes
+        .values()
+        .filter(|n| n.name() == "Firefox")
+        .map(|n| n.id)
+        .collect();
+    let ports: Vec<u32> = b
+        .graph()
+        .ports
+        .values()
+        .filter(|p| firefox.contains(&p.node))
+        .map(|p| p.id)
+        .collect();
+    assert!(ports.len() >= 2, "a stereo stream");
+    for port in ports {
+        let links: Vec<u32> = b
+            .graph()
+            .links
+            .values()
+            .filter(|l| l.output_port == port || l.input_port == port)
+            .map(|l| l.id)
+            .collect();
+        for l in links {
+            b.remove_link(l);
+        }
+        // Sometimes a snapshot falls between the link and its port.
+        let s = step(&mut b, &cfg, &mut r);
+        assert!(s.notices.is_empty(), "{s:?}");
+        b.graph_mut().ports.remove(&port);
+        let s = step(&mut b, &cfg, &mut r);
+        assert!(s.notices.is_empty(), "port gone with its link: {s:?}");
+    }
+    assert!(r.held().is_empty(), "nothing held: {:?}", r.held());
+    for id in firefox {
+        b.remove_node(id);
+    }
+    let s = step(&mut b, &cfg, &mut r);
+    assert!(s.notices.is_empty());
+    assert!(r.held().is_empty());
+}
+
+#[test]
 fn an_app_restarting_under_a_reused_id_is_relinked() {
     let (mut b, cfg, mut r) = setup();
     // The app quits and starts again between two snapshots, and PipeWire

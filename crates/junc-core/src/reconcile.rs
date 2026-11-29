@@ -8,9 +8,10 @@
 //! JUNC did not destroy itself, is *held* at once (not recreated). If the next
 //! snapshot still has both nodes, it was another tool: a
 //! [`Notice::LinkOverridden`] is raised and the link stays held until the user
-//! chooses Restore or Leave as is. If a node went away in the meantime (an app
-//! quitting removes its links first), the hold is dropped silently and the
-//! link waits for the app like any other. Nodes are compared by
+//! chooses Restore or Leave as is. If a node or the link's port went away in
+//! the meantime (an app quitting removes its links first, and a JACK client
+//! its ports one by one before its node), the hold is dropped silently and
+//! the link waits for the app like any other. Nodes are compared by
 //! `object.serial`: an app that restarts between two snapshots can get its old
 //! registry id back, and its new stream must be linked, not held (F10).
 //!
@@ -108,9 +109,20 @@ struct Seen {
     serial: Option<u32>,
     junction: String,
     reference: String,
-    /// The linked nodes, by [`node_key`].
-    output_node: NodeKey,
-    input_node: NodeKey,
+    /// The linked ends: node and port.
+    output: End,
+    input: End,
+}
+
+/// One end of a link: its node, by [`node_key`], and its port's id. An app
+/// that quits takes its ports away one by one, each with its links, and its
+/// node after them (a JACK client such as REAPER does): a link gone with its
+/// port is the app leaving, not another tool's choice.
+type End = (NodeKey, u32);
+
+/// The end `e` names is still in the graph: its node and its port on it.
+fn end_present(graph: &Graph, e: End) -> bool {
+    present(graph, e.0) && graph.ports.get(&e.1).is_some_and(|p| p.node == e.0.0)
 }
 
 /// A node's id with its `object.serial`: the same id with another serial is
@@ -157,7 +169,7 @@ pub struct Reconciler {
     /// Links we asked to destroy and have not seen go yet.
     destroying: HashSet<u32>,
     /// Holds awaiting confirmation on the next snapshot.
-    tentative: HashMap<(String, String), (NodeKey, NodeKey)>,
+    tentative: HashMap<(String, String), (End, End)>,
     /// Confirmed holds (notice raised, waiting for the user).
     confirmed: Held,
     /// Saved previous defaults (persisted by the daemon).
@@ -202,7 +214,7 @@ impl Reconciler {
         // Confirm or drop last round's tentative holds.
         let tentative = std::mem::take(&mut self.tentative);
         for (key, (out, inn)) in tentative {
-            if present(graph, out) && present(graph, inn) {
+            if end_present(graph, out) && end_present(graph, inn) {
                 notices.push(Notice::LinkOverridden {
                     junction: key.0.clone(),
                     reference: key.1.clone(),
@@ -223,8 +235,8 @@ impl Reconciler {
                         serial: l.props.number("object.serial"),
                         junction: l.props.get("junc.junction")?.to_owned(),
                         reference: l.props.get("junc.ref")?.to_owned(),
-                        output_node: node_key(graph, l.output_node),
-                        input_node: node_key(graph, l.input_node),
+                        output: (node_key(graph, l.output_node), l.output_port),
+                        input: (node_key(graph, l.input_node), l.input_port),
                     },
                 ))
             })
@@ -236,11 +248,10 @@ impl Reconciler {
             if self.destroying.remove(id) || is_internal(&seen.reference) {
                 continue;
             }
-            let both_present = present(graph, seen.output_node) && present(graph, seen.input_node);
+            let both_present = end_present(graph, seen.output) && end_present(graph, seen.input);
             let key = (seen.junction.clone(), seen.reference.clone());
             if both_present && !self.confirmed.contains(&key) {
-                self.tentative
-                    .insert(key, (seen.output_node, seen.input_node));
+                self.tentative.insert(key, (seen.output, seen.input));
             }
         }
         self.destroying.retain(|id| current.contains_key(id));

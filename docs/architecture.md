@@ -308,9 +308,11 @@ Each desired link has a state:
   objects never look untagged (which would make the planner duplicate them).
 - **Overridden**: a JUNC link disappeared while both endpoints still exist
   and JUNC did not destroy it. Detection: the link is held at once (not
-  recreated); if both endpoint nodes are still present in the next snapshot
-  it was another tool and a notice is raised, otherwise (an app quitting
-  removes its links before its node) the hold is dropped silently. Links
+  recreated); if both endpoints, the nodes and the link's ports on them,
+  are still present then and in the next snapshot it was another tool and a
+  notice is raised, otherwise (an app quitting removes its links before its
+  node; a JACK client such as REAPER removes its ports one by one, each with
+  its links, and its node last) the hold is dropped silently. Links
   between JUNC's own nodes are always restored. JUNC does not fight: it raises a `LinkOverridden`
   notice ("EasyEffects removed the Link …", culprit from the client that
   owns the replacing link when known) with **Restore** / **Leave as is**
