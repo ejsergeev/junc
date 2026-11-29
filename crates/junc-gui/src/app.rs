@@ -664,6 +664,8 @@ pub fn install(
         let c = call.clone();
         view.on_options_remove(move || c(&App::options_remove));
         let c = call.clone();
+        view.on_card_remove(move |col, i| c(&|a| a.card_remove(col, i)));
+        let c = call.clone();
         view.on_add_bus(move |n| {
             c(&|a| {
                 if let (Some(m), Ok(n)) = (&a.main, u8::try_from(n)) {
@@ -2682,6 +2684,26 @@ impl App {
                 in_use,
             },
         });
+    }
+
+    /// Removes Input (column 0) or Listen output (column 2) `i` of the
+    /// Junction shown (a card's right-click menu).
+    pub fn card_remove(&mut self, column: i32, i: i32) {
+        let (Some(m), Ok(i)) = (&self.main, usize::try_from(i)) else {
+            return;
+        };
+        let edit = match column {
+            0 => m.inputs.get(i).map(|c| Edit::RemoveInput(c.id.clone())),
+            2 => m.listens.get(i).map(|c| Edit::RemoveListen(c.id.clone())),
+            _ => None,
+        };
+        if let Some(edit) = edit {
+            self.actions.send(Command::Edit {
+                junction: m.id.clone(),
+                edit,
+            });
+        }
+        self.close_options();
     }
 
     fn options_remove(&mut self) {

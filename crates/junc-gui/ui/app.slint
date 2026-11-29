@@ -672,6 +672,7 @@ export component AppWindow inherits Window {
             options-exclusive-changed(v) => { View.options-exclusive-changed(v); }
             options-feed(ch, bus) => { View.options-feed(ch, bus); }
             options-remove => { View.options-remove(); shortcuts.focus(); }
+            card-remove(col, i) => { View.card-remove(col, i); shortcuts.focus(); }
             add-bus(n) => { View.add-bus(n); shortcuts.focus(); }
             add-bus-closed => { shortcuts.focus(); }
             picker-search-edited(t) => { View.picker-search-edited(t); }

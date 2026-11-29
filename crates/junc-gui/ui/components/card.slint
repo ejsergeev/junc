@@ -43,6 +43,8 @@ export component JCard inherits Rectangle {
     callback toggled(bool);
     callback volume-changed(int);
     callback options-clicked();
+    // Right-click: the card's menu (Options, Remove).
+    callback context-menu();
     // ↑ ↓ ← → on the focused card: to the next card (the owner decides
     // which); `wants-focus` asks it to take the focus, `focused` says it did.
     callback arrow(int, int);
@@ -66,7 +68,15 @@ export component JCard inherits Rectangle {
         : root.state == "not-running" ? @tr("Not running") : "";
 
     // A click focuses the card, so Space toggles it next.
-    touch := TouchArea { clicked => { focus.focus(); } }
+    touch := TouchArea {
+        clicked => { focus.focus(); }
+        pointer-event(e) => {
+            if e.button == PointerEventButton.right && e.kind == PointerEventKind.down {
+                focus.focus();
+                root.context-menu();
+            }
+        }
+    }
     focus := FocusScope {
         // The pointer's own handler focuses it; taking the press here
         // made the first click only focus the control.
@@ -182,7 +192,7 @@ export component JCard inherits Rectangle {
             }
             HorizontalLayout {
                 padding-top: Tokens.border;
-                padding-left: root.state == "ok" && root.options ? 0 : 10px * Tokens.scale;
+                padding-left: root.options ? 0 : 10px * Tokens.scale;
                 padding-right: 10px * Tokens.scale;
                 spacing: Tokens.space-row-gap;
                 if root.state == "ok" && !root.options: JIcon {
@@ -191,7 +201,8 @@ export component JCard inherits Rectangle {
                     size: 14px * Tokens.scale;
                     color: Tokens.text-subtle;
                 }
-                if root.state == "ok" && root.options: JButton {
+                // Also while the Input waits: Options holds Remove.
+                if root.options: JButton {
                     quiet: true;
                     padding-start: 10px * Tokens.scale;
                     padding-end: 8px * Tokens.scale;

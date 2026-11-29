@@ -58,6 +58,8 @@ pub enum Edit {
     },
     /// Input Options: remove the Input.
     RemoveInput(String),
+    /// Removes the Listen output with this id.
+    RemoveListen(String),
     /// A Cable (board 12) takes audio from another app: its one Input
     /// matches `0`.
     CableFrom(Box<Match>),
@@ -183,6 +185,11 @@ pub fn apply(config: &mut Config, junction: &str, edit: &Edit) -> bool {
             let before = j.input.len();
             j.input.retain(|i| &i.id != id);
             return j.input.len() < before;
+        }
+        Edit::RemoveListen(id) => {
+            let before = j.listen.len();
+            j.listen.retain(|l| &l.id != id);
+            return j.listen.len() < before;
         }
         Edit::Exclusive { input, on } => {
             let Some(i) = j.input.iter_mut().find(|i| &i.id == input) else {
