@@ -195,7 +195,7 @@ export component JCard inherits Rectangle {
             }
             HorizontalLayout {
                 padding-top: Tokens.border;
-                padding-left: root.options ? 0 : 10px * Tokens.scale;
+                padding-left: root.options && root.state == "ok" ? 0 : 10px * Tokens.scale;
                 padding-right: 10px * Tokens.scale;
                 spacing: Tokens.space-row-gap;
                 if root.state == "ok" && !root.options: JIcon {
@@ -204,10 +204,11 @@ export component JCard inherits Rectangle {
                     size: 14px * Tokens.scale;
                     color: Tokens.text-subtle;
                 }
-                // Also while the Input waits: Options holds Remove. On a
-                // narrow card only its chevron, so the volume track keeps
+                // A waiting Input shows only why it waits (board 5); its
+                // menu (right-click, Menu key) and Del still remove it. On
+                // a narrow card only the chevron, so the volume track keeps
                 // room to drag (the word left it ~25 px at 1256 px wide).
-                if root.options: JButton {
+                if root.options && root.state == "ok": JButton {
                     width: root.narrow-footer ? Tokens.size-control : self.preferred-width;
                     tooltip: root.narrow-footer ? @tr("Options") : "";
                     quiet: true;
