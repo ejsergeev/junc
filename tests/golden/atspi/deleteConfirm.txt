@@ -114,7 +114,3 @@ application name='junc-gui' states=[]
       label name='Spotify, Soundux and USB Microphone keep playing as before.' states=[enabled,sensitive,showing,visible]
       button name='Cancel' desc='Esc' states=[focusable,enabled,sensitive,showing,visible] actions=click
       button name='Delete Junction' desc='Ctrl+Enter' states=[focusable,enabled,sensitive,showing,visible] actions=click
-    unknown name='' states=[enabled,sensitive,showing,visible]
-      label name='Cancel' states=[enabled,sensitive,showing,visible]
-      unknown name='' states=[enabled,sensitive,showing,visible]
-        label name='Esc' states=[enabled,sensitive,showing,visible]
