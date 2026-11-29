@@ -20,33 +20,37 @@ component Row inherits Rectangle {
     // Its picker is open: the title in the accent (board 31).
     in property <bool> active;
     // Design: at least 52 px, padding 8 × 14, 14 between its parts.
-    min-height: 52px * Tokens.scale;
+    min-height: max(52px * Tokens.scale, row.preferred-height);
     accessible-role: none;
     if !root.first: Rectangle {
         y: 0;
         height: Tokens.border;
         background: Tokens.line-divider;
     }
-    HorizontalLayout {
+    row := HorizontalLayout {
         padding-left: 14px * Tokens.scale;
         padding-right: 14px * Tokens.scale;
         padding-top: 8px * Tokens.scale;
         padding-bottom: 8px * Tokens.scale;
         spacing: Tokens.space-panel-gap;
+        // The words keep at least 45 % of the row and wrap on a narrow
+        // window or in a long language; the control beside them shrinks.
         VerticalLayout {
             alignment: center;
             spacing: 2px * Tokens.scale;
             horizontal-stretch: 1;
+            min-width: root.width * 0.45;
             Text {
                 text: root.title;
+                wrap: word-wrap;
                 color: root.active ? Tokens.accent : root.later ? Tokens.text-subtle : Tokens.text-strong;
             }
             Text {
                 text: root.detail;
+                wrap: word-wrap;
                 color: Tokens.text-subtle;
                 font-size: Tokens.type-body-small;
                 line-height-factor: Tokens.line-small;
-                overflow: elide;
             }
         }
         @children
@@ -56,7 +60,10 @@ component Row inherits Rectangle {
 // A greyed select showing its value (nothing to choose yet).
 component Fixed inherits Rectangle {
     in property <string> text;
-    width: 260px * Tokens.scale;
+    preferred-width: 260px * Tokens.scale;
+    min-width: 96px * Tokens.scale;
+    max-width: 260px * Tokens.scale;
+    horizontal-stretch: 0;
     height: Tokens.size-control;
     background: Tokens.control-normal-fill;
     border-width: Tokens.border;
@@ -64,7 +71,9 @@ component Fixed inherits Rectangle {
     opacity: 0.6;
     Text {
         x: Tokens.space-control-pad-x;
+        width: parent.width - 2 * Tokens.space-control-pad-x - 16px * Tokens.scale;
         text: root.text;
+        overflow: elide;
         color: Tokens.text-default;
         vertical-alignment: center;
     }
@@ -268,7 +277,9 @@ export component SettingsScreen inherits Rectangle {
                             // the end; pressed while its picker is open.
                             if !root.follow-language: JButton {
                                 y: (parent.height - self.height) / 2;
-                                width: 260px * Tokens.scale;
+                                preferred-width: 260px * Tokens.scale;
+                                min-width: 120px * Tokens.scale;
+                                max-width: 260px * Tokens.scale;
                                 spread: true;
                                 text: root.language;
                                 trailing-icon: Icons.chevD;
@@ -310,7 +321,8 @@ export component SettingsScreen inherits Rectangle {
                             detail: @tr("Free software under the GNU GPL.");
                             // The licence, then where the source is (design;
                             // no third-party list is installed to link to).
-                            HorizontalLayout {
+                            // On a narrow window the link goes under the licence.
+                            if root.width >= 760px * Tokens.scale: HorizontalLayout {
                                 spacing: 14px * Tokens.scale;
                                 Text {
                                     text: "GPL-3.0-or-later";
@@ -321,6 +333,22 @@ export component SettingsScreen inherits Rectangle {
                                     y: (parent.height - self.height) / 2;
                                     text: @tr("Source code");
                                     clicked => { root.open-source(); }
+                                }
+                            }
+                            if root.width < 760px * Tokens.scale: VerticalLayout {
+                                alignment: center;
+                                spacing: 4px * Tokens.scale;
+                                Text {
+                                    text: "GPL-3.0-or-later";
+                                    color: Tokens.text-default;
+                                    horizontal-alignment: right;
+                                }
+                                HorizontalLayout {
+                                    alignment: end;
+                                    TextLink {
+                                        text: @tr("Source code");
+                                        clicked => { root.open-source(); }
+                                    }
                                 }
                             }
                         }
