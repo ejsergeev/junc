@@ -245,6 +245,7 @@ fn draft_view(d: &Draft) -> JunctionView {
                 links: Vec::new(),
                 custom_links: false,
                 suppressed: Vec::new(),
+                channels: 0,
             })
             .collect(),
         listens: Vec::new(),
@@ -2501,7 +2502,7 @@ impl App {
                     .inputs
                     .iter()
                     .find(|v| &v.id == id)
-                    .map(|v| v.links.clone()),
+                    .map(|v| main_view::input_links(j, v)),
                 Part::Listen(id) => j
                     .listens
                     .iter()
@@ -2654,7 +2655,7 @@ impl App {
         let id = m.inputs.get(i)?.id.clone();
         let j = d.junctions.iter().find(|j| j.id == m.id)?;
         let v = j.inputs.iter().find(|v| v.id == id)?;
-        Some((m.id.clone(), id, v.links.clone()))
+        Some((m.id.clone(), id, main_view::input_links(j, v)))
     }
 
     fn options_exclusive(&mut self, on: bool) {
@@ -2871,7 +2872,7 @@ impl App {
                 let Some(v) = j.inputs.iter().find(|v| v.id == owner) else {
                     continue;
                 };
-                (Part::Input(owner), v.links.clone())
+                (Part::Input(owner), main_view::input_links(j, v))
             };
             self.actions.send(Command::Edit {
                 junction: m.id.clone(),

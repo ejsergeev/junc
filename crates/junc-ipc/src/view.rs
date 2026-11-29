@@ -122,6 +122,10 @@ pub struct InputView {
     pub custom_links: bool,
     /// Links the user chose to leave removed.
     pub suppressed: Vec<[u8; 2]>,
+    /// Channels of the matched source now (0 while waiting): the card
+    /// shows them all, linked or not.
+    #[serde(default)]
+    pub channels: u8,
 }
 
 /// One Listen output with its state.
@@ -144,6 +148,9 @@ pub struct ListenView {
     pub custom_links: bool,
     /// Links the user chose to leave removed.
     pub suppressed: Vec<[u8; 2]>,
+    /// Channels of the output now (0 while it is missing).
+    #[serde(default)]
+    pub channels: u8,
 }
 
 /// A Junction or Cable with its state.
@@ -373,11 +380,12 @@ pub fn junction(j: &Junction, statuses: &[EntityStatus], graph: Option<&Graph>) 
             .iter()
             .map(|i| {
                 let (status, nodes) = status_of(statuses, &j.id, &Entity::Input(i.id.clone()));
+                let source = graph
+                    .zip(nodes.first())
+                    .map(|(g, &n)| g.ports_of(n, Direction::Out).count());
                 let links = i.links.clone().unwrap_or_else(|| {
-                    let channels = |g: &Graph, n: u32| g.ports_of(n, Direction::Out).count();
-                    graph
-                        .zip(nodes.first())
-                        .map(|(g, &n)| default_map(channels(g, n), usize::from(j.bus.channels)))
+                    source
+                        .map(|n| default_map(n, usize::from(j.bus.channels)))
                         .unwrap_or_default()
                 });
                 InputView {
@@ -392,29 +400,33 @@ pub fn junction(j: &Junction, statuses: &[EntityStatus], graph: Option<&Graph>) 
                     links,
                     custom_links: i.links.is_some(),
                     suppressed: i.suppressed.clone(),
+                    channels: source.map_or(0, |n| u8::try_from(n).unwrap_or(u8::MAX)),
                 }
             })
             .collect(),
         listens: j
             .listen
             .iter()
-            .map(|l| ListenView {
-                id: l.id.clone(),
-                target: l.target.clone(),
-                enabled: l.enabled,
-                volume: l.volume,
-                status: status_of(statuses, &j.id, &Entity::Listen(l.id.clone())).0,
-                links: l.links.clone().unwrap_or_else(|| {
-                    graph
-                        .and_then(|g| {
-                            let out = resolve_output(&l.target, g)?;
-                            let n = g.ports_of(out, Direction::In).count();
-                            Some(default_map(usize::from(j.bus.channels), n))
-                        })
-                        .unwrap_or_default()
-                }),
-                custom_links: l.links.is_some(),
-                suppressed: l.suppressed.clone(),
+            .map(|l| {
+                let output = graph.and_then(|g| {
+                    let out = resolve_output(&l.target, g)?;
+                    Some(g.ports_of(out, Direction::In).count())
+                });
+                ListenView {
+                    id: l.id.clone(),
+                    target: l.target.clone(),
+                    enabled: l.enabled,
+                    volume: l.volume,
+                    status: status_of(statuses, &j.id, &Entity::Listen(l.id.clone())).0,
+                    links: l.links.clone().unwrap_or_else(|| {
+                        output
+                            .map(|n| default_map(usize::from(j.bus.channels), n))
+                            .unwrap_or_default()
+                    }),
+                    custom_links: l.links.is_some(),
+                    suppressed: l.suppressed.clone(),
+                    channels: output.map_or(0, |n| u8::try_from(n).unwrap_or(u8::MAX)),
+                }
             })
             .collect(),
         cable_target: (j.kind == Kind::Cable)

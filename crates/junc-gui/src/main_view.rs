@@ -447,19 +447,42 @@ fn bus(j: &JunctionView) -> Vec<BusGroup> {
     out
 }
 
+fn is_app(i: &InputView) -> bool {
+    i.matcher.device.is_none() && i.matcher.monitor.is_none() && i.matcher.junction.is_none()
+}
+
+/// Channels of an Input's source: as matched now, or stereo for an app
+/// that is not running.
+fn source_channels(i: &InputView) -> u8 {
+    match i.channels {
+        0 if is_app(i) => 2,
+        n => n,
+    }
+}
+
+/// The links an Input card shows, and that an edit starts from: the ones
+/// in use, or while nothing is matched (an app not running) the default
+/// mapping of a stereo source, as drawn. Linking one channel then keeps
+/// the other's link.
+pub fn input_links(j: &JunctionView, i: &InputView) -> Vec<[u8; 2]> {
+    if i.links.is_empty() && !i.custom_links {
+        default_map(
+            usize::from(source_channels(i).max(2)),
+            usize::from(j.channels),
+        )
+    } else {
+        i.links.clone()
+    }
+}
+
 fn input_card(d: &Describe, j: &JunctionView, i: &InputView) -> Card {
-    let is_app =
-        i.matcher.device.is_none() && i.matcher.monitor.is_none() && i.matcher.junction.is_none();
+    let is_app = is_app(i);
     let state = match i.status {
         State::Waiting if is_app => CardState::NotRunning,
         State::Waiting => CardState::Offline,
         _ => CardState::Ok,
     };
-    let links = if i.links.is_empty() {
-        default_map(2, usize::from(j.channels))
-    } else {
-        i.links.clone()
-    };
+    let links = input_links(j, i);
     // A card the Input takes whole (Pro Audio) has as many channels as
     // its capture side, linked or not (board 36).
     let card_width = i
@@ -468,7 +491,11 @@ fn input_card(d: &Describe, j: &JunctionView, i: &InputView) -> Card {
         .as_ref()
         .and_then(|name| d.devices.iter().find(|dev| &dev.name == name))
         .map_or(0, |dev| u8::try_from(dev.input_channels).unwrap_or(u8::MAX));
-    let n = width(&links, &i.suppressed, 0).max(card_width);
+    // Every channel of the source, linked or not: linking one channel of a
+    // stereo app must not hide the other.
+    let n = width(&links, &i.suppressed, 0)
+        .max(card_width)
+        .max(source_channels(i));
     Card {
         id: i.id.clone(),
         title: input_title(d, i),
@@ -497,7 +524,7 @@ fn listen_card(d: &Describe, j: &JunctionView, l: &ListenView) -> Card {
         exclusive: false,
         volume: l.volume,
         channels: channels(
-            width(&l.links, &l.suppressed, 1),
+            width(&l.links, &l.suppressed, 1).max(l.channels),
             &listen_node_name(&j.id, &l.id),
         ),
         groups: Vec::new(),
