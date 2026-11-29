@@ -479,10 +479,6 @@ msgstr "{0} ist in deinen Lautsprechern stumm, solange das Kabel es überträgt"
 msgid "Delete"
 msgstr "Löschen"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "Befehle"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "App, die das Kabel hört"

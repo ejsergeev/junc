@@ -481,10 +481,6 @@ msgstr "කේබලය {0} රැගෙන යන අතරතුර එය ඔ
 msgid "Delete"
 msgstr "මකන්න"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "විධාන"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "කේබලයට සවන් දෙන යෙදුම"

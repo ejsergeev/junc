@@ -481,10 +481,6 @@ msgstr "{0} fica sem som nos seus altifalantes enquanto o Cabo o transporta"
 msgid "Delete"
 msgstr "Eliminar"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "comandos"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "App que ouve o Cabo"

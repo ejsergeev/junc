@@ -481,10 +481,6 @@ msgstr "{0} е заглушено в тонколоните, докато каб
 msgid "Delete"
 msgstr "Изтриване"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "команди"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Приложение, което чува кабела"

@@ -481,10 +481,6 @@ msgstr "{0} se silencia en tus bocinas mientras el Cable lo transporta"
 msgid "Delete"
 msgstr "Eliminar"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "comandos"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "App que oye el Cable"

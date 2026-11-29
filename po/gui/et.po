@@ -481,10 +481,6 @@ msgstr "{0} on kõlarites vaigistatud, kuni kaabel seda edastab"
 msgid "Delete"
 msgstr "Kustuta"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "käsud"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Rakendus, mis kaablit kuuleb"

@@ -481,10 +481,6 @@ msgstr "Το {0} είναι σε σίγαση στα ηχεία σας όσο τ
 msgid "Delete"
 msgstr "Διαγραφή"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "εντολές"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Εφαρμογή που ακούει το καλώδιο"

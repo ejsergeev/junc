@@ -478,10 +478,6 @@ msgstr "ケーブルが運んでいる間、スピーカーでは {0} がミュ�
 msgid "Delete"
 msgstr "削除"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "コマンド"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "ケーブルを受け取るアプリ"

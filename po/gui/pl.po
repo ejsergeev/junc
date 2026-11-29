@@ -482,10 +482,6 @@ msgstr "{0} jest wyciszona w głośnikach, gdy kabel ją przenosi"
 msgid "Delete"
 msgstr "Usuń"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "polecenia"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Aplikacja, która słyszy kabel"

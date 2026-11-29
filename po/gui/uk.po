@@ -482,10 +482,6 @@ msgstr "{0} вимкнено в динаміках, поки кабель йог
 msgid "Delete"
 msgstr "Видалити"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "команди"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Застосунок, що чує кабель"

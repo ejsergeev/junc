@@ -14,7 +14,6 @@ import { JButton, JIconButton } from "../components/button.slint";
 import { JSwitch } from "../components/switch.slint";
 import { JSlider } from "../components/slider.slint";
 import { JSelect } from "../components/select.slint";
-import { JKbd } from "../components/kbd.slint";
 import { JConfirm } from "../components/confirm.slint";
 import { JEmptyState } from "../components/empty-state.slint";
 import { JInlineField } from "../components/inline-field.slint";
@@ -417,7 +416,7 @@ export component CableScreen inherits Rectangle {
                 }
             }
         }
-        // Bottom bar: delete and keyboard hints.
+        // Bottom bar: delete.
         Rectangle {
             height: 44px * Tokens.scale;
             Rectangle {
@@ -438,17 +437,8 @@ export component CableScreen inherits Rectangle {
                     shortcut: "Ctrl+Delete";
                     clicked => { root.confirming = true; }
                 }
-                // The one hint (Spec "Where shortcuts show").
-                HorizontalLayout {
-                    spacing: 4px;
-                    JKbd { y: (parent.height - self.height) / 2; text: "Ctrl+K"; }
-                    Text {
-                        text: @tr("commands");
-                        color: Tokens.text-subtle;
-                        font-size: Tokens.type-body-small;
-                        vertical-alignment: center;
-                    }
-                }
+                // No Ctrl+K hint: the palette has its button in the
+                // sidebar (canvas 1795984169).
             }
         }
     }

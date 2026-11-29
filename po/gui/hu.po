@@ -481,10 +481,6 @@ msgstr "{0} némítva van a hangszóróidban, amíg a kábel továbbítja"
 msgid "Delete"
 msgstr "Törlés"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "parancsok"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Alkalmazás, amely hallja a kábelt"

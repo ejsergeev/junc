@@ -481,10 +481,6 @@ msgstr "{0} er dempet i høyttalerne dine mens kabelen fører lyden"
 msgid "Delete"
 msgstr "Slett"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "kommandoer"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "App som hører kabelen"

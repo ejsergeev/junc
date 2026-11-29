@@ -481,10 +481,6 @@ msgstr "Kabel {0} ni uzatayotganda u karnaylaringizda ovozsiz boʻladi"
 msgid "Delete"
 msgstr "Oʻchirib tashlash"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "buyruqlar"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Kabelni eshitadigan ilova"

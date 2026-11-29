@@ -481,10 +481,6 @@ msgstr "கேபிள் {0}-ஐக் கொண்டுசெல்லும
 msgid "Delete"
 msgstr "நீக்கு"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "கட்டளைகள்"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "கேபிளைக் கேட்கும் ஆப்"

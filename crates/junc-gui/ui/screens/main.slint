@@ -1147,7 +1147,9 @@ export component MainScreen inherits Rectangle {
                     : self.route;
             }
         }
-        // Bottom bar: delete, the Ctrl+K hint, Show Listen.
+        // Bottom bar: delete, a link's keys while one is made, Show Listen.
+        // Show Listen's right edge lines up with the Listen column's box
+        // (stacked, the canvas keeps a strip for its scroll bar).
         Rectangle {
             height: 44px * Tokens.scale;
             Rectangle {
@@ -1157,7 +1159,9 @@ export component MainScreen inherits Rectangle {
             }
             HorizontalLayout {
                 padding-left: root.pad;
-                padding-right: root.pad;
+                // layout.rs SCROLL_ROOM: a stacked canvas's columns end
+                // 20 px before its edge.
+                padding-right: root.pad + (root.stacked ? 20px : 0px);
                 padding-top: Tokens.border;
                 spacing: Tokens.space-row-gap;
                 // The hints take the room between the buttons.
@@ -1184,17 +1188,16 @@ export component MainScreen inherits Rectangle {
                     visible: parent.width >= self.preferred-width - 0.5px;
                     spacing: 14px * Tokens.scale;
                     alignment: end;
-                    // One hint, Ctrl+K; while a link is made, its keys
-                    // instead (boards 13, 14; Spec "Where shortcuts show").
+                    // While a link is made, its keys (boards 13, 14; Spec
+                    // "Where shortcuts show"); else none: the palette has
+                    // its button in the sidebar (canvas 1795984169).
                     for hint in root.linking == 1 ? [
                         { key: "Esc", text: @tr("cancel link") },
                     ] : root.linking == 2 ? [
                         { key: "↑↓", text: @tr("target") },
                         { key: "Enter", text: @tr("connect") },
                         { key: "Esc", text: @tr("cancel") },
-                    ] : [
-                        { key: "Ctrl+K", text: @tr("commands") },
-                    ]: HorizontalLayout {
+                    ] : []: HorizontalLayout {
                         spacing: 4px;
                         JKbd { y: (parent.height - self.height) / 2; text: hint.key; }
                         Text {
@@ -1206,8 +1209,9 @@ export component MainScreen inherits Rectangle {
                     }
                   }
                 }
-                // Nothing to show or hide without Listen outputs (board 11).
-                if root.listen-count > 0: JButton {
+                // Always there (owner, 2026-11-29): it shows or hides the
+                // Listen column, outputs or its empty block.
+                JButton {
                     y: (parent.height - self.height) / 2;
                     min-width: self.preferred-width;
                     text: @tr("Show Listen");

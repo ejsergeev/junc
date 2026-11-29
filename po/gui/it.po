@@ -481,10 +481,6 @@ msgstr "{0} è muto nei tuoi altoparlanti mentre il Cavo lo trasporta"
 msgid "Delete"
 msgstr "Elimina"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "comandi"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "App che sente il Cavo"

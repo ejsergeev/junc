@@ -482,10 +482,6 @@ msgstr "{0} este redus la tăcere în difuzoare cât timp cablul îl transportă
 msgid "Delete"
 msgstr "Șterge"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "comenzi"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Aplicația care aude cablul"

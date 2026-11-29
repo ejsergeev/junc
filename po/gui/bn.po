@@ -481,10 +481,6 @@ msgstr "কেবল যতক্ষণ {0} বহন করছে, ততক্
 msgid "Delete"
 msgstr "মুছুন"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "কমান্ড"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "যে অ্যাপ কেবলটি শোনে"

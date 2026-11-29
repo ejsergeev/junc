@@ -481,10 +481,6 @@ msgstr "जब तक केबल {0} को ले जा रहा है, �
 msgid "Delete"
 msgstr "हटाएँ"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "कमांड"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "केबल को सुनने वाला ऐप"

@@ -480,10 +480,6 @@ msgstr "{0} ถูกปิดเสียงในลำโพงขณะท�
 msgid "Delete"
 msgstr "ลบ"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "คำสั่ง"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "แอปที่ได้ยินเคเบิล"

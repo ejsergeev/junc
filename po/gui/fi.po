@@ -481,10 +481,6 @@ msgstr "{0} on mykistetty kaiuttimistasi, kun kaapeli välittää sen"
 msgid "Delete"
 msgstr "Poista"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "komennot"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Kaapelia kuunteleva sovellus"

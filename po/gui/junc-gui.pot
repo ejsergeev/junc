@@ -68,6 +68,10 @@ msgstr ""
 msgid "New"
 msgstr ""
 
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
+msgid "Commands"
+msgstr ""
+
 #: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr ""
@@ -468,10 +472,6 @@ msgstr ""
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Delete"
-msgstr ""
-
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
 msgstr ""
 
 #: crates/junc-gui/ui/screens/cable.slint
@@ -1156,10 +1156,6 @@ msgstr ""
 
 #: crates/junc-gui/ui/view.slint
 msgid "Hide Listen"
-msgstr ""
-
-#: crates/junc-gui/ui/view.slint
-msgid "Commands"
 msgstr ""
 
 #: crates/junc-gui/ui/view.slint

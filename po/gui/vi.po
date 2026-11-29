@@ -480,10 +480,6 @@ msgstr "{0} bị tắt tiếng trên loa trong khi Cáp truyền nó"
 msgid "Delete"
 msgstr "Xóa"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "lệnh"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Ứng dụng nghe Cáp"

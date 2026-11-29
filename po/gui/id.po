@@ -480,10 +480,6 @@ msgstr "{0} dibisukan di speaker Anda selama Kabel membawanya"
 msgid "Delete"
 msgstr "Hapus"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "perintah"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Aplikasi yang mendengar Kabel"

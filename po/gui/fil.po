@@ -481,10 +481,6 @@ msgstr "Naka-mute ang {0} sa iyong mga speaker habang dala ito ng Kable"
 msgid "Delete"
 msgstr "Burahin"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "mga utos"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "App na nakakarinig sa Kable"

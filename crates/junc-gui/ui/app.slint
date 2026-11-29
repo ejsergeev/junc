@@ -524,8 +524,9 @@ export component AppWindow inherits Window {
                     }
                     HorizontalLayout {
                         padding-left: Tokens.space-panel-pad;
+                        padding-right: Tokens.space-panel-pad;
                         padding-top: Tokens.border;
-                        alignment: start;
+                        spacing: Tokens.space-row-gap;
                         JButton {
                             y: (parent.height - self.height) / 2;
                             text: @tr("New");
@@ -538,6 +539,17 @@ export component AppWindow inherits Window {
                                 View.new-cursor = 0;
                                 View.new-menu = !View.new-menu;
                             }
+                        }
+                        Rectangle { horizontal-stretch: 1; }
+                        // Design (canvas 1795984169): the command palette
+                        // from a button at the sidebar's foot, in place of
+                        // the bottom bar's Ctrl+K hint.
+                        JIconButton {
+                            y: (parent.height - self.height) / 2;
+                            icon: Icons.kbd;
+                            tooltip: @tr("Commands");
+                            shortcut: "Ctrl+K";
+                            clicked => { View.open-palette(false); }
                         }
                     }
                 }

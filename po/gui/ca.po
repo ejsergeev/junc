@@ -481,10 +481,6 @@ msgstr "{0} se silencia als altaveus mentre el Cable el transporta"
 msgid "Delete"
 msgstr "Suprimeix"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "ordres"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "App que sent el Cable"

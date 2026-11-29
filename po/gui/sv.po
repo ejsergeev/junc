@@ -481,10 +481,6 @@ msgstr "{0} är tystad i dina högtalare medan kabeln för ljudet"
 msgid "Delete"
 msgstr "Ta bort"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "kommandon"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "App som hör kabeln"

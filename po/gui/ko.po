@@ -480,10 +480,6 @@ msgstr "케이블이 {0}의 소리를 전달하는 동안 스피커에서 {0}이
 msgid "Delete"
 msgstr "삭제"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "명령"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "케이블을 듣는 앱"

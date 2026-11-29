@@ -480,10 +480,6 @@ msgstr "线缆传送 {0} 时，扬声器中的 {0} 被静音"
 msgid "Delete"
 msgstr "删除"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "命令"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "听此线缆的应用"

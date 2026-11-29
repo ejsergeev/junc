@@ -481,10 +481,6 @@ msgstr "{0} est coupé dans vos haut-parleurs tant que le Câble le transporte"
 msgid "Delete"
 msgstr "Supprimer"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "commandes"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "App qui entend le Câble"

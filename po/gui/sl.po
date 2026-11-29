@@ -483,10 +483,6 @@ msgstr "{0} je v vaših zvočnikih utišan, dokler ga prenaša kabel"
 msgid "Delete"
 msgstr "Izbriši"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "ukazi"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Aplikacija, ki sliši kabel"

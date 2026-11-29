@@ -481,10 +481,6 @@ msgstr "Kablo taşırken {0} hoparlörlerinizde sessize alınır"
 msgid "Delete"
 msgstr "Sil"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "komutlar"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Kabloyu duyan uygulama"

@@ -480,10 +480,6 @@ msgstr "連接線傳送 {0} 時，喇叭中的 {0} 會被靜音"
 msgid "Delete"
 msgstr "刪除"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "指令"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "聽此連接線的 App"

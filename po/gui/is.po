@@ -481,10 +481,6 @@ msgstr "{0} er þaggað í hátölurunum á meðan snúran flytur það"
 msgid "Delete"
 msgstr "Eyða"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "skipanir"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Forrit sem heyrir snúruna"

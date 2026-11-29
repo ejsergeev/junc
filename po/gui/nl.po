@@ -481,10 +481,6 @@ msgstr "{0} is gedempt in je speakers zolang de Kabel het doorgeeft"
 msgid "Delete"
 msgstr "Verwijderen"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "opdrachten"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "App die de Kabel hoort"

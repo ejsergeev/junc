@@ -481,10 +481,6 @@ msgstr "{0} imenyamazishwa kwenye spika zako wakati Kebo inaibeba"
 msgid "Delete"
 msgstr "Futa"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "amri"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Programu inayosikia Kebo"

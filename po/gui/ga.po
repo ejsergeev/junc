@@ -484,10 +484,6 @@ msgstr "Tá {0} balbhaithe i do challairí fad is a iompraíonn an cábla é"
 msgid "Delete"
 msgstr "Scrios"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "orduithe"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Aip a chloiseann an cábla"

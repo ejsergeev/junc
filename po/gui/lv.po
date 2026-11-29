@@ -482,10 +482,6 @@ msgstr "{0} jūsu skaļruņos ir izslēgts, kamēr kabelis to pārraida"
 msgid "Delete"
 msgstr "Dzēst"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "komandas"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Lietotne, kas dzird kabeli"

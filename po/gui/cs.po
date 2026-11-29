@@ -482,10 +482,6 @@ msgstr "{0} je v reproduktorech ztlumeno, dokud ho přenáší kabel"
 msgid "Delete"
 msgstr "Smazat"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "příkazy"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Aplikace, která slyší kabel"

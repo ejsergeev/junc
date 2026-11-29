@@ -482,10 +482,6 @@ msgstr "{0} jūsų garsiakalbiuose nutildyta, kol kabelis ją perduoda"
 msgid "Delete"
 msgstr "Ištrinti"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "komandos"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Programa, kuri girdi kabelį"

@@ -480,10 +480,6 @@ msgstr "{0} disenyapkan pada pembesar suara anda selagi Kabel membawanya"
 msgid "Delete"
 msgstr "Padam"
 
-#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
-msgid "commands"
-msgstr "arahan"
-
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "App that hears the Cable"
 msgstr "Apl yang mendengar Kabel"
