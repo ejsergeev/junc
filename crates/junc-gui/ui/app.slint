@@ -172,12 +172,12 @@ export component AppWindow inherits Window {
     default-font-family: Tokens.font-family;
     default-font-size: Tokens.type-body;
 
-    // Meters run (~7 Hz, Spec) only while the window is seen and something
+    // Meters run (15 Hz, owner 2026-11-29; meters.rs TICK) only while the window is seen and something
     // is metered; stopped, the timer wakes nobody (architecture §7.6).
     in property <bool> meters-running;
     callback meter-tick();
     Timer {
-        interval: 143ms;
+        interval: 67ms;
         running: root.meters-running;
         triggered => { root.meter-tick(); }
     }

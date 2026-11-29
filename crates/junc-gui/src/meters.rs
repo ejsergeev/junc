@@ -2,17 +2,18 @@
 
 //! Meter ballistics (architecture §7.6): what a `JMeter` shows from the
 //! peaks [`junc_pw::meter::Meter`] collects between two ticks of the
-//! ~7 Hz timer. Plain data, tested without a window.
+//! 15 Hz timer. Plain data, tested without a window.
 
 use std::collections::HashMap;
 use std::time::Duration;
 
-/// The meter tick: "~7 times a second" (Spec).
-pub const TICK: Duration = Duration::from_millis(143);
+/// The meter tick: 15 times a second (owner, 2026-11-29; the Spec's
+/// "~7 times a second" lagged behind the sound).
+pub const TICK: Duration = Duration::from_millis(67);
 /// Silence and below, in dBFS (the left end of a `JMeter`).
 pub const FLOOR: f32 = -60.0;
 /// How fast the bar and the peak tick fall, in dB per second.
-const FALL: f32 = 24.0;
+const FALL: f32 = 40.0;
 /// How long the peak tick stays before it falls.
 const HOLD: Duration = Duration::from_millis(1500);
 
@@ -94,16 +95,16 @@ mod tests {
         let mut b = Ballistics::default();
         b.tick(1.0, TICK);
         assert_eq!(b.shown(), (0.0, 0.0), "attack is instant");
-        b.tick(0.0, TICK);
+        b.tick(0.0, Duration::from_millis(100));
         let (level, peak) = b.shown();
-        assert!((level + 3.5).abs() < 0.6, "falls ~24 dB/s: {level}");
+        assert!((level + 4.0).abs() < 0.6, "falls 40 dB/s: {level}");
         assert!(peak.abs() < f32::EPSILON, "the tick holds");
-        for _ in 0..12 {
-            b.tick(0.0, TICK);
-        }
+        b.tick(0.0, Duration::from_millis(1500));
+        b.tick(0.0, TICK);
         assert!(b.peak < -1.0, "after the hold the tick falls: {}", b.peak);
         assert!(b.peak >= b.level);
-        for _ in 0..30 {
+        // 60 dB at 40 dB/s, then the tick's hold: silence within 3.5 s.
+        for _ in 0..(3500 / TICK.as_millis()) {
             b.tick(0.0, TICK);
         }
         assert_eq!(b.shown(), (FLOOR, FLOOR), "back to silence");

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! MeterService (architecture §7.1, §7.6): every meter on screen, fed by
-//! [`junc_pw::meter::Meter`] through the window's ~7 Hz `Timer`, which runs
+//! [`junc_pw::meter::Meter`] through the window's 15 Hz `Timer`, which runs
 //! only while the [`Gate`] says the window is seen and something is
 //! metered.
 //!

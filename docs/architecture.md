@@ -1652,12 +1652,13 @@ samples. To keep the daemon at 0 wakeups and the audio path untouched:
   channel, linked (non-lingering, tagged `junc.role = meter`) from the monitor
   ports of the input gain nodes, the Junction and the listen gain nodes.
   One filter = one RT callback per graph cycle regardless of how many meters.
-- The callback computes peak per port into atomics. A Slint `Timer` at ~7 Hz
-  (Spec: "~7 times a second") reads the atomics and updates `JMeter` widths.
+- The callback computes peak per port into atomics. A Slint `Timer` at 15 Hz
+  (owner, 2026-11-29; the Spec's "~7 times a second" lagged behind the
+  sound) reads the atomics and updates `JMeter` widths.
 - **Visible only**: `VisibilityService` reports hidden when the window is
   closed, minimized, or not presented (Wayland frame-callback starvation:
   a requested redraw not presented within 500 ms; on Hyprland also the
-  workspace of the window via Hyprland IPC events). Hidden → stop the 7 Hz
+  workspace of the window via Hyprland IPC events). Hidden → stop the meter
   timer, destroy the meter links and deactivate the filter, so the GUI takes
   0 % CPU and PipeWire runs no extra node (PRD "CPU when hidden 0 %").
   Shown → re-create links. Verified by spike S7 and a CI gate (meter callback
@@ -1684,8 +1685,9 @@ shown special workspace and no other window fullscreen on it — Hyprland's
 per-client `visible` stays true on other workspaces); starvation (a frame
 asked for and not presented within 500 ms, from Slint's rendering notifier,
 femtovg only). The gate pauses the meter itself from whichever thread
-notices. The ~7 Hz `Timer` lives in `app.slint` and runs only while the
-gate says running; bars jump up and fall at 24 dB/s, the peak tick holds
+notices. The 15 Hz `Timer` lives in `app.slint` and runs only while the
+gate says running; bars jump up and fall at 40 dB/s (24 dB/s at 7 Hz
+until 2026-11-29), the peak tick holds
 1.5 s, values round to 0.5 dB so that changes a bar cannot show cause no
 repaint. On a pause the bars drop to silence and one frame stays asked
 for, so a false starvation resumes at once. Spike S7 (§12.1): on Hyprland
