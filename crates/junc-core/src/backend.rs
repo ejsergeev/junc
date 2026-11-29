@@ -67,6 +67,13 @@ impl NodeSpec {
             ("monitor.channel-volumes", "true".to_owned()),
             ("node.autoconnect", "false".to_owned()),
             ("node.dont-reconnect", "true".to_owned()),
+            // Never the graph's driver: a null sink drives by default, and a
+            // driver hands on what it was given in the cycle before, so a
+            // Junction with no device in its group (an exclusive app, read
+            // by another app, no Listen) added a whole quantum. As a
+            // follower it runs in graph order; without a device PipeWire's
+            // dummy driver drives the group (owner walkthrough 2026-11-29).
+            ("node.driver", "false".to_owned()),
             // The config owns every volume; WirePlumber would otherwise
             // restore its own saved one over it when the node appears.
             ("state.restore-props", "false".to_owned()),
