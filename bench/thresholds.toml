@@ -51,6 +51,10 @@ unit = "B"
 max = 0
 unit = "frames"
 
+[metrics.added_latency_solo_frames] # the same, no device in the group (no Listen)
+max = 0
+unit = "frames"
+
 [metrics.bit_exact]           # noise through a Junction at unity
 min = 1
 unit = "bool"

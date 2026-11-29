@@ -604,6 +604,25 @@ pub fn run(o: &Opts) -> Result<Metrics, String> {
         "latency: the Junction adds {added} frames (quantum {quantum})"
     ));
     m.insert("added_latency_frames".into(), added);
+    // The same with no device in the group: an exclusive app into a
+    // Junction no Listen output hears, read by another app. A null sink
+    // that drives such a group adds a quantum (owner laptop, 2026-11-29).
+    let mut solo = config();
+    solo.push_str(
+        "[[junction]]\nid = \"solo\"\nname = \"Solo\"\n\
+         [[junction.input]]\nid = \"app\"\nmatch = { app = \"solo-app\" }\n",
+    );
+    std::fs::write(&cfg, solo).map_err(|e| e.to_string())?;
+    wait_for(&rx, &mut g, Duration::from_secs(10), |g| {
+        g.nodes.values().any(|n| n.name() == "junc.solo.in.app")
+    })
+    .ok_or("the solo Junction did not appear")?;
+    let (solo_added, _) =
+        crate::latency::added_frames("junc.solo.in.app:playback_FL", "junc.solo:capture_FL", 4)?;
+    log(&format!(
+        "latency: a Junction with no device adds {solo_added} frames"
+    ));
+    m.insert("added_latency_solo_frames".into(), solo_added);
     log("phase: bit-exact");
     m.insert("bit_exact".into(), bit_exact(&dir)?);
 
