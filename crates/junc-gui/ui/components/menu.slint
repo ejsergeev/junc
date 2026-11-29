@@ -84,7 +84,8 @@ export component JMenu inherits Rectangle {
                 border-color: Tokens.control-hover-border;
                 TouchArea {
                     clicked => { root.run(i); }
-                    moved => { root.cursor = i; }
+                    // Hover moves the cursor (`moved` fires only while pressed).
+                    changed has-hover => { if self.has-hover { root.cursor = i; } }
                 }
                 // Design: padding 6 × 10; the icon on the first line; the
                 // shortcut as plain subtle text at the end of that line.

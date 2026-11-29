@@ -447,7 +447,8 @@ component DefaultMenu inherits Rectangle {
             accessible-action-default => { root.toggle(i); }
             TouchArea {
                 clicked => { root.cursor = i; root.toggle(i); }
-                moved => { root.cursor = i; }
+                // Hover moves the cursor (`moved` fires only while pressed).
+                    changed has-hover => { if self.has-hover { root.cursor = i; } }
             }
             HorizontalLayout {
                 padding-left: Tokens.space-control-pad-x;

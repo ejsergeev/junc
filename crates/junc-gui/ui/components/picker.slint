@@ -187,7 +187,8 @@ export component JPicker inherits Rectangle {
                 accessible-action-default => { root.cursor = i; root.choose(); }
                 TouchArea {
                     clicked => { root.cursor = i; root.choose(); }
-                    moved => { root.cursor = i; }
+                    // Hover moves the cursor (`moved` fires only while pressed).
+                    changed has-hover => { if self.has-hover { root.cursor = i; } }
                 }
                 HorizontalLayout {
                     padding-left: Tokens.space-row-pad-x;

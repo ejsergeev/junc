@@ -107,7 +107,8 @@ export component JSelect inherits Rectangle {
                     accessible-action-default => { root.pick(i); }
                     TouchArea {
                         clicked => { root.pick(i); }
-                        moved => { root.cursor = i; }
+                        // Hover moves the cursor (`moved` fires only while pressed).
+                    changed has-hover => { if self.has-hover { root.cursor = i; } }
                     }
                     Text {
                         x: Tokens.space-control-pad-x;
