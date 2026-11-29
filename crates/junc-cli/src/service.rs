@@ -60,15 +60,25 @@ pub fn status(client: Option<&Client>) -> Result<Status> {
     })
 }
 
-/// Turns "Start at login" on (and starts the daemon) or off (and stops it;
-/// D-Bus activation still starts it when something needs it).
+/// Turns "Start at login" on (and starts the daemon) or off. Off only
+/// concerns the next login: the running daemon keeps routing (turning the
+/// setting off in the GUI used to stop it, and every Junction with it).
 pub fn set(on: bool) -> Result<()> {
-    let args = if on {
-        ["enable", "--now", UNIT]
+    if on {
+        run(&["enable", "--now", UNIT])
     } else {
-        ["disable", "--now", UNIT]
-    };
-    let (ok, message) = systemctl(&args)?;
+        run(&["disable", UNIT])
+    }
+}
+
+/// Off and stopped now (`junc teardown`). D-Bus activation still starts
+/// the daemon when something asks for it.
+pub fn disable_and_stop() -> Result<()> {
+    run(&["disable", "--now", UNIT])
+}
+
+fn run(args: &[&str]) -> Result<()> {
+    let (ok, message) = systemctl(args)?;
     if ok {
         return Ok(());
     }

@@ -95,7 +95,7 @@ Commands:
   config     Find, check or edit the config file
   apply      Apply a whole config file (`-` reads stdin)
   doctor     Check PipeWire, WirePlumber, pipewire-pulse, JACK, the clock, sample rates, the Asahi speakers and juncd
-  service    Start juncd at login, or not (`systemctl --user` on juncd.service)
+  service    Start juncd at login, or not (`systemctl --user` on juncd.service); `disable` leaves a running juncd running
   skill      Make the JUNC skill visible to your coding agents, or not
   omarchy    Put JUNC into the Omarchy bar and menu, or take it out
   teardown   Remove everything JUNC put in the audio system: stop and disable juncd, remove its devices and links, give the defaults back, unlink the skill, take JUNC out of the Omarchy bar and menu. Your config stays for a reinstall
@@ -920,13 +920,13 @@ Options:
 ### `junc service`
 
 ```text
-Start juncd at login, or not (`systemctl --user` on juncd.service)
+Start juncd at login, or not (`systemctl --user` on juncd.service); `disable` leaves a running juncd running
 
 Usage: junc service [OPTIONS] <COMMAND>
 
 Commands:
   enable   Start juncd at login, and now
-  disable  Stop starting juncd at login, and stop it now
+  disable  Stop starting juncd at login (a running juncd keeps running)
   status   Whether juncd starts at login and runs
   help     Print this message or the help of the given subcommand(s)
 
@@ -956,7 +956,7 @@ Options:
 ### `junc service disable`
 
 ```text
-Stop starting juncd at login, and stop it now
+Stop starting juncd at login (a running juncd keeps running)
 
 Usage: junc service disable [OPTIONS]
 

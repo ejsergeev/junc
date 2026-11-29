@@ -208,7 +208,8 @@ pub enum Cmd {
         #[arg(long)]
         bug_report: bool,
     },
-    /// Start juncd at login, or not (`systemctl --user` on juncd.service).
+    /// Start juncd at login, or not (`systemctl --user` on juncd.service);
+    /// `disable` leaves a running juncd running.
     #[command(subcommand)]
     Service(ServiceCmd),
     /// Make the JUNC skill visible to your coding agents, or not.
@@ -253,7 +254,7 @@ pub enum OmarchyCmd {
 pub enum ServiceCmd {
     /// Start juncd at login, and now.
     Enable,
-    /// Stop starting juncd at login, and stop it now.
+    /// Stop starting juncd at login (a running juncd keeps running).
     Disable,
     /// Whether juncd starts at login and runs.
     Status,

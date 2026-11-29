@@ -892,7 +892,7 @@ fn teardown(yes: bool, json_mode: bool) -> Result<Done> {
         ));
     }
     // 1. The daemon must not run, or it would build everything again.
-    let service = match service::set(false) {
+    let service = match service::disable_and_stop() {
         Ok(()) => "disabled",
         Err(e) if e.code == "E_NOT_FOUND" => "not_installed",
         Err(e) if e.code == "E_NO_SYSTEMD" => "no_systemd",

@@ -738,10 +738,9 @@ esac
         calls.contains("--user enable --now juncd.service"),
         "{calls}"
     );
-    assert!(
-        calls.contains("--user disable --now juncd.service"),
-        "{calls}"
-    );
+    // Off is for the next login only: the running daemon is not stopped.
+    assert!(calls.contains("--user disable juncd.service"), "{calls}");
+    assert!(!calls.contains("disable --now"), "{calls}");
 
     std::fs::write(dir.join("missing"), "").expect("flag");
     let out = junc(&["--json", "service", "enable"]);
