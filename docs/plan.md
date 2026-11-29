@@ -564,6 +564,17 @@ Omarchy and packaging:
     running Zoom) feeds the call back into itself; Chromium stalled in that
     loop. Proposal: warn in the Input picker and on the card when the app
     captures from the Junction it feeds.
+  Real-hardware run on r628 (22 user scenarios, 6 failure cases, metrics):
+  all passed after four fixes. A Junction with no device in its group drove
+  the graph itself (null-audio-sink's `node.driver`) and added a quantum of
+  latency between an app and a recorder; nodes now set `node.driver=false`
+  and the bench measures that case (`added_latency_solo_frames`). Also:
+  `junc apply` diagnostics named the wrong file, End set 150 % on a boosted
+  slider, and plural plugin strings lacked the `other` form. Both open
+  points went to the decision log (WirePlumber's history fallback, juncd's
+  high-water heap). quickshell 0.3.2 crashes when a PipeWire node it
+  watches goes away ("no global N any more", then a QML binding write);
+  upstream bug, not reported for now.
 - [ ] **B28** [auto] Beta exit review; [owner] go/no-go; tag `v0.x.0-beta`.
 
 ---
@@ -657,3 +668,5 @@ decisions log once the owner answers.
 | 2026-11-27 | The tray's StatusNotifierItem and DBusMenu are written on zbus 6 instead of using `ksni` (Unlicense, not allowed by `deny.toml`; it brings zbus 5 and tokio) | owner |
 | 2026-11-28 | The hidden-window CPU gate stays at 0 ticks for the whole process; a rare single tick, from library threads (zbus 5 in Slint's winit backend, winit's clipboard, Mesa), is rerun, and the 2 Hz library wakeup is reported upstream ([slint-ui/slint#15234](https://github.com/slint-ui/slint/issues/15234)) | owner |
 | 2026-11-29 | The GUI's volume sliders show 0–100 %; volumes up to 150 % stay in the config and the CLI (a boost above 100 % shows as its value with the thumb at the end) | owner |
+| 2026-11-29 | WirePlumber's default-node history may pick a Junction for a moment while the configured device is not up yet (login, PipeWire restart), but only after the user made that Junction a default; this is WirePlumber's fallback and stays as is (no delayed Junction nodes, no edits of WirePlumber's state) | owner |
+| 2026-11-29 | juncd keeps its high-water heap after a load peak (9–12 MB after 20 Junctions; 5–6 MB idle, flat over churn): no leak, and returning it needs `unsafe` (`malloc_trim`), which juncd forbids. The PSS gate stays on the idle figure | owner |

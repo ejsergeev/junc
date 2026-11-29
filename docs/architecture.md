@@ -380,6 +380,13 @@ its history), JUNC makes the device that was in use the default instead.
 Found on the owner's laptop: configured headset jack unplugged, built-in
 mic in use.
 
+Known behaviour: WirePlumber falls back through its own history of
+configured defaults when the configured device is missing, newest first. A
+Junction the user once made the default stays in that history, so after a
+login or a PipeWire restart it can be the default for the moment before the
+configured device appears (about 1.5 s on the owner's laptop); WirePlumber
+switches when the device does. JUNC leaves WirePlumber's state alone.
+
 ### 3.8 Pro Audio profile switching (F15)
 
 - For each ALSA device the backend reads `EnumProfile`/`Profile` params.
