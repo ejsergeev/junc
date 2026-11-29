@@ -231,3 +231,32 @@ fn a_jack_client_is_an_app_named_by_its_client() {
         [7]
     );
 }
+
+#[test]
+fn an_alsa_plugin_stream_matches_by_its_program_too() {
+    // cliamp plays through PipeWire's ALSA plugin (owner's r650/r656
+    // report): the node says only "PipeWire ALSA [cliamp]", no binary.
+    // Both that name and the program's own name find it.
+    let mut g = Graph::default();
+    let props: junc_core::graph::Props = [
+        ("node.name", "alsa_playback.cliamp"),
+        ("media.class", "Stream/Output/Audio"),
+        ("application.name", "PipeWire ALSA [cliamp]"),
+    ]
+    .into_iter()
+    .collect();
+    g.nodes.insert(9, junc_core::graph::Node { id: 9, props });
+    for name in ["cliamp", "CLIAMP", "PipeWire ALSA [cliamp]"] {
+        assert_eq!(
+            resolve(&app(None, Some(name), None), Use::Input, &g),
+            [9],
+            "{name}"
+        );
+    }
+    for name in ["PipeWire ALSA", "clia", "mpv", ""] {
+        assert!(
+            resolve(&app(None, Some(name), None), Use::Input, &g).is_empty(),
+            "{name}"
+        );
+    }
+}

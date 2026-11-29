@@ -71,6 +71,15 @@ pub fn resolve_output(target: &str, graph: &Graph) -> Option<u32> {
         .map(|n| n.id)
 }
 
+/// The program PipeWire's ALSA plugin plays for: "PipeWire ALSA [cliamp]"
+/// → "cliamp". Such a stream has no binary on its node, and the GUI shows
+/// it by that program, so `app = "cliamp"` matches it too.
+fn alsa_wrapped(app: &str) -> Option<&str> {
+    app.strip_prefix("PipeWire ALSA [")?
+        .strip_suffix(']')
+        .filter(|p| !p.is_empty())
+}
+
 fn app_matches(m: &Match, n: &Node) -> bool {
     let p = &n.props;
     let eq_ci = |want: &Option<String>, key: &str| {
@@ -81,10 +90,11 @@ fn app_matches(m: &Match, n: &Node) -> bool {
         p.get("application.process.binary")
             .is_some_and(|b| b == want || b.rsplit('/').next() == Some(want.as_str()))
     });
-    let app_ok = m
-        .app
-        .as_ref()
-        .is_none_or(|w| n.app_name().is_some_and(|v| v.eq_ignore_ascii_case(w)));
+    let app_ok = m.app.as_ref().is_none_or(|w| {
+        n.app_name().is_some_and(|v| {
+            v.eq_ignore_ascii_case(w) || alsa_wrapped(v).is_some_and(|p| p.eq_ignore_ascii_case(w))
+        })
+    });
     binary_ok && app_ok && eq_ci(&m.role, "media.role") && eq_ci(&m.node, "node.name")
 }
 
