@@ -359,7 +359,7 @@ export component CableScreen inherits Rectangle {
                             preferred-width: 360px * Tokens.scale;
                             horizontal-stretch: 0;
                             label: @tr("{0} volume", root.title);
-                            maximum: 150;
+                            maximum: 100;
                             value: root.volume;
                             changed(v) => { root.volume-changed(v); }
                         }

@@ -33,7 +33,9 @@ export component JCard inherits Rectangle {
     // Listen cards: a speaker glyph instead of the Options disclosure.
     in property <bool> options: true;
     in-out property <int> volume: 100;
-    in property <int> volume-max: 150;
+    // 0–100 % on screen (owner decision 2026-11-29); a boost above 100 %
+    // set with the CLI or the config shows as its value, thumb at the end.
+    in property <int> volume-max: 100;
     // The owner shows the Options panel (board 15) and says so here.
     in property <bool> options-open;
     out property <bool> has-focus: focus.has-focus;

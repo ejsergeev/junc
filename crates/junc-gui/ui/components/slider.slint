@@ -36,7 +36,9 @@ export component JSlider inherits Rectangle {
 
     function set(v: int) {
         if !root.enabled { return; }
-        let c = clamp(v, root.minimum, root.maximum);
+        // Above the maximum (a boost set elsewhere) a step down stays a
+        // step, and nothing steps further up.
+        let c = clamp(v, root.minimum, max(root.maximum, min(root.value, v)));
         if c != root.value {
             root.value = c;
             root.changed(c);
@@ -53,7 +55,9 @@ export component JSlider inherits Rectangle {
     property <length> drag-x;
     property <int> drag-from;
     property <int> shown: root.dragging ? root.drag-value : root.value;
-    property <float> ratio: (root.shown - root.minimum) / max(1, root.maximum - root.minimum);
+    // A value past the maximum (a boost set elsewhere) keeps the thumb at
+    // the end and shows its number.
+    property <float> ratio: clamp((root.shown - root.minimum) / max(1, root.maximum - root.minimum), 0, 1);
 
     if focus.has-focus: Rectangle {
         x: -6px;
@@ -148,8 +152,7 @@ export component JSlider inherits Rectangle {
             if e.text == Key.PageUp { root.set(root.value + 10); return accept; }
             if e.text == Key.PageDown { root.set(root.value - 10); return accept; }
             if e.text == Key.Home { root.set(root.minimum); return accept; }
-            // 100 %, not the boost range above it (Spec: Home/End 0/100 %).
-            if e.text == Key.End { root.set(min(root.maximum, 100)); return accept; }
+            if e.text == Key.End { root.set(root.maximum); return accept; }
             reject
         }
     }

@@ -150,7 +150,7 @@ component SidebarRow inherits Rectangle {
             JSlider {
                 horizontal-stretch: 1;
                 label: @tr("{0} volume", root.item.name);
-                maximum: 150;
+                maximum: 100;
                 value: root.item.volume;
                 changed(v) => { root.volume(v); }
             }
