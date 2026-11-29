@@ -28,13 +28,11 @@ application name='junc-gui' states=[]
       label name='Offline' states=[enabled,sensitive,showing,visible]
       toggle button name='USB Microphone' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='Ch 1' states=[enabled,sensitive,showing,visible]
-      toggle button name='Options' states=[focusable,enabled,sensitive,showing,visible] actions=click
       label name='Waiting for device…' states=[enabled,sensitive,showing,visible]
     panel name='Firefox' desc='Not running' states=[enabled,sensitive,showing,visible]
       label name='Not running' states=[enabled,sensitive,showing,visible]
       toggle button name='Firefox' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='Ch 1   L' states=[enabled,sensitive,showing,visible]
-      toggle button name='Options' states=[focusable,enabled,sensitive,showing,visible] actions=click
       label name='Waiting for Firefox…' states=[enabled,sensitive,showing,visible]
     panel name='Soundux' desc='off' states=[enabled,sensitive,showing,visible]
       toggle button name='Soundux' desc='off' states=[enabled,sensitive,showing,visible] actions=click

@@ -102,20 +102,8 @@ application name='junc-gui' states=[]
     button name='HDMI Output channel 2' desc='linked' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Delete' desc='Ctrl+Delete' states=[focusable,enabled,sensitive,showing,visible] actions=click
     unknown name='' states=[enabled,sensitive,showing,visible]
-      label name='Tab' states=[enabled,sensitive,showing,visible]
-    label name='move' states=[enabled,sensitive,showing,visible]
-    unknown name='' states=[enabled,sensitive,showing,visible]
-      label name='Space' states=[enabled,sensitive,showing,visible]
-    label name='toggle' states=[enabled,sensitive,showing,visible]
-    unknown name='' states=[enabled,sensitive,showing,visible]
-      label name='Enter' states=[enabled,sensitive,showing,visible]
-    label name='link' states=[enabled,sensitive,showing,visible]
-    unknown name='' states=[enabled,sensitive,showing,visible]
-      label name='Del' states=[enabled,sensitive,showing,visible]
-    label name='unlink' states=[enabled,sensitive,showing,visible]
-    unknown name='' states=[enabled,sensitive,showing,visible]
-      label name='F2' states=[enabled,sensitive,showing,visible]
-    label name='rename' states=[enabled,sensitive,showing,visible]
+      label name='Ctrl+K' states=[enabled,sensitive,showing,visible]
+    label name='commands' states=[enabled,sensitive,showing,visible]
     toggle button name='Show Listen' states=[focusable,pressed,enabled,sensitive,showing,visible] actions=click
     label name='JUNC updated to 1.1 · audio kept running' states=[enabled,sensitive,showing,visible]
       button name="What's new" states=[focusable,enabled,sensitive,showing,visible] actions=click

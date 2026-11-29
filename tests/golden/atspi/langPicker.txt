@@ -67,9 +67,3 @@ application name='junc-gui' states=[]
       list item name='Español (México)' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
       list item name='Eesti' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       label name='46 languages · type to filter · English is the fallback' states=[enabled,sensitive,showing,visible]
-      label name='↑↓' states=[enabled,sensitive,showing,visible]
-      label name='move' states=[enabled,sensitive,showing,visible]
-      label name='Enter' states=[enabled,sensitive,showing,visible]
-      label name='choose' states=[enabled,sensitive,showing,visible]
-      label name='Esc' states=[enabled,sensitive,showing,visible]
-      label name='close' states=[enabled,sensitive,showing,visible]

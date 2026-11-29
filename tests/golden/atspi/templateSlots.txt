@@ -19,9 +19,3 @@ application name='junc-gui' states=[]
       list item name='Firefox' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Soundux' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Spotify' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-      label name='↑↓' states=[enabled,sensitive,showing,visible]
-      label name='move' states=[enabled,sensitive,showing,visible]
-      label name='Enter' states=[enabled,sensitive,showing,visible]
-      label name='pick' states=[enabled,sensitive,showing,visible]
-      label name='Esc' states=[enabled,sensitive,showing,visible]
-      label name='close' states=[enabled,sensitive,showing,visible]

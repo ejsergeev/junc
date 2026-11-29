@@ -105,7 +105,7 @@ application name='junc-gui' states=[]
       label name='Soundux 1 (L) → Ch 1' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
         label name='Enter' states=[enabled,sensitive,showing,visible]
-      label name='Enter connects · Esc cancels' states=[enabled,sensitive,showing,visible]
+      label name='Target 1 of 3' states=[enabled,sensitive,showing,visible]
     button name='Delete' desc='Ctrl+Delete' states=[focusable,enabled,sensitive,showing,visible] actions=click
     unknown name='' states=[enabled,sensitive,showing,visible]
       label name='↑↓' states=[enabled,sensitive,showing,visible]
