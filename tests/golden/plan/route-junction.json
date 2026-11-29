@@ -126,7 +126,8 @@
             ]
           ],
           "custom_links": false,
-          "suppressed": []
+          "suppressed": [],
+          "channels": 2
         },
         {
           "id": "spotify",
@@ -140,7 +141,8 @@
           "matched": [],
           "links": [],
           "custom_links": false,
-          "suppressed": []
+          "suppressed": [],
+          "channels": 0
         }
       ],
       "listens": [
@@ -161,7 +163,8 @@
             ]
           ],
           "custom_links": false,
-          "suppressed": []
+          "suppressed": [],
+          "channels": 2
         }
       ]
     }
