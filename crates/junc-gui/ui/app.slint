@@ -3,7 +3,7 @@
 // Main screen of the selected one. Sizes follow docs/architecture.md §7.1:
 // sidebar 300 px (240 px when the tile is narrower than 1100 px).
 
-import { TipOverlay } from "components/tooltip.slint";
+import { TipOverlay, TipLayer } from "components/tooltip.slint";
 import { Tokens } from "tokens.slint";
 import { JIcon, Icons } from "components/icon.slint";
 import { JMenu } from "components/menu.slint";
@@ -26,6 +26,7 @@ import { JMeter } from "components/meter.slint";
 import { JSwitch } from "components/switch.slint";
 import { JSlider } from "components/slider.slint";
 import { JButton, JIconButton } from "components/button.slint";
+export { TipLayer } from "components/tooltip.slint";
 export { Tokens, View, Words, JunctionItem, CheckItem, SlotItem, PickerItem, CardItem, PortItem, LinkItem, ChannelItem, ImportItem }
 export { GalleryWindow } from "gallery.slint";
 
@@ -317,6 +318,9 @@ export component AppWindow inherits Window {
             }
             reject
         }
+        // A click on nothing (beneath every screen) ends a rename, as
+        // leaving the field does.
+        if View.renaming: TouchArea { clicked => { shortcuts.focus(); } }
 
     // Placed explicitly so the window's size never comes from its content.
     if View.onboarding == 1: OnboardingCheck {
@@ -457,10 +461,12 @@ export component AppWindow inherits Window {
                             item: j;
                             selected: j.selected && !View.settings-open && !View.doctor-open;
                             levels: View.levels;
+                            // Focus first: a rename in progress saves for the
+                            // Junction it began on, before the selection moves.
                             select => {
+                                shortcuts.focus();
                                 View.select(j.id);
                                 root.sidebar-active = true;
-                                shortcuts.focus();
                             }
                             toggled(v) => { View.junction-toggled(j.id, v); }
                             volume(v) => { View.junction-volume(j.id, v); }
@@ -652,7 +658,8 @@ export component AppWindow inherits Window {
             card-volume(c, i, v) => { View.card-volume(c, i, v); }
             pointer-moved(x, y) => { View.pointer-moved(x, y); }
             pointer-left => { View.pointer-left(); }
-            link-clicked => { View.link-clicked(); }
+            // A click on the canvas ends a rename, as leaving the field does.
+            link-clicked => { if View.renaming { shortcuts.focus(); } View.link-clicked(); }
             port-remove(c, i, ch, side) => { View.port-remove(c, i, ch, side); }
             linking: View.linking;
             pending: View.pending;
@@ -959,6 +966,13 @@ export component AppWindow inherits Window {
             cancelled => { View.report-open = false; }
         }
     }
+
+    // A dialog, picker or screen opening or closing takes buttons with it;
+    // a tip one of them showed (focus shows it at once) must not outlive it.
+    property <int> layers: (View.doctor-open ? 1 : 0) + (View.report-open ? 2 : 0) + (View.tpl-open ? 4 : 0) + (View.export-open ? 8 : 0) + (View.slot-picker-open ? 16 : 0) + (View.settings-open ? 32 : 0) + (View.lang-open ? 64 : 0) + (View.import-open ? 128 : 0) + (View.picker-open ? 256 : 0) + (View.renaming ? 512 : 0) + (View.defaults-open ? 1024 : 0) + (View.confirming ? 2048 : 0) + (View.options-open ? 4096 : 0) + (View.palette-open ? 8192 : 0);
+    changed layers => { TipLayer.shown = false; }
+    changed selected-id => { TipLayer.shown = false; }
+    property <string> selected-id: View.selected;
 
     // Tooltips, above everything else.
     TipOverlay {

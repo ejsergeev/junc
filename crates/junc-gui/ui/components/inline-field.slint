@@ -2,7 +2,7 @@
 // Inline text field (Spec: rename): the picker search's chrome (hover
 // fill, padding 10) with a 1px accent border while editing, in the type of
 // the text it replaces. The current text starts selected (fg 35 %). Enter
-// saves, Esc restores, leaving it saves. Hint chips sit beside it. A11y
+// saves, Esc restores, leaving it saves (or, unchanged, just closes). Hint chips sit beside it. A11y
 // fix: it is labelled.
 
 import { Tokens } from "../tokens.slint";
@@ -64,10 +64,15 @@ export component JInlineField inherits HorizontalLayout {
                     root.accepted(self.text);
                 }
             }
+            // Leaving saves a new name and closes the field either way.
             changed has-focus => {
-                if !self.has-focus && !root.done && root.text != root.original {
+                if !self.has-focus && !root.done {
                     root.done = true;
-                    root.accepted(root.text);
+                    if root.text != root.original {
+                        root.accepted(root.text);
+                    } else {
+                        root.cancelled();
+                    }
                 }
             }
         }

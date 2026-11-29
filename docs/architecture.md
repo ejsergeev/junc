@@ -1146,7 +1146,7 @@ Spec sheet:
 | Channel group | `JChannelGroup` | Tree rows, groups of 8, mini meters. |
 | Toast | `JToast` | 8 s, stays while hovered/focused, Ctrl+Z Undo. |
 | Banner | `JBanner` | neutral/warning/error; `role=status`. |
-| Tooltip | `JTooltip` | 500 ms hover, instant on focus. |
+| Tooltip | `JTooltip` | 500 ms hover, instant on focus. Drawn by one window-wide `TipOverlay`; a dialog, picker or screen opening or closing clears it, so a closed dialog's tip never stays behind. |
 | New menu, context menu | `JMenu` | ↑↓ Enter Esc. |
 | Radio group | `JRadioGroup` | Add Bus channels popover. |
 | Keyboard chip | `JKbd` | Footer hint bar. |
@@ -1322,7 +1322,9 @@ As built (B19, Rename): F2 or the header's pencil puts the name in place
 (board 26, `JInlineField`, the title's type, its text selected) on the
 Main and the Cable screen. Enter or leaving the field saves through
 `Junction.Rename`; the id, and so the node name, stays. Esc, a blank name
-or the same one changes nothing.
+or the same one changes nothing and closes it. A click anywhere outside
+the field leaves it, an empty spot of the canvas or the window too, and a
+click on another Junction saves the name for the one it began on first.
 
 As built (B19, Delete confirmation): Ctrl+Delete or Delete in the bottom
 bar asks first (board 22, `JConfirm` with a lead, a "Removed with it"

@@ -9,7 +9,7 @@ use i_slint_backend_testing::{ElementHandle, mock_elapsed_time};
 use junc_gui::meter_service::Levels;
 use junc_gui::scenario::{self, Mock};
 use junc_gui::theme;
-use junc_gui::ui::{self, AppWindow, View};
+use junc_gui::ui::{self, AppWindow, TipLayer, View};
 use slint::platform::PointerEventButton;
 use slint::platform::{Key, WindowEvent};
 use slint::{ComponentHandle, LogicalPosition, LogicalSize, Model, SharedString};
@@ -80,7 +80,11 @@ fn ctrl(w: &AppWindow, k: &str) {
 
 fn click(w: &AppWindow, e: &ElementHandle) {
     let (p, s) = (e.absolute_position(), e.size());
-    let position = LogicalPosition::new(p.x + s.width / 2.0, p.y + 10.0);
+    click_at(w, LogicalPosition::new(p.x + s.width / 2.0, p.y + 10.0));
+}
+
+/// A left click at `position` in the window.
+fn click_at(w: &AppWindow, position: LogicalPosition) {
     w.window()
         .dispatch_event(WindowEvent::PointerMoved { position });
     for down in [true, false] {
@@ -528,6 +532,35 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
         .invoke_accessible_default_action();
     settle();
     assert!(view.get_renaming());
+    // A click on the empty canvas or beside the bars leaves the field: the
+    // same name just closes it, a new one saves.
+    for spot in [(1000.0, 820.0), (150.0, 800.0)] {
+        let at = LogicalPosition::new(spot.0, spot.1);
+        let before = mock.renames();
+        click_at(&w, at);
+        settle();
+        assert!(!view.get_renaming(), "a click at {spot:?} closes the field");
+        assert_eq!(mock.renames(), before);
+        key(&w, Key::F2);
+        settle();
+        key(&w, "Y");
+        click_at(&w, at);
+        settle();
+        assert!(!view.get_renaming());
+        assert_eq!(name(&mock), "Y");
+        key(&w, Key::F2);
+        settle();
+        for c in "Zoom Mic".chars() {
+            key(&w, c.to_string());
+        }
+        key(&w, "\n");
+        settle();
+        ElementHandle::find_by_accessible_label(&w, "Rename")
+            .next()
+            .expect("pencil")
+            .invoke_accessible_default_action();
+        settle();
+    }
     drop((w, _app, mock));
 
     // Board 22: what goes with it and what stays; Esc keeps it, Ctrl+Delete
@@ -543,9 +576,22 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
         &w,
         "Spotify, Soundux and USB Microphone keep playing as before."
     ));
+    // The pointer resting on Delete shows its tip; closing the dialog takes
+    // the tip with the button (it stayed on the canvas).
+    let delete = ElementHandle::find_by_accessible_label(&w, "Delete Junction")
+        .next()
+        .expect("delete button");
+    let (p, sz) = (delete.absolute_position(), delete.size());
+    w.window().dispatch_event(WindowEvent::PointerMoved {
+        position: LogicalPosition::new(p.x + sz.width / 2.0, p.y + sz.height / 2.0),
+    });
+    mock_elapsed_time(std::time::Duration::from_millis(800));
+    let tip = w.global::<TipLayer>();
+    assert!(tip.get_shown());
     key(&w, Key::Escape);
     settle();
     assert!(!view.get_confirming());
+    assert!(!tip.get_shown(), "the closed dialog's tip is gone");
     assert_eq!(count(&mock), 2);
     ctrl(&w, &SharedString::from(Key::Delete));
     settle();
