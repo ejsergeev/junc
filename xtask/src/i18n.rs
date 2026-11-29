@@ -634,12 +634,17 @@ pub fn extract_plugin(root: &Path) -> Result<String, String> {
 /// form order of the Plural-Forms each language uses. A language with
 /// plural messages has to be listed here before its catalog builds.
 fn cldr_forms(lang: &str) -> Option<&'static [&'static str]> {
-    Some(match lang.split('-').next().unwrap_or(lang) {
+    // In the order of the catalog's msgstr[N] (its Plural-Forms rule).
+    Some(match lang.split(['-', '_']).next().unwrap_or(lang) {
         "ja" | "ko" | "zh" | "th" | "vi" | "id" | "ms" => &["other"],
         "ru" | "uk" | "pl" | "hr" | "sr" => &["one", "few", "many"],
-        "cs" | "sk" => &["one", "few", "other"],
+        "cs" | "sk" | "ro" | "lt" => &["one", "few", "other"],
+        "lv" => &["one", "other", "zero"],
+        "sl" => &["one", "two", "few", "other"],
+        "ga" => &["one", "two", "few", "many", "other"],
         "de" | "en" | "nl" | "sv" | "da" | "no" | "nb" | "fi" | "et" | "it" | "es" | "pt"
-        | "ca" | "el" | "bg" | "hu" | "tr" | "fr" | "hi" | "bn" | "fa" | "is" => &["one", "other"],
+        | "ca" | "el" | "bg" | "hu" | "tr" | "fr" | "hi" | "bn" | "fa" | "is" | "fil" | "sw"
+        | "ta" | "si" | "uz" => &["one", "other"],
         _ => return None,
     })
 }
