@@ -22,7 +22,13 @@ export component ServiceDown inherits Rectangle {
     // PipeWire's state, which WirePlumber's row refers to.
     property <bool> pipewire-down: root.checks.length > 0 && root.checks[0].id == "pipewire" && root.checks[0].state != "ok";
 
+    // Around the screen's controls: their keys reach here when a click
+    // focused one of them.
     keys := FocusScope {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
         key-pressed(e) => {
             if e.text == "\n" && !root.checking {
                 root.retry();
@@ -34,115 +40,116 @@ export component ServiceDown inherits Rectangle {
             }
             reject
         }
-    }
-
-    VerticalLayout {
-        x: (parent.width - self.width) / 2;
-        // 160 px down (design), higher when the window is short.
-        y: max(24px, min(160px * Tokens.scale, (parent.height - self.preferred-height) / 2.6));
-        width: min(680px * Tokens.scale, parent.width - 48px);
-        height: self.preferred-height;
-        spacing: 14px * Tokens.scale;
-        HorizontalLayout {
+            VerticalLayout {
+            x: (parent.width - self.width) / 2;
+            // 160 px down (design), higher when the window is short.
+            y: max(24px, min(160px * Tokens.scale, (parent.height - self.preferred-height) / 2.6));
+            width: min(680px * Tokens.scale, parent.width - 48px);
+            height: self.preferred-height;
             spacing: 14px * Tokens.scale;
-            alignment: start;
-            Rectangle {
-                width: 40px * Tokens.scale;
-                height: 40px * Tokens.scale;
-                border-width: Tokens.border;
-                border-color: Tokens.status-urgent;
-                JIcon {
-                    x: (parent.width - self.width) / 2;
-                    y: (parent.height - self.height) / 2;
-                    d: Icons.alert;
-                    size: 20px * Tokens.scale;
-                    weight: 1.8;
-                    color: Tokens.status-urgent;
+            HorizontalLayout {
+                spacing: 14px * Tokens.scale;
+                alignment: start;
+                Rectangle {
+                    width: 40px * Tokens.scale;
+                    height: 40px * Tokens.scale;
+                    border-width: Tokens.border;
+                    border-color: Tokens.status-urgent;
+                    JIcon {
+                        x: (parent.width - self.width) / 2;
+                        y: (parent.height - self.height) / 2;
+                        d: Icons.alert;
+                        size: 20px * Tokens.scale;
+                        weight: 1.8;
+                        color: Tokens.status-urgent;
+                    }
+                }
+                Text {
+                    text: @tr("Can't reach the audio service");
+                    color: Tokens.text-strong;
+                    font-size: Tokens.type-display;
+                    vertical-alignment: center;
+                    accessible-role: AccessibleRole.text;
                 }
             }
             Text {
-                text: @tr("Can't reach the audio service");
-                color: Tokens.text-strong;
-                font-size: Tokens.type-display;
-                vertical-alignment: center;
-                accessible-role: AccessibleRole.text;
+                text: @tr("Your Junctions are saved. Nothing is routed until PipeWire answers again.");
+                color: Tokens.text-default;
+                font-size: Tokens.type-lede;
+                line-height-factor: Tokens.line-lede;
+                wrap: word-wrap;
             }
-        }
-        Text {
-            text: @tr("Your Junctions are saved. Nothing is routed until PipeWire answers again.");
-            color: Tokens.text-default;
-            font-size: Tokens.type-lede;
-            line-height-factor: Tokens.line-lede;
-            wrap: word-wrap;
-        }
-        Rectangle {
-            height: list.preferred-height;
-            border-width: Tokens.border;
-            border-color: Tokens.line-divider;
-            background: Tokens.surface-card;
-            accessible-role: AccessibleRole.list;
-            accessible-label: @tr("Audio service");
-            list := VerticalLayout {
-                padding: Tokens.border;
-                for c[i] in root.checks: VerticalLayout {
-                    if i > 0: Rectangle {
+            Rectangle {
+                height: list.preferred-height;
+                border-width: Tokens.border;
+                border-color: Tokens.line-divider;
+                background: Tokens.surface-card;
+                accessible-role: AccessibleRole.list;
+                accessible-label: @tr("Audio service");
+                list := VerticalLayout {
+                    padding: Tokens.border;
+                    for c[i] in root.checks: VerticalLayout {
+                        if i > 0: Rectangle {
+                            height: Tokens.border;
+                            background: Tokens.line-divider;
+                        }
+                        JCheckRow {
+                            name: c.id == "pipewire" ? "PipeWire" : "WirePlumber";
+                            name-width: 170px * Tokens.scale;
+                            detail: c.state == "ok" ? @tr("running")
+                                : c.id == "wireplumber" && root.pipewire-down ? @tr("Stopped with PipeWire")
+                                : @tr("{0} is not running", c.id + ".service");
+                            state: c.state;
+                            // It may run, but it does not answer.
+                            down-word: @tr("not responding");
+                            code: c.state == "ok" ? "" : c.fix;
+                            copy(t) => { root.copy(t); }
+                        }
+                    }
+                    Rectangle {
                         height: Tokens.border;
                         background: Tokens.line-divider;
                     }
+                    // juncd answered: it runs and waits.
                     JCheckRow {
-                        name: c.id == "pipewire" ? "PipeWire" : "WirePlumber";
+                        name: @tr("junc daemon");
                         name-width: 170px * Tokens.scale;
-                        detail: c.state == "ok" ? @tr("running")
-                            : c.id == "wireplumber" && root.pipewire-down ? @tr("Stopped with PipeWire")
-                            : @tr("{0} is not running", c.id + ".service");
-                        state: c.state;
-                        // It may run, but it does not answer.
-                        down-word: @tr("not responding");
-                        code: c.state == "ok" ? "" : c.fix;
-                        copy(t) => { root.copy(t); }
+                        detail: @tr("Running · waiting for PipeWire");
+                        state: "waiting";
                     }
                 }
-                Rectangle {
-                    height: Tokens.border;
-                    background: Tokens.line-divider;
+            }
+            HorizontalLayout {
+                padding-top: 4px * Tokens.scale;
+                spacing: Tokens.space-row-gap;
+                JButton {
+                    text: @tr("Retry");
+                    icon: Icons.retry;
+                    shortcut: "Enter";
+                    show-key: true;
+                    primary: true;
+                    enabled: !root.checking;
+                    clicked => { root.retry(); }
                 }
-                // juncd answered: it runs and waits.
-                JCheckRow {
-                    name: @tr("junc daemon");
-                    name-width: 170px * Tokens.scale;
-                    detail: @tr("Running · waiting for PipeWire");
-                    state: "waiting";
+                JButton {
+                    text: @tr("Open logs");
+                    icon: Icons.log;
+                    shortcut: "L";
+                    show-key: true;
+                    clicked => { root.open-logs(); }
                 }
-            }
-        }
-        HorizontalLayout {
-            padding-top: 4px * Tokens.scale;
-            spacing: Tokens.space-row-gap;
-            JButton {
-                text: @tr("Retry");
-                icon: Icons.retry;
-                shortcut: "Enter";
-                show-key: true;
-                primary: true;
-                enabled: !root.checking;
-                clicked => { root.retry(); }
-            }
-            JButton {
-                text: @tr("Open logs");
-                icon: Icons.log;
-                shortcut: "L";
-                show-key: true;
-                clicked => { root.open-logs(); }
-            }
-            Text {
-                horizontal-stretch: 1;
-                text: root.checking ? @tr("Checking…") : @tr("Opens {0}", "journalctl --user -u juncd");
-                color: Tokens.text-subtle;
-                font-size: Tokens.type-body-small;
-                horizontal-alignment: right;
-                vertical-alignment: center;
-                overflow: elide;
+                Text {
+                    horizontal-stretch: 1;
+                    text: root.checking ? @tr("Checking…") : @tr("Opens {0}", "journalctl --user -u juncd");
+                    color: Tokens.text-subtle;
+                    font-size: Tokens.type-body-small;
+                    horizontal-alignment: right;
+                    vertical-alignment: center;
+                    overflow: elide;
+                }
             }
         }
     }
+
+
 }

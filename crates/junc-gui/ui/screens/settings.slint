@@ -172,7 +172,17 @@ export component SettingsScreen inherits Rectangle {
     background: Tokens.surface-window;
     forward-focus: keys;
 
+
+    // As the Main screen: 30 px sides, the header 18 px down on a 32 px
+    // row, the sections from 72 px (design).
+    property <length> pad: 30px * Tokens.scale;
+    // Around everything on the screen: Esc closes it wherever the focus is
+    // (a switch or select a click focused passes the key up to here).
     keys := FocusScope {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
         key-pressed(e) => {
             if e.text == Key.Escape {
                 root.close();
@@ -180,180 +190,176 @@ export component SettingsScreen inherits Rectangle {
             }
             reject
         }
-    }
-
-    // As the Main screen: 30 px sides, the header 18 px down on a 32 px
-    // row, the sections from 72 px (design).
-    property <length> pad: 30px * Tokens.scale;
-    Flickable {
-        x: 0;
-        y: 0;
-        width: root.width;
-        height: root.height;
-        VerticalLayout {
-            padding-left: root.pad;
-            padding-right: root.pad;
-            padding-top: 18px * Tokens.scale;
-            padding-bottom: 24px * Tokens.scale;
-            spacing: 22px * Tokens.scale;
-            alignment: start;
-            HorizontalLayout {
-                height: 32px * Tokens.scale;
-                Text {
-                    text: @tr("Settings");
-                    color: Tokens.text-strong;
-                    font-size: Tokens.type-display;
-                    vertical-alignment: center;
-                    horizontal-stretch: 1;
-                    accessible-role: AccessibleRole.text;
-                }
-                JButton {
-                    y: (parent.height - self.height) / 2;
-                    text: @tr("Close");
-                    shortcut: "Esc";
-                    show-key: true;
-                    clicked => { root.close(); }
-                }
-            }
+        Flickable {
+            x: 0;
+            y: 0;
+            width: root.width;
+            height: root.height;
             VerticalLayout {
-                spacing: 24px * Tokens.scale;
-                width: min(760px * Tokens.scale, root.width - 2 * root.pad);
-                Section {
-                    title: @tr("General");
-                    Row {
-                        first: true;
-                        title: @tr("Start at login");
-                        detail: @tr("Runs juncd as a systemd user service, so Junctions exist before you open the app.");
-                        JSwitch {
-                            y: (parent.height - self.height) / 2;
-                            label: @tr("Start at login");
-                            enabled: root.service-known;
-                            checked: root.start-at-login;
-                            toggled(v) => { root.start-at-login-changed(v); }
-                        }
+                padding-left: root.pad;
+                padding-right: root.pad;
+                padding-top: 18px * Tokens.scale;
+                padding-bottom: 24px * Tokens.scale;
+                spacing: 22px * Tokens.scale;
+                alignment: start;
+                HorizontalLayout {
+                    height: 32px * Tokens.scale;
+                    Text {
+                        text: @tr("Settings");
+                        color: Tokens.text-strong;
+                        font-size: Tokens.type-display;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                        accessible-role: AccessibleRole.text;
                     }
-                    Row {
-                        later: true;
-                        title: @tr("Default sample rate");
-                        detail: @tr("Used for new Junctions and Cables.");
-                        Fixed { y: (parent.height - self.height) / 2; text: @tr("Follow PipeWire"); }
-                    }
-                    Row {
-                        title: @tr("Follow Omarchy (Setup > Language)");
-                        detail: root.follow-language ? @tr("Current language: {0}", root.language)
-                            : @tr("Off: JUNC uses the language you pick below.");
-                        JSwitch {
-                            y: (parent.height - self.height) / 2;
-                            label: @tr("Follow Omarchy (Setup > Language)");
-                            checked: root.follow-language;
-                            toggled(v) => { root.follow-language-changed(v); }
-                        }
-                    }
-                    Row {
-                        later: root.follow-language;
-                        active: root.lang-open;
-                        title: @tr("Language");
-                        detail: root.follow-language ? @tr("Follows Omarchy. Turn off the switch above to pick one.")
-                            : @tr("Shown by native name. Missing strings fall back to English.");
-                        if root.follow-language: Fixed {
-                            y: (parent.height - self.height) / 2;
-                            text: root.language;
-                        }
-                        // A select: the language at the start, the chevron at
-                        // the end; pressed while its picker is open.
-                        if !root.follow-language: JButton {
-                            y: (parent.height - self.height) / 2;
-                            width: 260px * Tokens.scale;
-                            spread: true;
-                            text: root.language;
-                            trailing-icon: Icons.chevD;
-                            tooltip: @tr("Language");
-                            controlled: true;
-                            checked: root.lang-open;
-                            clicked => { root.open-language-picker(); }
-                        }
+                    JButton {
+                        y: (parent.height - self.height) / 2;
+                        text: @tr("Close");
+                        shortcut: "Esc";
+                        show-key: true;
+                        clicked => { root.close(); }
                     }
                 }
-                Section {
-                    title: @tr("Appearance");
-                    Row {
-                        first: true;
-                        title: @tr("Follow Omarchy theme");
-                        detail: @tr("Retints with omarchy-theme-set. Off: use the theme JUNC ships with.");
-                        JSwitch {
-                            y: (parent.height - self.height) / 2;
-                            label: @tr("Follow Omarchy theme");
-                            checked: root.follow-theme;
-                            toggled(v) => { root.follow-theme-changed(v); }
+                VerticalLayout {
+                    spacing: 24px * Tokens.scale;
+                    width: min(760px * Tokens.scale, root.width - 2 * root.pad);
+                    Section {
+                        title: @tr("General");
+                        Row {
+                            first: true;
+                            title: @tr("Start at login");
+                            detail: @tr("Runs juncd as a systemd user service, so Junctions exist before you open the app.");
+                            JSwitch {
+                                y: (parent.height - self.height) / 2;
+                                label: @tr("Start at login");
+                                enabled: root.service-known;
+                                checked: root.start-at-login;
+                                toggled(v) => { root.start-at-login-changed(v); }
+                            }
+                        }
+                        Row {
+                            later: true;
+                            title: @tr("Default sample rate");
+                            detail: @tr("Used for new Junctions and Cables.");
+                            Fixed { y: (parent.height - self.height) / 2; text: @tr("Follow PipeWire"); }
+                        }
+                        Row {
+                            title: @tr("Follow Omarchy (Setup > Language)");
+                            detail: root.follow-language ? @tr("Current language: {0}", root.language)
+                                : @tr("Off: JUNC uses the language you pick below.");
+                            JSwitch {
+                                y: (parent.height - self.height) / 2;
+                                label: @tr("Follow Omarchy (Setup > Language)");
+                                checked: root.follow-language;
+                                toggled(v) => { root.follow-language-changed(v); }
+                            }
+                        }
+                        Row {
+                            later: root.follow-language;
+                            active: root.lang-open;
+                            title: @tr("Language");
+                            detail: root.follow-language ? @tr("Follows Omarchy. Turn off the switch above to pick one.")
+                                : @tr("Shown by native name. Missing strings fall back to English.");
+                            if root.follow-language: Fixed {
+                                y: (parent.height - self.height) / 2;
+                                text: root.language;
+                            }
+                            // A select: the language at the start, the chevron at
+                            // the end; pressed while its picker is open.
+                            if !root.follow-language: JButton {
+                                y: (parent.height - self.height) / 2;
+                                width: 260px * Tokens.scale;
+                                spread: true;
+                                text: root.language;
+                                trailing-icon: Icons.chevD;
+                                tooltip: @tr("Language");
+                                controlled: true;
+                                checked: root.lang-open;
+                                clicked => { root.open-language-picker(); }
+                            }
                         }
                     }
-                }
-                Section {
-                    title: @tr("About");
-                    Row {
-                        first: true;
-                        title: @tr("Version");
-                        detail: @tr("JUNC for Linux");
-                        Text {
-                            text: root.version;
-                            color: Tokens.text-default;
-                            vertical-alignment: center;
+                    Section {
+                        title: @tr("Appearance");
+                        Row {
+                            first: true;
+                            title: @tr("Follow Omarchy theme");
+                            detail: @tr("Retints with omarchy-theme-set. Off: use the theme JUNC ships with.");
+                            JSwitch {
+                                y: (parent.height - self.height) / 2;
+                                label: @tr("Follow Omarchy theme");
+                                checked: root.follow-theme;
+                                toggled(v) => { root.follow-theme-changed(v); }
+                            }
                         }
                     }
-                    Row {
-                        title: @tr("License");
-                        detail: @tr("Free software under the GNU GPL.");
-                        // The licence, then where the source is (design;
-                        // no third-party list is installed to link to).
-                        HorizontalLayout {
-                            spacing: 14px * Tokens.scale;
+                    Section {
+                        title: @tr("About");
+                        Row {
+                            first: true;
+                            title: @tr("Version");
+                            detail: @tr("JUNC for Linux");
                             Text {
-                                text: "GPL-3.0-or-later";
+                                text: root.version;
                                 color: Tokens.text-default;
                                 vertical-alignment: center;
                             }
-                            TextLink {
-                                y: (parent.height - self.height) / 2;
-                                text: @tr("Source code");
-                                clicked => { root.open-source(); }
+                        }
+                        Row {
+                            title: @tr("License");
+                            detail: @tr("Free software under the GNU GPL.");
+                            // The licence, then where the source is (design;
+                            // no third-party list is installed to link to).
+                            HorizontalLayout {
+                                spacing: 14px * Tokens.scale;
+                                Text {
+                                    text: "GPL-3.0-or-later";
+                                    color: Tokens.text-default;
+                                    vertical-alignment: center;
+                                }
+                                TextLink {
+                                    y: (parent.height - self.height) / 2;
+                                    text: @tr("Source code");
+                                    clicked => { root.open-source(); }
+                                }
                             }
                         }
-                    }
-                    Row {
-                        title: @tr("Existing setups");
-                        detail: @tr("Bring in null-sink and pw-loopback setups.");
-                        JButton {
-                            y: (parent.height - self.height) / 2;
-                            text: @tr("Import…");
-                            enabled: root.can-import;
-                            clicked => { root.import(); }
+                        Row {
+                            title: @tr("Existing setups");
+                            detail: @tr("Bring in null-sink and pw-loopback setups.");
+                            JButton {
+                                y: (parent.height - self.height) / 2;
+                                text: @tr("Import…");
+                                enabled: root.can-import;
+                                clicked => { root.import(); }
+                            }
                         }
-                    }
-                    Row {
-                        title: @tr("Diagnostics");
-                        detail: @tr("Versions, Junction graph and recent logs. No audio, no personal data.");
-                        JButton {
-                            y: (parent.height - self.height) / 2;
-                            text: @tr("Copy bug report…");
-                            clicked => { root.open-report(); }
+                        Row {
+                            title: @tr("Diagnostics");
+                            detail: @tr("Versions, Junction graph and recent logs. No audio, no personal data.");
+                            JButton {
+                                y: (parent.height - self.height) / 2;
+                                text: @tr("Copy bug report…");
+                                clicked => { root.open-report(); }
+                            }
                         }
-                    }
-                    Row {
-                        title: @tr("System check");
-                        detail: @tr("Same checks as junc doctor.");
-                        JButton {
-                            y: (parent.height - self.height) / 2;
-                            text: @tr("Run checks");
-                            clicked => { root.open-doctor(); }
+                        Row {
+                            title: @tr("System check");
+                            detail: @tr("Same checks as junc doctor.");
+                            JButton {
+                                y: (parent.height - self.height) / 2;
+                                text: @tr("Run checks");
+                                clicked => { root.open-doctor(); }
+                            }
                         }
-                    }
-                    Row {
-                        title: @tr("Logs");
-                        detail: "journalctl --user -u juncd";
-                        JButton {
-                            y: (parent.height - self.height) / 2;
-                            text: @tr("Open logs");
-                            clicked => { root.open-logs(); }
+                        Row {
+                            title: @tr("Logs");
+                            detail: "journalctl --user -u juncd";
+                            JButton {
+                                y: (parent.height - self.height) / 2;
+                                text: @tr("Open logs");
+                                clicked => { root.open-logs(); }
+                            }
                         }
                     }
                 }
