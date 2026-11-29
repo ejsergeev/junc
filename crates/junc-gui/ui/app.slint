@@ -148,7 +148,10 @@ component SidebarRow inherits Rectangle {
                 size: 14px * Tokens.scale;
                 color: Tokens.text-subtle;
             }
+            // Centred on the 20 px row with the icon: the slider is a
+            // control's height and hung 6 px below it.
             JSlider {
+                y: (parent.height - self.height) / 2;
                 horizontal-stretch: 1;
                 label: @tr("{0} volume", root.item.name);
                 maximum: 100;
