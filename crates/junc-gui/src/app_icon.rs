@@ -1,0 +1,107 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! The app icon in the current theme's colours (design board 50, Omarchy
+//! template). Omarchy's launcher shows an app's icon as it is and looks in
+//! `~/.local/share/icons` before `/usr/share/icons`, so the GUI writes the
+//! icon there in the theme's background and accent whenever its theme
+//! changes. The packaged Tokyo Night icon stays the fallback. A file there
+//! that JUNC did not write is left alone.
+
+use crate::theme::Tokens;
+use std::path::{Path, PathBuf};
+
+/// Marks the files JUNC wrote, so a user's own icon is never replaced.
+const MARK: &str = "<!-- junc:themed-icon -->";
+
+/// The icon drawn with `t`'s window background and accent.
+pub fn svg(t: &Tokens) -> String {
+    let (bg, fg) = (t.surface_window.hex(), t.accent.hex());
+    format!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n{MARK}\n\
+         <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 24 24\">\n\
+         \x20 <rect x=\"1\" y=\"1\" width=\"22\" height=\"22\" fill=\"{bg}\" stroke=\"{fg}\" stroke-width=\"2\"/>\n\
+         \x20 <rect x=\"5\" y=\"5\" width=\"4\" height=\"4\" fill=\"{fg}\"/>\n\
+         \x20 <rect x=\"15\" y=\"15\" width=\"4\" height=\"4\" fill=\"{fg}\"/>\n\
+         \x20 <path d=\"M9 7h4v10h2\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"2\"/>\n\
+         </svg>\n"
+    )
+}
+
+/// `$XDG_DATA_HOME/icons/hicolor/scalable/apps/junc.svg`.
+pub fn path() -> Option<PathBuf> {
+    let data = std::env::var_os("XDG_DATA_HOME")
+        .filter(|v| !v.is_empty())
+        .map(PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").map(|h| Path::new(&h).join(".local/share")))?;
+    Some(data.join("icons/hicolor/scalable/apps/junc.svg"))
+}
+
+/// Writes the icon for `t` to `file` unless it is already there or the file
+/// is not JUNC's. Returns whether it wrote.
+pub fn write_to(file: &Path, t: &Tokens) -> std::io::Result<bool> {
+    let new = svg(t);
+    match std::fs::read_to_string(file) {
+        Ok(old) if old == new || !old.contains(MARK) => return Ok(false),
+        Ok(_) => {}
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+        Err(_) => return Ok(false),
+    }
+    if let Some(dir) = file.parent() {
+        std::fs::create_dir_all(dir)?;
+    }
+    let tmp = file.with_extension("svg.tmp");
+    std::fs::write(&tmp, new)?;
+    std::fs::rename(&tmp, file)?;
+    Ok(true)
+}
+
+/// Updates the user's icon for `t` off the UI thread; failures are ignored
+/// (the packaged icon remains).
+pub fn update(t: &Tokens) {
+    let Some(file) = path() else { return };
+    let t = t.clone();
+    let _ = std::thread::Builder::new()
+        .name("junc-icon".into())
+        .spawn(move || {
+            let _ = write_to(&file, &t);
+        });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::theme;
+
+    #[test]
+    fn the_icon_takes_the_theme_colours() {
+        let t = theme::fallback(true);
+        let s = svg(&t);
+        assert!(s.contains(&t.accent.hex()) && s.contains(&t.surface_window.hex()));
+        assert!(!s.contains("#7aa2f7"));
+    }
+
+    #[test]
+    fn writes_its_own_file_and_leaves_a_users_icon_alone() {
+        let dir = std::env::temp_dir().join(format!("junc-icon-test-{}", std::process::id()));
+        let file = dir.join("icons/junc.svg");
+        let dark = theme::fallback(false);
+        let light = theme::fallback(true);
+        assert!(write_to(&file, &dark).expect("icon file"));
+        assert!(
+            !write_to(&file, &dark).expect("icon file"),
+            "unchanged: no write"
+        );
+        assert!(write_to(&file, &light).expect("icon file"));
+        assert_eq!(
+            std::fs::read_to_string(&file).expect("icon file"),
+            svg(&light)
+        );
+        std::fs::write(&file, "<svg/>").expect("icon file");
+        assert!(
+            !write_to(&file, &dark).expect("icon file"),
+            "a user's icon stays"
+        );
+        assert_eq!(std::fs::read_to_string(&file).expect("icon file"), "<svg/>");
+        std::fs::remove_dir_all(&dir).expect("icon file");
+    }
+}

@@ -1981,8 +1981,14 @@ table; the CLI's catalogs come from `cargo xtask i18n build` into
 with `rsvg-convert` at build time, and the plugin is installed without its
 tests. The icons are design board 50: `packaging/icons/junc.svg`,
 `junc-16.svg` (pixel-aligned, used for 16 and 24 px) and
-`junc-symbolic.svg` (the tray's icon). The board's Omarchy icon template is
-not shipped: Omarchy 4 has no themed icon templates. The GUI sets its
+`junc-symbolic.svg` (the tray's icon). Omarchy 4 has no themed icon
+templates, so the board's Omarchy template is drawn by the GUI instead
+(owner's walkthrough, 2026-11-29): on start and on every theme change it
+writes `$XDG_DATA_HOME/icons/hicolor/scalable/apps/junc.svg` in the
+theme's background and accent (`junc-gui::app_icon`). Omarchy's launcher
+looks there before `/usr/share/icons`; the packaged icon is the fallback, and
+a file there that JUNC did not write is left alone. After a theme change
+made while the GUI is closed, the icon catches up when the GUI next starts. The GUI sets its
 Wayland app_id / X11 class to `junc`, matching `junc.desktop`. Completions
 and man pages are not built yet. CI's `package` job (both architectures)
 builds from the commit with `scripts/ci/package.sh` (pkgver
