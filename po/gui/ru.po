@@ -635,7 +635,7 @@ msgstr "{0} ← кан. {1}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Add Bus channels"
-msgstr "Добавить каналы Bus"
+msgstr "Добавить каналы шины"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Stereo pair"
@@ -655,7 +655,7 @@ msgstr "Приложения, выбравшие эту Junction, видят к�
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "A Bus has at most 64 channels."
-msgstr "У Bus не больше 64 каналов."
+msgstr "У шины не больше 64 каналов."
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Add"
@@ -768,7 +768,7 @@ msgstr "Добавить вход"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Bus"
-msgstr "Bus"
+msgstr "Шина"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Add Listen output"
@@ -816,11 +816,11 @@ msgstr "Вх. {0}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Bus channel {0} in"
-msgstr "Вход канала Bus {0}"
+msgstr "Вход канала шины {0}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Bus channel {0} out"
-msgstr "Выход канала Bus {0}"
+msgstr "Выход канала шины {0}"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Ch {0} → {1} {2}"
@@ -948,7 +948,7 @@ msgstr "Раздельные дорожки"
 
 #: crates/junc-gui/ui/screens/onboarding.slint
 msgid "Mic and one app on separate Bus channels, for editing later."
-msgstr "Микрофон и одно приложение на разных каналах Bus, для последующего монтажа."
+msgstr "Микрофон и одно приложение на разных каналах шины, для последующего монтажа."
 
 #: crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/view.slint
 msgid "Stream mix"
@@ -968,7 +968,7 @@ msgstr "Пустая Junction. Входы добавите сами."
 
 #: crates/junc-gui/ui/screens/onboarding.slint
 msgid "Bus Ch 1–2, nothing linked"
-msgstr "Bus кан. 1–2, ничего не связано"
+msgstr "Шина, кан. 1–2, ничего не связано"
 
 #: crates/junc-gui/ui/screens/onboarding.slint
 msgid "Start"
@@ -1008,7 +1008,7 @@ msgstr "Выбрать"
 
 #: crates/junc-gui/ui/screens/onboarding.slint
 msgid "Creates a Junction with both on Bus Ch 1–2 and no Listen output."
-msgstr "Создаёт Junction, где оба на Bus кан. 1–2, без выхода прослушивания."
+msgstr "Создаёт Junction, где оба на каналах шины 1–2, без выхода прослушивания."
 
 #: crates/junc-gui/ui/screens/onboarding.slint
 msgid "Create Junction"
@@ -1245,9 +1245,9 @@ msgstr "Связи"
 #: crates/junc-gui/ui/view.slint
 msgid "{n} Link between Inputs, Bus and Listen"
 msgid_plural "{n} Links between Inputs, Bus and Listen"
-msgstr[0] "{n} связь между входами, Bus и прослушиванием"
-msgstr[1] "{n} связи между входами, Bus и прослушиванием"
-msgstr[2] "{n} связей между входами, Bus и прослушиванием"
+msgstr[0] "{n} связь между входами, шиной и прослушиванием"
+msgstr[1] "{n} связи между входами, шиной и прослушиванием"
+msgstr[2] "{n} связей между входами, шиной и прослушиванием"
 
 #: crates/junc-gui/ui/view.slint
 msgid "Exported to {0}"
@@ -1365,7 +1365,7 @@ msgstr[2] "{n} связей"
 
 #: crates/junc-gui/ui/view.slint
 msgid "Bus {0}"
-msgstr "Bus {0}"
+msgstr "Шина {0}"
 
 #: crates/junc-gui/ui/view.slint
 msgid "{n} Listen output"

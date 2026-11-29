@@ -177,7 +177,7 @@ msgstr "У «{j}» каналы с 1 по {n}; канала {ch} нет."
 
 #: crates/junc-cli/src/edit.rs
 msgid "'{j}' needs at least one Bus channel."
-msgstr "«{j}» нужен хотя бы один канал Bus."
+msgstr "«{j}» нужен хотя бы один канал шины."
 
 #: crates/junc-cli/src/edit.rs
 msgid "'{t}' is not a channel number."
@@ -185,7 +185,7 @@ msgstr "«{t}» — не номер канала."
 
 #: crates/junc-cli/src/edit.rs
 msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
-msgstr "У «{j}» каналы Bus с 1 по {n}; канала {b} нет."
+msgstr "У «{j}» каналы шины с 1 по {n}; канала {b} нет."
 
 #: crates/junc-cli/src/edit.rs
 msgid "There is no link {a} → {b}."
@@ -297,9 +297,9 @@ msgstr "громкость {p}%"
 #: crates/junc-cli/src/human.rs
 msgid "{n} Bus channel"
 msgid_plural "{n} Bus channels"
-msgstr[0] "{n} канал Bus"
-msgstr[1] "{n} канала Bus"
-msgstr[2] "{n} каналов Bus"
+msgstr[0] "{n} канал шины"
+msgstr[1] "{n} канала шины"
+msgstr[2] "{n} каналов шины"
 
 #: crates/junc-cli/src/human.rs
 msgid "node {node}"
@@ -458,7 +458,7 @@ msgstr "{name} теперь устройство по умолчанию ({role}
 
 #: crates/junc-cli/src/main.rs
 msgid "{name} now has {n} Bus channels."
-msgstr "У {name} теперь каналов Bus: {n}."
+msgstr "У {name} теперь каналов шины: {n}."
 
 #: crates/junc-cli/src/main.rs
 msgid "{name} now plays to {output} ({id})."
@@ -742,9 +742,9 @@ msgstr "Установить громкость «{name}» на {p}%"
 #: crates/junc-ipc/src/plan.rs
 msgid "Give “{name}” {n} Bus channel"
 msgid_plural "Give “{name}” {n} Bus channels"
-msgstr[0] "Задать «{name}» {n} канал Bus"
-msgstr[1] "Задать «{name}» {n} канала Bus"
-msgstr[2] "Задать «{name}» {n} каналов Bus"
+msgstr[0] "Задать «{name}» {n} канал шины"
+msgstr[1] "Задать «{name}» {n} канала шины"
+msgstr[2] "Задать «{name}» {n} каналов шины"
 
 #: crates/junc-ipc/src/plan.rs
 msgid "Change the settings of “{name}”"
