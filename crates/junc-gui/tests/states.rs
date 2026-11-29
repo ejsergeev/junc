@@ -1102,6 +1102,19 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     key(&w, "\n");
     settle();
     assert!(view.get_tpl_open());
+    // A template with slots asks for them; Back returns to the picker it
+    // came from, not to onboarding's starting points.
+    view.set_tpl_cursor(2);
+    key(&w, "\n");
+    settle();
+    assert_eq!(view.get_onboarding(), 3);
+    ElementHandle::find_by_accessible_label(&w, "Back")
+        .next()
+        .expect("Back")
+        .invoke_accessible_default_action();
+    settle();
+    assert_eq!(view.get_onboarding(), 0, "not onboarding's step 2");
+    assert!(view.get_tpl_open(), "back in the template picker");
     view.set_tpl_cursor(6);
     key(&w, "\n");
     settle();

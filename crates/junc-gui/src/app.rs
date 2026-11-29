@@ -78,6 +78,8 @@ pub struct App {
     /// Board 48's rows and those the search shows.
     tpl_rows: Vec<TplRow>,
     tpl_shown: Vec<usize>,
+    /// The picker lists presets alone (Import preset…).
+    tpl_presets_only: bool,
     /// Where presets are, when not the user's (scenarios).
     presets: Option<PathBuf>,
     /// The language picker's rows (board 31).
@@ -143,6 +145,9 @@ struct SlotForm {
     /// The slot whose picker is open, and its rows (value, name, icon).
     picking: Option<usize>,
     rows: Vec<(String, String, Icon)>,
+    /// Opened from the template picker (board 48), not onboarding: Back
+    /// returns there, with presets alone when it listed only those.
+    from_picker: Option<bool>,
 }
 
 /// A slot's name as the form shows it: its id, capitalized ("Mic").
@@ -348,6 +353,7 @@ pub fn install(
         form: None,
         tpl_rows: Vec::new(),
         tpl_shown: Vec::new(),
+        tpl_presets_only: false,
         presets: None,
         languages: Vec::new(),
         overridden: Vec::new(),
@@ -485,10 +491,7 @@ pub fn install(
         view.on_slots_create(move || c(&App::create_from_slots));
         let c = call.clone();
         view.on_slots_back(move || {
-            c(&|a| {
-                a.form = None;
-                a.set_step(Some(Step::Templates));
-            });
+            c(&App::slots_back);
         });
         let c = call.clone();
         view.on_group_toggled(move |card, first| c(&|a| a.toggle_group(card, first)));
@@ -882,7 +885,9 @@ impl App {
 
     /// Board 49's form for `preset`, titled by template id or name.
     fn open_form(&mut self, title: &str, preset: junc_core::preset::Preset) {
+        let from_picker = self.onboarding.is_none().then_some(self.tpl_presets_only);
         self.form = Some(SlotForm {
+            from_picker,
             template: title.to_owned(),
             filled: vec![None; preset.header.slot.len()],
             preset,
@@ -915,6 +920,7 @@ impl App {
         presets.sort();
         rows.extend(presets.into_iter().map(TplRow::Preset));
         self.tpl_rows = rows;
+        self.tpl_presets_only = presets_only;
         if let Some(w) = self.window.upgrade() {
             let view = w.global::<View>();
             view.set_tpl_search("".into());
@@ -1020,6 +1026,19 @@ impl App {
                     self.open_form(&name, preset);
                 }
             }
+        }
+    }
+
+    /// Board 49's Back: to where the form was opened from, the template
+    /// picker or onboarding's starting points.
+    pub fn slots_back(&mut self) {
+        let from = self.form.take().and_then(|f| f.from_picker);
+        match from {
+            Some(presets_only) => {
+                self.set_step(None);
+                self.open_templates(presets_only);
+            }
+            None => self.set_step(Some(Step::Templates)),
         }
     }
 
