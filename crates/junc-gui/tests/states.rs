@@ -588,6 +588,23 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     mock_elapsed_time(std::time::Duration::from_millis(800));
     let tip = w.global::<TipLayer>();
     assert!(tip.get_shown());
+    // Focus starts on Cancel; Tab goes round the two buttons and stays in
+    // the dialog: Space on Delete does nothing (it needs Ctrl+Enter), and
+    // after Tab, Tab and Shift+Tab, Shift+Tab, Tab, Tab it is on Cancel.
+    key(&w, Key::Tab);
+    key(&w, " ");
+    settle();
+    assert!(view.get_confirming(), "Delete has the focus");
+    for k in [Key::Tab, Key::Backtab, Key::Backtab, Key::Tab, Key::Tab] {
+        key(&w, k);
+    }
+    key(&w, " ");
+    settle();
+    assert!(!view.get_confirming(), "Cancel has the focus again");
+    assert_eq!(count(&mock), 2);
+    ctrl(&w, &SharedString::from(Key::Delete));
+    settle();
+    assert!(view.get_confirming());
     key(&w, Key::Escape);
     settle();
     assert!(!view.get_confirming());

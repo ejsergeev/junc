@@ -36,6 +36,12 @@ export component JConfirm inherits Rectangle {
         key-pressed(e) => {
             if e.text == Key.Escape { root.cancelled(); return accept; }
             if e.text == "\n" && e.modifiers.control { root.confirmed(); return accept; }
+            // A modal: Tab and Shift+Tab go round its two buttons and never
+            // out to the window behind it.
+            if e.text == Key.Tab || e.text == Key.Backtab {
+                if cancel.has-focus { confirm.focus(); } else { cancel.focus(); }
+                return accept;
+            }
             reject
         }
         VerticalLayout {
@@ -93,7 +99,7 @@ export component JConfirm inherits Rectangle {
                     shortcut: "Esc";
                     clicked => { root.cancelled(); }
                 }
-                JButton {
+                confirm := JButton {
                     text: root.confirm-text;
                     icon: root.confirm-icon;
                     destructive: true;

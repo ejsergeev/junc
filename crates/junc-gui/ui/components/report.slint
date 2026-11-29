@@ -28,136 +28,140 @@ export component JReport inherits Rectangle {
         key-pressed(e) => {
             if e.text == Key.Escape { root.cancelled(); return accept; }
             if e.text == "\n" && root.ready { root.copy(); return accept; }
+            // A modal: Tab and Shift+Tab go round it and never out to the
+            // window behind it.
+            if e.text == Key.Tab && (copy.has-focus || (!root.ready && cancel.has-focus)) { cancel.focus(); return accept; }
+            if e.text == Key.Backtab && cancel.has-focus { if root.ready { copy.focus(); } else { cancel.focus(); } return accept; }
             reject
         }
-    }
-    VerticalLayout {
-        padding: Tokens.space-panel-pad;
-        spacing: Tokens.space-panel-gap;
-        Text {
-            text: @tr("Copy bug report");
-            font-size: Tokens.type-heading;
-            line-height-factor: Tokens.line-heading;
-            color: Tokens.text-strong;
-        }
-        Text {
-            text: @tr("Paste it into an issue. JUNC sends nothing by itself.");
-            color: Tokens.text-default;
-            line-height-factor: Tokens.line-block;
-            wrap: word-wrap;
-        }
-        Rectangle {
-            background: Tokens.surface-card;
-            border-width: Tokens.border;
-            border-color: Tokens.line-divider;
-            VerticalLayout {
-                padding: Tokens.border;
-                for r[i] in [
-                    { on: true, title: @tr("Versions"), text: @tr("JUNC, PipeWire, WirePlumber, kernel") },
-                    { on: true, title: @tr("Junction graph"), text: @tr("Junctions, Cables, Links, sample rate, quantum") },
-                    { on: true, title: @tr("Recent logs"), text: @tr("Last {0} lines of {1}", 200, "journalctl --user -u juncd") },
-                    { on: false, title: @tr("Audio"), text: @tr("Never included") },
-                    { on: false, title: @tr("Personal data"), text: @tr("User name and home paths replaced with ~") },
-                ]: Rectangle {
-                    height: 32px * Tokens.scale;
-                    accessible-role: list-item;
-                    accessible-label: r.title;
-                    accessible-description: r.text;
-                    if i > 0: Rectangle {
-                        y: 0;
-                        height: Tokens.border;
-                        background: Tokens.line-divider;
-                    }
-                    HorizontalLayout {
-                        padding-left: 14px * Tokens.scale;
-                        spacing: 10px * Tokens.scale;
-                        Rectangle {
-                            width: 16px * Tokens.scale;
-                            height: 16px * Tokens.scale;
-                            y: (parent.height - self.height) / 2;
-                            border-width: Tokens.border;
-                            border-color: r.on ? Tokens.status-ok : Tokens.text-subtle;
-                            JIcon {
-                                x: (parent.width - self.width) / 2;
-                                y: (parent.height - self.height) / 2;
-                                d: r.on ? Icons.check : Icons.x;
-                                size: 10px * Tokens.scale;
-                                color: r.on ? Tokens.status-ok : Tokens.text-subtle;
-                            }
-                        }
-                        Text {
-                            width: 140px * Tokens.scale;
-                            text: r.title;
-                            color: Tokens.text-strong;
-                            vertical-alignment: center;
-                            accessible-role: none;
-                        }
-                        Text {
-                            text: r.text;
-                            color: Tokens.text-subtle;
-                            font-size: Tokens.type-body-small;
-                            vertical-alignment: center;
-                            accessible-role: none;
-                        }
-                    }
-                }
+        VerticalLayout {
+            padding: Tokens.space-panel-pad;
+            spacing: Tokens.space-panel-gap;
+            Text {
+                text: @tr("Copy bug report");
+                font-size: Tokens.type-heading;
+                line-height-factor: Tokens.line-heading;
+                color: Tokens.text-strong;
             }
-        }
-        // Design: on surface.sidebar, padding 10 × 14, 11 px lines 18 apart.
-        Rectangle {
-            background: Tokens.surface-sidebar;
-            border-width: Tokens.border;
-            border-color: Tokens.line-divider;
-            // Tall enough for every line: nothing past its border.
-            height: max(80px * Tokens.scale, preview.preferred-height + 20px * Tokens.scale);
-            preview := Text {
-                x: 14px * Tokens.scale;
-                y: 10px * Tokens.scale;
-                width: parent.width - 28px * Tokens.scale;
-                text: root.ready ? root.preview : @tr("Collecting…");
+            Text {
+                text: @tr("Paste it into an issue. JUNC sends nothing by itself.");
                 color: Tokens.text-default;
-                font-size: Tokens.type-body-small;
-                line-height-factor: 18 / (11 * 1.32);
+                line-height-factor: Tokens.line-block;
                 wrap: word-wrap;
             }
-        }
-        HorizontalLayout {
-            spacing: Tokens.space-row-gap;
-            // In full, the command brighter (design); it takes two lines
-            // beside the buttons.
-            VerticalLayout {
-                horizontal-stretch: 1;
-                alignment: center;
-                spacing: 2px * Tokens.scale;
-                Text {
-                    text: @tr("Same report in a terminal:");
-                    color: Tokens.text-subtle;
+            Rectangle {
+                background: Tokens.surface-card;
+                border-width: Tokens.border;
+                border-color: Tokens.line-divider;
+                VerticalLayout {
+                    padding: Tokens.border;
+                    for r[i] in [
+                        { on: true, title: @tr("Versions"), text: @tr("JUNC, PipeWire, WirePlumber, kernel") },
+                        { on: true, title: @tr("Junction graph"), text: @tr("Junctions, Cables, Links, sample rate, quantum") },
+                        { on: true, title: @tr("Recent logs"), text: @tr("Last {0} lines of {1}", 200, "journalctl --user -u juncd") },
+                        { on: false, title: @tr("Audio"), text: @tr("Never included") },
+                        { on: false, title: @tr("Personal data"), text: @tr("User name and home paths replaced with ~") },
+                    ]: Rectangle {
+                        height: 32px * Tokens.scale;
+                        accessible-role: list-item;
+                        accessible-label: r.title;
+                        accessible-description: r.text;
+                        if i > 0: Rectangle {
+                            y: 0;
+                            height: Tokens.border;
+                            background: Tokens.line-divider;
+                        }
+                        HorizontalLayout {
+                            padding-left: 14px * Tokens.scale;
+                            spacing: 10px * Tokens.scale;
+                            Rectangle {
+                                width: 16px * Tokens.scale;
+                                height: 16px * Tokens.scale;
+                                y: (parent.height - self.height) / 2;
+                                border-width: Tokens.border;
+                                border-color: r.on ? Tokens.status-ok : Tokens.text-subtle;
+                                JIcon {
+                                    x: (parent.width - self.width) / 2;
+                                    y: (parent.height - self.height) / 2;
+                                    d: r.on ? Icons.check : Icons.x;
+                                    size: 10px * Tokens.scale;
+                                    color: r.on ? Tokens.status-ok : Tokens.text-subtle;
+                                }
+                            }
+                            Text {
+                                width: 140px * Tokens.scale;
+                                text: r.title;
+                                color: Tokens.text-strong;
+                                vertical-alignment: center;
+                                accessible-role: none;
+                            }
+                            Text {
+                                text: r.text;
+                                color: Tokens.text-subtle;
+                                font-size: Tokens.type-body-small;
+                                vertical-alignment: center;
+                                accessible-role: none;
+                            }
+                        }
+                    }
+                }
+            }
+            // Design: on surface.sidebar, padding 10 × 14, 11 px lines 18 apart.
+            Rectangle {
+                background: Tokens.surface-sidebar;
+                border-width: Tokens.border;
+                border-color: Tokens.line-divider;
+                // Tall enough for every line: nothing past its border.
+                height: max(80px * Tokens.scale, preview.preferred-height + 20px * Tokens.scale);
+                preview := Text {
+                    x: 14px * Tokens.scale;
+                    y: 10px * Tokens.scale;
+                    width: parent.width - 28px * Tokens.scale;
+                    text: root.ready ? root.preview : @tr("Collecting…");
+                    color: Tokens.text-default;
                     font-size: Tokens.type-body-small;
+                    line-height-factor: 18 / (11 * 1.32);
                     wrap: word-wrap;
                 }
-                Text {
-                    text: "junc doctor --bug-report";
-                    color: Tokens.text-strong;
-                    font-size: Tokens.type-body-small;
-                    wrap: word-wrap;
+            }
+            HorizontalLayout {
+                spacing: Tokens.space-row-gap;
+                // In full, the command brighter (design); it takes two lines
+                // beside the buttons.
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    alignment: center;
+                    spacing: 2px * Tokens.scale;
+                    Text {
+                        text: @tr("Same report in a terminal:");
+                        color: Tokens.text-subtle;
+                        font-size: Tokens.type-body-small;
+                        wrap: word-wrap;
+                    }
+                    Text {
+                        text: "junc doctor --bug-report";
+                        color: Tokens.text-strong;
+                        font-size: Tokens.type-body-small;
+                        wrap: word-wrap;
+                    }
                 }
-            }
-            JButton {
-                text: @tr("Cancel");
-                shortcut: "Esc";
-                clicked => { root.cancelled(); }
-            }
-            JButton {
-                text: @tr("Save to file…");
-                enabled: root.ready;
-                clicked => { root.save(); }
-            }
-            JButton {
-                text: @tr("Copy");
-                shortcut: "Enter";
-                filled: true;
-                enabled: root.ready;
-                clicked => { root.copy(); }
+                cancel := JButton {
+                    text: @tr("Cancel");
+                    shortcut: "Esc";
+                    clicked => { root.cancelled(); }
+                }
+                JButton {
+                    text: @tr("Save to file…");
+                    enabled: root.ready;
+                    clicked => { root.save(); }
+                }
+                copy := JButton {
+                    text: @tr("Copy");
+                    shortcut: "Enter";
+                    filled: true;
+                    enabled: root.ready;
+                    clicked => { root.copy(); }
+                }
             }
         }
     }

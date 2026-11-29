@@ -73,14 +73,15 @@ export component JButton inherits Rectangle {
     horizontal-stretch: 0;
     min-width: root.pad-start + root.pad-end + root.icon-w + root.trail-w
         + min(label.preferred-width, 3 * Tokens.type-body);
-    background: root.destructive ? Tokens.status-urgent.with-alpha(0.08)
+    // Destructive: the urgent colour, stronger on hover and focus.
+    background: root.destructive ? Tokens.status-urgent.with-alpha(root.hover || focus.has-focus ? 0.18 : 0.08)
         : root.filled ? (root.hover && root.enabled ? Tokens.accent.mix(Tokens.text-strong, 0.85) : Tokens.accent)
         : root.quiet ? (root.checked ? Tokens.control-selected-fill : root.hover || focus.has-focus ? Tokens.control-hover-fill : transparent)
         : root.segment ? ControlState.fill(root.hover, false, root.pressed, root.checked)
         : root.flat && !root.hover && !focus.has-focus ? transparent
         : ControlState.fill(root.hover || root.primary, focus.has-focus, root.pressed, root.checked);
     border-width: Tokens.border;
-    border-color: root.destructive ? Tokens.status-urgent.with-alpha(0.4)
+    border-color: root.destructive ? (focus.has-focus ? Tokens.status-urgent : Tokens.status-urgent.with-alpha(root.hover ? 0.7 : 0.4))
         : root.filled ? (focus.has-focus ? Tokens.text-strong : Tokens.accent)
         : root.quiet ? (focus.has-focus ? Tokens.control-focus-border : transparent)
         : root.segment ? (focus.has-focus ? Tokens.control-focus-border : Tokens.control-normal-border)

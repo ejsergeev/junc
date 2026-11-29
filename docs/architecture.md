@@ -1139,7 +1139,7 @@ Spec sheet:
 | Picker | `JPicker` (`PopupWindow`) | **Root exposed as dialog with label** (best available role; upstream issue filed), **search field labelled**, ↑↓ Enter Esc, focus trapped, focus returns to opener. |
 | Empty state | `JEmptyState` | First Tab stop in its column. |
 | Checklist row | `JCheckRow` | ok/waiting/missing/mismatch; code field + Copy. |
-| Confirm dialog | `JConfirm` | Focus on Cancel; destructive needs Ctrl+Enter; Esc cancels. |
+| Confirm dialog | `JConfirm` | Focus on Cancel; destructive needs Ctrl+Enter; Esc cancels. Tab and Shift+Tab go round its buttons (every modal dialog keeps the focus inside); a focused destructive button shows it in a full urgent border. |
 | Inline text field | `JInlineField` | **`accessible-label`**; Enter save, Esc restore, blur save. |
 | Language row | `JLanguageRow` | Follow Omarchy switch + disabled select. |
 | Pro Audio badge, Badge | `JBadge` | Never interactive. |

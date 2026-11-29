@@ -27,142 +27,158 @@ export component JExport inherits Rectangle {
 
     public function open() { name.focus(); name.select-all(); }
 
-    // Design: padding 18, 14 between parts; a 90 px label column 14 px
-    // from its field, 8 px between the two rows.
-    VerticalLayout {
-        padding: Tokens.space-panel-pad;
-        spacing: Tokens.space-panel-gap;
-        Text {
-            text: @tr("Export preset") + " · " + root.title;
-            font-size: Tokens.type-heading;
-            line-height-factor: Tokens.line-heading;
-            color: Tokens.text-strong;
+    // Esc anywhere in it cancels. A modal: Tab and Shift+Tab go round it
+    // and never out to the window behind it.
+    FocusScope {
+        key-pressed(e) => {
+            if e.text == Key.Escape { root.cancelled(); return accept; }
+            if e.text == Key.Tab && (ok.has-focus || (root.file == "" && cancel.has-focus)) {
+                name.focus();
+                return accept;
+            }
+            if e.text == Key.Backtab && name.has-focus {
+                if root.file != "" { ok.focus(); } else { cancel.focus(); }
+                return accept;
+            }
+            reject
         }
+        // Design: padding 18, 14 between parts; a 90 px label column 14 px
+        // from its field, 8 px between the two rows.
         VerticalLayout {
-        spacing: Tokens.space-row-gap;
-        HorizontalLayout {
+            padding: Tokens.space-panel-pad;
             spacing: Tokens.space-panel-gap;
             Text {
-                width: 90px * Tokens.scale;
-                text: @tr("File name");
-                color: Tokens.text-subtle;
-                vertical-alignment: center;
+                text: @tr("Export preset") + " · " + root.title;
+                font-size: Tokens.type-heading;
+                line-height-factor: Tokens.line-heading;
+                color: Tokens.text-strong;
             }
-            Rectangle {
-                height: Tokens.size-control;
-                border-width: Tokens.border;
-                border-color: Tokens.accent;
-                background: Tokens.control-focus-fill;
-                name := TextInput {
-                    x: Tokens.space-control-pad-x;
-                    width: parent.width - 2 * Tokens.space-control-pad-x;
-                    height: parent.height;
-                    vertical-alignment: center;
-                    single-line: true;
-                    text <=> root.file;
-                    color: Tokens.text-strong;
-                    selection-background-color: Tokens.text-selection-fill;
-                    accessible-label: @tr("File name");
-                    key-pressed(e) => {
-                        if e.text == Key.Escape { root.cancelled(); return accept; }
-                        reject
-                    }
-                    accepted => { root.export(); }
-                }
-            }
-        }
-        HorizontalLayout {
-            spacing: Tokens.space-panel-gap;
-            Text {
-                width: 90px * Tokens.scale;
-                text: @tr("Save to");
-                color: Tokens.text-subtle;
-                vertical-alignment: center;
-            }
-            Rectangle {
-                height: Tokens.size-control;
-                background: Tokens.control-normal-fill;
-                border-width: Tokens.border;
-                border-color: Tokens.control-normal-border;
-                Text {
-                    x: Tokens.space-control-pad-x;
-                    text: root.dir;
-                    color: Tokens.text-default;
-                    vertical-alignment: center;
-                }
-            }
-        }
-        }
-        Rectangle {
-            background: Tokens.surface-card;
-            border-width: Tokens.border;
-            border-color: Tokens.line-divider;
             VerticalLayout {
-                padding: Tokens.border;
-                for r[i] in root.rows: Rectangle {
-                    height: 44px * Tokens.scale;
-                    accessible-role: list-item;
-                    accessible-label: r.title;
-                    accessible-description: r.detail;
-                    if i > 0: Rectangle {
-                        y: 0;
-                        height: Tokens.border;
-                        background: Tokens.line-divider;
+            spacing: Tokens.space-row-gap;
+            HorizontalLayout {
+                spacing: Tokens.space-panel-gap;
+                Text {
+                    width: 90px * Tokens.scale;
+                    text: @tr("File name");
+                    color: Tokens.text-subtle;
+                    vertical-alignment: center;
+                }
+                Rectangle {
+                    height: Tokens.size-control;
+                    border-width: Tokens.border;
+                    border-color: Tokens.accent;
+                    background: Tokens.control-focus-fill;
+                    name := TextInput {
+                        x: Tokens.space-control-pad-x;
+                        width: parent.width - 2 * Tokens.space-control-pad-x;
+                        height: parent.height;
+                        vertical-alignment: center;
+                        single-line: true;
+                        text <=> root.file;
+                        color: Tokens.text-strong;
+                        selection-background-color: Tokens.text-selection-fill;
+                        accessible-label: @tr("File name");
+                        key-pressed(e) => {
+                            if e.text == Key.Escape { root.cancelled(); return accept; }
+                            reject
+                        }
+                        accepted => { root.export(); }
                     }
-                    HorizontalLayout {
-                        padding-left: 14px * Tokens.scale;
-                        padding-right: 14px * Tokens.scale;
-                        spacing: 12px * Tokens.scale;
-                        JCheckBox {
-                            y: (parent.height - self.height) / 2;
-                            checked: true;
+                }
+            }
+            HorizontalLayout {
+                spacing: Tokens.space-panel-gap;
+                Text {
+                    width: 90px * Tokens.scale;
+                    text: @tr("Save to");
+                    color: Tokens.text-subtle;
+                    vertical-alignment: center;
+                }
+                Rectangle {
+                    height: Tokens.size-control;
+                    background: Tokens.control-normal-fill;
+                    border-width: Tokens.border;
+                    border-color: Tokens.control-normal-border;
+                    Text {
+                        x: Tokens.space-control-pad-x;
+                        text: root.dir;
+                        color: Tokens.text-default;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+            }
+            Rectangle {
+                background: Tokens.surface-card;
+                border-width: Tokens.border;
+                border-color: Tokens.line-divider;
+                VerticalLayout {
+                    padding: Tokens.border;
+                    for r[i] in root.rows: Rectangle {
+                        height: 44px * Tokens.scale;
+                        accessible-role: list-item;
+                        accessible-label: r.title;
+                        accessible-description: r.detail;
+                        if i > 0: Rectangle {
+                            y: 0;
+                            height: Tokens.border;
+                            background: Tokens.line-divider;
                         }
-                        Text {
-                            width: 80px * Tokens.scale;
-                            text: r.title;
-                            color: Tokens.text-strong;
-                            vertical-alignment: center;
-                            accessible-role: none;
-                        }
-                        Text {
-                            horizontal-stretch: 1;
-                            text: r.detail;
-                            color: Tokens.text-subtle;
-                            font-size: Tokens.type-body-small;
-                            vertical-alignment: center;
-                            overflow: elide;
-                            accessible-role: none;
-                        }
-                        if r.device: JBadge {
-                            y: (parent.height - self.height) / 2;
-                            text: @tr("device-specific");
-                            kind: "caution";
+                        HorizontalLayout {
+                            padding-left: 14px * Tokens.scale;
+                            padding-right: 14px * Tokens.scale;
+                            spacing: 12px * Tokens.scale;
+                            JCheckBox {
+                                y: (parent.height - self.height) / 2;
+                                checked: true;
+                            }
+                            Text {
+                                width: 80px * Tokens.scale;
+                                text: r.title;
+                                color: Tokens.text-strong;
+                                vertical-alignment: center;
+                                accessible-role: none;
+                            }
+                            Text {
+                                horizontal-stretch: 1;
+                                text: r.detail;
+                                color: Tokens.text-subtle;
+                                font-size: Tokens.type-body-small;
+                                vertical-alignment: center;
+                                overflow: elide;
+                                accessible-role: none;
+                            }
+                            if r.device: JBadge {
+                                y: (parent.height - self.height) / 2;
+                                text: @tr("device-specific");
+                                kind: "caution";
+                            }
                         }
                     }
                 }
             }
-        }
-        Text {
-            text: @tr("Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in.");
-            color: Tokens.text-subtle;
-            font-size: Tokens.type-body-small;
-            line-height-factor: Tokens.line-small;
-            wrap: word-wrap;
-        }
-        HorizontalLayout {
-            alignment: end;
-            spacing: Tokens.space-row-gap;
-            JButton {
-                text: @tr("Cancel");
-                shortcut: "Esc";
-                clicked => { root.cancelled(); }
+            Text {
+                text: @tr("Device-specific items are matched by name on import. Devices that aren't there show as offline until you plug them in.");
+                color: Tokens.text-subtle;
+                font-size: Tokens.type-body-small;
+                line-height-factor: Tokens.line-small;
+                wrap: word-wrap;
             }
-            JButton {
-                text: @tr("Export");
-                shortcut: "Enter";
-                filled: true;
-                enabled: root.file != "";
-                clicked => { root.export(); }
+            HorizontalLayout {
+                alignment: end;
+                spacing: Tokens.space-row-gap;
+                cancel := JButton {
+                    text: @tr("Cancel");
+                    shortcut: "Esc";
+                    clicked => { root.cancelled(); }
+                }
+                ok := JButton {
+                    text: @tr("Export");
+                    shortcut: "Enter";
+                    filled: true;
+                    enabled: root.file != "";
+                    clicked => { root.export(); }
+                }
             }
         }
     }
