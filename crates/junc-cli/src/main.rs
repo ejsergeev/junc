@@ -320,13 +320,26 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             expect_revision,
         } => {
             let text = read_input(&file)?;
+            // The daemon checks the text as its own config file: point its
+            // diagnostics at the file given (`-`: standard input).
+            let at_file = |mut e: ErrorBody| {
+                let name = file.display().to_string();
+                for d in &mut e.diagnostics {
+                    if let Some(l) = &mut d.location {
+                        l.file.clone_from(&name);
+                    }
+                }
+                e
+            };
             if dry_run {
                 let (_, rev) = c.get_config()?;
-                let plan = c.plan(&text)?;
+                let plan = c.plan(&text).map_err(at_file)?;
                 let out = human::plan(&plan, true);
                 Ok(done(rev, json!({ "applied": false, "plan": plan }), out))
             } else {
-                let (rev, plan) = c.apply(&text, expect_revision.unwrap_or(0))?;
+                let (rev, plan) = c
+                    .apply(&text, expect_revision.unwrap_or(0))
+                    .map_err(at_file)?;
                 let plan: Value = serde_json::from_str(&plan).unwrap_or(Value::Null);
                 let parsed = serde_json::from_value(plan.clone()).ok();
                 let out = parsed.map_or_else(String::new, |p| human::plan(&p, false));
