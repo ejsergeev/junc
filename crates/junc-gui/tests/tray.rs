@@ -167,3 +167,45 @@ fn the_menu_is_a_dbusmenu_tree_and_clicks_come_back() {
         Event::Open
     );
 }
+
+/// A StatusNotifierWatcher that reports each registered item.
+struct Watcher(std::sync::mpsc::Sender<String>);
+
+#[zbus::interface(name = "org.kde.StatusNotifierWatcher")]
+impl Watcher {
+    fn register_status_notifier_item(&self, service: String) {
+        let _ = self.0.send(service);
+    }
+}
+
+fn watcher(address: &str) -> (zbus::Connection, std::sync::mpsc::Receiver<String>) {
+    let (tx, rx) = channel();
+    let conn = zbus::block_on(
+        zbus::connection::Builder::address(address)
+            .name("org.kde.StatusNotifierWatcher")
+            .serve_at("/StatusNotifierWatcher", Watcher(tx))
+            .build(),
+    )
+    .expect("watcher");
+    (conn, rx)
+}
+
+#[test]
+fn the_item_registers_again_with_every_new_watcher() {
+    let Some((_bus, address)) = private_bus() else {
+        eprintln!("skipped: no dbus-daemon");
+        return;
+    };
+    let (tray, shown) = Tray::start(Some(&address), |_| {}).expect("tray");
+    assert!(!shown, "no shell yet");
+    // The shell starts after JUNC, then crashes and comes back: both of
+    // its watchers learn about the item.
+    for _ in 0..2 {
+        let (conn, rx) = watcher(&address);
+        assert_eq!(
+            rx.recv_timeout(Duration::from_secs(5)).expect("registered"),
+            tray.name()
+        );
+        drop(conn);
+    }
+}

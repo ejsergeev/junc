@@ -1722,7 +1722,9 @@ on zbus 6 (`junc-gui/src/tray.rs`), not `ksni`: `ksni` is Unlicense (not
 in `deny.toml`'s list) and brings zbus 5 and tokio beside zbus 6 (owner
 decision 2026-11-27). The item is served as
 `org.kde.StatusNotifierItem-<pid>-1` and registered with the shell's
-StatusNotifierWatcher; without one there is no tray. The window builds
+StatusNotifierWatcher; without one there is no tray. Every new owner
+of the watcher's name (the shell started after JUNC, or restarted after a
+crash or an update) gets the item registered again. The window builds
 the menu in its language ("Capturing: …" when apps are captured, one
 checkmark item per Junction or Cable, Open JUNC, Quit) and the tray
 serves it; a new menu is a new layout revision (`LayoutUpdated`). A

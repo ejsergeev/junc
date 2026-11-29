@@ -270,6 +270,40 @@ impl std::fmt::Debug for Tray {
     }
 }
 
+/// The shell's StatusNotifierWatcher.
+const WATCHER: &str = "org.kde.StatusNotifierWatcher";
+
+/// Asks the watcher to show the item `name`; false without a watcher.
+async fn register(conn: &zbus::Connection, name: &str) -> bool {
+    conn.call_method(
+        Some(WATCHER),
+        "/StatusNotifierWatcher",
+        Some(WATCHER),
+        "RegisterStatusNotifierItem",
+        &(name),
+    )
+    .await
+    .is_ok()
+}
+
+/// Registers again whenever a watcher appears: the shell restarted (a
+/// crash or an update; its new watcher knows no items) or started after
+/// JUNC. The thread sleeps on the signal stream, so it costs no wakeups.
+fn reregister(conn: zbus::Connection, name: String, mut owners: fdo::NameOwnerChangedStream) {
+    let _ = std::thread::Builder::new()
+        .name("junc-tray".into())
+        .spawn(move || {
+            zbus::block_on(async move {
+                use futures_util::StreamExt;
+                while let Some(change) = owners.next().await {
+                    if change.args().is_ok_and(|a| a.new_owner().is_some()) {
+                        let _ = register(&conn, &name).await;
+                    }
+                }
+            });
+        });
+}
+
 impl Tray {
     /// Serves the tray on `address` (tests) or the session bus and asks
     /// the shell's StatusNotifierWatcher to show it. Fails without a bus;
@@ -282,7 +316,7 @@ impl Tray {
         let events: Arc<dyn Fn(Event) + Send + Sync> = Arc::new(events);
         let shared: Shared = Arc::new(Mutex::new((1, Vec::new())));
         let name = format!("org.kde.StatusNotifierItem-{}-1", std::process::id());
-        let (conn, registered) = zbus::block_on(async {
+        let (conn, registered, owners) = zbus::block_on(async {
             let builder = match address {
                 Some(a) => zbus::connection::Builder::address(a),
                 None => zbus::connection::Builder::session(),
@@ -304,18 +338,16 @@ impl Tray {
                 )
                 .build()
                 .await?;
-            let registered = conn
-                .call_method(
-                    Some("org.kde.StatusNotifierWatcher"),
-                    "/StatusNotifierWatcher",
-                    Some("org.kde.StatusNotifierWatcher"),
-                    "RegisterStatusNotifierItem",
-                    &(name.as_str()),
-                )
-                .await
-                .is_ok();
-            zbus::Result::Ok((conn, registered))
+            // Subscribed before registering, so a shell that starts in
+            // between is not missed.
+            let owners = fdo::DBusProxy::new(&conn)
+                .await?
+                .receive_name_owner_changed_with_args(&[(0, WATCHER)])
+                .await?;
+            let registered = register(&conn, &name).await;
+            zbus::Result::Ok((conn, registered, owners))
         })?;
+        reregister(conn.clone(), name, owners);
         Ok((Self { conn, shared }, registered))
     }
 
