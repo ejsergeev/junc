@@ -13,6 +13,7 @@
 //! reconnects; objects JUNC created linger in the server and are adopted
 //! again by the planner (§3.6).
 
+pub mod light;
 #[cfg(feature = "meter")]
 pub mod meter;
 mod session;

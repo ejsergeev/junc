@@ -16,7 +16,6 @@
 mod gate;
 mod gui;
 mod latency;
-mod light;
 mod run;
 mod trace;
 

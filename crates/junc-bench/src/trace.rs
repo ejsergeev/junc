@@ -17,8 +17,8 @@
 //! **juncd** is the total less **ports**: from the app's ports, which juncd
 //! cannot link before they exist, to the links.
 
-use crate::light::{Light, Seen, View};
 use crate::run::{Kill, log, percentile, pw_cat};
+use junc_pw::light::{Light, Seen, View};
 use std::io::{BufRead, BufReader};
 use std::path::Path;
 use std::process::{Command, Stdio};

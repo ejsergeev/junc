@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! A light PipeWire observer for re-link timing (B29): it listens to the
+//! A light PipeWire observer for re-link timing (B29, `junc-bench`): it listens to the
 //! registry only, binds nothing and never waits for a round trip, so the
 //! times it reports are when the server announced each object, not when a
 //! JUNC backend finished its own batching.
@@ -47,6 +47,12 @@ impl Light {
             },
             rx,
         ))
+    }
+}
+
+impl std::fmt::Debug for Light {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Light").finish_non_exhaustive()
     }
 }
 
