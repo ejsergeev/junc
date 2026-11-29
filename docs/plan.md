@@ -543,11 +543,20 @@ Omarchy and packaging:
 - [ ] **B27** [owner] Beta walkthrough with the real USB interface, once,
   following a script the developer writes (every screen, every F-ID). Owner
   reports issues; developer files them.
-- [ ] **B29** [auto] Re-link latency in a busy desktop session: A19 measured
+- [x] **B29** [auto] Re-link latency in a busy desktop session: A19 measured
   p95 81/90/101 ms live (6–9 ms in CI). Split the observer's own batching from
   juncd's bind/sync gating, measure with a lighter observer, and fix what is
   juncd's. Req: F10. Acceptance: live-session p95 < 100 ms with margin over
   five runs on the owner laptop.
+  Done 2026-11-29: a registry-only observer (`junc-bench relink`,
+  `junc-bench relink-trace`). Owner's M1, isolated juncd on the session's
+  PipeWire, five runs of 30 restarts: p95 42.4/42.8/40.2/41.4/54.6 ms. Most
+  of it is the app's own port creation (p95 35–39 ms after its node);
+  from the ports to the links juncd adds p95 7–16 ms (announce, batch,
+  plan and link creation together), so there was nothing in juncd to fix.
+  A19's 81–101 ms was mostly the old observer's own batching. Found on the
+  way: two juncds on one PipeWire fight over JUNC's objects; the owner's
+  juncd was stopped for the runs.
 - [ ] **B30** [auto] Owner walkthrough findings (2026-11-29, local
   packages r594–r598). Fixed locally: icon-only buttons drew their icon off
   centre; linking one channel of a stereo app hid the other (cards sized
@@ -638,7 +647,7 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
 | Pi 4 targets cannot be measured (no Pi) | "< 2 % CPU on Pi 4" unverifiable | Best-effort (owner, 2026-11-25); measure on the M1 and in CI aarch64. |
 | Bluetooth on Asahi | AirPods / Pixel Buds HFP mic may behave differently from x86 BlueZ setups | F18 logic is tested on recorded fixtures (layer 1); real devices only confirm detection and the warning. |
 | GUI CPU with meters: 6.4 % of a core on the M1 with femtovg (target < 2 %), ~20 wakeups per meter tick from full-window repaints and Wayland round trips | Battery drain while JUNC is open; fails the PRD GUI target | B15 done: 0 % while hidden. B16 measured the whole Main screen metered: 0.6 % of a core (release, headless monitor), under the 2 % target; B26 gates it on the owner's own screen. |
-| Re-link in the live session: p95 89 ms with the prototype (target < 100 ms); A19 measured 81/90/101 ms with the real juncd | Target missed on busier desktops | Profile in a busy session (B29): how much is the observer's own batching, how much juncd's bind/sync gating; a lighter observer for the measurement. |
+| Re-link in the live session: p95 89 ms with the prototype (target < 100 ms); A19 measured 81/90/101 ms with the real juncd | Target missed on busier desktops | B29 done: with a registry-only observer p95 40–55 ms over five runs on the owner's M1; most of it is the app creating its ports, juncd adds p95 7–16 ms. |
 | Audio/Duplex visibility differs across pulse/JACK/apps | Junctions missing from some apps' device lists | Spike S1 with real apps (Zoom/Discord/OBS in Chromium, Firefox); two-node fallback. |
 | Gain-stage bit-exactness | "bit-exact" metric fails | Spike S4; direct link at 100 % fallback. |
 | WirePlumber policy changes (0.5.x) | Exclusive/defaults behave differently | CI on current Arch packages (rolling); layer-2 tests pin behaviour; doctor reports WP version. |

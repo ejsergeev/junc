@@ -167,6 +167,25 @@ its own delay, unlike the prototype's lighter observer (p95 89 ms). The
 isolated instance gives 6–9 ms in CI and ~45 ms on this laptop. Profiling
 where the time goes in a busy session is a beta task.
 
+**Re-link measured again (B29, 2026-11-29).** A registry-only observer
+(`junc-bench relink-trace`) timed an isolated juncd on this laptop's
+session PipeWire, with the owner's juncd stopped (two juncds on one
+PipeWire fight over JUNC's objects). Five runs of 30 app restarts:
+
+| Run | p95 total | p95 app ports | p95 juncd |
+|---|---|---|---|
+| 1 | 42.4 ms | 37.0 ms | 9.2 ms |
+| 2 | 42.8 ms | 37.0 ms | 10.8 ms |
+| 3 | 40.2 ms | 35.2 ms | 7.3 ms |
+| 4 | 41.4 ms | 34.8 ms | 9.1 ms |
+| 5 | 54.6 ms | 38.5 ms | 16.2 ms |
+
+"Total" runs from the server announcing the app's node to it announcing
+both links; "app ports" is how long the app (pw-cat) takes to create its
+ports, which nothing can link before; "juncd" is from those ports to the
+links. juncd's own reconcile takes well under a millisecond; most of the
+total is the app. The A19 numbers above were mostly the old observer.
+
 Also noticed: the log line "graph complete after N ms" counted from the
 daemon's start, so it showed 62 s after a hand edit and 190 s after a
 PipeWire restart; it now counts from the change or reconnection.
