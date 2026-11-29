@@ -126,8 +126,27 @@ impl Node {
             "Audio/Sink" => NodeKind::Sink,
             "Audio/Source" | "Audio/Source/Virtual" => NodeKind::Source,
             "Audio/Duplex" => NodeKind::Duplex,
+            // A JACK client (a DAW on pipewire-jack) has no media class; its
+            // outputs are what it plays, so it is routed like an app.
+            "" if self.is_jack_client() => NodeKind::AppPlayback,
             _ => NodeKind::Other,
         }
+    }
+
+    /// An audio client of PipeWire's JACK API (`client.api = jack`).
+    pub fn is_jack_client(&self) -> bool {
+        self.props.get("client.api") == Some("jack")
+            && self.props.get("media.type").is_none_or(|t| t == "Audio")
+    }
+
+    /// The app's name: `application.name`, or for a JACK client, which has
+    /// none, its client name.
+    pub fn app_name(&self) -> Option<&str> {
+        self.props.get("application.name").or_else(|| {
+            self.is_jack_client()
+                .then(|| self.props.get("client.name").or(Some(self.name())))
+                .flatten()
+        })
     }
 
     /// Created and owned by JUNC (`junc.managed`).

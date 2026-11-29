@@ -81,10 +81,11 @@ fn app_matches(m: &Match, n: &Node) -> bool {
         p.get("application.process.binary")
             .is_some_and(|b| b == want || b.rsplit('/').next() == Some(want.as_str()))
     });
-    binary_ok
-        && eq_ci(&m.app, "application.name")
-        && eq_ci(&m.role, "media.role")
-        && eq_ci(&m.node, "node.name")
+    let app_ok = m
+        .app
+        .as_ref()
+        .is_none_or(|w| n.app_name().is_some_and(|v| v.eq_ignore_ascii_case(w)));
+    binary_ok && app_ok && eq_ci(&m.role, "media.role") && eq_ci(&m.node, "node.name")
 }
 
 /// Hardware input by stable `node.name`; if no node has that name, a unique

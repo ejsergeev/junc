@@ -482,7 +482,7 @@ pub fn candidates(graph: &Graph) -> Vec<Candidate> {
                 node: n.name().to_owned(),
                 description: n.description().to_owned(),
                 kind: kind.to_owned(),
-                app: prop("application.name"),
+                app: app.then(|| n.app_name().map(str::to_owned)).flatten(),
                 binary: prop("application.process.binary"),
                 bluetooth: junc_core::bluetooth::mic(graph, n)
                     .map(|h| BluetoothView::new(&h, true)),

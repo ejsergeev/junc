@@ -207,3 +207,27 @@ fn junction_node_names() {
         "junc.virtual_mic_for_zoom"
     );
 }
+
+#[test]
+fn a_jack_client_is_an_app_named_by_its_client() {
+    // REAPER on pipewire-jack (owner walkthrough 2026-11-29): no media class
+    // and no application keys, only the JACK client's.
+    let mut g = Graph::default();
+    let props: junc_core::graph::Props = [
+        ("node.name", "REAPER"),
+        ("client.api", "jack"),
+        ("client.name", "REAPER"),
+        ("media.type", "Audio"),
+        ("media.category", "Duplex"),
+    ]
+    .into_iter()
+    .collect();
+    g.nodes.insert(7, junc_core::graph::Node { id: 7, props });
+    let n = &g.nodes[&7];
+    assert_eq!(n.kind(), NodeKind::AppPlayback);
+    assert_eq!(n.app_name(), Some("REAPER"));
+    assert_eq!(
+        resolve(&app(None, Some("reaper"), None), Use::Input, &g),
+        [7]
+    );
+}
