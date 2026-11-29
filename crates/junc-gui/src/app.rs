@@ -314,6 +314,11 @@ pub fn install(
     view.set_levels(ModelRc::from(levels.levels.clone()));
     view.set_peaks(ModelRc::from(levels.peaks.clone()));
     view.set_version(env!("CARGO_PKG_VERSION").into());
+    let names: Vec<String> = crate::language::rows("en", "")
+        .into_iter()
+        .map(|r| r.name)
+        .collect();
+    view.set_font_warmup(names.join(" ").into());
     let width = Rc::new(Cell::new(0.0));
     let app = Rc::new(RefCell::new(App {
         window: window.as_weak(),

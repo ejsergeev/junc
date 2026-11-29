@@ -298,6 +298,9 @@ export global View {
     in-out property <string> lang-search;
     in-out property <int> lang-cursor;
     in-out property <int> lang-count;
+    // Every language's own name, drawn unseen once Settings opens so the
+    // language picker's fonts (Bengali, Thai, CJK…) load before it opens.
+    in-out property <string> font-warmup;
     in-out property <string> version;
     // Board 24: Import existing setups, what juncd found, how many are
     // checked.

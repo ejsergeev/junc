@@ -180,6 +180,30 @@ export component SettingsScreen inherits Rectangle {
     callback close();
     background: Tokens.surface-window;
     forward-focus: keys;
+    in property <string> font-warmup;
+
+    // The language picker took ~330 ms to first show while the system found
+    // fonts for the languages' scripts. Once this screen is up, their
+    // names are drawn once, in the background colour under everything, so
+    // those fonts load before the picker opens.
+    property <bool> warming;
+    property <bool> warmed;
+    Timer {
+        interval: 100ms;
+        running: !root.warmed;
+        triggered => {
+            if root.warming { root.warmed = true; root.warming = false; } else { root.warming = true; }
+        }
+    }
+    if root.warming: Text {
+        x: 0;
+        y: 0;
+        width: root.width;
+        text: root.font-warmup;
+        wrap: word-wrap;
+        color: Tokens.surface-window;
+        accessible-role: none;
+    }
 
 
     // As the Main screen: 30 px sides, the header 18 px down on a 32 px
