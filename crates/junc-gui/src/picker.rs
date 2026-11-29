@@ -179,9 +179,12 @@ pub fn entries(d: &Describe, junction: &str) -> Vec<Entry> {
                 else {
                     continue;
                 };
+                // The match keeps what PipeWire calls the app ("PipeWire
+                // ALSA [cliamp]" when the stream has no binary); the
+                // friendlier name is only shown.
                 let matcher = Match {
                     binary: c.binary.clone(),
-                    app: c.binary.is_none().then(|| name.clone()),
+                    app: c.binary.is_none().then(|| c.app.clone()).flatten(),
                     ..Match::default()
                 };
                 push(Group::Apps, name, matcher, false, Offer::None);
@@ -436,6 +439,28 @@ mod tests {
             "never itself"
         );
         assert!(entries(&d, "gone").is_empty());
+    }
+
+    #[test]
+    fn an_app_without_a_binary_is_matched_by_the_name_pipewire_gives_it() {
+        // An app through PipeWire's ALSA plugin: the stream node carries
+        // no binary, only "PipeWire ALSA [cliamp]". The row says "cliamp";
+        // the Input must still match the stream (owner's r650 report).
+        let mut d = describe();
+        d.candidates = vec![Candidate {
+            node: "alsa_playback.cliamp".into(),
+            description: "ALSA Playback [cliamp]".into(),
+            kind: "app_playback".into(),
+            app: Some("PipeWire ALSA [cliamp]".into()),
+            binary: None,
+            bluetooth: None,
+        }];
+        let e = entries(&d, "virtual-mic-for-zoom");
+        let row = e.iter().find(|e| e.group == Group::Apps).expect("cliamp");
+        assert_eq!(row.label, "cliamp");
+        let m = row.matcher().expect("an app match");
+        assert_eq!(m.app.as_deref(), Some("PipeWire ALSA [cliamp]"));
+        assert_eq!(m.binary, None);
     }
 
     #[test]
