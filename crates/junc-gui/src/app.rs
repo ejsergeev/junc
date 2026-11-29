@@ -185,7 +185,8 @@ fn slot_choices(d: &Describe, kind: junc_core::preset::SlotKind) -> Vec<(String,
     for c in &d.candidates {
         let row = match (kind, c.kind.as_str()) {
             (SlotKind::App, "app_playback") => c.binary.clone().map(|b| {
-                let name = c.app.clone().unwrap_or_else(|| b.clone());
+                let name = crate::app_name::display(c.app.as_deref(), Some(&b))
+                    .unwrap_or_else(|| b.clone());
                 let icon = main_view::app_icon(&b, &name);
                 (b, name, icon)
             }),

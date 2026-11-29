@@ -11,6 +11,7 @@
 pub mod actions;
 pub mod app;
 pub mod app_icon;
+pub mod app_name;
 pub mod checks;
 pub mod daemon;
 pub mod edits;

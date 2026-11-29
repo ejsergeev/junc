@@ -366,8 +366,8 @@ fn input_title(d: &Describe, i: &InputView) -> String {
         .and_then(|n| d.candidates.iter().find(|c| &c.node == n))
         .or_else(|| d.candidates.iter().find(would))
     {
-        if let Some(app) = c.app.as_ref().filter(|a| !a.is_empty()) {
-            return app.clone();
+        if let Some(app) = crate::app_name::display(c.app.as_deref(), c.binary.as_deref()) {
+            return app;
         }
         if !c.description.is_empty() {
             return c.description.clone();
@@ -635,7 +635,7 @@ pub fn cable_to(d: &Describe, id: &str) -> Option<CableTo> {
                 .iter()
                 .filter(|c| c.kind == "app_capture")
                 .find(|c| to.binary.is_some() && c.binary == to.binary)
-                .and_then(|c| c.app.clone())
+                .and_then(|c| crate::app_name::display(c.app.as_deref(), c.binary.as_deref()))
                 .or_else(|| to.app.clone())
                 .or_else(|| to.binary.as_deref().map(app_word))
         })

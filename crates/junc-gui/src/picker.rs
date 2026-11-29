@@ -175,7 +175,8 @@ pub fn entries(d: &Describe, junction: &str) -> Vec<Entry> {
     for c in &d.candidates {
         match c.kind.as_str() {
             "app_playback" => {
-                let Some(name) = c.app.clone().or_else(|| c.binary.clone()) else {
+                let Some(name) = crate::app_name::display(c.app.as_deref(), c.binary.as_deref())
+                else {
                     continue;
                 };
                 let matcher = Match {

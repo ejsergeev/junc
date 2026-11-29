@@ -891,6 +891,8 @@ pub fn open(
     levels: crate::meter_service::Levels,
 ) -> (Rc<RefCell<App>>, Mock) {
     use slint::{ComponentHandle, Model};
+    // Names from the scenario, never from the machine's launcher entries.
+    crate::app_name::use_entries(std::collections::HashMap::new());
     let mock = Mock::new(s);
     let app = crate::app::install(window, Rc::new(mock.clone()), meters, levels);
     mock.attach(&app);

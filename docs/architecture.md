@@ -255,6 +255,13 @@ Inputs and Listen targets are stored by *identity*, never by node ID (F2):
 Ports are matched by `audio.channel` (FL, FR, AUX0…) with `port.id` order as
 fallback, so a 2-channel app maps to Bus Ch 1–2 by default (F4).
 
+The GUI shows an app by the name it gives itself (`application.name`).
+When that says nothing — no name, the executable's own name, or the ALSA
+plugin's "PipeWire ALSA [cliamp]" — it shows the `Name` of the app's
+launcher entry, found by the entry's file name or `Exec` program in the
+XDG data dirs, as the launcher shows it; else the wrapped program. Matching
+is unchanged: it still uses the binary (`junc-gui/src/app_name.rs`).
+
 ### 3.4 Reconcile and link ownership
 
 `planner::plan(desired, observed)` returns an ordered action list:
