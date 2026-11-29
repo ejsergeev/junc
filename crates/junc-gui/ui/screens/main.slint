@@ -1098,15 +1098,24 @@ export component MainScreen inherits Rectangle {
                 padding-top: Tokens.border;
                 spacing: Tokens.space-row-gap;
                 alignment: space-between;
+                // The buttons keep their words; the hints give way first.
                 JButton {
                     y: (parent.height - self.height) / 2;
+                    min-width: self.preferred-width;
                     text: @tr("Delete");
                     icon: Icons.trash;
                     shortcut: "Ctrl+Delete";
                     clicked => { root.confirming = true; }
                 }
                 // The design's Narrow board has no room for the hints.
-                if !root.narrow: HorizontalLayout {
+                if !root.narrow: Rectangle {
+                  min-width: 0;
+                  preferred-width: hint-row.preferred-width;
+                  clip: true;
+                  hint-row := HorizontalLayout {
+                    // Shown whole or not at all (long languages, a narrower
+                    // window).
+                    visible: parent.width >= self.preferred-width - 0.5px;
                     spacing: 14px * Tokens.scale;
                     alignment: center;
                     // While a link is made, only its keys (boards 13, 14).
@@ -1132,10 +1141,12 @@ export component MainScreen inherits Rectangle {
                             vertical-alignment: center;
                         }
                     }
+                  }
                 }
                 // Nothing to show or hide without Listen outputs (board 11).
                 if root.listen-count > 0: JButton {
                     y: (parent.height - self.height) / 2;
+                    min-width: self.preferred-width;
                     text: @tr("Show Listen");
                     icon: Icons.eye;
                     checkable: true;
