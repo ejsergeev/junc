@@ -14,6 +14,7 @@ application name='junc-gui' states=[]
       unknown name='' states=[enabled,sensitive,showing,visible]
       slider name='Firefox → OBS volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..100] step=1
     button name='New' states=[focusable,enabled,sensitive,showing,visible] actions=click
+    button name='Commands' desc='Ctrl+K' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Rename' desc='F2' states=[focusable,enabled,sensitive,showing,visible] actions=click
     label name='Cable · junc.firefox_to_obs · 2 ch' states=[enabled,sensitive,showing,visible]
     label name='From' states=[enabled,sensitive,showing,visible]
@@ -48,9 +49,6 @@ application name='junc-gui' states=[]
     toggle button name='Exclusive' desc='off' states=[enabled,sensitive,showing,visible] actions=click
     label name='Firefox is muted in your speakers while the Cable carries it' states=[enabled,sensitive,showing,visible]
     button name='Delete' desc='Ctrl+Delete' states=[focusable,enabled,sensitive,showing,visible] actions=click
-    unknown name='' states=[enabled,sensitive,showing,visible]
-      label name='Ctrl+K' states=[enabled,sensitive,showing,visible]
-    label name='commands' states=[enabled,sensitive,showing,visible]
     label name='Default input restored to USB Microphone' states=[enabled,sensitive,showing,visible]
       button name='Undo' desc='Ctrl+Z' states=[focusable,enabled,sensitive,showing,visible] actions=click
       button name='Dismiss' states=[focusable,enabled,sensitive,showing,visible] actions=click

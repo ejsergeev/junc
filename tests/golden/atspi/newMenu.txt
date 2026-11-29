@@ -13,6 +13,7 @@ application name='junc-gui' states=[]
       unknown name='' states=[enabled,sensitive,showing,visible]
       slider name='Firefox → OBS volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..100] step=1
     button name='New' states=[focusable,enabled,sensitive,showing,visible] actions=click
+    button name='Commands' desc='Ctrl+K' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Rename' desc='F2' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Default' states=[focusable,enabled,sensitive,showing,visible] actions=click
     label name='junc.virtual_mic_for_zoom · 4 ch' states=[enabled,sensitive,showing,visible]
@@ -101,9 +102,6 @@ application name='junc-gui' states=[]
     button name='HDMI Output channel 1' desc='linked' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='HDMI Output channel 2' desc='linked' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Delete' desc='Ctrl+Delete' states=[focusable,enabled,sensitive,showing,visible] actions=click
-    unknown name='' states=[enabled,sensitive,showing,visible]
-      label name='Ctrl+K' states=[enabled,sensitive,showing,visible]
-    label name='commands' states=[enabled,sensitive,showing,visible]
     toggle button name='Show Listen' states=[focusable,pressed,enabled,sensitive,showing,visible] actions=click
     list box name='New' states=[enabled,sensitive,showing,visible]
       list item name='Junction' desc='Mix apps and mics into one input' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click

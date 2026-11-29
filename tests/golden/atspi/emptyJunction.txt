@@ -18,6 +18,7 @@ application name='junc-gui' states=[]
       unknown name='' states=[enabled,sensitive,showing,visible]
       slider name='New Junction volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..100] step=1
     button name='New' states=[focusable,enabled,sensitive,showing,visible] actions=click
+    button name='Commands' desc='Ctrl+K' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Rename' desc='F2' states=[focusable,enabled,sensitive,showing,visible] actions=click
     label name='junc.new_junction · 2 ch' states=[enabled,sensitive,showing,visible]
     button name='Add input' desc='Ctrl+N' states=[focusable,enabled,sensitive,showing,visible] actions=click
@@ -42,6 +43,4 @@ application name='junc-gui' states=[]
     button name='Bus channel 2 in' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Bus channel 2 out' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Delete' desc='Ctrl+Delete' states=[focusable,enabled,sensitive,showing,visible] actions=click
-    unknown name='' states=[enabled,sensitive,showing,visible]
-      label name='Ctrl+K' states=[enabled,sensitive,showing,visible]
-    label name='commands' states=[enabled,sensitive,showing,visible]
+    toggle button name='Show Listen' states=[focusable,pressed,enabled,sensitive,showing,visible] actions=click
