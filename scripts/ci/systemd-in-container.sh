@@ -82,7 +82,10 @@ wait_until 10 routed || fail "not routed after activation"
 
 step "junc service"
 as_user junc --json service disable | jq -e '.data.enabled == false' >/dev/null || fail "disable"
-as_user systemctl --user is-active juncd.service && fail "still running after disable"
+# Not starting at login leaves a running juncd running (owner, 2026-11-29).
+as_user systemctl --user is-active juncd.service || fail "stopped by disable"
+as_user systemctl --user is-enabled juncd.service && fail "still enabled after disable"
+as_user systemctl --user stop juncd.service
 as_user junc --json service enable | jq -e '.data.enabled and .data.active == "active"' >/dev/null || fail "enable"
 
 step "log out and in again"
