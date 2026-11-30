@@ -1333,3 +1333,70 @@ fn the_last_inputs_options_fit_the_window() {
         settle();
     }
 }
+
+#[test]
+fn esc_leaves_settings_after_a_resize_rebuilt_what_had_the_focus() {
+    i_slint_backend_testing::init_no_event_loop();
+    // Owner's report: the window went from half the screen to all of it
+    // and Esc did nothing until a click on an empty spot.
+    for (from, to) in [(1440.0, 1440.0), (1440.0, 700.0), (700.0, 1440.0)] {
+        for label in [
+            "Source code",
+            "Start at login",
+            "Follow Omarchy theme",
+            "Open logs",
+            "Close",
+        ] {
+            let (w, _app, mock) = open("settings");
+            let view = w.global::<View>();
+            w.window().set_size(LogicalSize::new(from, 900.0));
+            settle();
+            let e = ElementHandle::find_by_accessible_label(&w, label)
+                .next()
+                .expect(label);
+            if label == "Close" {
+                // Focus it from the keyboard instead: a click closes.
+                key(&w, "\t");
+            } else {
+                click(&w, &e);
+            }
+            settle();
+            w.window().set_size(LogicalSize::new(to, 900.0));
+            settle();
+            if !view.get_settings_open() {
+                drop((w, _app, mock));
+                continue;
+            }
+            key(&w, Key::Escape);
+            settle();
+            assert!(
+                !view.get_settings_open(),
+                "{label}: {from} → {to}: Esc did nothing"
+            );
+            drop((w, _app, mock));
+        }
+    }
+}
+
+#[test]
+fn esc_leaves_settings_after_a_click_anywhere_on_it() {
+    i_slint_backend_testing::init_no_event_loop();
+    // A click on the screen's text or empty space left the focus with the
+    // window's shortcuts, and Esc did nothing (owner, 2026-11-30).
+    for (x, y) in [
+        (688.0, 120.0),
+        (688.0, 60.0),
+        (1200.0, 800.0),
+        (400.0, 300.0),
+    ] {
+        let (w, _app, mock) = open("settings");
+        let view = w.global::<View>();
+        click_at(&w, LogicalPosition::new(x, y));
+        settle();
+        assert!(view.get_settings_open());
+        key(&w, Key::Escape);
+        settle();
+        assert!(!view.get_settings_open(), "a click at ({x}, {y})");
+        drop((w, _app, mock));
+    }
+}

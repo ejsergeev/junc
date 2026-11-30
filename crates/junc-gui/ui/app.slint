@@ -211,6 +211,12 @@ export component AppWindow inherits Window {
                 View.options-closed();
                 return accept;
             }
+            // Settings keep Esc when a click left the focus out here (a
+            // click on the screen's text or empty space; owner, 2026-11-30).
+            if View.settings-open && !View.doctor-open && e.text == Key.Escape {
+                View.settings-open = false;
+                return accept;
+            }
             if View.options-open && e.text == Key.Delete && !e.modifiers.control {
                 View.options-remove();
                 return accept;

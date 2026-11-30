@@ -91,6 +91,8 @@ component Fixed inherits Rectangle {
 component TextLink inherits Rectangle {
     in property <string> text;
     callback clicked();
+    // Gained or lost, not counting the window's own activation.
+    callback focus-changed(bool);
     forward-focus: focus;
     width: label.preferred-width;
     height: Tokens.size-control;
@@ -117,6 +119,8 @@ component TextLink inherits Rectangle {
     }
     focus := FocusScope {
         focus-on-click: false;
+        focus-gained(r) => { root.focus-changed(true); }
+        focus-lost(r) => { if r != FocusReason.window-activation { root.focus-changed(false); } }
         key-pressed(e) => {
             if e.text == "\n" || e.text == " " {
                 root.clicked();
@@ -209,6 +213,13 @@ export component SettingsScreen inherits Rectangle {
     // As the Main screen: 30 px sides, the header 18 px down on a 32 px
     // row, the sections from 72 px (design).
     property <length> pad: 30px * Tokens.scale;
+    // The License row is built anew when the window crosses 760 px; the
+    // keys come back here so Esc still leaves (owner, 2026-11-30).
+    property <bool> wide: root.width >= 760px * Tokens.scale;
+    // Whether the License row's link has the focus: the row is built anew
+    // when the window crosses 760 px, and the new link takes it over, or
+    // nothing had the focus and Esc did nothing (owner, 2026-11-30).
+    property <bool> link-focused;
     // Around everything on the screen: Esc closes it wherever the focus is
     // (a switch or select a click focused passes the key up to here).
     keys := FocusScope {
@@ -345,7 +356,7 @@ export component SettingsScreen inherits Rectangle {
                             // The licence, then where the source is (design;
                             // no third-party list is installed to link to).
                             // On a narrow window the link goes under the licence.
-                            if root.width >= 760px * Tokens.scale: HorizontalLayout {
+                            if root.wide: HorizontalLayout {
                                 spacing: 14px * Tokens.scale;
                                 Text {
                                     text: "GPL-3.0-or-later";
@@ -356,9 +367,11 @@ export component SettingsScreen inherits Rectangle {
                                     y: (parent.height - self.height) / 2;
                                     text: @tr("Source code");
                                     clicked => { root.open-source(); }
+                                    focus-changed(f) => { root.link-focused = f; }
+                                    init => { if root.link-focused { self.focus(); } }
                                 }
                             }
-                            if root.width < 760px * Tokens.scale: VerticalLayout {
+                            if !root.wide: VerticalLayout {
                                 alignment: center;
                                 spacing: 4px * Tokens.scale;
                                 Text {
@@ -371,6 +384,8 @@ export component SettingsScreen inherits Rectangle {
                                     TextLink {
                                         text: @tr("Source code");
                                         clicked => { root.open-source(); }
+                                        focus-changed(f) => { root.link-focused = f; }
+                                        init => { if root.link-focused { self.focus(); } }
                                     }
                                 }
                             }
