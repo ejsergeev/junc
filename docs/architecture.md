@@ -1560,8 +1560,9 @@ to unlink (`wireHover`). Valid targets and cycle checks come from
 
 Where shortcuts show (design revision of 2026-11-29, Spec "Where
 shortcuts show"): in menus (right column), tooltips and the command
-palette only. The bottom bar shows one hint, Ctrl+K "commands", at its
-end beside Show Listen; while a link is made its keys replace it. Buttons,
+palette only. The bottom bar shows no key hint (design, 2026-11-30): a
+Commands button at the end of the sidebar's footer opens the palette, and
+while a link is made its keys show beside Show Listen. Buttons,
 pickers, dialogs, toasts and empty states carry no key chips; a button's
 shortcut is in its tooltip and its accessible description.
 

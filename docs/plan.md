@@ -583,6 +583,12 @@ Omarchy and packaging:
   The tray registers its item again when the shell restarts (quickshell
   crashes left JUNC out of the tray), and the GUI writes the app icon in
   the theme's colours for the launcher.
+  Design revision (owner, 2026-11-30): the Ctrl+K hint left the bottom bar
+  for a Commands button in the sidebar footer; the sidebar heading has the
+  logo mark and a count; Show Listen is always there and kept between
+  starts. Also from the walkthrough: Open JUNC in the tray brings the
+  window forward; Esc leaves Settings wherever the focus went; a tooltip
+  flips over its button at the window's bottom; meters at 15 Hz.
 - [ ] **B28** [auto] Beta exit review; [owner] go/no-go; tag `v0.x.0-beta`.
 
 ---

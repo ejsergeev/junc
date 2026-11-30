@@ -11,12 +11,13 @@ reboots, re-plugs and app restarts, without adding a single sample of latency.
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 ![Platforms](https://img.shields.io/badge/platform-Linux%20x86__64%20%7C%20aarch64-lightgrey)
 
-[Quick start](#quick-start) · [Concepts](#concepts) · [Configuration](#configuration) ·
-[CLI](#cli) · [AI agents](#ai-agents) · [Roadmap](#status-and-roadmap) · [Contributing](#contributing)
+[Quick start](#quick-start) · [Concepts](#concepts) · [Desktop app](#desktop-app) ·
+[Configuration](#configuration) · [CLI](#cli) · [AI agents](#ai-agents) ·
+[Roadmap](#status-and-roadmap) · [Contributing](#contributing)
 
-<img src="docs/design/01-Main.png" alt="JUNC desktop app design: a Junction called Virtual Mic for Zoom with Spotify, Soundux and a USB microphone as Inputs, a four-channel Bus, and two Listen outputs" width="860">
+<img src="docs/screenshots/main.png" alt="The JUNC desktop app: a Junction called Virtual Mic for Zoom with Spotify, Soundux and a USB microphone as Inputs, a four-channel Bus, and two Listen outputs, with a Cable from Firefox to OBS in the sidebar" width="860">
 
-<sub>Design of the desktop app, which is in development (beta). The daemon and CLI are available today.</sub>
+<sub>The desktop app, in beta testing. The daemon and CLI have been available since the alpha.</sub>
 
 </div>
 
@@ -75,12 +76,43 @@ daemon keeps the PipeWire graph matching that, all the time.
 | **Listen** | An output where you hear the Junction. `default` follows the system output. |
 | **Cable** | One app straight into another app, for example Spotify into OBS. |
 
+## Desktop app
+
+`junc-gui` shows each Junction as Inputs, Bus and Listen, with the links
+drawn between their channels. You can link channels by dragging or with the
+keyboard, change volumes and watch live level meters. It also covers
+Cables, templates, presets, import of existing setups and a system check.
+The window, the config file and the CLI are equal ways in: change one, and
+the others follow at once.
+
+<table>
+<tr>
+<td><img src="docs/screenshots/light.png" alt="The same Junction in a light theme" width="420"></td>
+<td><img src="docs/screenshots/palette.png" alt="The command palette over the Junction, listing commands with their shortcuts" width="420"></td>
+</tr>
+<tr>
+<td><sub>The built-in light theme. On Omarchy the app takes the current theme's colours, live.</sub></td>
+<td><sub>Ctrl+K opens the command palette; <kbd>?</kbd> lists every shortcut.</sub></td>
+</tr>
+</table>
+
+- **Keyboard first.** Every action has a shortcut, and every control has an
+  accessible name for screen readers.
+- **Lives in the tray.** Closing the window keeps JUNC in the tray, and the
+  tray menu turns Junctions on and off. Routing never depends on the app:
+  `juncd` keeps it running.
+- **46 languages.** English plus 45 machine-drafted translations, picked by
+  their own names in Settings or following Omarchy's language.
+- **Light on the system.** First frame in 0.1–0.2 s, about 78 MB of memory,
+  under 1 % of a core with meters running, and no CPU at all while hidden.
+
 ## Quick start
 
 > [!NOTE]
-> JUNC is in **alpha** ([`v0.1.0-alpha`](https://github.com/ejsergeev/junc/releases/tag/v0.1.0-alpha)).
-> The signed pacman repository and the PKGBUILD come with the beta. Until
-> then, build from source.
+> The daemon and CLI are released as
+> [`v0.1.0-alpha`](https://github.com/ejsergeev/junc/releases/tag/v0.1.0-alpha);
+> the desktop app is in **beta testing**. The signed pacman repository comes
+> with the beta. Until then, build from source.
 
 ### Requirements
 
@@ -93,13 +125,19 @@ daemon keeps the PipeWire graph matching that, all the time.
 
 ```sh
 # Arch Linux / Arch Linux ARM
-sudo pacman -S --needed base-devel rust clang pkgconf pipewire wireplumber
+sudo pacman -S --needed base-devel rust clang pkgconf pipewire wireplumber \
+  wayland libxkbcommon fontconfig   # the last three for the desktop app
 
 git clone https://github.com/ejsergeev/junc.git
 cd junc
 cargo build --release --locked
 
 sudo install -Dm755 target/release/juncd target/release/junc -t /usr/local/bin
+
+# the desktop app, its launcher entry and icon
+sudo install -Dm755 target/release/junc-gui -t /usr/local/bin
+sudo install -Dm644 packaging/desktop/junc.desktop -t /usr/local/share/applications
+sudo install -Dm644 packaging/icons/junc.svg -t /usr/local/share/icons/hicolor/scalable/apps
 
 # systemd user unit and D-Bus activation, pointed at /usr/local/bin
 mkdir -p ~/.config/systemd/user ~/.local/share/dbus-1/services
@@ -266,7 +304,7 @@ The design is described in [`docs/architecture.md`](docs/architecture.md).
 | [`juncd`](crates/juncd) | The daemon |
 | [`junc-cli`](crates/junc-cli) | The `junc` command |
 | [`junc-l10n`](crates/junc-l10n) | Localization |
-| [`junc-gui`](crates/junc-gui) | Desktop app (Slint), in development |
+| [`junc-gui`](crates/junc-gui) | Desktop app and tray (Slint), in beta testing |
 
 ## Performance
 
@@ -289,12 +327,12 @@ A performance gate runs on every pull request.
 | Stage | Scope | State |
 | --- | --- | --- |
 | **Alpha** | `juncd`, CLI, agent skill, systemd and D-Bus integration | ✅ `v0.1.0-alpha` |
-| **Beta** | Volumes ✅, Exclusive ✅, Pro Audio ✅, Bluetooth warnings ✅, import of existing setups ✅, presets and templates ✅, desktop app and tray, Omarchy bar plugin, signed pacman repository | 🚧 in progress |
-| **v1** | Translations, 24 h soak, accessibility pass, user manual, stable channel | planned |
+| **Beta** | Volumes ✅, Exclusive ✅, Pro Audio ✅, Bluetooth warnings ✅, import of existing setups ✅, presets and templates ✅, desktop app and tray ✅ (in testing), Omarchy bar plugin, signed pacman repository | 🚧 in progress |
+| **v1** | Translations checked in every language, 24 h soak, accessibility pass, user manual, stable channel | planned |
 
 Known limitations right now:
-- No GUI yet.
-- Messages are English only.
+- The translations are machine-drafted. Corrections are welcome.
+- Right-to-left languages are not supported yet: Arabic shows English.
 
 The full plan, including known issues, is in [`docs/plan.md`](docs/plan.md).
 
