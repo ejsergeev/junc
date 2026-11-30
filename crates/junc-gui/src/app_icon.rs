@@ -3,8 +3,10 @@
 //! The app icon in the current theme's colours (design board 50, Omarchy
 //! template). Omarchy's launcher shows an app's icon as it is and looks in
 //! `~/.local/share/icons` before `/usr/share/icons`, so the GUI writes the
-//! icon there in the theme's background and accent whenever its theme
-//! changes. The packaged Tokyo Night icon stays the fallback. A file there
+//! icon there in the Omarchy theme's background and accent whenever that
+//! theme changes. Only a theme read from Omarchy paints it: without one (not
+//! Omarchy, or a test run with its own state directory) the file is left as
+//! it is, and the packaged Tokyo Night icon stays the fallback. A file there
 //! that JUNC did not write is left alone.
 
 use crate::theme::Tokens;
@@ -55,15 +57,20 @@ pub fn write_to(file: &Path, t: &Tokens) -> std::io::Result<bool> {
     Ok(true)
 }
 
-/// Updates the user's icon for `t` off the UI thread; failures are ignored
-/// (the packaged icon remains).
-pub fn update(t: &Tokens) {
-    let Some(file) = path() else { return };
-    let t = t.clone();
+/// Updates the user's icon for the Omarchy theme in `dir` off the UI
+/// thread. Without a readable theme there nothing is written; failures are
+/// ignored (the packaged icon remains).
+pub fn update(dir: Option<&Path>) {
+    let (Some(file), Some(dir)) = (path(), dir) else {
+        return;
+    };
+    let dir = dir.to_owned();
     let _ = std::thread::Builder::new()
         .name("junc-icon".into())
         .spawn(move || {
-            let _ = write_to(&file, &t);
+            if let Ok(t) = crate::theme::load(&dir) {
+                let _ = write_to(&file, &t);
+            }
         });
 }
 

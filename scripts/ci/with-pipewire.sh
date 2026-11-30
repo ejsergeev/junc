@@ -12,6 +12,8 @@ export XDG_CONFIG_HOME=$root/bench/validation/bench/ci-config
 export LOGDIR=$XDG_RUNTIME_DIR/logs PW_SESSION=manual
 # juncd keeps state and the last good config here; never the real home.
 export XDG_STATE_HOME=$XDG_RUNTIME_DIR/state
+# The GUI writes its launcher icon under the data home; never the real one.
+export XDG_DATA_HOME=$XDG_RUNTIME_DIR/data
 export PULSE_SERVER=unix:$XDG_RUNTIME_DIR/pulse/native
 # Tests and the bench restart the session through this script.
 export JUNC_PW_SESSION=$root/bench/validation/bench/pw-session.sh

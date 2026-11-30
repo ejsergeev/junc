@@ -2023,7 +2023,9 @@ tests. The icons are design board 50: `packaging/icons/junc.svg`,
 templates, so the board's Omarchy template is drawn by the GUI instead
 (owner's walkthrough, 2026-11-29): on start and on every theme change it
 writes `$XDG_DATA_HOME/icons/hicolor/scalable/apps/junc.svg` in the
-theme's background and accent (`junc-gui::app_icon`). Omarchy's launcher
+Omarchy theme's background and accent (`junc-gui::app_icon`), whether or not
+the window follows that theme; without a readable Omarchy theme it writes
+nothing, so the built-in theme never paints the icon. Omarchy's launcher
 looks there before `/usr/share/icons`; the packaged icon is the fallback, and
 a file there that JUNC did not write is left alone. After a theme change
 made while the GUI is closed, the icon catches up when the GUI next starts. The GUI sets its

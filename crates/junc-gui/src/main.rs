@@ -45,17 +45,20 @@ fn main() -> Result<(), slint::PlatformError> {
     let (tokens, _) =
         theme_service::current(dir.as_deref(), pref, theme_service::portal_prefers_light);
     ui::apply(&window, &tokens);
-    app_icon::update(&tokens);
+    // The launcher icon follows Omarchy's theme even when the window does
+    // not: the launcher is Omarchy's.
+    app_icon::update(dir.as_deref());
     window.global::<ui::View>().set_follow_theme(pref);
     if let Some(dir) = dir.clone() {
         let weak = window.as_weak();
         let follow = follow.clone();
         // Not on Omarchy or no inotify: the theme stays as it started.
+        let theme_dir = dir.clone();
         let _ = theme_service::watch(dir, theme_service::portal_prefers_light, move |t| {
+            app_icon::update(Some(&theme_dir));
             if !follow.load(Ordering::Relaxed) {
                 return;
             }
-            app_icon::update(&t);
             let weak = weak.clone();
             let _ = slint::invoke_from_event_loop(move || {
                 if let Some(w) = weak.upgrade() {
@@ -70,7 +73,6 @@ fn main() -> Result<(), slint::PlatformError> {
             follow.store(on, Ordering::Relaxed);
             let (t, _) =
                 theme_service::current(dir.as_deref(), on, theme_service::portal_prefers_light);
-            app_icon::update(&t);
             if let Some(w) = weak.upgrade() {
                 ui::apply(&w, &t);
             }
