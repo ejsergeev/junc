@@ -579,6 +579,8 @@ pub fn install(
         let c = call.clone();
         view.on_follow_theme_changed(move |on| c(&|a| a.follow_theme(on)));
         let c = call.clone();
+        view.on_show_listen_changed(move |on| c(&|a| a.keep_flag("show_listen", on)));
+        let c = call.clone();
         view.on_open_source(move || {
             c(&|a| {
                 a.actions
@@ -1857,6 +1859,16 @@ impl App {
             let view = w.global::<View>();
             view.set_service_known(enabled.is_some());
             view.set_start_at_login(enabled.unwrap_or(false));
+        }
+    }
+
+    /// A yes/no kept in the GUI's state file for the next start.
+    fn keep_flag(&mut self, key: &str, on: bool) {
+        if let Some(file) = &self.state_file
+            && onboarding::flag(file, key) != Some(on)
+            && let Err(e) = onboarding::set_flag(file, key, on)
+        {
+            eprintln!("junc-gui: {}: {e}", file.display());
         }
     }
 

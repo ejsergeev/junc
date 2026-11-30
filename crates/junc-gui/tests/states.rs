@@ -1379,6 +1379,29 @@ fn esc_leaves_settings_after_a_resize_rebuilt_what_had_the_focus() {
 }
 
 #[test]
+fn show_listen_is_kept_in_the_state_file() {
+    i_slint_backend_testing::init_no_event_loop();
+    let dir = std::env::temp_dir().join(format!("junc-show-listen-{}", std::process::id()));
+    let file = dir.join("gui.toml");
+    junc_gui::onboarding::mark_done(&file).expect("state file");
+    let (w, app, mock) = open("default");
+    app.borrow_mut().onboard_with(file.clone());
+    let view = w.global::<View>();
+    assert!(view.get_show_listen());
+    view.set_show_listen(false);
+    settle();
+    assert_eq!(
+        junc_gui::onboarding::flag(&file, "show_listen"),
+        Some(false)
+    );
+    view.set_show_listen(true);
+    settle();
+    assert_eq!(junc_gui::onboarding::flag(&file, "show_listen"), Some(true));
+    drop((w, app, mock));
+    std::fs::remove_dir_all(&dir).expect("state dir");
+}
+
+#[test]
 fn esc_leaves_settings_after_a_click_anywhere_on_it() {
     i_slint_backend_testing::init_no_event_loop();
     // A click on the screen's text or empty space left the focus with the

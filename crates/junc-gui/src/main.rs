@@ -49,6 +49,11 @@ fn main() -> Result<(), slint::PlatformError> {
     // not: the launcher is Omarchy's.
     app_icon::update(dir.as_deref());
     window.global::<ui::View>().set_follow_theme(pref);
+    // Show Listen as it was left (owner, 2026-11-30).
+    if let Some(shown) = onboarding::state_file().and_then(|f| onboarding::flag(&f, "show_listen"))
+    {
+        window.global::<ui::View>().set_show_listen(shown);
+    }
     if let Some(dir) = dir.clone() {
         let weak = window.as_weak();
         let follow = follow.clone();
