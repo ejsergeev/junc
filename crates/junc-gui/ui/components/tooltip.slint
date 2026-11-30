@@ -60,7 +60,8 @@ export global TipLayer {
     in-out property <bool> align-end;
 }
 
-// Put last in a window: draws `TipLayer`'s tip, kept inside the window.
+// Put last in a window: draws `TipLayer`'s tip, kept inside the window:
+// flipped over its button when there is no room under it.
 export component TipOverlay inherits Rectangle {
     if TipLayer.shown: JTooltip {
         width: self.preferred-width;
@@ -68,7 +69,11 @@ export component TipOverlay inherits Rectangle {
         property <length> want: TipLayer.align-end
             ? TipLayer.anchor-x + TipLayer.anchor-width - self.width : TipLayer.anchor-x;
         x: max(4px, min(self.want, root.width - self.width - 4px));
-        y: TipLayer.anchor-y + TipLayer.anchor-height + 4px;
+        // Under the button, or over it where the window ends below (the
+        // Delete button at the bottom of a short window).
+        property <length> below: TipLayer.anchor-y + TipLayer.anchor-height + 4px;
+        y: self.below + self.height + 4px <= root.height ? self.below
+            : max(4px, TipLayer.anchor-y - self.height - 4px);
         text: TipLayer.text;
         shortcut: TipLayer.shortcut;
         compact: TipLayer.compact;
