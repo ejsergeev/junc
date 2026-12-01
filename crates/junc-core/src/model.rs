@@ -88,6 +88,41 @@ pub struct Junction {
     pub cable: Option<Cable>,
 }
 
+impl Junction {
+    /// Removes Bus channel `ch` (1-based): links to it go, links to later
+    /// channels move down one so they keep pointing at the same audio.
+    /// False, and nothing changes, when there is no such channel or it is
+    /// the last one (a Bus has at least one).
+    pub fn remove_bus_channel(&mut self, ch: u8) -> bool {
+        if ch == 0 || ch > self.bus.channels || self.bus.channels == 1 {
+            return false;
+        }
+        self.bus.channels -= 1;
+        // Input pairs are [input ch, bus ch]; Listen pairs are [bus ch, out ch].
+        let shift = |pairs: &mut Vec<[u8; 2]>, side: usize| {
+            pairs.retain(|p| p[side] != ch);
+            for p in pairs.iter_mut() {
+                if p[side] > ch {
+                    p[side] -= 1;
+                }
+            }
+        };
+        for i in &mut self.input {
+            if let Some(l) = &mut i.links {
+                shift(l, 1);
+            }
+            shift(&mut i.suppressed, 1);
+        }
+        for l in &mut self.listen {
+            if let Some(links) = &mut l.links {
+                shift(links, 0);
+            }
+            shift(&mut l.suppressed, 0);
+        }
+        true
+    }
+}
+
 /// Kind of a Junction.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "lowercase")]

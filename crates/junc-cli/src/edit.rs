@@ -366,28 +366,7 @@ pub fn bus_remove(config: &mut Config, index: usize, ch: u8) -> Result<()> {
             "Delete the Junction instead: `junc delete`.",
         ));
     }
-    j.bus.channels -= 1;
-    // Input pairs are [input ch, bus ch]; Listen pairs are [bus ch, out ch].
-    let shift = |pairs: &mut Vec<[u8; 2]>, side: usize| {
-        pairs.retain(|p| p[side] != ch);
-        for p in pairs.iter_mut() {
-            if p[side] > ch {
-                p[side] -= 1;
-            }
-        }
-    };
-    for i in &mut j.input {
-        if let Some(l) = &mut i.links {
-            shift(l, 1);
-        }
-        shift(&mut i.suppressed, 1);
-    }
-    for l in &mut j.listen {
-        if let Some(links) = &mut l.links {
-            shift(links, 0);
-        }
-        shift(&mut l.suppressed, 0);
-    }
+    j.remove_bus_channel(ch);
     Ok(())
 }
 
