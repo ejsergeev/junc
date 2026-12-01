@@ -537,6 +537,45 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
         }
         Cmd::Link { name, from, to } => links(&c, &name, &from, &to, true),
         Cmd::Unlink { name, from, to } => links(&c, &name, &from, &to, false),
+        Cmd::Relink {
+            name,
+            from,
+            to,
+            leave,
+        } => {
+            let (id, shown) = resolve(&c, &name)?;
+            let reference = match (from.parse::<End>()?, to.parse::<End>()?) {
+                (End::Entry(input, ch), End::Bus(bus)) => format!("in/{input}/{ch}->{bus}"),
+                (End::Bus(bus), End::Entry(listen, ch)) => format!("listen/{listen}/{bus}->{ch}"),
+                _ => {
+                    return Err(usage(
+                        tr(
+                            "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel.",
+                        )
+                        .into_owned(),
+                        "Example: junc relink zoom mic:1 1",
+                    ));
+                }
+            };
+            let action = if leave { "leave" } else { "restore" };
+            let rev = c.resolve_link(&id, &reference, action)?;
+            let text = if leave {
+                trf(
+                    "Left {from} → {to} unlinked in {name}.",
+                    &[("from", &from), ("to", &to), ("name", &shown)],
+                )
+            } else {
+                trf(
+                    "Put {from} → {to} back in {name}.",
+                    &[("from", &from), ("to", &to), ("name", &shown)],
+                )
+            };
+            Ok(done(
+                rev,
+                json!({ "reference": reference, "action": action }),
+                text,
+            ))
+        }
         Cmd::Listen(ListenCmd::Add { name, output, id }) => {
             let mut shown = String::new();
             let (id, rev) = c.edit(|cfg| {
@@ -624,10 +663,29 @@ fn input(c: &Client, cmd: InputCmd) -> Result<Done> {
             id,
         } => {
             let source = to_source(source);
+            let described = c.describe().ok();
+            // A device or an output keeps the name it shows now, so it
+            // still reads as such while unplugged (owner, 2026-12-01).
+            let label = match &source {
+                Source::Device(node) | Source::Monitor(node) => described.as_ref().and_then(|d| {
+                    d.candidates
+                        .iter()
+                        .find(|k| &k.node == node)
+                        .map(|k| k.description.clone())
+                        .filter(|t| !t.trim().is_empty())
+                }),
+                _ => None,
+            };
             let mut shown = String::new();
             let (id, rev) = c.edit(|cfg| {
                 let i = named(cfg, &name, &mut shown)?;
-                edit::input_add(cfg, i, &source, exclusive, pro_audio, id.as_deref())
+                let id = edit::input_add(cfg, i, &source, exclusive, pro_audio, id.as_deref())?;
+                if let Some(label) = &label
+                    && let Some(input) = cfg.junction[i].input.iter_mut().find(|x| x.id == id)
+                {
+                    input.name = Some(label.clone());
+                }
+                Ok(id)
             })?;
             let mut text = trf(
                 "Added Input {id} to {name}.",
@@ -637,7 +695,7 @@ fn input(c: &Client, cmd: InputCmd) -> Result<Done> {
             // F18: a headset mic in A2DP switches the headset to its call
             // profile once it is recorded from.
             if let Source::Device(node) = &source
-                && let Some(bt) = c.describe().ok().and_then(|d| {
+                && let Some(bt) = described.and_then(|d| {
                     d.candidates
                         .into_iter()
                         .find(|k| &k.node == node)
@@ -670,6 +728,20 @@ fn input(c: &Client, cmd: InputCmd) -> Result<Done> {
         }
         InputCmd::Enable { name, input } => input_enable(c, &name, &input, true),
         InputCmd::Disable { name, input } => input_enable(c, &name, &input, false),
+        InputCmd::Exclusive { name, input, state } => {
+            let on = state == "on";
+            let mut shown = String::new();
+            let ((), rev) = c.edit(|cfg| {
+                let i = named(cfg, &name, &mut shown)?;
+                edit::input_exclusive(cfg, i, &input, on)
+            })?;
+            let text = if on {
+                trf("Input {id} is exclusive now.", &[("id", &input)])
+            } else {
+                trf("Input {id} is no longer exclusive.", &[("id", &input)])
+            };
+            Ok(done(rev, json!({ "id": input, "exclusive": on }), text))
+        }
     }
 }
 

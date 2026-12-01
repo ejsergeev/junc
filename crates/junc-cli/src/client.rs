@@ -133,6 +133,12 @@ impl Client {
         })
     }
 
+    /// Answers a `link_overridden` notice: `restore` or `leave`.
+    pub fn resolve_link(&self, junction: &str, reference: &str, action: &str) -> Result<u64> {
+        zbus::block_on(self.daemon.resolve_link(junction, reference, action))
+            .map_err(|e| failed(&e))
+    }
+
     pub fn create_junction(&self, name: &str) -> Result<(String, u64)> {
         let (path, rev) =
             zbus::block_on(self.daemon.create_junction(name)).map_err(|e| failed(&e))?;

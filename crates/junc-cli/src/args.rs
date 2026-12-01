@@ -153,6 +153,20 @@ pub enum Cmd {
         /// A Bus channel number, or `LISTEN:CH` (a Listen output channel).
         to: String,
     },
+    /// Put back a JUNC link another tool removed (`junc watch` reports it
+    /// as `link_overridden`), same arguments as `link`; `--leave` keeps it
+    /// removed instead.
+    Relink {
+        /// Junction id or name (any case).
+        name: String,
+        /// `INPUT:CH` (an Input channel) or a Bus channel number.
+        from: String,
+        /// A Bus channel number, or `LISTEN:CH` (a Listen output channel).
+        to: String,
+        /// Keep the link removed, as the other tool left it.
+        #[arg(long)]
+        leave: bool,
+    },
     /// Add or remove Listen outputs.
     #[command(subcommand)]
     Listen(ListenCmd),
@@ -322,9 +336,9 @@ pub enum Create {
     },
     /// One app straight into another.
     Cable {
-        /// Binary of the app that plays.
+        /// The app that plays: its binary, or the name it shows.
         from_app: String,
-        /// Binary of the app that listens.
+        /// The app that listens: its binary, or the name it shows.
         to_app: String,
         #[arg(long)]
         name: Option<String>,
@@ -334,7 +348,7 @@ pub enum Create {
 #[derive(Debug, Args)]
 #[group(required = true, multiple = false)]
 pub struct SourceArgs {
-    /// An app, by binary name.
+    /// An app, by its binary or the name it shows.
     #[arg(long, value_name = "BINARY")]
     pub app: Option<String>,
     /// A hardware input, by node name.
@@ -387,6 +401,16 @@ pub enum InputCmd {
         name: String,
         /// Input id (see `junc status NAME`).
         input: String,
+    },
+    /// Take an app away from the default output while captured (`on`), or
+    /// give it back (`off`).
+    Exclusive {
+        /// Junction id or name (any case).
+        name: String,
+        /// Input id (see `junc status NAME`).
+        input: String,
+        #[arg(value_parser = ["on", "off"])]
+        state: String,
     },
 }
 

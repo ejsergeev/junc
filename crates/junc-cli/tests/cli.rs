@@ -242,6 +242,13 @@ fn commands_change_the_config_and_keep_comments() {
     assert_eq!(j["inputs"][0]["links"], serde_json::json!([[1, 3]]));
     assert_eq!(j["inputs"][1]["volume"], 70);
     assert_eq!(j["inputs"][1]["exclusive"], true);
+    // Exclusive changes on an existing Input too (owner, 2026-12-01).
+    e.ok(&["input", "exclusive", "zoom-mic", "spotify", "off"]);
+    assert_eq!(e.status("zoom-mic")["inputs"][1]["exclusive"], false);
+    e.ok(&["input", "exclusive", "zoom-mic", "spotify", "on"]);
+    assert_eq!(e.status("zoom-mic")["inputs"][1]["exclusive"], true);
+    // relink names the link like `link`; a pair of Bus channels is no link.
+    assert_eq!(e.junc(&["relink", "zoom-mic", "3", "4"]).code, 2);
     assert_eq!(j["inputs"][2]["enabled"], false);
     assert_eq!(j["listens"][0]["volume"], 50);
     assert_eq!(j["listens"][0]["custom_links"], true);

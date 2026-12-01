@@ -285,6 +285,14 @@ pub fn input_enable(config: &mut Config, index: usize, id: &str, on: bool) -> Re
     Ok(())
 }
 
+/// Sets whether an Input takes its app away from the default output.
+pub fn input_exclusive(config: &mut Config, index: usize, id: &str, on: bool) -> Result<()> {
+    let j = &mut config.junction[index];
+    let i = input_index(j, id)?;
+    j.input[i].exclusive = on;
+    Ok(())
+}
+
 /// Sets an Input's volume.
 pub fn input_volume(config: &mut Config, index: usize, id: &str, percent: u16) -> Result<()> {
     let j = &mut config.junction[index];
