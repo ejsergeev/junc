@@ -54,7 +54,7 @@ With `--json`, every command prints one document:
 | `E_NO_SYSTEMD` | 1 | `junc service` needs systemd. Start juncd from the session's autostart instead. |
 | `E_SERVICE` | 1 | systemctl failed. See `systemctl --user status juncd`. |
 | `E_SKILL` | 1 | The skill could not be linked; the message names the folder. |
-| `E_OMARCHY` | 1 | JUNC could not be put into (or taken out of) the Omarchy bar and menu; the message names the file. |
+| `E_OMARCHY` | 1 | JUNC could not be put into (or taken out of) the Omarchy menu; the message names the file. |
 | `E_INTERNAL` | 1 | A bug or a version mismatch between junc and juncd. Report it with `junc doctor`. |
 
 Exit 0 means success.
@@ -97,8 +97,8 @@ Commands:
   doctor     Check PipeWire, WirePlumber, pipewire-pulse, JACK, the clock, sample rates, the Asahi speakers and juncd
   service    Start juncd at login, or not (`systemctl --user` on juncd.service); `disable` leaves a running juncd running
   skill      Make the JUNC skill visible to your coding agents, or not
-  omarchy    Put JUNC into the Omarchy bar and menu, or take it out
-  teardown   Remove everything JUNC put in the audio system: stop and disable juncd, remove its devices and links, give the defaults back, unlink the skill, take JUNC out of the Omarchy bar and menu. Your config stays for a reinstall
+  omarchy    Put JUNC into the Omarchy menu, or take it out
+  teardown   Remove everything JUNC put in the audio system: stop and disable juncd, remove its devices and links, give the defaults back, unlink the skill, take JUNC out of the Omarchy menu. Your config stays for a reinstall
   help       Print this message or the help of the given subcommand(s)
 
 Options:
@@ -1052,14 +1052,14 @@ Options:
 ### `junc omarchy`
 
 ```text
-Put JUNC into the Omarchy bar and menu, or take it out
+Put JUNC into the Omarchy menu, or take it out
 
 Usage: junc omarchy [OPTIONS] <COMMAND>
 
 Commands:
-  install    Add the JUNC bar module and an "Audio routing · JUNC" row under Setup in the Omarchy menu. Binds no key: Super+Shift+J is free
-  uninstall  Remove JUNC's bar module and menu row (your own files stay)
-  status     Show whether the bar module and the menu row are there
+  install    Add an "Audio routing · JUNC" row under Setup in the Omarchy menu. Binds no key: Super+Shift+J is free
+  uninstall  Remove JUNC's menu row (your own rows stay)
+  status     Show whether the menu row is there
   help       Print this message or the help of the given subcommand(s)
 
 Options:
@@ -1073,7 +1073,7 @@ Options:
 ### `junc omarchy install`
 
 ```text
-Add the JUNC bar module and an "Audio routing · JUNC" row under Setup in the Omarchy menu. Binds no key: Super+Shift+J is free
+Add an "Audio routing · JUNC" row under Setup in the Omarchy menu. Binds no key: Super+Shift+J is free
 
 Usage: junc omarchy install [OPTIONS]
 
@@ -1088,7 +1088,7 @@ Options:
 ### `junc omarchy uninstall`
 
 ```text
-Remove JUNC's bar module and menu row (your own files stay)
+Remove JUNC's menu row (your own rows stay)
 
 Usage: junc omarchy uninstall [OPTIONS]
 
@@ -1103,7 +1103,7 @@ Options:
 ### `junc omarchy status`
 
 ```text
-Show whether the bar module and the menu row are there
+Show whether the menu row is there
 
 Usage: junc omarchy status [OPTIONS]
 
@@ -1118,7 +1118,7 @@ Options:
 ### `junc teardown`
 
 ```text
-Remove everything JUNC put in the audio system: stop and disable juncd, remove its devices and links, give the defaults back, unlink the skill, take JUNC out of the Omarchy bar and menu. Your config stays for a reinstall
+Remove everything JUNC put in the audio system: stop and disable juncd, remove its devices and links, give the defaults back, unlink the skill, take JUNC out of the Omarchy menu. Your config stays for a reinstall
 
 Usage: junc teardown [OPTIONS]
 
