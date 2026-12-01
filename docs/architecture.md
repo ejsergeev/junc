@@ -73,7 +73,6 @@ junc/
 ├── templates/                    built-in templates (F24), TOML
 ├── skill/junc/                   agent skill: SKILL.md + topic guides (F25)
 ├── omarchy/
-│   ├── plugin/                   Quickshell bar widget (QML, F21/F23)
 │   └── menu/                     menu snippet + upstream PR text
 ├── packaging/
 │   ├── arch/PKGBUILD             split package junc + junc-gui
@@ -497,7 +496,7 @@ already at a target it wants and streams sent to any JUNC Input gain node
 The daemon computes `CaptureApps`: the set of app streams (`Stream/Output/Audio`
 nodes from applications, plus `Stream/Input/Audio` for capture-from-app
 cables) that have an **Active** JUNC link into an **enabled** Junction. It is a
-D-Bus property with change signals, consumed by the bar plugin and the tray
+D-Bus property with change signals, consumed by the tray and `junc watch`
 (6 px urgent dot, "Capturing: Spotify, Soundux, Firefox").
 
 ### 3.12 Config watching and hand edits (F22)
@@ -722,10 +721,10 @@ junc config path | junc config validate [FILE] | junc config edit
 junc schema [--version 1]                  # JSON Schema (F25)
 junc apply FILE [--dry-run] [--expect-revision N]
 junc doctor [--bug-report]                 # F19
-junc watch                                 # stream of JSON events (bar plugin)
+junc watch                                 # stream of JSON events (status bars, scripts)
 junc service enable|disable|status        # Start at login (F9)
 junc skill link|unlink|status              # F25
-junc omarchy install|uninstall|status      # bar plugin + menu entry (F21)
+junc omarchy install|uninstall|status      # Omarchy menu entry (F21)
 junc teardown --yes                        # remove all JUNC objects (F20)
 junc completions bash|zsh|fish
 ```
@@ -1163,7 +1162,7 @@ Spec sheet:
 
 As built (B13): `ui/components/` holds one file per component above
 (`JCard` includes its header and footer; `JIconButton` is a square
-`JButton`; tray menu and bar module come with the tray and the bar plugin),
+`JButton`; the tray menu comes with the tray),
 plus `state.slint` (the five control states), `direction.slint`
 (`Direction.rtl`, `JRow`, `JColumnLane`; arrow keys follow it), `dashed.slint`
 (dashed borders, drawn piece by piece: Slint has no dash pattern; dashed
@@ -1175,8 +1174,7 @@ motion durations (0 with `reduced-motion`) and the tooltip delay.
 its states.
 
 Layer 3 — platform shell (Spec §3): no window chrome, Nerd Font glyphs through
-the fontconfig `monospace` alias, `[popups]` styling, StatusNotifierItem tray,
-the Omarchy bar plugin (separate QML, §10.4).
+the fontconfig `monospace` alias, `[popups]` styling, StatusNotifierItem tray.
 
 Screens in `ui/screens/`: `Main` (sidebar + header + routing canvas + footer
 hint), `CableView`, `Onboarding` (check, templates, slots), `Checks`
@@ -1326,6 +1324,11 @@ nearest, skipping an empty column (`ui::arrow_target`; the card is asked
 to take the focus through `JCard.wants-focus`). Del with the pointer on a
 link unlinks it, as a click does. ← → on channel groups wait for them
 (the Main screen draws none yet).
+Del on a focused card removes it as its context menu's Remove does (owner,
+2026-12-01): an Input, a Listen output, or a Bus card's pair or mono
+channel (`Edit::RemoveBus`; later channels and their links move down; the
+last channels stay). Ctrl+Delete and Del with the pointer on a link keep
+their meaning: the card lets those through.
 
 As built (B19, Rename): F2 or the header's pencil puts the name in place
 (board 26, `JInlineField`, the title's type, its text selected) on the
@@ -1547,7 +1550,7 @@ to unlink (`wireHover`). Valid targets and cycle checks come from
 | ↑ ↓ / ← → | within a column / between columns; → ← expand/collapse channel groups |
 | Space | toggle focused Junction, Input or Listen output |
 | Enter on port | start link; ↑↓ target; Enter connect; Esc cancel |
-| Del | unlink, or remove focused Input |
+| Del | unlink (pointer on a link), or remove the focused Input, Bus or Listen card |
 | Ctrl+N / Ctrl+M / Ctrl+Shift+N | add Input / Listen output / Bus channels |
 | Ctrl+Shift+J / Ctrl+Shift+K | new Junction / new Cable |
 | Ctrl+, · F2 · Ctrl+1…9 | Settings · rename · switch Junction |
@@ -1632,7 +1635,6 @@ server fed by the fixture; screenshot and AT-SPI tests use it (§11).
 | 41 | Bug report | `bugReport` | Settings › Diagnostics › Copy bug report… |
 | 42 | Doctor issue | `doctorIssue` | Settings › Run checks finds an issue |
 | 43 | Updated | `updated` | Daemon version changed since last GUI start |
-| 44 | Bar module | `barModule` | Omarchy bar plugin popup (QML; tested via `omarchy agent look plugin`) |
 | 45 | Omarchy menu | `omarchyMenu` | Omarchy menu › Setup › "Audio routing · JUNC" (menu JSON test) |
 | 46 | Export preset | `exportPreset` | Ctrl+E |
 | 47 | Config error | `configError` | Invalid hand edit → error banner |
@@ -1751,8 +1753,7 @@ is tested without a display):
 "Capturing: …" line, Open JUNC (default), Quit (closes the GUI, the daemon
 keeps running). The GUI process can run window-less (`junc-gui --background`)
 for the tray; the window is created on demand and destroyed on close to free
-renderer memory. On Omarchy the bar plugin is primary; the tray is offered when
-an SNI host is present.
+renderer memory. The tray is offered when an SNI host is present.
 
 As built (B19): the StatusNotifierItem and its DBusMenu are JUNC's own,
 on zbus 6 (`junc-gui/src/tray.rs`), not `ksni`: `ksni` is Unlicense (not
@@ -1773,6 +1774,13 @@ memory (it is hidden, as Slint keeps one window per component), and the
 board's right-hand "Junction"/"Cable" and "Junctions keep running"
 texts, which DBusMenu has no place for. Tested as a DBusMenu tree on a
 private bus (`tests/tray.rs`): the layout, the toggle states, clicks.
+
+Settings › Show icon in tray (owner, 2026-12-01), on by default and kept
+in the GUI's state file (`show_tray`): off, JUNC serves no tray item and
+closing the window quits JUNC instead of leaving it running unseen; the
+switch starts or drops the item at once (dropping the `Tray` closes its
+connection, so the shell takes the icon out). `junc-gui --background`
+with no tray has nothing to show and exits.
 
 ### 7.9 Accessibility checklist (from the validation report)
 
@@ -1839,9 +1847,6 @@ headless; `docs/design/gallery/`) and in `junc-gui/tests/components.rs`:
   catalogs, missing keys versus the template, or mismatched placeholders —
   never on pending translations. A pseudo-locale `en_XA` (+40 %, accented,
   bracketed) runs in screenshot tests.
-- **Bar plugin**: its strings come from the same `.po` files, converted at
-  build time to the JSON catalogs Omarchy plugins read through
-  `Commons.Translations`.
 
 As built (B11), in `junc-l10n`:
 
@@ -2006,7 +2011,7 @@ Split package, `arch=(x86_64 aarch64)`:
 | Package | Contents | Depends |
 | --- | --- | --- |
 | `junc` | `juncd`, `junc`, user unit, D-Bus activation file, templates, skill, CLI `.mo` files, completions, man pages | `pipewire>=1.0`, `wireplumber`, `libpipewire` |
-| `junc-gui` | `junc-gui`, `.desktop`, icons (hicolor + symbolic), Omarchy bar plugin, menu snippet | `junc`, `fontconfig`, `libxkbcommon`, `wayland`, `libgl`/mesa; optdepends `libx11` (X11) |
+| `junc-gui` | `junc-gui`, `.desktop`, icons (hicolor + symbolic), menu snippet | `junc`, `fontconfig`, `libxkbcommon`, `wayland`, `libgl`/mesa; optdepends `libx11` (X11) |
 
 `pipewire-pulse` and `pipewire-jack` are optdepends (doctor/onboarding report
 them). Source: `git+https://github.com/ejsergeev/junc.git#tag=v$pkgver`
@@ -2078,59 +2083,19 @@ signing key exists (B24); `junc-keyring` and publishing follow it.
 | --- | --- | --- |
 | Launcher entry | `junc.desktop` (Omarchy's app launcher reads XDG data dirs) | — |
 | Menu entry "Audio routing · JUNC" under Setup, next to Audio | `junc omarchy install` adds a marked entry to `~/.config/omarchy/extensions/omarchy-menu.jsonc` (only with consent, idempotent, removable) | PR to omacom/omarchy: entry in `default/omarchy/omarchy-menu.jsonc` with `when: command -v junc-gui` + `menu.json` catalog key |
-| Bar module (count of Junctions on, capture dot, popup with switches) | Quickshell plugin `io.github.ejsergeev.junc` (manifest kinds `bar-widget`, `service`), shipped in `/usr/share/junc/omarchy/plugin/`, symlinked into `~/.config/omarchy/plugins/` by `junc omarchy install` (Omarchy loads plugins only from there); data from `junc watch --json`, actions via `junc enable/disable`; validated with `omarchy plugin validate` | Optional: propose as a built-in plugin |
 | Keybinding | Suggest Super+Shift+J (free in Omarchy's defaults) in onboarding and skill; never written automatically | — |
 | Theme + language live | §7.7, §8 | — |
 | Skill pointer | `junc skill link` | PR adds a pointer in the `omarchy` skill |
 | Package | own repo | PR to omacom/omarchy-pkgs: `pkgbuilds/junc/` + `.omarchy/package.json` with a GitHub release watch |
 
-As built in B23:
-
-- `omarchy/plugin/`: `manifest.json` (kinds `service` and `bar-widget`,
-  `keepLoaded`), `Service.qml` (one per shell: runs `junc --json watch`,
-  restarts it 2 s after it ends, 30 s while `junc` is missing; runs
-  `junc enable|disable -- ID` for a switch and shows it flipped at once,
-  back after 5 s if juncd never confirms; reads `hyprctl binds -j` for a
-  key bound to `junc-gui`), `BarWidget.qml` (the JUNC mark, the number on,
-  the 6 px urgent capture dot; left click the popup, right click opens
-  JUNC), `components/Popup.qml` (board 44: header, "Capturing: …", a row
-  and switch per Junction and Cable with the Default input/output badge and
-  "Junction · N Inputs" or "Cable", Open JUNC with the bound key; Up/Down,
-  Space/Enter, Escape). Everything from the config or PipeWire is shown as
-  plain text. The logic is `lib/Model.js`, tested in Node
-  (`omarchy/plugin/tests/`, CI step `plugin`), with the manifest rules of
-  `omarchy plugin validate` and the catalog keys.
-- Catalogs: `omarchy/plugin/i18n/en.json` is the source. `cargo xtask i18n
-  extract` writes `po/plugin/junc-plugin.pot` from it, translators work on
-  `po/plugin/<lang>.po`, `cargo xtask i18n plugin` writes
-  `omarchy/plugin/i18n/<lang>.json` (plural forms mapped to CLDR
-  categories), and `i18n check` fails when either is stale.
-- `junc omarchy install|uninstall|status` (`crates/junc-cli/src/omarchy.rs`):
-  links the plugin (`JUNC_OMARCHY_PLUGIN` overrides the packaged path),
-  runs `omarchy-shell shell rescanPlugins` and `omarchy-plugin-enable`,
-  and adds the menu row between `// junc: begin` and `// junc: end` right
-  after the opening brace of `extensions/omarchy-menu.jsonc` (rewritten
-  whole, in the current language). The row lands at the end of Setup:
-  user extensions are appended after Omarchy's own rows, so "next to Audio"
-  needs the upstream entry. `junc teardown` runs uninstall too.
-- `omarchy agent look plugin` is not in Omarchy 4.0.0.alpha, so the popup
-  was checked with a stand-alone Quickshell on a temporary headless monitor
-  (the plugin with Omarchy's `Commons`/`Ui` and a stand-in `junc`), in
-  English, German and Japanese.
-- Acceptance on the owner's desktop (2026-12-01, Omarchy 4.5.0, which
-  has no `omarchy agent look` either): `omarchy plugin validate` passes;
-  `junc omarchy install` put the module in the bar, `omarchy-shell shell
-  toggle io.github.ejsergeev.junc` opened the popup (header with the
-  count, a row and switch per Junction, Open JUNC), and `omarchy menu
-  summon setup.junc` ran the menu row, which brought JUNC forward. Found
-  on the way: the shell rescans plugins in the background, so the enable
-  right after `rescanPlugins` hit an unknown plugin and the module stayed
-  off; install now asks again for up to 2 s, as `omarchy plugin add
-  --enable` does. Omarchy 4.5.0's `BarIconButton` draws the label before
-  the icon ("1 ⌐"), board 44 has the mark first; the module keeps the
-  host's order, like every other bar widget. The shell warns that the
-  symlinked plugin folder is "outside of the config folder"; it loads
-  all the same.
+As built (B23, revised 2026-12-01): `junc omarchy install` adds the menu
+row between `// junc: begin` and `// junc: end` right after the opening
+brace of `extensions/omarchy-menu.jsonc` (rewritten whole, in the current
+language); `uninstall` (and `junc teardown`) takes it out, `status` shows
+it. The row lands at the end of Setup: user extensions are appended after
+Omarchy's own rows, so "next to Audio" needs the upstream entry. Checked
+on the owner's desktop with Omarchy 4.5.0: `omarchy menu summon
+setup.junc` ran the row, which brought JUNC forward.
 
 ---
 
@@ -2381,7 +2346,7 @@ with or without accessibility) and Mesa's `agx-bo-cache` (2–3) used
 | CI (every PR / nightly) | Owner's Omarchy laptop (developer runs, owner assists) |
 | --- | --- |
 | build x86_64 + aarch64, clippy, fmt, deny | layer 3 (sudo once), layer 5 with real devices |
-| unit + layer 1 + layer 2 | Hyprland-specific: theme/language live reload, visibility, bar plugin, menu |
+| unit + layer 1 + layer 2 | Hyprland-specific: theme/language live reload, visibility, menu |
 | screenshots, pseudo-locale, overflow | Orca speech under Hyprland; owner listening test |
 | AT-SPI dumps (Xvfb/Weston) | GPU renderer perf, `powertop`, 24 h soak |
 | i18n catalog checks, schema freshness, skill checks | Agent acceptance run with the skill |

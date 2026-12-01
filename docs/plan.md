@@ -520,7 +520,8 @@ Omarchy and packaging:
   on the owner's desktop with Omarchy 4.5.0, which has no `omarchy agent
   look`, so the popup was opened through the shell's IPC and compared
   with board 44. Fixed on the way: install turned the plugin on before
-  the shell had found it.
+  the shell had found it. Revised 2026-12-01 (owner): the bar plugin left
+  this repository (decision log); `junc omarchy` keeps the menu row.
 - [ ] **B24** [owner] Create the repository signing key (offline primary,
   signing subkey), add the subkey as a GitHub Actions secret in a protected
   environment, publish the fingerprint. Create the repositories
@@ -616,7 +617,7 @@ Exit criteria (PRD): all 46 LTR languages present and marked machine-drafted;
 no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
 
 - [ ] **V1** [auto] Machine-drafted translations for the 45 non-English LTR
-  languages (GUI, CLI, tray, bar plugin), marked machine-drafted; catalog
+  languages (GUI, CLI, tray), marked machine-drafted; catalog
   checks green. Req: F14.
 - [ ] **V2** [auto] Nightly all-language × all-scenario screenshots clean
   (no overflow, no tofu); per-language font choices for `ja`, `zh-*`, `ko`.
@@ -668,7 +669,7 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
 | Gain-stage bit-exactness | "bit-exact" metric fails | Spike S4; direct link at 100 % fallback. |
 | WirePlumber policy changes (0.5.x) | Exclusive/defaults behave differently | CI on current Arch packages (rolling); layer-2 tests pin behaviour; doctor reports WP version. |
 | Slint gaps (RTL, dialog role, visibility events) | a11y and v1.x RTL work | Components direction-aware from day one; upstream issues; Hyprland IPC for visibility. |
-| Omarchy plugin/menu APIs are young and change on `quattro` | Bar plugin breaks after an Omarchy update | `omarchy plugin validate` in CI against the latest `quattro`; keep the plugin thin (data via `junc watch`). |
+| Omarchy menu APIs are young and change on `quattro` | The menu row breaks after an Omarchy update | Keep it one marked JSONC row; `junc omarchy status` shows whether it is there. |
 | Uninstall cannot reliably reach user sessions | Orphan nodes until PipeWire restarts | Best-effort pre_remove; `junc teardown` documented; harmless leftovers. |
 | Signing key handling | A leaked subkey compromises users | Offline primary, CI-only subkey, protected environment, documented revocation. |
 | Machine-drafted translations | Wrong or awkward UI text | Marked machine-drafted; short strings; Weblate after v1. |
@@ -711,3 +712,5 @@ decisions log once the owner answers.
 | 2026-11-29 | WirePlumber's default-node history may pick a Junction for a moment while the configured device is not up yet (login, PipeWire restart), but only after the user made that Junction a default; this is WirePlumber's fallback and stays as is (no delayed Junction nodes, no edits of WirePlumber's state) | owner |
 | 2026-11-29 | juncd keeps its high-water heap after a load peak (9–12 MB after 20 Junctions; 5–6 MB idle, flat over churn): no leak, and returning it needs `unsafe` (`malloc_trim`), which juncd forbids. The PSS gate stays on the idle figure | owner |
 | 2026-12-01 | B30's two proposals (an app's microphone set per app, a warning for an Input that feeds the Junction its app captures from) wait for v1 (V12, V13) | owner |
+| 2026-12-01 | The Omarchy bar plugin lives in its own repository, `ejsergeev/junc-omarchy-plugin` (installed with `omarchy plugin add`); nothing of it stays in JUNC's repository, packages or catalogs. `junc omarchy` only adds the menu row | owner |
+| 2026-12-01 | Settings › Show icon in tray; without the icon, closing the window quits JUNC. Bus channels are removed from their card's menu | owner |
