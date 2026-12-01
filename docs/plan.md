@@ -522,18 +522,25 @@ Omarchy and packaging:
   with board 44. Fixed on the way: install turned the plugin on before
   the shell had found it. Revised 2026-12-01 (owner): the bar plugin left
   this repository (decision log); `junc omarchy` keeps the menu row.
-- [ ] **B24** [owner] Create the repository signing key (offline primary,
+- [x] **B24** [owner] Create the repository signing key (offline primary,
   signing subkey), add the subkey as a GitHub Actions secret in a protected
   environment, publish the fingerprint. Create the repositories
   `ejsergeev/junc` and `ejsergeev/junc-pkgs` (GitHub Pages) on the owner's
   personal account; no organisation.
+  Done 2026-12-01: primary `B130F9001007A7896B806280A1144334DB94F1F1`
+  (certify only, offline in the owner's password manager with its
+  revocation certificate), signing subkey `5495B2E5AE4DA39F4CC1FFC07000EBB56BB3A203`
+  (until 2028-11-30) in the environment `release` (`main` and `v*` tags
+  only), `junc-pkgs` public with Pages, and a deploy key for it.
 - [ ] **B25** [auto] PKGBUILD (split `junc`/`junc-gui`), `junc-keyring`,
   CI publish to `junc-testing` for x86_64 + aarch64, install smoke test in a
   fresh container. Acceptance: `pacman -S junc-gui` from the testing repo on
   the owner laptop works with signature checking on.
   In progress: PKGBUILD, icons, desktop entry and the CI build + fresh
-  container smoke test done (2026-11-28); `junc-keyring`, signing and
-  publishing wait for B24.
+  container smoke test done (2026-11-28); `junc-keyring`, the signed
+  repository on every PR (throwaway key) and the publish workflow built
+  (2026-12-01, architecture §10.3); the owner's install from the live
+  repository is the acceptance.
 - [x] **B26** [auto] GUI perf gates: cold start, PSS, CPU with meters, CPU
   hidden, frame time while dragging (owner laptop for GPU numbers).
   Done 2026-11-28 (architecture §11.4, as built): `junc-bench gui` and

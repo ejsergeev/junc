@@ -76,7 +76,7 @@ junc/
 │   └── menu/                     menu snippet + upstream PR text
 ├── packaging/
 │   ├── arch/PKGBUILD             split package junc + junc-gui
-│   ├── arch/junc-keyring/        keyring package for the signed repo
+│   ├── arch/junc-keyring/        keyring package for the signed repo (B25)
 │   ├── systemd/juncd.service     user unit
 │   ├── dbus/io.github.ejsergeev.Junc1.service   D-Bus activation
 │   ├── desktop/junc.desktop, icons/ (from design AppIcons board)
@@ -2090,6 +2090,48 @@ signing key exists (B24); `junc-keyring` and publishing follow it.
   (`juncd` + headless PipeWire, `junc doctor --json`) → sign → `repo-add` →
   upload packages, then signatures, then the database last (omarchy-pkgs
   order, so mirrors never see a db pointing at missing files).
+
+As built (B25, 2026-12-01):
+
+- The key (B24): primary `B130F9001007A7896B806280A1144334DB94F1F1`
+  (ed25519, certify only, never expires) lives offline with the owner; its
+  signing subkey `5495B2E5AE4DA39F4CC1FFC07000EBB56BB3A203` (ed25519,
+  expires 2028-11-30) is the secret `JUNC_SIGNING_KEY` (with
+  `JUNC_SIGNING_PASSPHRASE`) of the environment `release`, which only `main`
+  and `v*` tags can use. `JUNC_PKGS_DEPLOY_KEY` there is a deploy key that
+  may write `ejsergeev/junc-pkgs` and nothing else.
+- `packaging/arch/junc-keyring/`: the public key (`junc.gpg`), `junc-trusted`
+  (the primary, full trust) and an empty `junc-revoked`, installed to
+  `/usr/share/pacman/keyrings/`; its install script runs `pacman-key
+  --populate junc`, as `archlinux-keyring` does. `package.sh` builds it next
+  to `junc` and `junc-gui`.
+- `scripts/ci/repo.sh DIR NAME KEY PACKAGE…` signs each package, adds it to
+  the signed database (`repo-add --sign`), keeps the newest three versions
+  of each package (pacman's `vercmp`) and replaces repo-add's symlinks with
+  copies, because GitHub Pages does not serve symlinks. Debug packages stay
+  out.
+- Every PR: `repo-test.sh` builds `junc-testing` from that run's packages
+  with a throwaway key, and `package-smoke.sh --repo` installs `junc-keyring`
+  and `junc-gui` from it in a fresh container with `SigLevel = Required
+  DatabaseRequired` (after `pacman-key --add` and `--lsign-key`, the user's
+  bootstrap), checks that the keyring put JUNC's key into pacman's keyring
+  and runs the package checks.
+- `.github/workflows/publish.yml`, after every green `ci` run of a push to
+  `main` (`workflow_run`): downloads that run's packages for both
+  architectures, clones `junc-pkgs`, runs `publish.sh` in an Arch container
+  (imports the subkey into a throwaway keyring, presets its passphrase in
+  gpg-agent, `repo.sh` per architecture, verifies every signature against
+  `junc.gpg` alone, writes `junc.asc`, `index.html`, `README.md`,
+  `.nojekyll`), installs from the new folder in a fresh container, and
+  force-pushes the site as a single commit (history would grow by the
+  packages on every publish; Pages has a 1 GB limit). Then `verify` installs
+  and checks the packages from https://ejsergeev.github.io/junc-pkgs/ on
+  x86_64 and aarch64, once Pages serves the new database and signature
+  (its CDN caches for up to 10 minutes; a stale db with a fresh signature
+  fails pacman's check, so users can see the same right after a publish).
+- `junc-testing` gets `junc` and `junc-gui` as built from `main`
+  (`0.1.0.r<commits>.g<hash>`), not a separate `junc-git` package. Tags,
+  the stable `junc` repository and its owner-approved promotion are V10.
 
 ### 10.4 Omarchy integration (F21, F23)
 
