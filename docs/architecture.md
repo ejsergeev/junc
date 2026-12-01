@@ -1782,6 +1782,13 @@ switch starts or drops the item at once (dropping the `Tray` closes its
 connection, so the shell takes the icon out). `junc-gui --background`
 with no tray has nothing to show and exits.
 
+As built (owner, 2026-12-01): the New menu shows no key chips; the
+command palette (Ctrl+K) lists every command that applies now, not only
+the common ones: Duplicate, Export preset…, Use as default input or
+output (again on the same role stops it), From template…, Import
+preset…, System check and Copy bug report joined it. `?` adds only the
+navigation keys.
+
 ### 7.9 Accessibility checklist (from the validation report)
 
 As built (owner, 2026-12-01): Tab and Shift+Tab never leave a popup. In
