@@ -2325,6 +2325,28 @@ impl App {
             palette::Cmd::NewJunction => self.new_junction(),
             palette::Cmd::NewCable => self.new_cable(),
             palette::Cmd::Import => self.open_templates(true),
+            palette::Cmd::FromTemplate => self.open_templates(false),
+            palette::Cmd::DefaultInput | palette::Cmd::DefaultOutput => {
+                // As the Default menu does: again on the same role stops it.
+                let want = if cmd == palette::Cmd::DefaultInput {
+                    "input"
+                } else {
+                    "output"
+                };
+                let role = if view.get_default_role() == want {
+                    "none"
+                } else {
+                    want
+                };
+                if let Some(path) = selected.clone().and_then(|id| self.path(&id)) {
+                    self.actions.send(Command::SetDefault {
+                        path,
+                        role: role.to_owned(),
+                    });
+                }
+            }
+            palette::Cmd::Checks => self.open_doctor(),
+            palette::Cmd::Report => self.open_report(),
             palette::Cmd::Listen => view.set_show_listen(!view.get_show_listen()),
             palette::Cmd::Settings => self.open_settings(),
             palette::Cmd::Key => {}

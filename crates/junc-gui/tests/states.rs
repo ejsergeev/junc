@@ -1512,3 +1512,40 @@ fn tab_goes_round_menus_and_pickers_and_never_out() {
     assert!(view.get_palette_open(), "the palette is still open");
     drop((w, _app, mock));
 }
+
+#[test]
+fn the_palette_runs_every_command_not_only_the_common_ones() {
+    i_slint_backend_testing::init_no_event_loop();
+    // Owner, 2026-12-01: the New menu shows no keys, so Ctrl+K lists every
+    // command, among them the default role, the templates and System check.
+    let (w, _app, mock) = open("useDefault");
+    let view = w.global::<View>();
+    let role = |m: &Mock| m.config().expect("config").junction[0].default;
+    key(&w, Key::Escape);
+    settle();
+    let run = |words: &str| {
+        ctrl(&w, "k");
+        settle();
+        assert!(view.get_palette_open());
+        view.set_palette_search(words.into());
+        view.invoke_palette_search_edited(words.into());
+        settle();
+        key(&w, "\n");
+        settle();
+    };
+    run("default output");
+    assert_eq!(role(&mock), junc_core::model::DefaultRole::Output);
+    run("default output");
+    assert_eq!(
+        role(&mock),
+        junc_core::model::DefaultRole::None,
+        "again stops it, as in the Default menu"
+    );
+    run("template");
+    assert!(view.get_tpl_open(), "From template… opens the templates");
+    key(&w, Key::Escape);
+    settle();
+    run("system check");
+    assert!(view.get_doctor_open());
+    drop((w, _app, mock));
+}

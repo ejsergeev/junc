@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The command palette (design board 51, Spec "Command palette"): Ctrl+K
-//! lists what can be done now, each row with its shortcut, typing filters,
-//! Enter runs. It is the one place every shortcut is listed, so the rest
-//! of the window shows none; `?` opens it as the full sheet, which adds the
-//! navigation keys and the rarer commands.
+//! lists every command that can be run now, each row with its shortcut
+//! (owner, 2026-12-01: all of them, not only the common ones), typing
+//! filters, Enter runs. It is the one place every shortcut is listed, so the
+//! rest of the window shows none; `?` opens it as the full sheet, which adds
+//! the navigation keys.
 
 use crate::ui::paths;
 
@@ -22,7 +23,17 @@ pub enum Cmd {
     Export,
     NewJunction,
     NewCable,
+    /// New › From template….
+    FromTemplate,
     Import,
+    /// Make the selected Junction the default input, or stop that.
+    DefaultInput,
+    /// Make the selected Junction the default output, or stop that.
+    DefaultOutput,
+    /// Settings › System check.
+    Checks,
+    /// Settings › Copy bug report.
+    Report,
     /// Show or hide the Listen column.
     Listen,
     Settings,
@@ -83,7 +94,7 @@ const fn row(
     }
 }
 
-/// The rows for `c`; `sheet` adds the rarer commands and the keys.
+/// The rows for `c`; `sheet` adds the navigation keys.
 pub fn rows(c: Context, sheet: bool) -> Vec<Row> {
     use Cmd::*;
     use Group::*;
@@ -102,11 +113,17 @@ pub fn rows(c: Context, sheet: bool) -> Vec<Row> {
             "Space",
             paths::DASH,
         ));
-        if sheet {
-            r.push(row(Duplicate, This, "duplicate", "Ctrl+D", paths::COPY));
-            if !c.cable {
-                r.push(row(Export, This, "export", "Ctrl+E", paths::LOG));
-            }
+        r.push(row(Duplicate, This, "duplicate", "Ctrl+D", paths::COPY));
+        if !c.cable {
+            r.push(row(Export, This, "export", "Ctrl+E", paths::LOG));
+            r.push(row(DefaultInput, This, "default-input", "", paths::MIC));
+            r.push(row(
+                DefaultOutput,
+                This,
+                "default-output",
+                "",
+                paths::SPEAKER,
+            ));
         }
         r.push(row(Delete, This, "delete", "Ctrl+Delete", paths::TRASH));
     }
@@ -124,9 +141,14 @@ pub fn rows(c: Context, sheet: bool) -> Vec<Row> {
         "Ctrl+Shift+K",
         paths::THRU,
     ));
-    if sheet {
-        r.push(row(Import, Junc, "import", "Ctrl+I", paths::IMP));
-    }
+    r.push(row(
+        FromTemplate,
+        Junc,
+        "from-template",
+        "",
+        paths::TEMPLATE,
+    ));
+    r.push(row(Import, Junc, "import", "Ctrl+I", paths::IMP));
     if c.selected && !c.cable && c.listen {
         let label = if c.listen_shown {
             "hide-listen"
@@ -136,6 +158,8 @@ pub fn rows(c: Context, sheet: bool) -> Vec<Row> {
         r.push(row(Listen, Junc, label, "Ctrl+Shift+M", paths::EYE));
     }
     r.push(row(Settings, Junc, "settings", "Ctrl+,", paths::GEAR));
+    r.push(row(Checks, Junc, "checks", "", paths::CHECK));
+    r.push(row(Report, Junc, "report", "", paths::LOG));
     if sheet {
         for (label, key) in [
             ("commands", "Ctrl+K"),
@@ -193,10 +217,18 @@ mod tests {
                 "add-listen",
                 "rename",
                 "turn-off",
+                "duplicate",
+                "export",
+                "default-input",
+                "default-output",
                 "delete",
                 "new-junction",
                 "new-cable",
-                "settings"
+                "from-template",
+                "import",
+                "settings",
+                "checks",
+                "report"
             ]
         );
         let shown = Context {
@@ -221,27 +253,40 @@ mod tests {
             [
                 "rename",
                 "turn-on",
+                "duplicate",
                 "delete",
                 "new-junction",
                 "new-cable",
-                "settings"
+                "from-template",
+                "import",
+                "settings",
+                "checks",
+                "report"
             ]
         );
         assert_eq!(
             labels(&rows(Context::default(), false)),
-            ["new-junction", "new-cable", "settings"]
+            [
+                "new-junction",
+                "new-cable",
+                "from-template",
+                "import",
+                "settings",
+                "checks",
+                "report"
+            ]
         );
     }
 
     #[test]
-    fn the_sheet_adds_the_keys_and_the_rarer_commands() {
+    fn the_sheet_adds_the_keys() {
         let c = Context {
             selected: true,
             on: true,
             ..Context::default()
         };
         let all = rows(c, true);
-        assert!(labels(&all).contains(&"duplicate") && labels(&all).contains(&"import"));
+        assert_eq!(all.len() - rows(c, false).len(), 9, "the keys alone");
         let keys: Vec<&str> = all
             .iter()
             .filter(|r| r.group == Group::Keyboard)

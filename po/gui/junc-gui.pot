@@ -112,7 +112,7 @@ msgstr ""
 msgid "Send one app straight into another"
 msgstr ""
 
-#: crates/junc-gui/ui/app.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "From template…"
 msgstr ""
 
@@ -326,7 +326,7 @@ msgstr ""
 msgid "offline"
 msgstr ""
 
-#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint
+#: crates/junc-gui/ui/components/report.slint crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/view.slint
 msgid "Copy bug report"
 msgstr ""
 
@@ -506,7 +506,7 @@ msgstr ""
 msgid "Run checks"
 msgstr ""
 
-#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
 msgid "System check"
 msgstr ""
 
@@ -660,11 +660,11 @@ msgstr ""
 msgid "Default device"
 msgstr ""
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Use as default input"
 msgstr ""
 
-#: crates/junc-gui/ui/screens/main.slint
+#: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Use as default output"
 msgstr ""
 
