@@ -917,6 +917,14 @@ export component MainScreen inherits Rectangle {
                     root.card-menu-y = c.y + 34px * Tokens.scale;
                 }
                 app: c.title;
+                // Del removes it, as the context menu does (owner,
+                // 2026-12-01); a Bus keeps at least one channel.
+                link-hovered: root.tip-visible;
+                remove => {
+                    if c.column != 1 || root.bus-channels > (c.stereo ? 2 : 1) {
+                        root.card-remove(c.column, c.index);
+                    }
+                }
                 toggled(v) => { root.card-toggled(c.column, c.index, v); }
                 volume-changed(v) => { root.card-volume(c.column, c.index, v); }
                 // Board 36: many channels, in groups of eight.

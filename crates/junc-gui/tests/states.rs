@@ -257,6 +257,22 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     _app.borrow_mut().card_remove(1, 0);
     settle();
     assert_eq!(channels(&mock), 4);
+    // Del on a focused Bus card does the same; the last pair stays.
+    let card = |label: &str| {
+        ElementHandle::find_by_accessible_label(&w, label)
+            .next()
+            .expect(label)
+    };
+    click(&w, &card("Ch 3–4"));
+    settle();
+    key(&w, Key::Delete);
+    settle();
+    assert_eq!(channels(&mock), 2);
+    click(&w, &card("Ch 1–2"));
+    settle();
+    key(&w, Key::Delete);
+    settle();
+    assert_eq!(channels(&mock), 2, "a Bus keeps at least one channel");
     drop((w, _app, mock));
 
     // Board 15: Spotify's Options. Exclusive off, channel 1 to Bus 3 from

@@ -50,6 +50,10 @@ export component JCard inherits Rectangle {
     callback options-clicked();
     // Right-click: the card's menu (Options, Remove).
     callback context-menu();
+    // Del on the focused card: what its context menu's Remove does. Not
+    // while the pointer is on a link: Del unlinks that (§7.4).
+    callback remove();
+    in property <bool> link-hovered;
     // ↑ ↓ ← → on the focused card: to the next card (the owner decides
     // which); `wants-focus` asks it to take the focus, `focused` says it did.
     callback arrow(int, int);
@@ -90,6 +94,10 @@ export component JCard inherits Rectangle {
             if e.text == " " && root.switchable {
                 root.on = !root.on;
                 root.toggled(root.on);
+                return accept;
+            }
+            if e.text == Key.Delete && !e.modifiers.control && !root.link-hovered {
+                root.remove();
                 return accept;
             }
             if e.text == Key.UpArrow { root.arrow(0, -1); return accept; }
