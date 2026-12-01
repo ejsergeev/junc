@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Maintainer: Evgenii Sergeev <ejsergeev@gmail.com>
+#
+# The OpenPGP key that signs JUNC's pacman repositories (architecture §10.2).
+# junc.gpg is the public key, primary B130F9001007A7896B806280A1144334DB94F1F1
+# (certify only, kept offline) with its signing subkey; junc-trusted marks the
+# primary as fully trusted, junc-revoked lists revoked keys. A new subkey or a
+# revocation means a new pkgver (the date).
+
+pkgname=junc-keyring
+pkgver=20261201
+pkgrel=1
+pkgdesc='OpenPGP key that signs the JUNC package repositories'
+arch=(any)
+url='https://github.com/ejsergeev/junc'
+license=(GPL-3.0-or-later)
+install=junc-keyring.install
+source=(junc.gpg junc-trusted junc-revoked)
+sha256sums=('530371284e8df8d89778c0b3e2994269bc796ee71214bde8aec8aff68887546e'
+            '93c8689b61e95f11b6fc08d36868dba213c06b320dce17737cb2828e8cc9182a'
+            'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
+
+package() {
+  install -Dm644 junc.gpg junc-trusted junc-revoked -t "$pkgdir/usr/share/pacman/keyrings"
+}

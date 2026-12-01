@@ -27,6 +27,12 @@ cp packaging/arch/junc.install "$work/"
 chown -R builder: "$work" "$out" /src/.ci-cache/cargo
 su builder -c "git config --global --add safe.directory '*' \
   && cd $work && CARGO_HOME=/src/.ci-cache/cargo PKGDEST=$out makepkg --nocheck --noconfirm"
+# The keyring package (arch any): the repository's signing key.
+kwork=$(mktemp -d /tmp/junc-keyring-XXXXXX)
+cp packaging/arch/junc-keyring/* "$kwork/"
+chown -R builder: "$kwork"
+su builder -c "cd $kwork && PKGDEST=$out makepkg --noconfirm"
+namcap "$kwork/PKGBUILD" | tee -a "$work/namcap.txt"
 ls -l "$out"
 # namcap: errors fail the build; warnings are printed for the record.
 namcap "$work/PKGBUILD" | tee "$work/namcap.txt"

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Puts JUNC's signing key into pacman's keyring, trusted, as archlinux-keyring
+# does for Arch's keys. pacman-key needs an initialised keyring.
+
+post_upgrade() {
+  if usr/bin/pacman-key -l >/dev/null 2>&1; then
+    usr/bin/pacman-key --populate junc
+  fi
+}
+
+post_install() {
+  post_upgrade
+}
