@@ -250,9 +250,29 @@ pub fn install(config: &Path, plugin: &Path, run: Runner) -> Result<Status> {
     // Best effort: the shell learns of the new folder, and the bar takes
     // the widget at its default place. Without a running shell the plugin
     // is still there for `omarchy plugin enable`.
-    run("omarchy-shell", &["shell", "rescanPlugins"]);
-    run("omarchy-plugin-enable", &[PLUGIN_ID]);
+    if run("omarchy-shell", &["shell", "rescanPlugins"]) {
+        enable_when_known(run, ENABLE_TRIES, std::time::Duration::from_millis(50));
+    }
     Ok(status(config, plugin))
+}
+
+/// How often `install` asks the shell to turn the plugin on, 50 ms apart.
+const ENABLE_TRIES: u32 = 40;
+
+/// The shell rescans its plugins in the background, so right after
+/// `rescanPlugins` it may not know the new one yet and refuses to turn it
+/// on. Asks again until it agrees, for up to two seconds, as Omarchy's own
+/// `omarchy plugin add --enable` waits.
+fn enable_when_known(run: Runner, tries: u32, pause: std::time::Duration) -> bool {
+    for i in 0..tries {
+        if run("omarchy-plugin-enable", &[PLUGIN_ID]) {
+            return true;
+        }
+        if i + 1 < tries {
+            std::thread::sleep(pause);
+        }
+    }
+    false
 }
 
 /// Removes the menu row, takes the widget out of the bar and removes the
@@ -314,6 +334,24 @@ mod tests {
         let v: serde_json::Value = serde_json::from_str(&json).expect("json");
         assert_eq!(v["setup.junc"]["action"], "uwsm-app -- junc-gui");
         assert_eq!(v["setup.junc"]["when"], "command -v junc-gui");
+    }
+
+    #[test]
+    fn enabling_waits_until_the_shell_knows_the_plugin() {
+        let tries = std::cell::Cell::new(0);
+        // The shell's rescan finishes after the second try.
+        let shell = |cmd: &str, _: &[&str]| {
+            assert_eq!(cmd, "omarchy-plugin-enable");
+            tries.set(tries.get() + 1);
+            tries.get() >= 3
+        };
+        let pause = std::time::Duration::ZERO;
+        assert!(enable_when_known(&shell, ENABLE_TRIES, pause));
+        assert_eq!(tries.get(), 3);
+        // A shell that never agrees is asked a bounded number of times.
+        tries.set(-100);
+        assert!(!enable_when_known(&shell, 5, pause));
+        assert_eq!(tries.get(), -95);
     }
 
     #[test]
