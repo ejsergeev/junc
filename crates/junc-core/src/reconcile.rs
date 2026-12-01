@@ -279,6 +279,23 @@ impl Reconciler {
             if !t.confirmed {
                 return true; // our write has not shown up yet
             }
+            // An Exclusive stream moved to the system output, or left to
+            // follow it, was moved by an output switch (Omarchy's moves
+            // every app stream to the new output; owner, 2026-12-01), not
+            // sent there by choice: Exclusive exists to keep it off that
+            // output, so JUNC writes its target again. A move to any other
+            // output stays the user's choice.
+            if t.reference.starts_with("exclusive/") {
+                let now = graph.targets.get(stream);
+                let defaults = &graph.defaults;
+                if now.is_none()
+                    || now == defaults.sink.as_ref()
+                    || now == defaults.configured_sink.as_ref()
+                {
+                    t.confirmed = false;
+                    return true;
+                }
+            }
             let key = (t.junction.clone(), t.reference.clone());
             if holds.insert(key) {
                 notices.push(Notice::LinkOverridden {

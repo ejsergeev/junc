@@ -432,7 +432,8 @@ fn volumes_are_set_where_they_belong_and_only_when_needed() {
 }
 
 /// F11 (B2): an Exclusive Input sends the app's streams to its gain node,
-/// holds a move someone else makes, and returns them when turned off.
+/// sends one back that an output switch moved to the system output, holds
+/// a move to another output, and returns them when turned off.
 #[test]
 fn exclusive_moves_streams_to_the_gain_node_and_back() {
     let (mut b, cfg, mut r) = setup();
@@ -456,9 +457,24 @@ fn exclusive_moves_streams_to_the_gain_node_and_back() {
     }
     assert!(r.on_graph(&on, b.graph()).actions.is_empty(), "converged");
 
-    // The user moves one stream to the speakers: held, reported, not fought.
+    // An output switch moves every app stream to the new system output
+    // (Omarchy's does; owner, 2026-12-01): Exclusive keeps it off that
+    // output, so JUNC sends the stream back, without a notice.
     let s0 = firefox[0];
     b.graph_mut().targets.insert(s0, "fake.hp".into());
+    for _ in 0..3 {
+        let s = step(&mut b, &on, &mut r);
+        assert!(s.notices.is_empty(), "{:?}", s.notices);
+    }
+    assert_eq!(
+        b.graph().targets.get(&s0).map(String::as_str),
+        Some("junc.zoom.in.firefox"),
+        "back on the gain node"
+    );
+
+    // The user sends one stream to another output: held, reported, not
+    // fought.
+    b.graph_mut().targets.insert(s0, "fake.obs".into());
     let s = step(&mut b, &on, &mut r);
     let reference = junc_core::plan::stream_target_ref("exclusive", b.graph(), s0);
     assert_eq!(s.notices, [overridden("zoom", &reference)]);
@@ -475,7 +491,7 @@ fn exclusive_moves_streams_to_the_gain_node_and_back() {
     }
     assert_eq!(
         b.graph().targets.get(&s0).map(String::as_str),
-        Some("fake.hp")
+        Some("fake.obs")
     );
     assert!(link_by_ref(&b, "in/firefox/1->1").is_some());
 }
