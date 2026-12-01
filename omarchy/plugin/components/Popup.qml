@@ -18,7 +18,7 @@ Item {
   readonly property Item focusTarget: keys
   readonly property var strings: service ? service.strings : null
   readonly property var rows: service ? service.rows : []
-  readonly property bool running: !!service && service.state.running
+  readonly property bool running: !!service && service.watchState.running
   // The cursor: a row index, or rows.length for Open JUNC.
   property int cursor: -1
 
@@ -101,7 +101,7 @@ Item {
         }
         PlainLabel {
           width: parent.width - Style.space(12)
-          text: root.t("popup.capturing").arg(root.service ? root.service.state.capture.join(", ") : "")
+          text: root.t("popup.capturing").arg(root.service ? root.service.watchState.capture.join(", ") : "")
           color: root.foreground
           font.family: root.fontFamily
           font.pixelSize: Style.font.caption

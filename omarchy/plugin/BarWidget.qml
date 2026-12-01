@@ -49,7 +49,7 @@ BarWidget {
     labelText: root.onCount > 0 && !root.vertical ? Commons.I18n.formatNumber(root.onCount) : ""
     slotSize: Style.bar.iconSlot * (labelText !== "" ? 1.8 : 1)
     tooltipText: root.service && root.service.capturing
-      ? root.service.strings.t("popup.capturing").arg(root.service.state.capture.join(", "))
+      ? root.service.strings.t("popup.capturing").arg(root.service.watchState.capture.join(", "))
       : "JUNC"
     onPressed: function(mouseButton) {
       if (!root.service) return

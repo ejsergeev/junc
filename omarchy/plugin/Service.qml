@@ -18,7 +18,7 @@ Item {
 
   readonly property Translations strings: Translations { directory: Qt.resolvedUrl("i18n") }
 
-  property var state: Model.empty()
+  property var watchState: Model.empty()
   // id -> the state a switch was flipped to, until the stream agrees.
   property var pending: ({})
   // junc answered at least once: without it the bar shows nothing.
@@ -26,9 +26,9 @@ Item {
   // The shortcut bound to junc-gui, if the user bound one.
   property string shortcut: ""
 
-  readonly property int onCount: Model.onCount(state)
-  readonly property bool capturing: Model.capturing(state)
-  readonly property var rows: Model.rows(state, pending)
+  readonly property int onCount: Model.onCount(watchState)
+  readonly property bool capturing: Model.capturing(watchState)
+  readonly property var rows: Model.rows(watchState, pending)
 
   function setEnabled(id, on) {
     var next = Object.assign({}, pending)
@@ -46,7 +46,7 @@ Item {
     if (!bindsProcess.running) bindsProcess.running = true
   }
 
-  onStateChanged: pending = Model.settle(state, pending)
+  onWatchStateChanged: pending = Model.settle(watchState, pending)
 
   Process {
     id: watchProcess
@@ -55,11 +55,11 @@ Item {
     stdout: SplitParser {
       onRead: function(line) {
         root.available = true
-        root.state = Model.apply(root.state, line)
+        root.watchState = Model.apply(root.watchState, line)
       }
     }
     onExited: function() {
-      root.state = Model.apply(root.state, '{"event":"daemon","running":false}')
+      root.watchState = Model.apply(root.watchState, '{"event":"daemon","running":false}')
       restartTimer.restart()
     }
   }
