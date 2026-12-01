@@ -2117,6 +2117,20 @@ As built in B23:
   was checked with a stand-alone Quickshell on a temporary headless monitor
   (the plugin with Omarchy's `Commons`/`Ui` and a stand-in `junc`), in
   English, German and Japanese.
+- Acceptance on the owner's desktop (2026-12-01, Omarchy 4.5.0, which
+  has no `omarchy agent look` either): `omarchy plugin validate` passes;
+  `junc omarchy install` put the module in the bar, `omarchy-shell shell
+  toggle io.github.ejsergeev.junc` opened the popup (header with the
+  count, a row and switch per Junction, Open JUNC), and `omarchy menu
+  summon setup.junc` ran the menu row, which brought JUNC forward. Found
+  on the way: the shell rescans plugins in the background, so the enable
+  right after `rescanPlugins` hit an unknown plugin and the module stayed
+  off; install now asks again for up to 2 s, as `omarchy plugin add
+  --enable` does. Omarchy 4.5.0's `BarIconButton` draws the label before
+  the icon ("1 ⌐"), board 44 has the mark first; the module keeps the
+  host's order, like every other bar widget. The shell warns that the
+  symlinked plugin folder is "outside of the config folder"; it loads
+  all the same.
 
 ---
 

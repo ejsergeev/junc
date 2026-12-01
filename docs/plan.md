@@ -511,11 +511,16 @@ de/ja, AT-SPI dump, keyboard test):
 
 Omarchy and packaging:
 
-- [ ] **B23** [auto] Bar plugin (QML) + popup + capture dot, plugin catalogs
+- [x] **B23** [auto] Bar plugin (QML) + popup + capture dot, plugin catalogs
   from `.po`, `junc omarchy install/uninstall`, menu extension entry,
   keybinding suggestion. Req: F21, F23. Acceptance: `omarchy plugin
   validate` passes; `omarchy agent look plugin` screenshot matches the
   `barModule` board; menu row appears and opens the GUI.
+  Done 2026-12-01 (architecture §10.4, as built): built earlier; accepted
+  on the owner's desktop with Omarchy 4.5.0, which has no `omarchy agent
+  look`, so the popup was opened through the shell's IPC and compared
+  with board 44. Fixed on the way: install turned the plugin on before
+  the shell had found it.
 - [ ] **B24** [owner] Create the repository signing key (offline primary,
   signing subkey), add the subkey as a GitHub Actions secret in a protected
   environment, publish the fingerprint. Create the repositories
