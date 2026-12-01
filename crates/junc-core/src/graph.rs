@@ -326,6 +326,19 @@ pub struct Graph {
 }
 
 impl Graph {
+    /// The `node.name` a `target.object` value names: pipewire-pulse
+    /// (`pactl move-sink-input`, Omarchy's output switch) writes the
+    /// target's `object.serial`, other tools its name.
+    pub fn target_name<'a>(&'a self, value: &'a str) -> &'a str {
+        let Ok(serial) = value.parse::<u32>() else {
+            return value;
+        };
+        self.nodes
+            .values()
+            .find(|n| n.props.number("object.serial").unwrap_or(n.id) == serial)
+            .map_or(value, Node::name)
+    }
+
     /// Node with this `node.name`, if exactly one is visible.
     pub fn node_by_name(&self, name: &str) -> Option<&Node> {
         let mut it = self.nodes.values().filter(|n| n.name() == name);

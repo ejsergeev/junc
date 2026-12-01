@@ -472,6 +472,25 @@ fn exclusive_moves_streams_to_the_gain_node_and_back() {
         "back on the gain node"
     );
 
+    // pipewire-pulse writes the output's serial, not its name: the same.
+    let hp = b
+        .graph()
+        .nodes
+        .values()
+        .find(|n| n.name() == "fake.hp")
+        .map(|n| n.props.number("object.serial").unwrap_or(n.id))
+        .expect("fake.hp");
+    b.graph_mut().targets.insert(s0, hp.to_string());
+    for _ in 0..3 {
+        let s = step(&mut b, &on, &mut r);
+        assert!(s.notices.is_empty(), "{:?}", s.notices);
+    }
+    assert_eq!(
+        b.graph().targets.get(&s0).map(String::as_str),
+        Some("junc.zoom.in.firefox"),
+        "back on the gain node after a move by serial"
+    );
+
     // The user sends one stream to another output: held, reported, not
     // fought.
     b.graph_mut().targets.insert(s0, "fake.obs".into());

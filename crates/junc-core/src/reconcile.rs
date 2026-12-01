@@ -286,11 +286,12 @@ impl Reconciler {
             // output, so JUNC writes its target again. A move to any other
             // output stays the user's choice.
             if t.reference.starts_with("exclusive/") {
-                let now = graph.targets.get(stream);
+                // By name or by serial (an output switch writes the serial).
+                let now = graph.targets.get(stream).map(|v| graph.target_name(v));
                 let defaults = &graph.defaults;
                 if now.is_none()
-                    || now == defaults.sink.as_ref()
-                    || now == defaults.configured_sink.as_ref()
+                    || now == defaults.sink.as_deref()
+                    || now == defaults.configured_sink.as_deref()
                 {
                     t.confirmed = false;
                     return true;

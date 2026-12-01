@@ -496,8 +496,11 @@ default sink, or no target at all) is sent back to its gain node instead of
 held (owner, 2026-12-01): Omarchy's output switch
 (`omarchy-audio-output-set-default`) moves every app stream to the new
 output, which silently undid Exclusive, and Exclusive exists to keep the
-stream off that output. A move to any other output is still the user's
-choice and held as above.
+stream off that output. pipewire-pulse (`pactl move-sink-input`, which
+the switch uses) writes the output's `object.serial` as the target, so a
+numeric target is read as the node with that serial before it is compared
+with the defaults (`Graph::target_name`). A move to any other output is
+still the user's choice and held as above.
 
 ### 3.11 Capture indicator data (F23)
 
@@ -2288,7 +2291,8 @@ other boards, languages and Weston come with the screens that show them.
   pointer and keys, Esc, Del); boards 15 and 30 are `inputOptions` and
   `inputOptionsNarrow` (fixture `options`, the card's index;
   `inputOptionsMiddle`: a middle card in a 600 px window, with room
-  neither under nor over it, keeps the popover in view), and a
+  neither under nor over it, keeps the popover in view; while Options are
+  open the canvas does not scroll, so the popover keeps its side), and a
   Cable (`cable`, board 12: Exclusive, Listen on and to another output,
   both Change app… pickers), and links (`linkDrag`, `linkKeys`, fixture
   `link` with `link_keys`: a drag from Soundux onto Bus 1, Enter ↓ Enter,

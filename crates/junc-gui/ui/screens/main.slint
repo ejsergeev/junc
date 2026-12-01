@@ -853,6 +853,15 @@ export component MainScreen inherits Rectangle {
         canvas := Flickable {
             // The wheel scrolls; a drag belongs to the ports (links).
             interactive: false;
+            // Open Options hold the canvas still, so the popover keeps its
+            // side of the card (owner, 2026-12-01); the wheel scrolls again
+            // once they close.
+            property <length> held-y;
+            property <bool> hold: root.options-open;
+            changed hold => { self.held-y = self.viewport-y; }
+            changed viewport-y => {
+                if self.hold && self.viewport-y != self.held-y { self.viewport-y = self.held-y; }
+            }
             content-height: max(self.height, root.canvas-height + root.pad);
             content-width: self.width;
             hover := TouchArea {

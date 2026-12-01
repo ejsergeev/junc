@@ -1618,3 +1618,38 @@ fn del_enter_deletes_down_the_sidebar() {
         assert_eq!(app.borrow().selected(), left.first().map(String::as_str));
     }
 }
+
+#[test]
+fn open_options_hold_the_canvas_still() {
+    i_slint_backend_testing::init_no_event_loop();
+    // A short window: the canvas scrolls.
+    let (w, _app, _mock) = open("inputOptionsMiddle");
+    w.window().set_size(LogicalSize::new(1256.0, 600.0));
+    settle();
+    let view = w.global::<View>();
+    assert!(view.get_options_open());
+    let card = || {
+        ElementHandle::find_by_accessible_label(&w, "Spotify")
+            .find(|e| e.accessible_role() == Some(AccessibleRole::Groupbox))
+            .expect("card")
+            .absolute_position()
+            .y
+    };
+    let wheel = || {
+        w.window().dispatch_event(WindowEvent::PointerScrolled {
+            position: LogicalPosition::new(900.0, 300.0),
+            delta_x: 0.0,
+            delta_y: -200.0,
+        });
+        settle();
+    };
+    let before = card();
+    wheel();
+    assert!(view.get_options_open());
+    assert!((card() - before).abs() < 0.5, "held while Options are open");
+    key(&w, Key::Escape);
+    settle();
+    assert!(!view.get_options_open());
+    wheel();
+    assert!(card() < before - 1.0, "the wheel scrolls once they close");
+}
