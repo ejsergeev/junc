@@ -807,6 +807,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus kanalas {0} išv."
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove Bus channels"
+msgstr "Pašalinti Bus kanalus"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Pašalinti klausymosi išvestį"
 
@@ -1057,6 +1061,14 @@ msgstr "Paleisti prisijungus"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
 msgstr "Paleidžia juncd kaip systemd naudotojo tarnybą, kad Junction egzistuotų dar prieš atveriant programą."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show icon in tray"
+msgstr "Rodyti piktogramą dėkle"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC."
+msgstr "Uždarius langą, JUNC lieka dėkle. Išjungta: uždarius langą, JUNC išjungiamas."
 
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Default sample rate"

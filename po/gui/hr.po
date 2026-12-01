@@ -807,6 +807,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus kanal {0} izlaz"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove Bus channels"
+msgstr "Ukloni Bus kanale"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Ukloni izlaz za slušanje"
 
@@ -1057,6 +1061,14 @@ msgstr "Pokreni pri prijavi"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
 msgstr "Pokreće juncd kao systemd korisnički servis, tako da Junctioni postoje prije nego što otvorite aplikaciju."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show icon in tray"
+msgstr "Prikaži ikonu u traci obavijesti"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC."
+msgstr "Zatvaranjem prozora JUNC ostaje u traci obavijesti. Isključeno: zatvaranjem prozora JUNC se zatvara."
 
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Default sample rate"

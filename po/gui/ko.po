@@ -797,6 +797,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus 채널 {0} 출력"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove Bus channels"
+msgstr "Bus 채널 제거"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "모니터링 출력 제거"
 
@@ -1047,6 +1051,14 @@ msgstr "로그인 시 시작"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
 msgstr "juncd를 systemd 사용자 서비스로 실행하여 앱을 열기 전에도 Junction이 존재하게 합니다."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show icon in tray"
+msgstr "트레이에 아이콘 표시"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC."
+msgstr "창을 닫아도 JUNC가 트레이에 남습니다. 꺼짐: 창을 닫으면 JUNC가 종료됩니다."
 
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Default sample rate"

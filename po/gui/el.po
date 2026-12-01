@@ -802,6 +802,10 @@ msgid "Bus channel {0} out"
 msgstr "Κανάλι Bus {0} έξοδος"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove Bus channels"
+msgstr "Αφαίρεση καναλιών Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Αφαίρεση εξόδου ακρόασης"
 
@@ -1052,6 +1056,14 @@ msgstr "Έναρξη κατά τη σύνδεση"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
 msgstr "Εκτελεί το juncd ως υπηρεσία χρήστη systemd, ώστε τα Junctions να υπάρχουν πριν ανοίξετε την εφαρμογή."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show icon in tray"
+msgstr "Εικονίδιο στην περιοχή ειδοποιήσεων"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC."
+msgstr "Το κλείσιμο του παραθύρου αφήνει το JUNC στην περιοχή ειδοποιήσεων. Ανενεργό: το κλείσιμο του παραθύρου τερματίζει το JUNC."
 
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Default sample rate"

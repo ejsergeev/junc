@@ -802,6 +802,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus channel {0} palabas"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove Bus channels"
+msgstr "Alisin ang mga Bus channel"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Alisin ang output ng pakikinig"
 
@@ -1052,6 +1056,14 @@ msgstr "Simulan sa pag-login"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
 msgstr "Pinapatakbo ang juncd bilang systemd user service, kaya umiiral na ang mga Junction bago mo buksan ang app."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show icon in tray"
+msgstr "Ipakita ang icon sa tray"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC."
+msgstr "Kapag isinara ang window, nananatili ang JUNC sa tray. Off: kapag isinara ang window, hihinto ang JUNC."
 
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Default sample rate"

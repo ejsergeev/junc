@@ -795,6 +795,10 @@ msgid "Bus channel {0} out"
 msgstr ""
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove Bus channels"
+msgstr ""
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr ""
 
@@ -1044,6 +1048,14 @@ msgstr ""
 
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
+msgstr ""
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show icon in tray"
+msgstr ""
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC."
 msgstr ""
 
 #: crates/junc-gui/ui/screens/settings.slint

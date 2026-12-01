@@ -802,6 +802,10 @@ msgid "Bus channel {0} out"
 msgstr "Chaneli ya Bus {0} towe"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove Bus channels"
+msgstr "Ondoa chaneli za Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Ondoa towe la kusikiliza"
 
@@ -1052,6 +1056,14 @@ msgstr "Anza wakati wa kuingia"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
 msgstr "Huendesha juncd kama huduma ya mtumiaji ya systemd, ili Junction ziwepo kabla hujafungua programu."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show icon in tray"
+msgstr "Onyesha aikoni kwenye trei"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC."
+msgstr "Kufunga dirisha kunaacha JUNC kwenye trei. Imezimwa: kufunga dirisha kunafunga JUNC."
 
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Default sample rate"

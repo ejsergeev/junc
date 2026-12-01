@@ -807,6 +807,10 @@ msgid "Bus channel {0} out"
 msgstr "Canal Bus {0} ieșire"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove Bus channels"
+msgstr "Elimină canalele Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Elimină ieșirea de ascultare"
 
@@ -1057,6 +1061,14 @@ msgstr "Pornește la autentificare"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
 msgstr "Rulează juncd ca serviciu de utilizator systemd, astfel încât Junction-urile există înainte să deschizi aplicația."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show icon in tray"
+msgstr "Afișează pictograma în zona de notificare"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC."
+msgstr "La închiderea ferestrei, JUNC rămâne în zona de notificare. Oprit: închiderea ferestrei închide JUNC."
 
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Default sample rate"

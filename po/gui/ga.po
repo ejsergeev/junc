@@ -817,6 +817,10 @@ msgid "Bus channel {0} out"
 msgstr "Cainéal Bus {0} amach"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove Bus channels"
+msgstr "Bain cainéil Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Bain aschur éisteachta"
 
@@ -1067,6 +1071,14 @@ msgstr "Tosaigh ag logáil isteach"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
 msgstr "Ritheann sé juncd mar sheirbhís úsáideora systemd, ionas go mbíonn Junctions ann sula n-osclaíonn tú an aip."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show icon in tray"
+msgstr "Taispeáin an deilbhín sa tráidire"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC."
+msgstr "Nuair a dhúntar an fhuinneog, fanann JUNC sa tráidire. As: scoireann JUNC nuair a dhúntar an fhuinneog."
 
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Default sample rate"

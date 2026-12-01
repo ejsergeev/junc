@@ -802,6 +802,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus-rás {0} út"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove Bus channels"
+msgstr "Fjarlægja Bus-rásir"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Fjarlægja hlustunarúttak"
 
@@ -1052,6 +1056,14 @@ msgstr "Ræsa við innskráningu"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
 msgstr "Keyrir juncd sem systemd-notendaþjónustu, svo Junctions séu til áður en þú opnar forritið."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show icon in tray"
+msgstr "Sýna tákn í kerfisbakka"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC."
+msgstr "Þegar glugganum er lokað er JUNC áfram í kerfisbakkanum. Slökkt: að loka glugganum hættir í JUNC."
 
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Default sample rate"

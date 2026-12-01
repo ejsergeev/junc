@@ -802,6 +802,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus {0}. csatorna ki"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove Bus channels"
+msgstr "Bus-csatornák eltávolítása"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Belehallgató kimenet eltávolítása"
 
@@ -1052,6 +1056,14 @@ msgstr "Indítás bejelentkezéskor"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
 msgstr "A juncd-t systemd felhasználói szolgáltatásként futtatja, így a Junctionok már az alkalmazás megnyitása előtt léteznek."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show icon in tray"
+msgstr "Ikon a tálcán"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC."
+msgstr "Az ablak bezárása után a JUNC a tálcán marad. Ki: az ablak bezárása kilép a JUNC-ból."
 
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Default sample rate"

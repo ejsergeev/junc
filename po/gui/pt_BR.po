@@ -802,6 +802,10 @@ msgid "Bus channel {0} out"
 msgstr "Saída do canal {0} do Bus"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove Bus channels"
+msgstr "Remover canais do Bus"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "Remover saída de escuta"
 
@@ -1052,6 +1056,14 @@ msgstr "Iniciar com a sessão"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
 msgstr "Executa o juncd como serviço de usuário do systemd, para que as Junctions existam antes de você abrir o app."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show icon in tray"
+msgstr "Mostrar ícone na bandeja"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC."
+msgstr "Fechar a janela mantém o JUNC na bandeja. Desativado: fechar a janela encerra o JUNC."
 
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Default sample rate"

@@ -802,6 +802,10 @@ msgid "Bus channel {0} out"
 msgstr "Bus சேனல் {0} வெளி"
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Remove Bus channels"
+msgstr "Bus சேனல்களை அகற்று"
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "Remove listen output"
 msgstr "கேட்கும் வெளியீட்டை அகற்று"
 
@@ -1052,6 +1056,14 @@ msgstr "உள்நுழைவில் தொடங்கு"
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Runs juncd as a systemd user service, so Junctions exist before you open the app."
 msgstr "juncd-ஐ systemd பயனர் சேவையாக இயக்குகிறது, எனவே ஆப்பைத் திறப்பதற்கு முன்பே Junctions இருக்கும்."
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show icon in tray"
+msgstr "தட்டில் ஐகானைக் காட்டு"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC."
+msgstr "சாளரத்தை மூடினால் JUNC தட்டில் இருக்கும். முடக்கம்: சாளரத்தை மூடினால் JUNC நின்றுவிடும்."
 
 #: crates/junc-gui/ui/screens/settings.slint
 msgid "Default sample rate"
