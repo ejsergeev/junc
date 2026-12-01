@@ -491,6 +491,14 @@ A restarted daemon does not remember what it wrote, so it adopts streams
 already at a target it wants and streams sent to any JUNC Input gain node
 (gain nodes are not listed as devices, so only JUNC sends streams there).
 
+An Exclusive stream that another tool moves to the system output (the
+default sink, or no target at all) is sent back to its gain node instead of
+held (owner, 2026-12-01): Omarchy's output switch
+(`omarchy-audio-output-set-default`) moves every app stream to the new
+output, which silently undid Exclusive, and Exclusive exists to keep the
+stream off that output. A move to any other output is still the user's
+choice and held as above.
+
 ### 3.11 Capture indicator data (F23)
 
 The daemon computes `CaptureApps`: the set of app streams (`Stream/Output/Audio`

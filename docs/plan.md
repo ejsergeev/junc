@@ -725,3 +725,4 @@ decisions log once the owner answers.
 | 2026-12-01 | B30's two proposals (an app's microphone set per app, a warning for an Input that feeds the Junction its app captures from) wait for v1 (V12, V13) | owner |
 | 2026-12-01 | The Omarchy bar plugin lives in its own repository, `ejsergeev/junc-omarchy-plugin` (installed with `omarchy plugin add`); nothing of it stays in JUNC's repository, packages or catalogs. `junc omarchy` only adds the menu row | owner |
 | 2026-12-01 | Settings › Show icon in tray; without the icon, closing the window quits JUNC. Bus channels are removed from their card's menu | owner |
+| 2026-12-01 | An Exclusive stream moved to the system output (Omarchy's output switch moves every app stream) is sent back to its gain node; a move to another output is still held as the user's choice (F17) | owner |
