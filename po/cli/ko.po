@@ -359,14 +359,6 @@ msgid "on"
 msgstr "켜짐"
 
 #: crates/junc-cli/src/human.rs
-msgid "a folder of your own with JUNC's id, kept"
-msgstr "JUNC의 ID를 쓰는 사용자 자신의 폴더, 유지됨"
-
-#: crates/junc-cli/src/human.rs
-msgid "Bar module"
-msgstr "바 모듈"
-
-#: crates/junc-cli/src/human.rs
 msgid "Menu row"
 msgstr "메뉴 항목"
 
@@ -554,10 +546,6 @@ msgstr "일부 JUNC 객체를 제거할 수 없습니다."
 msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
 msgstr "JUNC를 오디오 시스템에서 제거했습니다. 설정은 ~/.config/junc에 유지됩니다."
 
-#: crates/junc-cli/src/omarchy.rs
-msgid "no JUNC bar plugin at {dir}"
-msgstr "{dir}에 JUNC 바 플러그인이 없음"
-
 #: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
 msgid "cannot change {f}: {e}"
 msgstr "{f}을(를) 변경할 수 없음: {e}"
@@ -565,10 +553,6 @@ msgstr "{f}을(를) 변경할 수 없음: {e}"
 #: crates/junc-cli/src/omarchy.rs
 msgid "no Omarchy settings at {dir}"
 msgstr "{dir}에 Omarchy 설정이 없음"
-
-#: crates/junc-cli/src/omarchy.rs
-msgid "{path} is not JUNC's; it was left alone"
-msgstr "{path}은(는) JUNC의 것이 아니므로 그대로 두었습니다"
 
 #: crates/junc-cli/src/omarchy.rs
 msgid "Audio routing · JUNC"

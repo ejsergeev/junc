@@ -359,14 +359,6 @@ msgid "on"
 msgstr "bật"
 
 #: crates/junc-cli/src/human.rs
-msgid "a folder of your own with JUNC's id, kept"
-msgstr "một thư mục của riêng bạn có ID của JUNC, giữ nguyên"
-
-#: crates/junc-cli/src/human.rs
-msgid "Bar module"
-msgstr "Module thanh"
-
-#: crates/junc-cli/src/human.rs
 msgid "Menu row"
 msgstr "Mục menu"
 
@@ -554,10 +546,6 @@ msgstr "Không gỡ được một số đối tượng JUNC."
 msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
 msgstr "JUNC đã được gỡ khỏi hệ thống âm thanh. Cấu hình của bạn được giữ trong ~/.config/junc."
 
-#: crates/junc-cli/src/omarchy.rs
-msgid "no JUNC bar plugin at {dir}"
-msgstr "không có plugin thanh JUNC tại {dir}"
-
 #: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
 msgid "cannot change {f}: {e}"
 msgstr "không thay đổi được {f}: {e}"
@@ -565,10 +553,6 @@ msgstr "không thay đổi được {f}: {e}"
 #: crates/junc-cli/src/omarchy.rs
 msgid "no Omarchy settings at {dir}"
 msgstr "không có cài đặt Omarchy tại {dir}"
-
-#: crates/junc-cli/src/omarchy.rs
-msgid "{path} is not JUNC's; it was left alone"
-msgstr "{path} không thuộc JUNC; được để nguyên"
 
 #: crates/junc-cli/src/omarchy.rs
 msgid "Audio routing · JUNC"

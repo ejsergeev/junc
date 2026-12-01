@@ -362,14 +362,6 @@ msgid "on"
 msgstr "இயக்கம்"
 
 #: crates/junc-cli/src/human.rs
-msgid "a folder of your own with JUNC's id, kept"
-msgstr "JUNC-இன் id கொண்ட உங்கள் சொந்தக் கோப்புறை, வைக்கப்பட்டது"
-
-#: crates/junc-cli/src/human.rs
-msgid "Bar module"
-msgstr "பட்டைத் தொகுதி"
-
-#: crates/junc-cli/src/human.rs
 msgid "Menu row"
 msgstr "மெனு வரிசை"
 
@@ -557,10 +549,6 @@ msgstr "சில JUNC பொருள்களை அகற்ற முடி�
 msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
 msgstr "JUNC ஆடியோ அமைப்பிலிருந்து அகற்றப்பட்டது. உங்கள் உள்ளமைவு ~/.config/junc-இல் வைக்கப்பட்டுள்ளது."
 
-#: crates/junc-cli/src/omarchy.rs
-msgid "no JUNC bar plugin at {dir}"
-msgstr "{dir}-இல் JUNC பட்டைச் செருகுநிரல் இல்லை"
-
 #: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
 msgid "cannot change {f}: {e}"
 msgstr "{f}-ஐ மாற்ற முடியவில்லை: {e}"
@@ -568,10 +556,6 @@ msgstr "{f}-ஐ மாற்ற முடியவில்லை: {e}"
 #: crates/junc-cli/src/omarchy.rs
 msgid "no Omarchy settings at {dir}"
 msgstr "{dir}-இல் Omarchy அமைப்புகள் இல்லை"
-
-#: crates/junc-cli/src/omarchy.rs
-msgid "{path} is not JUNC's; it was left alone"
-msgstr "{path} JUNC-உடையது அல்ல; அது தொடப்படவில்லை"
 
 #: crates/junc-cli/src/omarchy.rs
 msgid "Audio routing · JUNC"

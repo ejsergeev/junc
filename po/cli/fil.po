@@ -362,14 +362,6 @@ msgid "on"
 msgstr "on"
 
 #: crates/junc-cli/src/human.rs
-msgid "a folder of your own with JUNC's id, kept"
-msgstr "sarili mong folder na may id ng JUNC, pinanatili"
-
-#: crates/junc-cli/src/human.rs
-msgid "Bar module"
-msgstr "Bar module"
-
-#: crates/junc-cli/src/human.rs
 msgid "Menu row"
 msgstr "Menu row"
 
@@ -557,10 +549,6 @@ msgstr "May mga JUNC object na hindi maalis."
 msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
 msgstr "Naalis na ang JUNC sa audio system. Nananatili ang iyong config sa ~/.config/junc."
 
-#: crates/junc-cli/src/omarchy.rs
-msgid "no JUNC bar plugin at {dir}"
-msgstr "walang JUNC bar plugin sa {dir}"
-
 #: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
 msgid "cannot change {f}: {e}"
 msgstr "hindi mabago ang {f}: {e}"
@@ -568,10 +556,6 @@ msgstr "hindi mabago ang {f}: {e}"
 #: crates/junc-cli/src/omarchy.rs
 msgid "no Omarchy settings at {dir}"
 msgstr "walang Omarchy settings sa {dir}"
-
-#: crates/junc-cli/src/omarchy.rs
-msgid "{path} is not JUNC's; it was left alone"
-msgstr "Hindi sa JUNC ang {path}; hindi ito ginalaw"
 
 #: crates/junc-cli/src/omarchy.rs
 msgid "Audio routing · JUNC"

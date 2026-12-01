@@ -362,14 +362,6 @@ msgid "on"
 msgstr "imewashwa"
 
 #: crates/junc-cli/src/human.rs
-msgid "a folder of your own with JUNC's id, kept"
-msgstr "folda yako mwenyewe yenye id ya JUNC, imebakizwa"
-
-#: crates/junc-cli/src/human.rs
-msgid "Bar module"
-msgstr "Moduli ya upau"
-
-#: crates/junc-cli/src/human.rs
 msgid "Menu row"
 msgstr "Safu ya menyu"
 
@@ -557,10 +549,6 @@ msgstr "Baadhi ya vitu vya JUNC havikuweza kuondolewa."
 msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
 msgstr "JUNC imeondolewa kwenye mfumo wa sauti. Usanidi wako unabaki katika ~/.config/junc."
 
-#: crates/junc-cli/src/omarchy.rs
-msgid "no JUNC bar plugin at {dir}"
-msgstr "hakuna programu-jalizi ya upau ya JUNC katika {dir}"
-
 #: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
 msgid "cannot change {f}: {e}"
 msgstr "haiwezi kubadilisha {f}: {e}"
@@ -568,10 +556,6 @@ msgstr "haiwezi kubadilisha {f}: {e}"
 #: crates/junc-cli/src/omarchy.rs
 msgid "no Omarchy settings at {dir}"
 msgstr "hakuna mipangilio ya Omarchy katika {dir}"
-
-#: crates/junc-cli/src/omarchy.rs
-msgid "{path} is not JUNC's; it was left alone"
-msgstr "{path} si ya JUNC; imeachwa ilivyo"
 
 #: crates/junc-cli/src/omarchy.rs
 msgid "Audio routing · JUNC"

@@ -359,14 +359,6 @@ msgid "on"
 msgstr "开"
 
 #: crates/junc-cli/src/human.rs
-msgid "a folder of your own with JUNC's id, kept"
-msgstr "你自己的文件夹，使用 JUNC 的 ID，已保留"
-
-#: crates/junc-cli/src/human.rs
-msgid "Bar module"
-msgstr "状态栏模块"
-
-#: crates/junc-cli/src/human.rs
 msgid "Menu row"
 msgstr "菜单项"
 
@@ -554,10 +546,6 @@ msgstr "部分 JUNC 对象无法移除。"
 msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
 msgstr "JUNC 已从音频系统中移除。你的配置保留在 ~/.config/junc。"
 
-#: crates/junc-cli/src/omarchy.rs
-msgid "no JUNC bar plugin at {dir}"
-msgstr "{dir} 中没有 JUNC 状态栏插件"
-
 #: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
 msgid "cannot change {f}: {e}"
 msgstr "无法更改 {f}：{e}"
@@ -565,10 +553,6 @@ msgstr "无法更改 {f}：{e}"
 #: crates/junc-cli/src/omarchy.rs
 msgid "no Omarchy settings at {dir}"
 msgstr "{dir} 中没有 Omarchy 设置"
-
-#: crates/junc-cli/src/omarchy.rs
-msgid "{path} is not JUNC's; it was left alone"
-msgstr "{path} 不属于 JUNC；未作改动"
 
 #: crates/junc-cli/src/omarchy.rs
 msgid "Audio routing · JUNC"

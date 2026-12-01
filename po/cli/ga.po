@@ -371,14 +371,6 @@ msgid "on"
 msgstr "air"
 
 #: crates/junc-cli/src/human.rs
-msgid "a folder of your own with JUNC's id, kept"
-msgstr "fillteán de do chuid féin le haitheantas JUNC, coimeádta"
-
-#: crates/junc-cli/src/human.rs
-msgid "Bar module"
-msgstr "Modúl barra"
-
-#: crates/junc-cli/src/human.rs
 msgid "Menu row"
 msgstr "Líne roghchláir"
 
@@ -566,10 +558,6 @@ msgstr "Níorbh fhéidir roinnt réad JUNC a bhaint."
 msgid "JUNC is removed from the audio system. Your config is kept in ~/.config/junc."
 msgstr "Tá JUNC bainte den chóras fuaime. Coimeádtar do chumraíocht in ~/.config/junc."
 
-#: crates/junc-cli/src/omarchy.rs
-msgid "no JUNC bar plugin at {dir}"
-msgstr "níl breiseán barra JUNC ag {dir}"
-
 #: crates/junc-cli/src/omarchy.rs crates/junc-cli/src/skill.rs
 msgid "cannot change {f}: {e}"
 msgstr "ní féidir {f} a athrú: {e}"
@@ -577,10 +565,6 @@ msgstr "ní féidir {f} a athrú: {e}"
 #: crates/junc-cli/src/omarchy.rs
 msgid "no Omarchy settings at {dir}"
 msgstr "níl socruithe Omarchy ag {dir}"
-
-#: crates/junc-cli/src/omarchy.rs
-msgid "{path} is not JUNC's; it was left alone"
-msgstr "Ní le JUNC {path}; fágadh mar a bhí é"
 
 #: crates/junc-cli/src/omarchy.rs
 msgid "Audio routing · JUNC"
