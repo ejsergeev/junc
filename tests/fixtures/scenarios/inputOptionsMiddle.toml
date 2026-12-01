@@ -1,0 +1,7 @@
+# GUI scenario: Input Options on a middle card in a short window (owner, 2026-12-01):
+# with room neither under nor over the card, the popover stays in view.
+board = 15
+title = "Input Options · middle card"
+base = "default"
+options = 1
+size = [1256, 600]

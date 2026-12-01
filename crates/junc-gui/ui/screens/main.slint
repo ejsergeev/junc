@@ -1149,7 +1149,12 @@ export component MainScreen inherits Rectangle {
                 x: root.pad + root.options-x + (root.narrow ? root.options-w + 8px * Tokens.scale : 0);
                 y: root.narrow
                     ? max(self.view-top, min(root.options-y + 56px * Tokens.scale, self.view-bottom - self.height))
-                    : self.below + self.height <= self.view-bottom || self.above < self.view-top ? self.below : self.above;
+                    // Under the card if it fits, else over it; with room for
+                    // neither (a short window, a middle card), held inside
+                    // the canvas's view over the card (owner, 2026-12-01).
+                    : self.below + self.height <= self.view-bottom ? self.below
+                    : self.above >= self.view-top ? self.above
+                    : max(self.view-top, self.view-bottom - self.height);
                 width: root.narrow ? 270px * Tokens.scale : root.options-w;
                 height: self.preferred-height;
                 title: root.options-title;
