@@ -557,7 +557,7 @@ Omarchy and packaging:
   A19's 81–101 ms was mostly the old observer's own batching. Found on the
   way: two juncds on one PipeWire fight over JUNC's objects; the owner's
   juncd was stopped for the runs.
-- [ ] **B30** [auto] Owner walkthrough findings (2026-11-29, local
+- [x] **B30** [auto] Owner walkthrough findings (2026-11-29, local
   packages r594–r598). Fixed locally: icon-only buttons drew their icon off
   centre; linking one channel of a stereo app hid the other (cards sized
   from the links, not the source) and replaced the drawn default links; a
@@ -598,6 +598,9 @@ Omarchy and packaging:
   starts. Also from the walkthrough: Open JUNC in the tray brings the
   window forward; Esc leaves Settings wherever the focus went; a tooltip
   flips over its button at the window's bottom; meters at 15 Hz.
+  Done 2026-12-01: everything above is in main; the owner moved both
+  open proposals (an app's microphone, the feedback-loop warning) to v1
+  (V12, V13).
 - [ ] **B28** [auto] Beta exit review; [owner] go/no-go; tag `v0.x.0-beta`.
 
 ---
@@ -633,6 +636,14 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
 - [ ] **V11** [auto prepares, owner opens] Upstream PRs after stable:
   omacom/omarchy-pkgs (`pkgbuilds/junc`), omacom/omarchy (menu entry +
   `menu.json` key, skill pointer in `system.md`).
+- [ ] **V12** [auto] "Use this Junction as the microphone of app X", set
+  per app (F16 neighbour): Zoom in Chromium keeps Chromium's default
+  capture stream and ignores its own microphone choice (B30). Moving the
+  stream by hand worked; WirePlumber then remembers it for every Chromium
+  capture.
+- [ ] **V13** [auto] Warn in the Input picker and on the card when an app
+  captures from the Junction its Input feeds (a browser playing music and
+  running Zoom fed the call back into itself and stalled, B30).
 
 ---
 
@@ -694,3 +705,4 @@ decisions log once the owner answers.
 | 2026-11-29 | Meters update 15 times a second (was ~7, the Spec's) and fall at 40 dB/s (was 24) so they follow the sound; the GUI CPU gate stays at 2 % of a core | owner |
 | 2026-11-29 | WirePlumber's default-node history may pick a Junction for a moment while the configured device is not up yet (login, PipeWire restart), but only after the user made that Junction a default; this is WirePlumber's fallback and stays as is (no delayed Junction nodes, no edits of WirePlumber's state) | owner |
 | 2026-11-29 | juncd keeps its high-water heap after a load peak (9–12 MB after 20 Junctions; 5–6 MB idle, flat over churn): no leak, and returning it needs `unsafe` (`malloc_trim`), which juncd forbids. The PSS gate stays on the idle figure | owner |
+| 2026-12-01 | B30's two proposals (an app's microphone set per app, a warning for an Input that feeds the Junction its app captures from) wait for v1 (V12, V13) | owner |
