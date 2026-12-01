@@ -103,9 +103,14 @@ jobs:
       - name: Build and namcap
         timeout-minutes: 90
         run: docker run --rm -v "$PWD:/src" -w /src "${{ steps.image.outputs.name }}" scripts/ci/package.sh
-      - name: Install into a fresh container and use it
+      - name: Signed repository (throwaway key)
+        timeout-minutes: 10
+        run: docker run --rm -v "$PWD:/src" -w /src "${{ steps.image.outputs.name }}" scripts/ci/repo-test.sh
+      - name: Install from it into a fresh container and use it
         timeout-minutes: 15
-        run: docker run --rm -v "$PWD:/src" -w /src "${{ steps.image.outputs.name }}" scripts/ci/package-smoke.sh
+        run: >-
+          docker run --rm -v "$PWD:/src" -w /src "${{ steps.image.outputs.name }}"
+          scripts/ci/package-smoke.sh --repo file:///src/.ci-cache/repo /src/.ci-cache/repo/test-key.asc
       - name: Packages
         uses: actions/upload-artifact@v7
         with:
