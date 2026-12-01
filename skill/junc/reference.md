@@ -85,6 +85,7 @@ Commands:
   bus        Add or remove Bus channels
   link       Link an Input channel to a Bus channel (`mic:1 2`), or a Bus channel to a Listen output channel (`1 speakers:2`)
   unlink     Remove a link (same arguments as `link`)
+  relink     Put back a JUNC link another tool removed (`junc watch` reports it as `link_overridden`), same arguments as `link`; `--leave` keeps it removed instead
   listen     Add or remove Listen outputs
   describe   Everything an agent needs in one JSON document
   watch      Stream events, one per line: apps being captured, Junctions turned on or off, graph changes, notices (for bars and scripts; use --json)
@@ -191,8 +192,8 @@ One app straight into another
 Usage: junc create cable [OPTIONS] <FROM_APP> <TO_APP>
 
 Arguments:
-  <FROM_APP>  Binary of the app that plays
-  <TO_APP>    Binary of the app that listens
+  <FROM_APP>  The app that plays: its binary, or the name it shows
+  <TO_APP>    The app that listens: its binary, or the name it shows
 
 Options:
       --json         Print one JSON document instead of text
@@ -381,11 +382,12 @@ Add, remove, enable or disable Inputs
 Usage: junc input [OPTIONS] <COMMAND>
 
 Commands:
-  add      Add an Input
-  remove   Remove an Input
-  enable   Turn an Input on
-  disable  Turn an Input off
-  help     Print this message or the help of the given subcommand(s)
+  add        Add an Input
+  remove     Remove an Input
+  enable     Turn an Input on
+  disable    Turn an Input off
+  exclusive  Take an app away from the default output while captured (`on`), or give it back (`off`)
+  help       Print this message or the help of the given subcommand(s)
 
 Options:
       --json         Print one JSON document instead of text
@@ -406,7 +408,7 @@ Arguments:
   <NAME>  Junction id or name (any case)
 
 Options:
-      --app <BINARY>     An app, by binary name
+      --app <BINARY>     An app, by its binary or the name it shows
       --json             Print one JSON document instead of text
       --device <NODE>    A hardware input, by node name
   -q, --quiet            Print nothing on success
@@ -468,6 +470,26 @@ Usage: junc input disable [OPTIONS] <NAME> <INPUT>
 Arguments:
   <NAME>   Junction id or name (any case)
   <INPUT>  Input id (see `junc status NAME`)
+
+Options:
+      --json         Print one JSON document instead of text
+  -q, --quiet        Print nothing on success
+      --no-color     Do not color the output
+      --lang <CODE>  Language for messages (e.g. de, pt_BR)
+  -h, --help         Print help
+```
+
+### `junc input exclusive`
+
+```text
+Take an app away from the default output while captured (`on`), or give it back (`off`)
+
+Usage: junc input exclusive [OPTIONS] <NAME> <INPUT> <STATE>
+
+Arguments:
+  <NAME>   Junction id or name (any case)
+  <INPUT>  Input id (see `junc status NAME`)
+  <STATE>  [possible values: on, off]
 
 Options:
       --json         Print one JSON document instead of text
@@ -570,6 +592,27 @@ Arguments:
 
 Options:
       --json         Print one JSON document instead of text
+  -q, --quiet        Print nothing on success
+      --no-color     Do not color the output
+      --lang <CODE>  Language for messages (e.g. de, pt_BR)
+  -h, --help         Print help
+```
+
+### `junc relink`
+
+```text
+Put back a JUNC link another tool removed (`junc watch` reports it as `link_overridden`), same arguments as `link`; `--leave` keeps it removed instead
+
+Usage: junc relink [OPTIONS] <NAME> <FROM> <TO>
+
+Arguments:
+  <NAME>  Junction id or name (any case)
+  <FROM>  `INPUT:CH` (an Input channel) or a Bus channel number
+  <TO>    A Bus channel number, or `LISTEN:CH` (a Listen output channel)
+
+Options:
+      --json         Print one JSON document instead of text
+      --leave        Keep the link removed, as the other tool left it
   -q, --quiet        Print nothing on success
       --no-color     Do not color the output
       --lang <CODE>  Language for messages (e.g. de, pt_BR)
