@@ -106,15 +106,23 @@ application name='junc-gui' states=[]
     panel name='Commands' states=[enabled,sensitive,showing,visible]
       entry name='Type a command' states=[focusable,enabled,sensitive,editable,showing,visible]
       label name='THIS JUNCTION' states=[enabled,sensitive,showing,visible]
-      list item name='Add input' desc='Ctrl+N' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
+      list item name='Add input' desc='Ctrl+N' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Add bus channel' desc='Ctrl+Shift+N' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Add listen output' desc='Ctrl+M' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Rename' desc='F2' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Turn off' desc='Space' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='Duplicate' desc='Ctrl+D' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='Export preset…' desc='Ctrl+E' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='Use as default input' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='Use as default output' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Delete' desc='Ctrl+Delete' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       label name='JUNC' states=[enabled,sensitive,showing,visible]
       list item name='New Junction' desc='Ctrl+Shift+J' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='New Cable' desc='Ctrl+Shift+K' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='From template…' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='Import preset…' desc='Ctrl+I' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Hide Listen' desc='Ctrl+Shift+M' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Settings' desc='Ctrl+,' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='System check' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='Copy bug report' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
       label name='? shows every shortcut' states=[enabled,sensitive,showing,visible]
