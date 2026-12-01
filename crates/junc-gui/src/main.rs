@@ -135,28 +135,43 @@ fn main() -> Result<(), slint::PlatformError> {
     let _ = daemon::notices(None, |kind, body| {
         let _ = slint::invoke_from_event_loop(move || app::notice_current(&kind, &body));
     });
-    // The tray, when the shell has a StatusNotifierWatcher (§7.8).
-    let tray = tray::Tray::start(None, |e| {
-        let _ = slint::invoke_from_event_loop(move || app::tray_current(&e));
-    })
-    .ok()
-    .filter(|(_, shown)| *shown)
-    .map(|(t, _)| t);
+    // The tray, when the shell has a StatusNotifierWatcher (§7.8) and
+    // Settings › Show icon in tray is on (the default).
+    let start_tray = || {
+        tray::Tray::start(None, |e| {
+            let _ = slint::invoke_from_event_loop(move || app::tray_current(&e));
+        })
+        .ok()
+        .filter(|(_, shown)| *shown)
+        .map(|(t, _)| t)
+    };
+    let show_tray = onboarding::state_file()
+        .and_then(|f| onboarding::flag(&f, "show_tray"))
+        .unwrap_or(true);
+    window.global::<ui::View>().set_show_tray(show_tray);
+    app::set_tray_start(Box::new(start_tray));
+    if show_tray && let Some(t) = start_tray() {
+        controller.borrow_mut().set_tray(t);
+    }
     junc_gui::perf::mark("loop");
     let background = args.iter().any(|a| a == "--background");
-    let run = if let Some(t) = tray {
-        controller.borrow_mut().set_tray(t);
-        // With a tray, closing the window keeps JUNC in the tray; Quit
-        // in its menu ends it.
-        window
-            .window()
-            .on_close_requested(|| slint::CloseRequestResponse::HideWindow);
+    // With an icon in the tray, closing the window keeps JUNC there (Quit
+    // in its menu ends it); without one, closing quits (owner,
+    // 2026-12-01). Asked at the close, as the switch can change meanwhile.
+    window.window().on_close_requested(|| {
+        if !app::has_tray_current() {
+            let _ = slint::quit_event_loop();
+        }
+        slint::CloseRequestResponse::HideWindow
+    });
+    // Started hidden with no tray to show it from: nothing to do.
+    let run = if background && !app::has_tray_current() {
+        Ok(())
+    } else {
         if !background {
             window.show()?;
         }
         slint::run_event_loop_until_quit()
-    } else {
-        window.run()
     };
     drop((controller, meters));
     run

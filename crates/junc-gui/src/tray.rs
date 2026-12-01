@@ -378,6 +378,15 @@ impl Tray {
     }
 }
 
+impl Drop for Tray {
+    /// Closes the connection, so the item's name goes away and the shell
+    /// takes the icon out (Settings › Show icon in tray off). The thread
+    /// that registers it again holds a clone; its stream ends with it.
+    fn drop(&mut self) {
+        let _ = zbus::block_on(self.conn.clone().close());
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

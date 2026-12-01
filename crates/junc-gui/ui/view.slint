@@ -257,6 +257,8 @@ export global View {
     in-out property <int> tip-target;
     in-out property <int> tip-targets;
     in-out property <bool> show-listen: true;
+    // Settings › Show icon in tray (owner, 2026-12-01).
+    in-out property <bool> show-tray: true;
     // A link being made (boards 13, 14): 0 none, 1 by the pointer, 2 by
     // the keys; its line from the port to the target or the pointer.
     in-out property <int> linking;
@@ -472,6 +474,7 @@ export global View {
     callback follow-theme-changed(bool);
     // Show Listen / Hide Listen, kept for the next start.
     callback show-listen-changed(bool);
+    callback show-tray-changed(bool);
     // Board 31.
     callback follow-language-changed(bool);
     callback open-language-picker();

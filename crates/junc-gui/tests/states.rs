@@ -249,6 +249,14 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     settle();
     assert!(!view.get_adding_bus());
     assert_eq!(channels(&mock), 7);
+    // A Bus card's menu removes its mono channel or its pair (owner,
+    // 2026-12-01): 1–2, 3–4, 5–6, 7 → 3–4, 5–6 are left as 1–4.
+    _app.borrow_mut().card_remove(1, 3);
+    settle();
+    assert_eq!(channels(&mock), 6);
+    _app.borrow_mut().card_remove(1, 0);
+    settle();
+    assert_eq!(channels(&mock), 4);
     drop((w, _app, mock));
 
     // Board 15: Spotify's Options. Exclusive off, channel 1 to Bus 3 from
@@ -753,6 +761,11 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     assert!(!view.get_start_at_login());
     view.invoke_follow_theme_changed(false);
     assert!(!view.get_follow_theme());
+    // Show icon in tray: off leaves no tray, so closing would quit.
+    assert!(view.get_show_tray());
+    view.invoke_show_tray_changed(false);
+    assert!(!view.get_show_tray());
+    assert!(!_app.borrow().has_tray());
     key(&w, Key::Escape);
     settle();
     assert!(!view.get_settings_open());
@@ -1339,6 +1352,7 @@ fn esc_leaves_settings_after_a_resize_rebuilt_what_had_the_focus() {
     i_slint_backend_testing::init_no_event_loop();
     // Owner's report: the window went from half the screen to all of it
     // and Esc did nothing until a click on an empty spot.
+    // Tall enough that every row of Settings is on screen at 700 px wide.
     for (from, to) in [(1440.0, 1440.0), (1440.0, 700.0), (700.0, 1440.0)] {
         for label in [
             "Source code",
@@ -1349,7 +1363,7 @@ fn esc_leaves_settings_after_a_resize_rebuilt_what_had_the_focus() {
         ] {
             let (w, _app, mock) = open("settings");
             let view = w.global::<View>();
-            w.window().set_size(LogicalSize::new(from, 900.0));
+            w.window().set_size(LogicalSize::new(from, 1000.0));
             settle();
             let e = ElementHandle::find_by_accessible_label(&w, label)
                 .next()
@@ -1361,7 +1375,7 @@ fn esc_leaves_settings_after_a_resize_rebuilt_what_had_the_focus() {
                 click(&w, &e);
             }
             settle();
-            w.window().set_size(LogicalSize::new(to, 900.0));
+            w.window().set_size(LogicalSize::new(to, 1000.0));
             settle();
             if !view.get_settings_open() {
                 drop((w, _app, mock));

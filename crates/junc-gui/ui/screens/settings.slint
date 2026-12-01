@@ -158,12 +158,15 @@ export component SettingsScreen inherits Rectangle {
     in property <bool> service-known;
     in property <bool> start-at-login;
     in property <bool> follow-theme;
+    // Show icon in tray (owner, 2026-12-01).
+    in property <bool> show-tray: true;
     in property <string> language;
     in property <string> version;
     // Board 24's import is there.
     in property <bool> can-import;
     callback start-at-login-changed(bool);
     callback follow-theme-changed(bool);
+    callback show-tray-changed(bool);
     // Board 31: the language.
     in property <bool> follow-language: true;
     in property <bool> lang-open;
@@ -278,6 +281,16 @@ export component SettingsScreen inherits Rectangle {
                                 enabled: root.service-known;
                                 checked: root.start-at-login;
                                 toggled(v) => { root.start-at-login-changed(v); }
+                            }
+                        }
+                        Row {
+                            title: @tr("Show icon in tray");
+                            detail: @tr("Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC.");
+                            JSwitch {
+                                y: (parent.height - self.height) / 2;
+                                label: @tr("Show icon in tray");
+                                checked: root.show-tray;
+                                toggled(v) => { root.show-tray-changed(v); }
                             }
                         }
                         Row {

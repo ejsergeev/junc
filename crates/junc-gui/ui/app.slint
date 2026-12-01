@@ -576,6 +576,7 @@ export component AppWindow inherits Window {
             service-known: View.service-known;
             start-at-login: View.start-at-login;
             follow-theme: View.follow-theme;
+            show-tray: View.show-tray;
             language: View.language-name;
             follow-language: View.follow-language;
             lang-open: View.lang-open;
@@ -593,6 +594,7 @@ export component AppWindow inherits Window {
             init => { self.focus(); }
             start-at-login-changed(v) => { View.start-at-login-changed(v); }
             follow-theme-changed(v) => { View.follow-theme-changed(v); }
+            show-tray-changed(v) => { View.show-tray-changed(v); }
             open-source => { View.open-source(); }
             can-import: true;
             import => { View.open-import(); }

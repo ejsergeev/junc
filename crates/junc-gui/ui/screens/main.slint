@@ -557,6 +557,7 @@ export component MainScreen inherits Rectangle {
     property <int> card-menu-column: -1;
     property <int> card-menu-index;
     property <string> card-menu-title;
+    property <bool> card-menu-removable: true;
     property <length> card-menu-x;
     property <length> card-menu-y;
     in property <int> options-index;
@@ -905,13 +906,15 @@ export component MainScreen inherits Rectangle {
                 source: c.source;
                 options-clicked => { root.options-toggled(c.index); }
                 context-menu => {
-                    if c.column != 1 {
-                        root.card-menu-column = c.column;
-                        root.card-menu-index = c.index;
-                        root.card-menu-title = c.title;
-                        root.card-menu-x = root.pad + c.x;
-                        root.card-menu-y = c.y + 34px * Tokens.scale;
-                    }
+                    root.card-menu-column = c.column;
+                    root.card-menu-index = c.index;
+                    root.card-menu-title = c.column == 1
+                        ? (c.stereo ? @tr("Ch {0}–{1}", c.first, c.first + 1) : @tr("Ch {0}", c.first))
+                        : c.title;
+                    // A Bus keeps at least one channel.
+                    root.card-menu-removable = c.column != 1 || root.bus-channels > (c.stereo ? 2 : 1);
+                    root.card-menu-x = root.pad + c.x;
+                    root.card-menu-y = c.y + 34px * Tokens.scale;
                 }
                 app: c.title;
                 toggled(v) => { root.card-toggled(c.column, c.index, v); }
@@ -1071,6 +1074,8 @@ export component MainScreen inherits Rectangle {
                     items: root.card-menu-column == 0 ? [
                         { text: @tr("Options"), enabled: true },
                         { text: @tr("Remove input"), enabled: true, separator: true, destructive: true },
+                    ] : root.card-menu-column == 1 ? [
+                        { text: @tr("Remove Bus channels"), enabled: root.card-menu-removable, destructive: true },
                     ] : [
                         { text: @tr("Remove listen output"), enabled: true, destructive: true },
                     ];

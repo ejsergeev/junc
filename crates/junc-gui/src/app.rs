@@ -581,6 +581,8 @@ pub fn install(
         let c = call.clone();
         view.on_show_listen_changed(move |on| c(&|a| a.keep_flag("show_listen", on)));
         let c = call.clone();
+        view.on_show_tray_changed(move |on| c(&|a| a.show_tray(on)));
+        let c = call.clone();
         view.on_open_source(move || {
             c(&|a| {
                 a.actions
@@ -1737,6 +1739,29 @@ impl App {
         self.refresh();
     }
 
+    /// Whether JUNC has an icon in the tray now: closing the window then
+    /// hides it, otherwise closing quits.
+    pub fn has_tray(&self) -> bool {
+        self.tray.is_some()
+    }
+
+    /// Settings › Show icon in tray (owner, 2026-12-01), kept in the GUI's
+    /// state file: on starts the tray (when the shell has one), off takes
+    /// the icon away at once.
+    fn show_tray(&mut self, on: bool) {
+        self.keep_flag("show_tray", on);
+        if let Some(w) = self.window.upgrade() {
+            w.global::<View>().set_show_tray(on);
+        }
+        if !on {
+            self.tray = None;
+        } else if self.tray.is_none()
+            && let Some(t) = TRAY.with(|t| t.borrow().as_ref().and_then(|start| start()))
+        {
+            self.set_tray(t);
+        }
+    }
+
     /// The tray's menu for juncd's snapshot (board 19).
     fn tray_menu(&self, words: &Words) -> Vec<crate::tray::Entry> {
         use crate::tray::Entry;
@@ -2866,14 +2891,19 @@ impl App {
         });
     }
 
-    /// Removes Input (column 0) or Listen output (column 2) `i` of the
-    /// Junction shown (a card's right-click menu).
+    /// Removes Input (column 0), Bus channel group (column 1: its pair or
+    /// mono channel, later channels move down) or Listen output (column 2)
+    /// `i` of the Junction shown (a card's right-click menu).
     pub fn card_remove(&mut self, column: i32, i: i32) {
         let (Some(m), Ok(i)) = (&self.main, usize::try_from(i)) else {
             return;
         };
         let edit = match column {
             0 => m.inputs.get(i).map(|c| Edit::RemoveInput(c.id.clone())),
+            1 => m.bus.get(i).map(|g| Edit::RemoveBus {
+                first: g.first,
+                count: u8::try_from(g.channels.len()).unwrap_or(u8::MAX),
+            }),
             2 => m.listens.get(i).map(|c| Edit::RemoveListen(c.id.clone())),
             _ => None,
         };
@@ -3178,6 +3208,28 @@ thread_local! {
 /// Sets what a language choice in Settings calls (GUI thread).
 pub fn set_language_switch(f: LanguageSwitch) {
     LANGUAGE.with(|l| *l.borrow_mut() = Some(f));
+}
+
+/// What starts the tray; `None` when the shell shows none.
+type TrayStart = Box<dyn Fn() -> Option<crate::tray::Tray>>;
+
+thread_local! {
+    /// Set by `main`; scenarios and tests have none.
+    static TRAY: RefCell<Option<TrayStart>> = const { RefCell::new(None) };
+}
+
+/// Sets what Show icon in tray calls to start the tray (GUI thread).
+pub fn set_tray_start(f: TrayStart) {
+    TRAY.with(|t| *t.borrow_mut() = Some(f));
+}
+
+/// Whether the current controller has an icon in the tray (GUI thread).
+pub fn has_tray_current() -> bool {
+    CURRENT.with(|c| {
+        c.borrow()
+            .as_ref()
+            .is_some_and(|a| a.try_borrow().is_ok_and(|a| a.has_tray()))
+    })
 }
 
 /// Gives the current controller a click in the tray's menu.

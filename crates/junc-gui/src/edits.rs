@@ -46,6 +46,9 @@ pub enum Edit {
     AddListen { target: String, label: String },
     /// Add this many channels to the Bus (board 16: a pair or one).
     AddBus(u8),
+    /// Remove `count` Bus channels from `first` on (a Bus card's menu: a
+    /// pair or one); later channels and their links move down.
+    RemoveBus { first: u8, count: u8 },
     /// Input Options (board 15): mute the app elsewhere while captured.
     Exclusive { input: String, on: bool },
     /// Input Options: Input channel `ch` feeds Bus channel `bus` alone
@@ -151,6 +154,13 @@ pub fn apply(config: &mut Config, junction: &str, edit: &Edit) -> bool {
             }
             j.bus.channels = wanted;
             return true;
+        }
+        Edit::RemoveBus { first, count } => {
+            // A Bus keeps at least one channel.
+            if *count == 0 || j.bus.channels <= *count {
+                return false;
+            }
+            return (0..*count).all(|_| j.remove_bus_channel(*first));
         }
         Edit::AddListen { target, label } => {
             let id = unique_id(label, j.listen.iter().map(|l| l.id.as_str()));
@@ -573,6 +583,34 @@ target = "default"
         let text = toml::to_string(&c).expect("toml");
         junc_core::config::load(&text, "junctions.toml").expect("still valid");
         assert!(!apply(&mut c, "gone", &Edit::AddBus(1)));
+    }
+
+    #[test]
+    fn a_bus_pair_goes_and_later_links_move_down() {
+        let mut c = config();
+        let j = &mut c.junction[0];
+        j.bus.channels = 4;
+        j.input[0].links = Some(vec![[1, 1], [2, 2], [1, 3], [2, 4]]);
+        let pair = Edit::RemoveBus { first: 1, count: 2 };
+        assert!(apply(&mut c, "zoom", &pair));
+        let j = &c.junction[0];
+        assert_eq!(j.bus.channels, 2);
+        assert_eq!(
+            j.input[0].links,
+            Some(vec![[1, 1], [2, 2]]),
+            "3–4 became 1–2"
+        );
+        // The last channels stay: a Bus has at least one.
+        assert!(!apply(&mut c, "zoom", &pair));
+        assert_eq!(c.junction[0].bus.channels, 2);
+        assert!(apply(
+            &mut c,
+            "zoom",
+            &Edit::RemoveBus { first: 2, count: 1 }
+        ));
+        assert_eq!(c.junction[0].bus.channels, 1);
+        let text = toml::to_string(&c).expect("toml");
+        junc_core::config::load(&text, "junctions.toml").expect("still valid");
     }
 
     #[test]
