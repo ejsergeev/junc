@@ -30,6 +30,12 @@ pub const GUTTER: f32 = 120.0;
 pub const GUTTER_MIN: f32 = 72.0;
 /// Narrowest card before the gutters shrink.
 pub const CARD_MIN: f32 = 200.0;
+/// Widest Inputs or Bus card (design Large screen: 500 at 2560×1440); past
+/// it the gutters grow to `GUTTER_MAX`, then the columns stop growing and
+/// the rest of the canvas stays empty (owner, 2026-12-01).
+pub const CARD_MAX: f32 = 500.0;
+/// Widest gutter (design Large screen: 300).
+pub const GUTTER_MAX: f32 = 300.0;
 /// Listen's width over the other columns' (design: 300 to 270).
 pub const LISTEN_WIDER: f32 = 10.0 / 9.0;
 /// Below this canvas width Listen stacks under the Bus.
@@ -235,7 +241,13 @@ pub fn layout(m: &Main, width: f32, listen: bool) -> Layout {
     let units = if three { 2.0 + LISTEN_WIDER } else { 2.0 };
     let gaps = if three { 2.0 } else { 1.0 };
     let gutter = ((width - units * CARD_MIN) / gaps).clamp(GUTTER_MIN, GUTTER);
-    let w = ((width - gaps * gutter) / units).max(0.0);
+    let w = ((width - gaps * gutter) / units).clamp(0.0, CARD_MAX);
+    // Cards at their widest: the gutters take what is left, up to theirs.
+    let gutter = if w < CARD_MAX {
+        gutter
+    } else {
+        ((width - units * w) / gaps).clamp(gutter, GUTTER_MAX)
+    };
     let x = |i: f32| i * (w + gutter);
     let columns = if three {
         [(x(0.0), w), (x(1.0), w), (x(2.0), w * LISTEN_WIDER)]
@@ -429,6 +441,30 @@ mod tests {
         }
         let gutter = l.columns[1].0 - l.columns[0].1;
         assert!((GUTTER_MIN..=GUTTER).contains(&gutter), "{gutter}");
+    }
+
+    #[test]
+    fn large_canvases_stop_growing_the_columns() {
+        // Design Large screen: 500 px cards 300 apart on a 2160 px canvas;
+        // wider, the columns stay so and the rest is empty.
+        for width in [2160.0, 3000.0, 5000.0] {
+            let l = layout(&board(), width, true);
+            assert_eq!(l.columns[0], (0.0, CARD_MAX), "{width}");
+            assert_eq!(l.columns[1], (CARD_MAX + GUTTER_MAX, CARD_MAX));
+            assert!((l.columns[2].1 - CARD_MAX * LISTEN_WIDER).abs() < 0.01);
+            assert!(l.columns[2].0 + l.columns[2].1 <= 2160.0);
+        }
+        // Between, the cards reach their widest before the gutters grow.
+        let l = layout(&board(), 1600.0, true);
+        assert!(l.columns[0].1 < CARD_MAX);
+        assert!((l.columns[1].0 - l.columns[0].1 - GUTTER).abs() < 0.01);
+        let l = layout(&board(), 1900.0, true);
+        assert!((l.columns[0].1 - CARD_MAX).abs() < 0.01);
+        let gutter = l.columns[1].0 - l.columns[0].1;
+        assert!(gutter > GUTTER && gutter < GUTTER_MAX, "{gutter}");
+        // Without Listen the two columns stop at the same widths.
+        let l = layout(&board(), 3000.0, false);
+        assert_eq!(l.columns[1], (CARD_MAX + GUTTER_MAX, CARD_MAX));
     }
 
     #[test]

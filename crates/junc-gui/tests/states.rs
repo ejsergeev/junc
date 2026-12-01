@@ -509,7 +509,7 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     assert_eq!(app.borrow().selected(), Some("virtual-mic-for-zoom"));
     let config = |m: &Mock| m.config().expect("config").junction[0].clone();
     let spotify = ElementHandle::find_by_accessible_label(&w, "Spotify")
-        .find(|e| e.accessible_role() == Some(i_slint_backend_testing::AccessibleRole::Groupbox))
+        .find(|e| e.accessible_role() == Some(AccessibleRole::Groupbox))
         .expect("the Spotify card");
     click(&w, &spotify);
     key(&w, Key::DownArrow);
@@ -765,7 +765,7 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
 
     // The New button's menu makes a Cable too.
     ElementHandle::find_by_accessible_label(&w, "New")
-        .find(|e| e.accessible_role() == Some(i_slint_backend_testing::AccessibleRole::Button))
+        .find(|e| e.accessible_role() == Some(AccessibleRole::Button))
         .expect("New")
         .invoke_accessible_default_action();
     settle();

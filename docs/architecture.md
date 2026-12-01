@@ -1545,7 +1545,10 @@ As built (B16): `layout.rs` uses the Spec sizes (card header 33, rows 28 +
 4, padding 10, footer 28, 16 between cards, gutters 120 down to 72, cards
 at least 200); below 780 px Listen stacks under the Bus without ports or
 links and its rows read "L ← Ch 1" (design Narrow); the window hides the
-footer hint in a tile under 1100 px. The link under the pointer is the
+footer hint in a tile under 1100 px. On large screens the columns stop
+growing (owner, 2026-12-01; design Large screen): Inputs and Bus cards
+reach 500 px (Listen a ninth wider), then the gutters grow to 300 px, and
+past that the rest of the canvas stays empty. The link under the pointer is the
 nearest within 5 px of the curve (Slint paths take no pointer events);
 its tooltip names it ("USB Microphone 1 (L) → Ch 1").
 
