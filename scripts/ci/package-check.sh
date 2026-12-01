@@ -10,7 +10,6 @@ for f in /usr/bin/juncd /usr/bin/junc /usr/bin/junc-gui \
   /usr/share/dbus-1/services/io.github.ejsergeev.Junc1.service \
   /usr/share/junc/templates/cable.toml \
   /usr/share/junc/agent/skills/junc/SKILL.md \
-  /usr/share/junc/omarchy/plugin/manifest.json \
   /usr/share/locale/de/LC_MESSAGES/junc.mo \
   /usr/share/applications/junc.desktop \
   /usr/share/icons/hicolor/scalable/apps/junc.svg \
@@ -18,7 +17,6 @@ for f in /usr/bin/juncd /usr/bin/junc /usr/bin/junc-gui \
   /usr/share/icons/hicolor/48x48/apps/junc.png; do
   [ -e "$f" ] || fail "$f is missing"
 done
-[ -e /usr/share/junc/omarchy/plugin/tests ] && fail "the plugin's tests were packaged"
 missing=$(ldd /usr/bin/juncd /usr/bin/junc /usr/bin/junc-gui | grep 'not found' || true)
 [ -z "$missing" ] || fail "unresolved libraries: $missing"
 # The CLI reads its catalogs from /usr/share/locale.

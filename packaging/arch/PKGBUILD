@@ -2,8 +2,8 @@
 # Maintainer: Evgenii Sergeev <ejsergeev@gmail.com>
 #
 # Split package (docs/architecture.md §10.1): `junc` is the daemon, the CLI
-# and everything they read; `junc-gui` is the window, the tray and the
-# Omarchy bar plugin. CI builds it from the checked-out commit
+# and everything they read; `junc-gui` is the window and the tray. CI
+# builds it from the checked-out commit
 # (scripts/ci/package.sh replaces the source and pkgver).
 
 pkgbase=junc
@@ -69,7 +69,7 @@ package_junc() {
 }
 
 package_junc-gui() {
-  pkgdesc='Audio routing for PipeWire: Junctions and Cables (window, tray, Omarchy bar)'
+  pkgdesc='Audio routing for PipeWire: Junctions and Cables (window and tray)'
   depends=("junc=$pkgver-$pkgrel" fontconfig gcc-libs glibc hicolor-icon-theme libglvnd
            libpipewire libxkbcommon wayland)
   optdepends=('libx11: run under X11'
@@ -78,9 +78,7 @@ package_junc-gui() {
               'libxkbcommon-x11: run under X11'
               'libxrandr: run under X11'
               'noto-fonts-cjk: Japanese, Chinese and Korean text'
-              'ttf-jetbrains-mono-nerd: the intended monospace font (Omarchy has it)'
-              'quickshell: the Omarchy bar plugin (Omarchy has it)'
-              'qt6-declarative: the Omarchy bar plugin (Omarchy has it)')
+              'ttf-jetbrains-mono-nerd: the intended monospace font (Omarchy has it)')
 
   cd junc
   install -Dm755 target/release/junc-gui -t "$pkgdir/usr/bin"
@@ -93,10 +91,4 @@ package_junc-gui() {
     install -Dm644 "$srcdir/junc-$size.png" \
       "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/junc.png"
   done
-  # The Omarchy bar plugin; `junc omarchy install` links it for a user.
-  local plugin="$pkgdir/usr/share/junc/omarchy/plugin"
-  install -d "$plugin"
-  cp -r --no-preserve=ownership omarchy/plugin/. "$plugin"
-  rm -r "$plugin/tests"
-  find "$plugin" -type d -exec chmod 755 {} + -o -type f -exec chmod 644 {} +
 }
