@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // No Junctions yet (design board 10): what a Junction is, New Junction
-// and New Cable with their shortcuts, and Import existing setups (F13).
-// New Cable and Import come alive with their boards (B19).
+// and New Cable, and Import existing setups (F13). No shortcut chips
+// here (owner, 2026-12-01): the palette lists them.
 
 import { Tokens } from "../tokens.slint";
 import { Icons } from "../components/icon.slint";
@@ -10,6 +10,8 @@ import { JLogo } from "../components/logo.slint";
 
 export component EmptyNone inherits Rectangle {
     callback new-junction();
+    callback new-cable();
+    callback import();
     background: Tokens.surface-window;
     forward-focus: first;
     VerticalLayout {
@@ -44,14 +46,13 @@ export component EmptyNone inherits Rectangle {
             first := JButton {
                 text: @tr("New Junction");
                 icon: Icons.plus;
-                shortcut: "Ctrl+Shift+J";
                 primary: true;
                 clicked => { root.new-junction(); }
             }
             JButton {
                 text: @tr("New Cable");
                 icon: Icons.plus;
-                shortcut: "Ctrl+Shift+K";
+                clicked => { root.new-cable(); }
             }
         }
         Text {
@@ -66,6 +67,7 @@ export component EmptyNone inherits Rectangle {
                 text: @tr("Import existing setups…");
                 icon: Icons.imp;
                 flat: true;
+                clicked => { root.import(); }
             }
         }
     }

@@ -772,6 +772,13 @@ impl App {
             d.junctions.extend(self.draft.iter().map(draft_view));
             d
         });
+        // The row order before, so a deleted row's neighbour takes its place.
+        let before: Vec<String> = self
+            .sidebar
+            .junctions
+            .iter()
+            .map(|r| r.id.clone())
+            .collect();
         self.sidebar = state::snapshot(describe.as_ref());
         self.describe = describe;
         let ids: Vec<&str> = self
@@ -788,7 +795,9 @@ impl App {
             self.creating = None;
         }
         if self.selected.as_deref().is_none_or(|s| !ids.contains(&s)) {
-            self.selected = ids.first().map(|s| (*s).to_owned());
+            self.selected = neighbour(&before, self.selected.as_deref(), &ids)
+                .or_else(|| ids.first().copied())
+                .map(str::to_owned);
         }
         if let Some(file) = &self.state_file {
             let done = onboarding::done(file);
@@ -3378,4 +3387,15 @@ pub fn notice_current(kind: &str, body: &str) {
     if let Some(a) = app {
         a.borrow_mut().notice(kind, body);
     }
+}
+
+/// The row that takes a gone row's place: the next one still shown, else
+/// the one before it (owner, 2026-12-01: Del, Enter, Del … down the list).
+fn neighbour<'a>(before: &[String], gone: Option<&str>, now: &[&'a str]) -> Option<&'a str> {
+    let at = before.iter().position(|b| Some(b.as_str()) == gone)?;
+    let still = |b: &String| now.iter().copied().find(|n| *n == b.as_str());
+    before[at + 1..]
+        .iter()
+        .find_map(still)
+        .or_else(|| before[..at].iter().rev().find_map(still))
 }

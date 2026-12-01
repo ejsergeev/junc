@@ -484,6 +484,7 @@ export component CableScreen inherits Rectangle {
             confirmed => {
                 root.confirming = false;
                 root.delete-junction();
+                root.confirm-closed();
             }
             cancelled => {
                 root.confirming = false;

@@ -5,7 +5,7 @@
 //! each shows and that the keyboard and the pointer change the config the
 //! way juncd would be asked to (F3, F4, F5, F6, F8, F11).
 
-use i_slint_backend_testing::{ElementHandle, mock_elapsed_time};
+use i_slint_backend_testing::{AccessibleRole, ElementHandle, mock_elapsed_time};
 use junc_gui::meter_service::Levels;
 use junc_gui::scenario::{self, Mock};
 use junc_gui::theme;
@@ -628,31 +628,27 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
         &w,
         "Spotify, Soundux and USB Microphone keep playing as before."
     ));
-    // The pointer resting on Delete shows its tip; closing the dialog takes
+    // The pointer resting on Cancel shows its tip; closing the dialog takes
     // the tip with the button (it stayed on the canvas).
-    let delete = ElementHandle::find_by_accessible_label(&w, "Delete Junction")
+    let cancel = ElementHandle::find_by_accessible_label(&w, "Cancel")
         .next()
-        .expect("delete button");
-    let (p, sz) = (delete.absolute_position(), delete.size());
+        .expect("cancel button");
+    let (p, sz) = (cancel.absolute_position(), cancel.size());
     w.window().dispatch_event(WindowEvent::PointerMoved {
         position: LogicalPosition::new(p.x + sz.width / 2.0, p.y + sz.height / 2.0),
     });
     mock_elapsed_time(std::time::Duration::from_millis(800));
     let tip = w.global::<TipLayer>();
     assert!(tip.get_shown());
-    // Focus starts on Cancel; Tab goes round the two buttons and stays in
-    // the dialog: Space on Delete does nothing (it needs Ctrl+Enter), and
-    // after Tab, Tab and Shift+Tab, Shift+Tab, Tab, Tab it is on Cancel.
-    key(&w, Key::Tab);
-    key(&w, " ");
-    settle();
-    assert!(view.get_confirming(), "Delete has the focus");
-    for k in [Key::Tab, Key::Backtab, Key::Backtab, Key::Tab, Key::Tab] {
+    // Focus starts on Delete; Tab goes round the two buttons and stays in
+    // the dialog: after Tab, Tab, Shift+Tab it is on Cancel, and Space
+    // there keeps the Junction.
+    for k in [Key::Tab, Key::Tab, Key::Backtab] {
         key(&w, k);
     }
     key(&w, " ");
     settle();
-    assert!(!view.get_confirming(), "Cancel has the focus again");
+    assert!(!view.get_confirming(), "Cancel had the focus");
     assert_eq!(count(&mock), 2);
     ctrl(&w, &SharedString::from(Key::Delete));
     settle();
@@ -662,9 +658,11 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     assert!(!view.get_confirming());
     assert!(!tip.get_shown(), "the closed dialog's tip is gone");
     assert_eq!(count(&mock), 2);
+    // Ctrl+Enter deletes from Cancel too.
     ctrl(&w, &SharedString::from(Key::Delete));
     settle();
     assert!(view.get_confirming());
+    key(&w, Key::Tab);
     ctrl(&w, "\n");
     settle();
     assert_eq!(count(&mock), 1);
@@ -1548,4 +1546,75 @@ fn the_palette_runs_every_command_not_only_the_common_ones() {
     run("system check");
     assert!(view.get_doctor_open());
     drop((w, _app, mock));
+}
+
+#[test]
+fn the_empty_screen_buttons_work_and_a_click_shows_no_tip() {
+    i_slint_backend_testing::init_no_event_loop();
+    // Board 10: New Cable starts a draft Cable and asks for its app.
+    let (w, app, _mock) = open("emptyNone");
+    let view = w.global::<View>();
+    let tip = w.global::<TipLayer>();
+    let cable = ElementHandle::find_by_accessible_label(&w, "New Cable")
+        .next()
+        .expect("New Cable");
+    click(&w, &cable);
+    settle();
+    assert!(app.borrow().selected().is_some(), "the draft is selected");
+    assert!(view.get_picker_open(), "the picker asks for its app");
+    assert!(!tip.get_shown(), "a click shows no tip");
+    drop((w, app, _mock));
+
+    // Import existing setups… opens the import dialog (F13).
+    let (w, app, _mock) = open("emptyNone");
+    let view = w.global::<View>();
+    let import = ElementHandle::find_by_accessible_label(&w, "Import existing setups…")
+        .next()
+        .expect("Import");
+    click(&w, &import);
+    settle();
+    assert!(view.get_import_open());
+    drop((w, app, _mock));
+}
+
+#[test]
+fn del_enter_deletes_down_the_sidebar() {
+    i_slint_backend_testing::init_no_event_loop();
+    let (w, app, mock) = open("default");
+    let view = w.global::<View>();
+    let ids = |m: &Mock| -> Vec<String> {
+        m.config()
+            .expect("config")
+            .junction
+            .iter()
+            .map(|j| j.id.clone())
+            .collect()
+    };
+    let all = ids(&mock);
+    assert!(all.len() >= 2, "the scenario has more than one Junction");
+    let row = ElementHandle::find_by_accessible_label(&w, "Virtual Mic for Zoom")
+        .find(|e| e.accessible_role() == Some(AccessibleRole::ListItem))
+        .expect("sidebar row");
+    click(&w, &row);
+    settle();
+    // Esc (or Cancel) keeps it, and Del still asks afterwards.
+    key(&w, Key::Delete);
+    settle();
+    assert!(view.get_confirming(), "Del asks");
+    key(&w, Key::Escape);
+    settle();
+    assert!(!view.get_confirming());
+    assert_eq!(ids(&mock), all);
+    // Del, Enter: gone, the next one is selected, and Del asks for it.
+    for n in 1..=all.len() {
+        key(&w, Key::Delete);
+        settle();
+        assert!(view.get_confirming(), "Del asks ({n})");
+        key(&w, "\n");
+        settle();
+        assert!(!view.get_confirming());
+        let left = ids(&mock);
+        assert_eq!(left, all[n..].to_vec(), "Enter deleted it ({n})");
+        assert_eq!(app.borrow().selected(), left.first().map(String::as_str));
+    }
 }

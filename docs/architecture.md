@@ -1155,7 +1155,7 @@ Spec sheet:
 | Picker | `JPicker` (`PopupWindow`) | **Root exposed as dialog with label** (best available role; upstream issue filed), **search field labelled**, ↑↓ Enter Esc, focus trapped, focus returns to opener. |
 | Empty state | `JEmptyState` | First Tab stop in its column. |
 | Checklist row | `JCheckRow` | ok/waiting/missing/mismatch; code field + Copy. |
-| Confirm dialog | `JConfirm` | Focus on Cancel; destructive needs Ctrl+Enter; Esc cancels. Tab and Shift+Tab go round its buttons (every modal dialog keeps the focus inside); a focused destructive button shows it in a full urgent border. |
+| Confirm dialog | `JConfirm` | Focus on the destructive button, Enter runs it, Ctrl+Enter runs it from Cancel too; Esc cancels. Tab and Shift+Tab go round its buttons (every modal dialog keeps the focus inside); a focused destructive button shows it in a full urgent border. |
 | Inline text field | `JInlineField` | **`accessible-label`**; Enter save, Esc restore, blur save. |
 | Language row | `JLanguageRow` | Follow Omarchy switch + disabled select. |
 | Pro Audio badge, Badge | `JBadge` | Never interactive. |
@@ -1175,8 +1175,8 @@ plus `state.slint` (the five control states), `direction.slint`
 (`Direction.rtl`, `JRow`, `JColumnLane`; arrow keys follow it), `dashed.slint`
 (dashed borders, drawn piece by piece: Slint has no dash pattern; dashed
 links likewise use short pieces of the curve). Components with an inner
-`FocusScope` forward focus. `JButton.needs-ctrl` makes destructive
-confirmations run only on Ctrl+Enter or a click. `Tokens` gained the
+`FocusScope` forward focus. `JButton.needs-ctrl` makes a button run only
+on Ctrl+Enter or a click (no confirmation uses it since 2026-12-01). `Tokens` gained the
 motion durations (0 with `reduced-motion`) and the tooltip delay.
 `junc-gui --scenario gallery [--theme light|dark]` shows every component in
 its states.
@@ -1230,8 +1230,11 @@ catalogs (the template files stay the CLI's and agents' text); "Start
 empty" is a New Junction (`Daemon.CreateJunction` with the localized
 name), selected when juncd shows it; templates with slots wait for the
 slots step (board 49, B22). Board 10's New Junction and Ctrl+Shift+J do
-the same; New Cable and Import come with B19, the Listen empty state's
-button with B18. The picker (`picker.rs`) groups `Describe`'s candidates
+the same; its New Cable starts a draft Cable and Import opens the import
+dialog (wired 2026-12-01; they had been left without handlers), with no
+shortcut chips on this screen. A button's tip shows after the hover
+delay or at once on keyboard focus, never after a click until the
+pointer leaves. The Listen empty state's button came with B18. The picker (`picker.rs`) groups `Describe`'s candidates
 as running apps (one row per binary), hardware inputs, system audio
 (sink monitors) and the other Junctions, leaving out those that would
 make a loop; rows the Junction takes already say "added" and cannot be
@@ -1350,9 +1353,11 @@ As built (B19, Delete confirmation): Ctrl+Delete or Delete in the bottom
 bar asks first (board 22, `JConfirm` with a lead, a "Removed with it"
 list and a note). The list counts the Inputs and links, names the Bus
 groups and counts the Listen outputs (`main_view::removal`); the note
-names the Inputs that keep playing. Focus starts on Cancel; Ctrl+Enter
-deletes from anywhere in the dialog (a plain button lets Ctrl+Enter
-pass). A Cable's dialog says which app goes back to its own input. Not
+names the Inputs that keep playing. Focus starts on Delete and Enter
+deletes (owner, 2026-12-01); Ctrl+Enter deletes from Cancel too (a plain
+button lets Ctrl+Enter pass). The next row in the sidebar (the one
+before, after the last) is selected and keeps Del, so Del, Enter, Del,
+Enter… goes down the list; a cancelled dialog leaves Del working too. A Cable's dialog says which app goes back to its own input. Not
 built: naming the apps that record from the Junction, as the board does
 ("Zoom uses this Junction…"); `Describe` does not say who records from
 it, so the lead says it of all such apps.

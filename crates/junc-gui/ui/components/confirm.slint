@@ -2,8 +2,9 @@
 // Confirm dialog (Spec): a panel on surface.window with the popover
 // border, padding 18; title in type.heading, an optional lead, the
 // consequences listed on surface.card (under a small heading when given,
-// with a subtle note after), buttons right-aligned. Focus starts on
-// Cancel; the destructive button needs Ctrl+Enter; Esc cancels. The owner
+// with a subtle note after), buttons right-aligned. Focus starts on the
+// destructive button and Enter runs it (owner, 2026-12-01); Ctrl+Enter
+// runs it from anywhere in the dialog; Esc cancels. The owner
 // draws the 50 % surface.window scrim behind it.
 
 import { Tokens } from "../tokens.slint";
@@ -30,7 +31,7 @@ export component JConfirm inherits Rectangle {
     accessible-role: groupbox;
     accessible-label: root.title;
 
-    public function open() { cancel.focus(); }
+    public function open() { confirm.focus(); }
 
     keys := FocusScope {
         key-pressed(e) => {
@@ -103,8 +104,7 @@ export component JConfirm inherits Rectangle {
                     text: root.confirm-text;
                     icon: root.confirm-icon;
                     destructive: true;
-                    needs-ctrl: true;
-                    shortcut: "Ctrl+Enter";
+                    shortcut: "Enter";
                     clicked => { root.confirmed(); }
                 }
             }

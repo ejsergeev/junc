@@ -89,7 +89,7 @@ application name='junc-gui' states=[]
       label name='· Its routing stops' states=[enabled,sensitive,showing,visible]
       label name='· Apps using it fall back to the default mic' states=[enabled,sensitive,showing,visible]
       button name='Cancel' desc='Esc' states=[focusable,enabled,sensitive,showing,visible] actions=click
-      button name='Delete' desc='Ctrl+Enter' states=[focusable,enabled,sensitive,showing,visible] actions=click
+      button name='Delete' desc='Enter' states=[focusable,enabled,sensitive,showing,visible] actions=click
     unknown name='' states=[enabled,sensitive,showing,visible]
       label name='Add input' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]

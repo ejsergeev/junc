@@ -645,7 +645,7 @@ export component AppWindow inherits Window {
             delete-junction => { View.delete-junction(); }
             renaming <=> View.renaming;
             confirming <=> View.confirming;
-            confirm-closed => { shortcuts.focus(); }
+            confirm-closed => { shortcuts.focus(); root.sidebar-active = true; }
             rename(t) => { View.rename(t); shortcuts.focus(); }
             picker-search-edited(t) => { View.picker-search-edited(t); }
             picker-picked(i) => { View.picker-picked(i); }
@@ -725,7 +725,7 @@ export component AppWindow inherits Window {
             delete-junction => { View.delete-junction(); }
             renaming <=> View.renaming;
             confirming <=> View.confirming;
-            confirm-closed => { shortcuts.focus(); }
+            confirm-closed => { shortcuts.focus(); root.sidebar-active = true; }
             delete-lines: View.delete-lines;
             delete-note: View.delete-note;
             rename(t) => { View.rename(t); shortcuts.focus(); }
@@ -768,6 +768,8 @@ export component AppWindow inherits Window {
         }
         if !View.doctor-open && !View.settings-open && View.selected == "" && View.daemon-state != "down" && View.daemon-state != "waiting_for_pipewire": EmptyNone {
             new-junction => { View.new-junction(); }
+            new-cable => { View.new-cable(); }
+            import => { View.open-import(); }
         }
         if !View.doctor-open && !View.settings-open && View.selected == "" && View.daemon-state == "down": Rectangle {
             background: Tokens.surface-window;

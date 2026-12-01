@@ -186,9 +186,9 @@ fn popovers_and_dialogs_follow_the_keyboard_rules() {
     assert_eq!(mono.accessible_checked(), Some(true));
     assert_eq!(one(&w, "Stereo pair").accessible_checked(), Some(false));
 
-    // Confirm: the destructive button needs Ctrl+Enter; Esc cancels.
+    // Confirm: Enter on the destructive button runs it; Esc cancels.
     let delete = ElementHandle::find_by_accessible_label(&w, "Delete")
-        .find(|e| e.accessible_description().as_deref() == Some("Ctrl+Enter"))
+        .find(|e| e.accessible_description().as_deref() == Some("Enter"))
         .expect("delete button");
     delete.invoke_accessible_default_action();
     assert_eq!(

@@ -41,7 +41,7 @@ export component JButton inherits Rectangle {
     in property <length> padding-end: Tokens.space-control-pad-x;
     in property <length> gap: 8px * Tokens.scale;
     in property <bool> destructive;
-    // Destructive confirmations: only Ctrl+Enter (or a click) runs it.
+    // Only Ctrl+Enter (or a click) runs it.
     in property <bool> needs-ctrl;
     // A link-like button: no fill or border until hovered or focused.
     in property <bool> flat;
@@ -56,7 +56,12 @@ export component JButton inherits Rectangle {
 
     property <bool> pressed: touch.pressed;
     property <bool> hover: touch.has-hover;
-    property <bool> show-tip: (focus.has-focus || tip-timer.fired) && (root.tooltip != "" || root.shortcut != "");
+    // Keyboard focus shows the tip at once, the pointer after the delay; a
+    // click shows none until the pointer leaves (owner, 2026-12-01).
+    property <bool> by-pointer;
+    property <bool> quiet-tip;
+    property <bool> show-tip: ((focus.has-focus && !root.by-pointer) || tip-timer.fired) && !root.quiet-tip
+        && (root.tooltip != "" || root.shortcut != "");
     property <bool> tip-armed: touch.has-hover;
 
     height: Tokens.size-control;
@@ -111,12 +116,19 @@ export component JButton inherits Rectangle {
         running: root.tip-armed && !self.fired;
         triggered => { self.fired = true; }
     }
-    changed tip-armed => { tip-timer.fired = false; }
+    changed tip-armed => {
+        tip-timer.fired = false;
+        if !root.tip-armed { root.quiet-tip = false; }
+    }
+    property <bool> focused: focus.has-focus;
+    changed focused => { if !root.focused { root.by-pointer = false; } }
 
     touch := TouchArea {
         enabled: root.enabled;
         mouse-cursor: pointer;
         clicked => {
+            root.by-pointer = true;
+            root.quiet-tip = true;
             focus.focus();
             root.activate();
         }
