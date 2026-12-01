@@ -1784,6 +1784,13 @@ with no tray has nothing to show and exits.
 
 ### 7.9 Accessibility checklist (from the validation report)
 
+As built (owner, 2026-12-01): Tab and Shift+Tab never leave a popup. In
+dialogs and popovers (Add Bus channels, Input Options, Export, Import,
+Copy bug report, Delete) they go round its controls; in menus, the
+Default device menu, pickers, the command palette and an open select they
+move through the rows like ↓ ↑ and wrap. Checked in a private session by
+walking each popup scenario with Tab and reading the AT-SPI focus.
+
 - `JSwitch`: label + on/off description.
 - Own focus ring on sliders, cards, ports (WCAG 2.4.7).
 - Picker root: dialog-like role and label; search field labelled.
