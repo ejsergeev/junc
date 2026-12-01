@@ -1,0 +1,137 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Publish every green main to the signed junc-testing repository
+# (architecture §10.3): the packages ci built and smoke-tested for both
+# architectures are signed with the repository's subkey (environment
+# `release`), installed from the new repository in a fresh container, and
+# pushed to ejsergeev/junc-pkgs (GitHub Pages) as one commit. Then each
+# architecture installs them again from the live site.
+name: publish
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+env:
+  SITE: https://ejsergeev.github.io/junc-pkgs
+
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-24.04
+    environment: release
+    outputs:
+      db-x86_64: ${{ steps.db.outputs.x86_64 }}
+      db-aarch64: ${{ steps.db.outputs.aarch64 }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Packages from the ci run
+        uses: actions/download-artifact@v7
+        with:
+          pattern: packages-*
+          path: .ci-cache/in
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Name the folders after their architecture
+        run: |
+          for a in x86_64 aarch64; do mv ".ci-cache/in/packages-$a" ".ci-cache/in/$a"; done
+          ls -lR .ci-cache/in
+      - name: The site as it is
+        env:
+          DEPLOY_KEY: ${{ secrets.JUNC_PKGS_DEPLOY_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" >~/.ssh/junc-pkgs
+          chmod 600 ~/.ssh/junc-pkgs
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >~/.ssh/known_hosts
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/junc-pkgs -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          git clone --depth 1 git@github.com:ejsergeev/junc-pkgs.git .ci-cache/site
+          rm -rf .ci-cache/site/.git
+      - name: Sign and add the packages
+        timeout-minutes: 15
+        env:
+          JUNC_SIGNING_KEY: ${{ secrets.JUNC_SIGNING_KEY }}
+          JUNC_SIGNING_PASSPHRASE: ${{ secrets.JUNC_SIGNING_PASSPHRASE }}
+        run: >-
+          docker run --rm -e JUNC_SIGNING_KEY -e JUNC_SIGNING_PASSPHRASE -v "$PWD:/src" -w /src
+          docker.io/library/archlinux:base-devel
+          scripts/ci/publish.sh /src/.ci-cache/site /src/.ci-cache/in/x86_64 /src/.ci-cache/in/aarch64
+      - name: Install from the new repository into a fresh container and use it
+        timeout-minutes: 15
+        run: >-
+          docker run --rm -v "$PWD:/src" -w /src docker.io/library/archlinux:base-devel
+          scripts/ci/package-smoke.sh --repo file:///src/.ci-cache/site /src/packaging/arch/junc-keyring/junc.gpg
+      - name: The databases as published
+        id: db
+        run: |
+          for a in x86_64 aarch64; do
+            echo "$a=$(cat .ci-cache/site/junc-testing/$a/junc-testing.db{,.sig} | sha256sum | cut -c1-64)" >>"$GITHUB_OUTPUT"
+          done
+      - name: Push the site
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" .ci-cache
+          cd .ci-cache/site
+          git init -q -b main
+          git add -A
+          git -c user.name="JUNC publish" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "junc-testing from ejsergeev/junc@${SHA:0:7}"
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/junc-pkgs -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          git push -q --force git@github.com:ejsergeev/junc-pkgs.git main
+      - name: Forget the deploy key
+        if: always()
+        run: rm -f ~/.ssh/junc-pkgs
+
+  verify:
+    needs: publish
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    name: verify (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Wait until GitHub Pages serves the new database and its signature
+        # Pages' CDN caches files for up to 10 minutes: an old database with
+        # a new signature would fail pacman's check.
+        timeout-minutes: 20
+        env:
+          WANT: ${{ matrix.arch == 'x86_64' && needs.publish.outputs.db-x86_64 || needs.publish.outputs.db-aarch64 }}
+        run: |
+          db="$SITE/junc-testing/${{ matrix.arch }}/junc-testing.db"
+          until [ "$( (curl -fsS "$db" && curl -fsS "$db.sig") 2>/dev/null | sha256sum | cut -c1-64)" = "$WANT" ]; do
+            sleep 20
+          done
+      - name: Container image
+        id: image
+        run: |
+          if [ "${{ matrix.arch }}" = x86_64 ]; then
+            echo "name=docker.io/library/archlinux:base-devel" >> "$GITHUB_OUTPUT"
+          else
+            scripts/ci/alarm-image.sh
+            echo "name=junc-ci-alarm" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install from the live site and use it
+        timeout-minutes: 15
+        run: >-
+          docker run --rm -v "$PWD:/src" -w /src "${{ steps.image.outputs.name }}"
+          scripts/ci/package-smoke.sh --repo "$SITE" /src/packaging/arch/junc-keyring/junc.gpg
