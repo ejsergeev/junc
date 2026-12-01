@@ -378,8 +378,9 @@ fn input_title(d: &Describe, i: &InputView) -> String {
     {
         return c.description.clone();
     }
-    m.app
-        .clone()
+    // Shown as it is while its app runs: "PipeWire ALSA [cliamp]" is
+    // cliamp, a binary is its launcher name (owner, 2026-12-01).
+    crate::app_name::display(m.app.as_deref(), m.binary.as_deref())
         .or_else(|| m.binary.as_deref().map(app_word))
         .or_else(|| m.device.clone())
         .or_else(|| m.monitor.clone())
@@ -846,6 +847,23 @@ mod tests {
         let mic: Vec<&Link> = m.links.iter().filter(|l| l.owner == "usb-mic").collect();
         assert_eq!(mic.len(), 2, "waiting: the default stereo mapping, dashed");
         assert!(mic.iter().all(|l| l.offline));
+    }
+
+    #[test]
+    fn a_closed_alsa_plugin_app_keeps_its_own_name() {
+        // cliamp's Input was stored as PipeWire's ALSA plugin names its
+        // stream; with cliamp closed the card says "cliamp", as it did
+        // while it played (owner, 2026-12-01).
+        let mut d = golden();
+        let i = &mut d.junctions[0].inputs[0];
+        i.name = None;
+        i.matched.clear();
+        i.matcher = Match {
+            app: Some("PipeWire ALSA [cliamp]".into()),
+            ..Default::default()
+        };
+        let m = main(&d, "virtual-mic-for-zoom").expect("junction");
+        assert_eq!(m.inputs[0].title, "cliamp");
     }
 
     #[test]
