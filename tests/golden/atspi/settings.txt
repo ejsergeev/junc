@@ -20,6 +20,9 @@ application name='junc-gui' states=[]
     label name='Start at login' states=[enabled,sensitive,showing,visible]
     label name='Runs juncd as a systemd user service, so Junctions exist before you open the app.' states=[enabled,sensitive,showing,visible]
     toggle button name='Start at login' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
+    label name='Show icon in tray' states=[enabled,sensitive,showing,visible]
+    label name='Closing the window keeps JUNC in the tray. Off: closing the window quits JUNC.' states=[enabled,sensitive,showing,visible]
+    toggle button name='Show icon in tray' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
     label name='Default sample rate' states=[enabled,sensitive,showing,visible]
     label name='Used for new Junctions and Cables.' states=[enabled,sensitive,showing,visible]
     label name='Follow PipeWire' states=[enabled,sensitive,showing,visible]
