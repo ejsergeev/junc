@@ -287,7 +287,11 @@ impl Reconciler {
             // output stays the user's choice.
             if t.reference.starts_with("exclusive/") {
                 // By name or by serial (an output switch writes the serial).
-                let now = graph.targets.get(stream).map(|v| graph.target_name(v));
+                let now = graph
+                    .targets
+                    .get(stream)
+                    .filter(|v| !crate::graph::no_target(v))
+                    .map(|v| graph.target_name(v));
                 let defaults = &graph.defaults;
                 if now.is_none()
                     || now == defaults.sink.as_deref()

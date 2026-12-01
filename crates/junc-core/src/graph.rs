@@ -325,6 +325,13 @@ pub struct Graph {
     pub targets: BTreeMap<u32, String>,
 }
 
+/// Whether a `target.object` value names no target: pipewire-pulse and
+/// Omarchy's output switch clear a stream's target with `-1` (follow the
+/// default), and `SPA_ID_INVALID` means the same.
+pub fn no_target(value: &str) -> bool {
+    matches!(value.trim(), "" | "-1" | "4294967295")
+}
+
 impl Graph {
     /// The `node.name` a `target.object` value names: pipewire-pulse
     /// (`pactl move-sink-input`, Omarchy's output switch) writes the
@@ -503,7 +510,11 @@ fn read_targets(entries: Option<&Value>, t: &mut BTreeMap<u32, String>) {
             e.get("key").and_then(Value::as_str),
             e.get("value").and_then(Value::as_str),
         ) {
-            t.insert(s, v.to_owned());
+            if no_target(v) {
+                t.remove(&s);
+            } else {
+                t.insert(s, v.to_owned());
+            }
         }
     }
 }

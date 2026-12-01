@@ -491,6 +491,18 @@ fn exclusive_moves_streams_to_the_gain_node_and_back() {
         "back on the gain node after a move by serial"
     );
 
+    // Omarchy's tray clears the target instead (`-1`: follow the default).
+    b.graph_mut().targets.insert(s0, "-1".into());
+    for _ in 0..3 {
+        let s = step(&mut b, &on, &mut r);
+        assert!(s.notices.is_empty(), "{:?}", s.notices);
+    }
+    assert_eq!(
+        b.graph().targets.get(&s0).map(String::as_str),
+        Some("junc.zoom.in.firefox"),
+        "back on the gain node after a cleared target"
+    );
+
     // The user sends one stream to another output: held, reported, not
     // fought.
     b.graph_mut().targets.insert(s0, "fake.obs".into());

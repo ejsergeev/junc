@@ -572,10 +572,11 @@ fn on_global(
 }
 
 /// A stream's `target.object` (spike S11). A clear of the subject (key
-/// `None`) removes it too.
+/// `None`) or a `-1` value removes it too.
 fn set_target(g: &mut Graph, subject: u32, key: Option<&str>, value: Option<&str>) {
     match (key, value) {
-        (Some("target.object"), Some(v)) => {
+        // `-1`: the target was cleared (the stream follows the default).
+        (Some("target.object"), Some(v)) if !junc_core::graph::no_target(v) => {
             g.targets.insert(subject, v.to_owned());
         }
         (Some("target.object") | None, _) => {
@@ -816,4 +817,19 @@ fn usb_channels(props: &Props) -> Option<junc_core::proaudio::UsbChannels> {
         .filter_map(|e| std::fs::read_to_string(e.path()).ok())
         .filter_map(|t| junc_core::proaudio::parse_usb_stream(&t))
         .reduce(junc_core::proaudio::UsbChannels::merge)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_cleared_target_is_no_target() {
+        let mut g = Graph::default();
+        set_target(&mut g, 7, Some("target.object"), Some("42"));
+        assert_eq!(g.targets.get(&7).map(String::as_str), Some("42"));
+        // Omarchy's output switch: `-1`, follow the default.
+        set_target(&mut g, 7, Some("target.object"), Some("-1"));
+        assert!(!g.targets.contains_key(&7));
+    }
 }

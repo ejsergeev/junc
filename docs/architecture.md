@@ -499,7 +499,9 @@ output, which silently undid Exclusive, and Exclusive exists to keep the
 stream off that output. pipewire-pulse (`pactl move-sink-input`, which
 the switch uses) writes the output's `object.serial` as the target, so a
 numeric target is read as the node with that serial before it is compared
-with the defaults (`Graph::target_name`). A move to any other output is
+with the defaults (`Graph::target_name`); Omarchy's tray clears the target
+to `-1` (follow the default) instead, which juncd reads as no target
+(`graph::no_target`), as it does `SPA_ID_INVALID`. A move to any other output is
 still the user's choice and held as above.
 
 ### 3.11 Capture indicator data (F23)
