@@ -2278,7 +2278,9 @@ other boards, languages and Weston come with the screens that show them.
   the picker and the empty Listen column, and adds Bus channels (Enter,
   ↓ for mono, Esc), and drives Input Options (Exclusive, a select by
   pointer and keys, Esc, Del); boards 15 and 30 are `inputOptions` and
-  `inputOptionsNarrow` (fixture `options`, the card's index), and a
+  `inputOptionsNarrow` (fixture `options`, the card's index;
+  `inputOptionsMiddle`: a middle card in a 600 px window, with room
+  neither under nor over it, keeps the popover in view), and a
   Cable (`cable`, board 12: Exclusive, Listen on and to another output,
   both Change app… pickers), and links (`linkDrag`, `linkKeys`, fixture
   `link` with `link_keys`: a drag from Soundux onto Bus 1, Enter ↓ Enter,
