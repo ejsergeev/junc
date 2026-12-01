@@ -768,3 +768,23 @@ msgstr "Sin cambios"
 #: crates/junc-ipc/src/plan.rs
 msgid "Bring the audio graph in line with the config"
 msgstr "Alinear el grafo de audio con la configuración"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is exclusive now."
+msgstr "La Entrada {id} ahora es exclusiva."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is no longer exclusive."
+msgstr "La Entrada {id} ya no es exclusiva."
+
+#: crates/junc-cli/src/main.rs
+msgid "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel."
+msgstr "Una conexión va de un canal de Entrada a un canal del Bus, o de un canal del Bus a un canal de una salida de escucha."
+
+#: crates/junc-cli/src/main.rs
+msgid "Left {from} → {to} unlinked in {name}."
+msgstr "Se dejó {from} → {to} sin conectar en {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Put {from} → {to} back in {name}."
+msgstr "Se restauró {from} → {to} en {name}."

@@ -522,6 +522,22 @@ msgid "{name} now has {n} Bus channels."
 msgstr ""
 
 #: crates/junc-cli/src/main.rs
+msgid ""
+"A link goes from an Input channel to a Bus channel, or from a Bus channel to "
+"a Listen output channel."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "Left {from} → {to} unlinked in {name}."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "Put {from} → {to} back in {name}."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
 #, rust-format
 msgid "{name} now plays to {output} ({id})."
 msgstr ""
@@ -570,6 +586,16 @@ msgstr ""
 #: crates/junc-cli/src/main.rs
 #, rust-format
 msgid "Removed Input {id} from {name}."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "Input {id} is exclusive now."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "Input {id} is no longer exclusive."
 msgstr ""
 
 #: crates/junc-cli/src/main.rs

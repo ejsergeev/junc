@@ -768,3 +768,23 @@ msgstr "Walang pagbabago"
 #: crates/junc-ipc/src/plan.rs
 msgid "Bring the audio graph in line with the config"
 msgstr "Iayon ang audio graph sa config"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is exclusive now."
+msgstr "Exclusive na ngayon ang Input {id}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is no longer exclusive."
+msgstr "Hindi na exclusive ang Input {id}."
+
+#: crates/junc-cli/src/main.rs
+msgid "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel."
+msgstr "Ang link ay mula sa isang Input channel papunta sa isang Bus channel, o mula sa isang Bus channel papunta sa isang Listen output channel."
+
+#: crates/junc-cli/src/main.rs
+msgid "Left {from} → {to} unlinked in {name}."
+msgstr "Iniwang walang link ang {from} → {to} sa {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Put {from} → {to} back in {name}."
+msgstr "Ibinalik ang {from} → {to} sa {name}."

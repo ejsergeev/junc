@@ -768,3 +768,23 @@ msgstr "কোনো পরিবর্তন নেই"
 #: crates/junc-ipc/src/plan.rs
 msgid "Bring the audio graph in line with the config"
 msgstr "অডিও গ্রাফকে কনফিগের সাথে মিলিয়ে নিন"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is exclusive now."
+msgstr "ইনপুট {id} এখন এক্সক্লুসিভ।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is no longer exclusive."
+msgstr "ইনপুট {id} আর এক্সক্লুসিভ নয়।"
+
+#: crates/junc-cli/src/main.rs
+msgid "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel."
+msgstr "লিংক যায় ইনপুট চ্যানেল থেকে Bus চ্যানেলে, অথবা Bus চ্যানেল থেকে Listen আউটপুট চ্যানেলে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Left {from} → {to} unlinked in {name}."
+msgstr "{name}-এ {from} → {to} বিচ্ছিন্ন রাখা হয়েছে।"
+
+#: crates/junc-cli/src/main.rs
+msgid "Put {from} → {to} back in {name}."
+msgstr "{name}-এ {from} → {to} ফিরিয়ে আনা হয়েছে।"

@@ -773,3 +773,23 @@ msgstr "Nema promjena"
 #: crates/junc-ipc/src/plan.rs
 msgid "Bring the audio graph in line with the config"
 msgstr "Uskladi audio graf s konfiguracijom"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is exclusive now."
+msgstr "Ulaz {id} sada je isključiv."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is no longer exclusive."
+msgstr "Ulaz {id} više nije isključiv."
+
+#: crates/junc-cli/src/main.rs
+msgid "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel."
+msgstr "Veza ide iz kanala ulaza u kanal Bus ili iz kanala Bus u kanal izlaza za slušanje."
+
+#: crates/junc-cli/src/main.rs
+msgid "Left {from} → {to} unlinked in {name}."
+msgstr "{from} → {to} ostavljeno nepovezano u {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Put {from} → {to} back in {name}."
+msgstr "{from} → {to} vraćeno u {name}."

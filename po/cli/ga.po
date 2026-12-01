@@ -783,3 +783,23 @@ msgstr "Gan athruithe"
 #: crates/junc-ipc/src/plan.rs
 msgid "Bring the audio graph in line with the config"
 msgstr "Tabhair an graf fuaime ar aon dul leis an gcumraíocht"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is exclusive now."
+msgstr "Tá ionchur {id} eisiach anois."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is no longer exclusive."
+msgstr "Níl ionchur {id} eisiach a thuilleadh."
+
+#: crates/junc-cli/src/main.rs
+msgid "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel."
+msgstr "Téann nasc ó chainéal ionchuir go cainéal Bus, nó ó chainéal Bus go cainéal aschuir éisteachta."
+
+#: crates/junc-cli/src/main.rs
+msgid "Left {from} → {to} unlinked in {name}."
+msgstr "Fágadh {from} → {to} gan nasc in {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Put {from} → {to} back in {name}."
+msgstr "Cuireadh {from} → {to} ar ais in {name}."

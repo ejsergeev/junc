@@ -773,3 +773,23 @@ msgstr "Nav izmaiņu"
 #: crates/junc-ipc/src/plan.rs
 msgid "Bring the audio graph in line with the config"
 msgstr "Saskaņot audio grafu ar konfigurāciju"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is exclusive now."
+msgstr "Ieeja {id} tagad ir ekskluzīva."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is no longer exclusive."
+msgstr "Ieeja {id} vairs nav ekskluzīva."
+
+#: crates/junc-cli/src/main.rs
+msgid "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel."
+msgstr "Savienojums ved no ieejas kanāla uz Bus kanālu vai no Bus kanāla uz klausīšanās izejas kanālu."
+
+#: crates/junc-cli/src/main.rs
+msgid "Left {from} → {to} unlinked in {name}."
+msgstr "{from} → {to} atstāts nesavienots {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Put {from} → {to} back in {name}."
+msgstr "{from} → {to} atjaunots {name}."

@@ -763,3 +763,23 @@ msgstr "Không có thay đổi"
 #: crates/junc-ipc/src/plan.rs
 msgid "Bring the audio graph in line with the config"
 msgstr "Đưa đồ thị âm thanh về đúng với cấu hình"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is exclusive now."
+msgstr "Đầu vào {id} giờ là độc quyền."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is no longer exclusive."
+msgstr "Đầu vào {id} không còn độc quyền."
+
+#: crates/junc-cli/src/main.rs
+msgid "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel."
+msgstr "Liên kết đi từ kênh Đầu vào tới kênh Bus, hoặc từ kênh Bus tới kênh của đầu ra nghe."
+
+#: crates/junc-cli/src/main.rs
+msgid "Left {from} → {to} unlinked in {name}."
+msgstr "Đã để {from} → {to} không liên kết trong {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Put {from} → {to} back in {name}."
+msgstr "Đã khôi phục {from} → {to} trong {name}."

@@ -768,3 +768,23 @@ msgstr "Hakuna mabadiliko"
 #: crates/junc-ipc/src/plan.rs
 msgid "Bring the audio graph in line with the config"
 msgstr "Linganisha grafu ya sauti na usanidi"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is exclusive now."
+msgstr "Ingizo {id} sasa ni la kipekee."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is no longer exclusive."
+msgstr "Ingizo {id} si la kipekee tena."
+
+#: crates/junc-cli/src/main.rs
+msgid "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel."
+msgstr "Kiungo kinatoka chaneli ya ingizo hadi chaneli ya Bus, au kutoka chaneli ya Bus hadi chaneli ya towe la kusikiliza."
+
+#: crates/junc-cli/src/main.rs
+msgid "Left {from} → {to} unlinked in {name}."
+msgstr "{from} → {to} kimeachwa bila kuunganishwa katika {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Put {from} → {to} back in {name}."
+msgstr "{from} → {to} kimerejeshwa katika {name}."

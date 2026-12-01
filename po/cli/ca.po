@@ -768,3 +768,23 @@ msgstr "Cap canvi"
 #: crates/junc-ipc/src/plan.rs
 msgid "Bring the audio graph in line with the config"
 msgstr "Ajusta el graf d'àudio a la configuració"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is exclusive now."
+msgstr "L'entrada {id} ara és exclusiva."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is no longer exclusive."
+msgstr "L'entrada {id} ja no és exclusiva."
+
+#: crates/junc-cli/src/main.rs
+msgid "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel."
+msgstr "Un enllaç va d'un canal d'entrada a un canal del Bus, o d'un canal del Bus a un canal d'una sortida d'escolta."
+
+#: crates/junc-cli/src/main.rs
+msgid "Left {from} → {to} unlinked in {name}."
+msgstr "S'ha deixat {from} → {to} sense enllaçar a {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Put {from} → {to} back in {name}."
+msgstr "S'ha tornat a posar {from} → {to} a {name}."

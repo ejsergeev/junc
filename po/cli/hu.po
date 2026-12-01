@@ -768,3 +768,23 @@ msgstr "Nincs változás"
 #: crates/junc-ipc/src/plan.rs
 msgid "Bring the audio graph in line with the config"
 msgstr "A hanggráf összehangolása a konfigurációval"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is exclusive now."
+msgstr "A(z) {id} bemenet most kizárólagos."
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is no longer exclusive."
+msgstr "A(z) {id} bemenet már nem kizárólagos."
+
+#: crates/junc-cli/src/main.rs
+msgid "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel."
+msgstr "Egy kapcsolat bemeneti csatornától Bus-csatornáig, vagy Bus-csatornától lehallgató kimenet csatornájáig vezet."
+
+#: crates/junc-cli/src/main.rs
+msgid "Left {from} → {to} unlinked in {name}."
+msgstr "{from} → {to} összekötetlen maradt itt: {name}."
+
+#: crates/junc-cli/src/main.rs
+msgid "Put {from} → {to} back in {name}."
+msgstr "{from} → {to} visszaállítva itt: {name}."

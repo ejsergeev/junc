@@ -888,3 +888,23 @@ msgstr "変更なし"
 #: crates/junc-ipc/src/plan.rs
 msgid "Bring the audio graph in line with the config"
 msgstr "オーディオグラフを設定に合わせる"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is exclusive now."
+msgstr "Input {id} を排他にしました。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is no longer exclusive."
+msgstr "Input {id} の排他を解除しました。"
+
+#: crates/junc-cli/src/main.rs
+msgid "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel."
+msgstr "リンクは Input のチャンネルから Bus のチャンネルへ、または Bus のチャンネルから Listen 出力のチャンネルへつなぎます。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Left {from} → {to} unlinked in {name}."
+msgstr "{name} の {from} → {to} を未接続のままにしました。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Put {from} → {to} back in {name}."
+msgstr "{name} の {from} → {to} を元に戻しました。"

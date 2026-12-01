@@ -763,3 +763,23 @@ msgstr "无更改"
 #: crates/junc-ipc/src/plan.rs
 msgid "Bring the audio graph in line with the config"
 msgstr "使音频图与配置保持一致"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is exclusive now."
+msgstr "输入 {id} 现在是独占的。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Input {id} is no longer exclusive."
+msgstr "输入 {id} 不再独占。"
+
+#: crates/junc-cli/src/main.rs
+msgid "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel."
+msgstr "连接从输入的声道到 Bus 声道，或从 Bus 声道到监听输出的声道。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Left {from} → {to} unlinked in {name}."
+msgstr "已在 {name} 中保持 {from} → {to} 未连接。"
+
+#: crates/junc-cli/src/main.rs
+msgid "Put {from} → {to} back in {name}."
+msgstr "已在 {name} 中恢复 {from} → {to}。"
