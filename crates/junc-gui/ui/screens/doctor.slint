@@ -99,7 +99,34 @@ export component DoctorScreen inherits Rectangle {
                     }
                 }
             }
-            HorizontalLayout {
+            // In a row; one under another where the row would cut their
+            // words (a window near its 640 px minimum).
+            if root.width >= 640px * Tokens.scale: HorizontalLayout {
+                padding-top: 4px * Tokens.scale;
+                spacing: Tokens.space-row-gap;
+                alignment: start;
+                JButton {
+                    text: @tr("Run again");
+                    icon: Icons.retry;
+                    primary: true;
+                    shortcut: "R";
+                    enabled: !root.checking;
+                    clicked => { root.again(); }
+                }
+                JButton {
+                    text: @tr("Copy bug report");
+                    icon: Icons.copy;
+                    shortcut: "Ctrl+Shift+C";
+                    clicked => { root.report(); }
+                }
+                JButton {
+                    text: @tr("Back to Settings");
+                    icon: Icons.chevR;
+                    shortcut: "Esc";
+                    clicked => { root.back(); }
+                }
+            }
+            if root.width < 640px * Tokens.scale: VerticalLayout {
                 padding-top: 4px * Tokens.scale;
                 spacing: Tokens.space-row-gap;
                 alignment: start;

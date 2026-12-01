@@ -42,6 +42,8 @@ export component JCheckRow inherits Rectangle {
         : root.state == "waiting" ? @tr("waiting")
         : root.state == "missing" ? @tr("missing")
         : root.state == "down" ? root.down-word : @tr("mismatch");
+    // The detail under the name below this width.
+    property <bool> stacked: root.width < 460px * Tokens.scale;
     background: Tokens.surface-card;
     accessible-role: list-item;
     accessible-label: root.name;
@@ -55,7 +57,9 @@ export component JCheckRow inherits Rectangle {
         padding-left: 14px * Tokens.scale;
         padding-right: 14px * Tokens.scale;
         spacing: Tokens.space-row-gap;
-        // A long detail wraps (board 42), the row growing with it.
+        // A long detail wraps (board 42), the row growing with it. On a
+        // narrow card (a window near its 640 px minimum) the detail goes
+        // under the name, full width, instead of a column a word wide.
         HorizontalLayout {
             min-height: 24px * Tokens.scale;
             spacing: 10px * Tokens.scale;
@@ -79,12 +83,14 @@ export component JCheckRow inherits Rectangle {
             }
             Text {
                 text: root.name;
-                width: root.name-width;
+                width: root.stacked ? self.preferred-width : root.name-width;
                 color: Tokens.text-strong;
                 vertical-alignment: center;
+                wrap: word-wrap;
                 accessible-role: none;
             }
-            Text {
+            if root.stacked: Rectangle { horizontal-stretch: 1; }
+            if !root.stacked: Text {
                 text: root.detail;
                 horizontal-stretch: 1;
                 color: Tokens.text-subtle;
@@ -96,6 +102,16 @@ export component JCheckRow inherits Rectangle {
                 text: root.word;
                 color: root.ink;
                 vertical-alignment: center;
+                accessible-role: none;
+            }
+        }
+        if root.stacked: HorizontalLayout {
+            padding-left: 28px * Tokens.scale;
+            Text {
+                horizontal-stretch: 1;
+                text: root.detail;
+                color: Tokens.text-subtle;
+                wrap: word-wrap;
                 accessible-role: none;
             }
         }
