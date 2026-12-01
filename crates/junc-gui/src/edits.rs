@@ -144,7 +144,14 @@ pub fn apply(config: &mut Config, junction: &str, edit: &Edit) -> bool {
         | Edit::Link { part: p, .. } => p,
         Edit::AddInput { matcher, label } => {
             let id = unique_id(label, j.input.iter().map(|i| i.id.as_str()));
-            j.input.push(new_input(id, (**matcher).clone()));
+            let mut input = new_input(id, (**matcher).clone());
+            // A device or an output keeps the name the picker showed, so it
+            // still reads "Komplete Audio 2" while unplugged (owner,
+            // 2026-12-01: it read "alsa_card.usb-Native_Instruments_…").
+            if (matcher.device.is_some() || matcher.monitor.is_some()) && !label.trim().is_empty() {
+                input.name = Some(label.trim().to_owned());
+            }
+            j.input.push(input);
             return true;
         }
         Edit::AddBus(n) => {
@@ -568,6 +575,40 @@ target = "default"
                 label: "default".into()
             }
         ));
+    }
+
+    #[test]
+    fn a_device_keeps_the_name_the_picker_showed() {
+        let mut c = config();
+        let device = |node: &str| Match {
+            device: Some(node.into()),
+            ..Match::default()
+        };
+        assert!(apply(
+            &mut c,
+            "zoom",
+            &Edit::AddInput {
+                matcher: Box::new(device(
+                    "alsa_card.usb-Native_Instruments_Komplete_Audio_2_FFFFFFFF-00"
+                )),
+                label: "Komplete Audio 2 Pro".into(),
+            }
+        ));
+        let added = c.junction[0].input.last().expect("added");
+        assert_eq!(added.name.as_deref(), Some("Komplete Audio 2 Pro"));
+        // An app keeps no name: it shows as it plays.
+        assert!(apply(
+            &mut c,
+            "zoom",
+            &Edit::AddInput {
+                matcher: Box::new(Match {
+                    app: Some("cliamp".into()),
+                    ..Match::default()
+                }),
+                label: "cliamp".into(),
+            }
+        ));
+        assert_eq!(c.junction[0].input.last().expect("app").name, None);
     }
 
     #[test]

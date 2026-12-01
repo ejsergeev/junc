@@ -164,6 +164,9 @@ export component ChannelRow inherits Rectangle {
 component ColumnHeading inherits Rectangle {
     in property <string> title;
     in property <string> count;
+    // Shown instead of `count` when that does not fit (a narrow column in a
+    // long language: "2 приложения, 1 устройство · 2 в ожидании").
+    in property <string> short: root.count;
     in property <string> add-tip;
     in property <string> add-key;
     // Its picker or popover is open: the button drawn pressed (design).
@@ -186,14 +189,22 @@ component ColumnHeading inherits Rectangle {
             overflow: elide;
             accessible-role: none;
         }
-        Text {
-            text: root.count;
+        count-text := Text {
+            property <length> full: measure.preferred-width;
+            text: self.full <= self.width ? root.count : root.short;
             color: Tokens.text-subtle;
             font-size: Tokens.type-body-small;
             line-height-factor: Tokens.line-sub;
             overflow: elide;
             accessible-role: none;
         }
+    }
+    // Measures `count` at the heading's type, unseen.
+    measure := Text {
+        visible: false;
+        text: root.count;
+        font-size: Tokens.type-body-small;
+        accessible-role: none;
     }
     JIconButton {
         x: root.width - self.width;
@@ -673,12 +684,14 @@ export component MainScreen inherits Rectangle {
     // What a column heading says.
     property <string> apps-count: @tr("{n} App" | "{n} Apps" % root.apps);
     property <string> devices-count: @tr("{n} Device" | "{n} Devices" % root.devices);
-    property <string> inputs-count: (root.apps > 0 && root.devices > 0
+    // The kinds alone: what the heading shows when the states do not fit.
+    property <string> inputs-kinds: root.apps > 0 && root.devices > 0
             // TRANSLATORS: two counts in a row, "2 Apps, 1 Device".
             ? @tr("{0}, {1}", root.apps-count, root.devices-count)
             : root.apps > 0 ? root.apps-count
             : root.devices > 0 ? root.devices-count
-            : @tr("None yet"))
+            : @tr("None yet");
+    property <string> inputs-count: root.inputs-kinds
         + (root.off > 0 ? " · " + @tr("{0} off", root.off) : "")
         + (root.offline > 0 ? " · " + @tr("{0} offline", root.offline) : "")
         + (root.waiting > 0 ? " · " + @tr("{0} waiting", root.waiting) : "");
@@ -807,6 +820,7 @@ export component MainScreen inherits Rectangle {
                 width: root.col-w;
                 title: @tr("Inputs");
                 count: root.inputs-count;
+                short: root.inputs-kinds;
                 add-tip: @tr("Add input");
                 add-key: "Ctrl+N";
                 open: root.picker-open && !root.picker-listen;

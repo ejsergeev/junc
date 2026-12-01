@@ -382,11 +382,65 @@ fn input_title(d: &Describe, i: &InputView) -> String {
     // cliamp, a binary is its launcher name (owner, 2026-12-01).
     crate::app_name::display(m.app.as_deref(), m.binary.as_deref())
         .or_else(|| m.binary.as_deref().map(app_word))
-        .or_else(|| m.device.clone())
+        .or_else(|| m.device.as_deref().map(device_word))
         .or_else(|| m.monitor.clone())
         .or_else(|| m.node.clone())
         .or_else(|| m.role.clone())
         .unwrap_or_else(|| i.id.clone())
+}
+
+/// A device's node or card name as words, for an Input whose device is
+/// away and that has no name of its own: "alsa_card.usb-Native_Instruments_
+/// Komplete_Audio_2_FFFFFFFF-00" → "Native Instruments Komplete Audio 2".
+fn device_word(node: &str) -> String {
+    let mut s = node;
+    for prefix in [
+        "alsa_card.",
+        "alsa_input.",
+        "alsa_output.",
+        "bluez_card.",
+        "bluez_input.",
+    ] {
+        if let Some(rest) = s.strip_prefix(prefix) {
+            s = rest;
+            break;
+        }
+    }
+    for bus in ["usb-", "pci-", "platform-"] {
+        if let Some(rest) = s.strip_prefix(bus) {
+            s = rest;
+            break;
+        }
+    }
+    // The profile or port after the device: ".analog-stereo", ".pro-input-0".
+    if let Some((device, _)) = s.split_once('.') {
+        s = device;
+    }
+    // The USB interface number and the serial: "_FFFFFFFF-00".
+    if let Some((device, n)) = s.rsplit_once('-')
+        && n.chars().all(|c| c.is_ascii_digit())
+    {
+        s = device;
+    }
+    if let Some((device, serial)) = s.rsplit_once('_')
+        && (serial.len() >= 4
+            && serial
+                .chars()
+                .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_lowercase())
+            || serial.len() >= 6
+                && serial
+                    .chars()
+                    .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit())
+                && serial.chars().any(|c| c.is_ascii_digit()))
+    {
+        s = device;
+    }
+    let words = s.replace('_', " ");
+    if words.trim().is_empty() {
+        node.to_owned()
+    } else {
+        words.trim().to_owned()
+    }
 }
 
 fn listen_title(d: &Describe, l: &ListenView) -> String {
@@ -765,12 +819,8 @@ mod tests {
         let titles: Vec<&str> = m.inputs.iter().map(|c| c.title.as_str()).collect();
         assert_eq!(
             titles,
-            [
-                "Spotify",
-                "Soundux",
-                "alsa_input.usb-Generic_USB_Microphone-00.mono-fallback"
-            ],
-            "app name, binary, then the device as a last resort"
+            ["Spotify", "Soundux", "Generic USB Microphone"],
+            "app name, binary, then the device in words as a last resort"
         );
         let icons: Vec<Icon> = m.inputs.iter().map(|c| c.icon).collect();
         assert_eq!(icons, [Icon::Music, Icon::App, Icon::Mic]);
@@ -847,6 +897,27 @@ mod tests {
         let mic: Vec<&Link> = m.links.iter().filter(|l| l.owner == "usb-mic").collect();
         assert_eq!(mic.len(), 2, "waiting: the default stereo mapping, dashed");
         assert!(mic.iter().all(|l| l.offline));
+    }
+
+    #[test]
+    fn an_unplugged_device_reads_as_words() {
+        for (node, want) in [
+            (
+                "alsa_card.usb-Native_Instruments_Komplete_Audio_2_FFFFFFFF-00",
+                "Native Instruments Komplete Audio 2",
+            ),
+            (
+                "alsa_input.usb-Native_Instruments_Komplete_Audio_2_FFFFFFFF-00.analog-stereo",
+                "Native Instruments Komplete Audio 2",
+            ),
+            (
+                "alsa_input.usb-Focusrite_Scarlett_2i2_USB_Y8ABCDEF123456-00.pro-input-0",
+                "Focusrite Scarlett 2i2 USB",
+            ),
+            ("omarchy_asahi_mic", "omarchy asahi mic"),
+        ] {
+            assert_eq!(device_word(node), want, "{node}");
+        }
     }
 
     #[test]
