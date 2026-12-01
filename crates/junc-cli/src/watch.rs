@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! `junc watch` (F23): a stream of events for the bar plugin, the tray and
+//! `junc watch` (F23): a stream of events for status bars, the tray and
 //! scripts, one per line. It starts with the current state (the apps being
 //! captured and every Junction), then prints changes:
 //!

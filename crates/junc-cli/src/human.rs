@@ -359,22 +359,13 @@ pub fn skill(entries: &[crate::skill::Entry]) -> String {
 
 /// `junc omarchy status|install|uninstall`.
 pub fn omarchy(st: &crate::omarchy::Status) -> String {
-    use crate::omarchy::State;
-    let plugin = match st.plugin {
-        State::Linked => tr("on"),
-        State::Missing => tr("not installed"),
-        State::UsersOwn => tr("a folder of your own with JUNC's id, kept"),
-    };
     let menu = if st.menu {
         tr("on")
     } else {
         tr("not installed")
     };
-    let mut out = table(&[
-        vec![tr("Bar module").into_owned(), plugin.into_owned()],
-        vec![tr("Menu row").into_owned(), menu.into_owned()],
-    ]);
-    if st.plugin == State::Linked {
+    let mut out = table(&[vec![tr("Menu row").into_owned(), menu.into_owned()]]);
+    if st.menu {
         out.push('\n');
         out.push_str(&trf(
             "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere.",

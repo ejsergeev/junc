@@ -215,17 +215,14 @@ fn offline(cmd: &Cmd) -> Option<Result<Done>> {
         }
         Cmd::Omarchy(sub) => {
             let run = || -> Result<omarchy::Status> {
-                let dir = omarchy::plugin_dir()?;
                 let home = std::env::var_os("HOME")
                     .map(PathBuf::from)
                     .unwrap_or_default();
                 let config = omarchy::omarchy_config(&home);
                 match sub {
-                    OmarchyCmd::Install => omarchy::install(&config, &dir, &omarchy::omarchy_cmd),
-                    OmarchyCmd::Uninstall => {
-                        omarchy::uninstall(&config, &dir, &omarchy::omarchy_cmd)
-                    }
-                    OmarchyCmd::Status => Ok(omarchy::status(&config, &dir)),
+                    OmarchyCmd::Install => omarchy::install(&config),
+                    OmarchyCmd::Uninstall => omarchy::uninstall(&config),
+                    OmarchyCmd::Status => Ok(omarchy::status(&config)),
                 }
             };
             match run() {
@@ -936,11 +933,8 @@ fn teardown(yes: bool, json_mode: bool) -> Result<Done> {
         .and_then(|dir| skill::unlink(&home, &dir))
         .map(|e| json!(e))
         .unwrap_or(Value::Null);
-    // 4. The Omarchy bar module and menu row (best effort too).
-    let omarchy = omarchy::plugin_dir()
-        .and_then(|dir| {
-            omarchy::uninstall(&omarchy::omarchy_config(&home), &dir, &omarchy::omarchy_cmd)
-        })
+    // 4. The Omarchy menu row (best effort too).
+    let omarchy = omarchy::uninstall(&omarchy::omarchy_config(&home))
         .map(|e| json!(e))
         .unwrap_or(Value::Null);
     Ok(Done {

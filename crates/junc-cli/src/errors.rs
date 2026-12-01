@@ -183,7 +183,7 @@ pub const CODES: &[Code] = &[
     c(
         "E_OMARCHY",
         1,
-        "JUNC could not be put into (or taken out of) the Omarchy bar and menu; the message names the file.",
+        "JUNC could not be put into (or taken out of) the Omarchy menu; the message names the file.",
     ),
     c(
         "E_INTERNAL",
