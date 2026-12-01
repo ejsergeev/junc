@@ -60,7 +60,8 @@ cat >"$site/index.html" <<HTML
 sudo pacman-key --add /tmp/junc.asc
 sudo pacman-key --lsign-key $fpr
 printf '\n[junc-testing]\nServer = https://ejsergeev.github.io/junc-pkgs/\$repo/\$arch\n' | sudo tee -a /etc/pacman.conf
-sudo pacman -Sy junc-keyring junc-gui</pre>
+sudo pacman -Syu junc-keyring junc-gui</pre>
+<p>On Omarchy, which runs system upgrades through <code>omarchy update</code>: run that, then <code>sudo pacman -S junc-keyring junc-gui</code>.</p>
 HTML
 cat >"$site/README.md" <<MD
 # junc-pkgs

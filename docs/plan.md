@@ -532,15 +532,19 @@ Omarchy and packaging:
   revocation certificate), signing subkey `5495B2E5AE4DA39F4CC1FFC07000EBB56BB3A203`
   (until 2028-11-30) in the environment `release` (`main` and `v*` tags
   only), `junc-pkgs` public with Pages, and a deploy key for it.
-- [ ] **B25** [auto] PKGBUILD (split `junc`/`junc-gui`), `junc-keyring`,
+- [x] **B25** [auto] PKGBUILD (split `junc`/`junc-gui`), `junc-keyring`,
   CI publish to `junc-testing` for x86_64 + aarch64, install smoke test in a
   fresh container. Acceptance: `pacman -S junc-gui` from the testing repo on
   the owner laptop works with signature checking on.
   In progress: PKGBUILD, icons, desktop entry and the CI build + fresh
   container smoke test done (2026-11-28); `junc-keyring`, the signed
   repository on every PR (throwaway key) and the publish workflow built
-  (2026-12-01, architecture §10.3); the owner's install from the live
-  repository is the acceptance.
+  (2026-12-01, architecture §10.3).
+  Done 2026-12-01: the first publish (r698) signed and verified on both
+  architectures from the live site; on the owner's laptop `junc` and
+  `junc-gui` came from `junc-testing` through `omarchy update` (Omarchy
+  refuses a direct `pacman -Syu`), validated by signature, and
+  `junc-keyring` put the key in pacman's keyring with full trust.
 - [x] **B26** [auto] GUI perf gates: cold start, PSS, CPU with meters, CPU
   hidden, frame time while dragging (owner laptop for GPU numbers).
   Done 2026-11-28 (architecture §11.4, as built): `junc-bench gui` and
