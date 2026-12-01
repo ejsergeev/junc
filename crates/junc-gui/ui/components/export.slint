@@ -18,7 +18,9 @@ export component JExport inherits Rectangle {
     in property <[ExportRow]> rows;
     callback export();
     callback cancelled();
-    width: 640px * Tokens.scale;
+    // At most this wide: a narrow window keeps the dialog inside it.
+    in property <length> room: 100000px;
+    width: min(640px * Tokens.scale, root.room);
     background: Tokens.surface-window;
     border-width: Tokens.border-popover;
     border-color: Tokens.accent;

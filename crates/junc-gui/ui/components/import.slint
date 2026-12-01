@@ -134,7 +134,9 @@ export component JImport inherits Rectangle {
     callback cable(int, bool);
     callback import();
     callback cancelled();
-    width: 680px * Tokens.scale;
+    // At most this wide: a narrow window keeps the dialog inside it.
+    in property <length> room: 100000px;
+    width: min(680px * Tokens.scale, root.room);
     background: Tokens.surface-window;
     border-width: Tokens.border-popover;
     border-color: Tokens.accent;

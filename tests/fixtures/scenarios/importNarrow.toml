@@ -1,0 +1,41 @@
+# GUI scenario: Import existing setups in a narrow window (owner,
+# 2026-12-01): the dialog stays inside the window and its text wraps.
+board = 24
+title = "Import existing setups · narrow"
+base = "default"
+import = true
+size = [621, 750]
+
+[[importable]]
+id = "discord_mix"
+kind = "null_sink"
+origin = "pactl load-module"
+name = "discord_mix"
+channels = 2
+inputs = [{ binary = "discord" }]
+listens = []
+recorded_by = []
+suggested = "junction"
+
+[[importable]]
+id = "firefox-to-obs"
+kind = "loopback"
+origin = "pw-loopback"
+name = "firefox → obs"
+channels = 2
+inputs = [{ binary = "firefox" }]
+listens = []
+recorded_by = [{ binary = "obs" }]
+cable = { from = { binary = "firefox" }, to = { binary = "obs" } }
+suggested = "cable"
+
+[[importable]]
+id = "stream_monitor"
+kind = "null_sink"
+origin = "config"
+name = "stream_monitor"
+channels = 2
+inputs = []
+listens = []
+recorded_by = []
+suggested = "junction"

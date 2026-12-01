@@ -47,6 +47,7 @@ const SCENARIOS: &[&str] = &[
     "inputOptions",
     "inputOptionsNarrow",
     "inputOptionsMiddle",
+    "importNarrow",
     "cable",
     "linkDrag",
     "linkKeys",

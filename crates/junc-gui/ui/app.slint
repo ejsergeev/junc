@@ -876,6 +876,7 @@ export component AppWindow inherits Window {
         // Beside the menu, its bottom on the menu's (design).
         if View.tpl-open: JPicker {
             x: new-list.x + new-list.width + 8px * Tokens.scale;
+            room: root.width - self.x - 8px * Tokens.scale;
             y: max(8px, new-list.y + new-list.height - self.height);
             height: self.preferred-height;
             title: @tr("From template…");
@@ -905,6 +906,7 @@ export component AppWindow inherits Window {
         background: Tokens.surface-window.with-alpha(0.5);
         TouchArea { }
         JImport {
+            room: parent.width - 2 * Tokens.space-panel-pad;
             x: (parent.width - self.width) / 2;
             y: (parent.height - self.height) / 2;
             height: self.preferred-height;
@@ -940,6 +942,7 @@ export component AppWindow inherits Window {
         background: Tokens.surface-window.with-alpha(0.5);
         TouchArea { }
         JExport {
+            room: parent.width - 2 * Tokens.space-panel-pad;
             x: (parent.width - self.width) / 2;
             y: (parent.height - self.height) / 2;
             height: self.preferred-height;
@@ -959,6 +962,7 @@ export component AppWindow inherits Window {
         TouchArea { clicked => { View.tpl-open = false; shortcuts.focus(); } }
         JPicker {
             x: root.sidebar-width + 8px;
+            room: root.width - self.x - 8px * Tokens.scale;
             y: root.height - 44px * Tokens.scale - self.height - 8px;
             height: self.preferred-height;
             title: @tr("From template…");
@@ -984,6 +988,7 @@ export component AppWindow inherits Window {
         TouchArea { clicked => { View.palette-closed(); shortcuts.focus(); } }
         JPicker {
             panel-width: root.width < 1100px ? 520px : 560px;
+            room: parent.width - 2 * Tokens.space-panel-pad;
             x: max(0px, (parent.width - self.width) / 2);
             y: 64px * Tokens.scale;
             height: self.preferred-height;
@@ -1007,6 +1012,7 @@ export component AppWindow inherits Window {
         background: Tokens.surface-window.with-alpha(0.5);
         TouchArea { }
         JReport {
+            room: parent.width - 2 * Tokens.space-panel-pad;
             x: (parent.width - self.width) / 2;
             y: (parent.height - self.height) / 2;
             height: self.preferred-height;

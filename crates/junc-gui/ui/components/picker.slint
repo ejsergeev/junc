@@ -60,7 +60,9 @@ export component JPicker inherits Rectangle {
 
     // 320 (Spec); the command palette is 560, 520 narrow.
     in property <length> panel-width: 320px;
-    width: root.panel-width * Tokens.scale;
+    // At most this wide: a narrow window keeps the dialog inside it.
+    in property <length> room: 100000px;
+    width: min(root.panel-width * Tokens.scale, root.room);
     background: Tokens.surface-window;
     border-width: Tokens.border-popover;
     border-color: Tokens.accent;
