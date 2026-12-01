@@ -8,6 +8,7 @@ import { Tokens } from "../tokens.slint";
 
 export component JRadioGroup inherits Rectangle {
     forward-focus: keys;
+    out property <bool> has-focus: keys.has-focus;
     in property <string> label;
     in property <[string]> options;
     in property <[string]> details;

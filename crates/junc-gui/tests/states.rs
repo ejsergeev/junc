@@ -234,6 +234,25 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     ctrl_shift(&w, true, "N");
     settle();
     assert!(view.get_adding_bus());
+    // Tab and Shift+Tab stay in the popover: Cancel, Add, back to the
+    // choice (↓ picks Mono there), and from the choice back past Add and
+    // Cancel to it again (↑ picks the pair).
+    for _ in 0..3 {
+        key(&w, Key::Tab);
+    }
+    key(&w, Key::DownArrow);
+    assert!(has(&w, "Apps that pick this Junction see 7 channels."));
+    key(&w, Key::Backtab);
+    key(&w, Key::UpArrow);
+    assert!(
+        has(&w, "Apps that pick this Junction see 7 channels."),
+        "Shift+Tab left the choice for Add"
+    );
+    key(&w, Key::Backtab);
+    key(&w, Key::Backtab);
+    key(&w, Key::UpArrow);
+    assert!(has(&w, "Apps that pick this Junction see 8 channels."));
+    assert!(view.get_adding_bus());
     key(&w, Key::DownArrow);
     assert!(has(&w, "Apps that pick this Junction see 7 channels."));
     key(&w, "\n");
@@ -318,6 +337,15 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     assert!(!view.get_options_open());
     view.invoke_options_toggled(0);
     settle();
+    assert!(view.get_options_open());
+    // Tab stays in Options: Exclusive, two selects, Remove input, back to
+    // the top, and Exclusive again, which Space turns on.
+    for _ in 0..6 {
+        key(&w, Key::Tab);
+    }
+    key(&w, " ");
+    settle();
+    assert!(spotify(&mock).expect("spotify").exclusive, "Tab came round");
     assert!(view.get_options_open());
     key(&w, Key::Delete);
     settle();

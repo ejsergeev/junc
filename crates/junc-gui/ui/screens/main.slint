@@ -229,10 +229,20 @@ component AddBus inherits Rectangle {
         if root.room { root.add(root.count); }
     }
 
+    // Tab and Shift+Tab go round the popover and never out to the canvas
+    // behind it, like the window's dialogs (owner, 2026-12-01).
     keys := FocusScope {
         key-pressed(e) => {
             if e.text == "\n" { root.run(); return accept; }
             if e.text == Key.Escape { root.closed(); return accept; }
+            if e.text == Key.Tab && (add.has-focus || (!root.room && cancel.has-focus)) {
+                choice.focus();
+                return accept;
+            }
+            if e.text == Key.Backtab && choice.has-focus {
+                if root.room { add.focus(); } else { cancel.focus(); }
+                return accept;
+            }
             reject
         }
         lay := VerticalLayout {
@@ -263,12 +273,12 @@ component AddBus inherits Rectangle {
             HorizontalLayout {
                 alignment: end;
                 spacing: Tokens.space-row-gap;
-                JButton {
+                cancel := JButton {
                     text: @tr("Cancel");
                     shortcut: "Esc";
                     clicked => { root.closed(); }
                 }
-                JButton {
+                add := JButton {
                     text: @tr("Add");
                     shortcut: "Enter";
                     filled: true;
@@ -306,6 +316,10 @@ component InputOptions inherits Rectangle {
         key-pressed(e) => {
             if e.text == Key.Escape { root.closed(); return accept; }
             if e.text == Key.Delete { root.remove(); return accept; }
+            // Tab and Shift+Tab stay in Options (owner, 2026-12-01): past
+            // Remove input back to the top, and the other way round.
+            if e.text == Key.Tab && remove-button.has-focus { keys.focus(); return accept; }
+            if e.text == Key.Backtab && keys.has-focus { remove-button.focus(); return accept; }
             reject
         }
         // Design: padding 14, 8 between parts; the Exclusive row 6 above and
@@ -389,7 +403,7 @@ component InputOptions inherits Rectangle {
                 }
             }
             // Icon and words at the start, the Del chip at the end.
-            JButton {
+            remove-button := JButton {
                 text: @tr("Remove input");
                 icon: Icons.trash;
                 shortcut: "Del";
