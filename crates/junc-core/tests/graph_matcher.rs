@@ -260,3 +260,51 @@ fn an_alsa_plugin_stream_matches_by_its_program_too() {
         );
     }
 }
+
+#[test]
+fn a_binary_also_finds_an_app_by_the_name_it_shows() {
+    // Owner's walkthrough (2026-12-01): `junc input add --app`, Cables and
+    // template slots store a binary, but paplay runs as pacat and an ALSA
+    // plugin or pw-cat stream carries no binary at all.
+    let mut g = Graph::default();
+    let node = |name: &str, app: &str, binary: Option<&str>| {
+        let mut p = vec![
+            ("node.name", name),
+            ("media.class", "Stream/Output/Audio"),
+            ("application.name", app),
+        ];
+        if let Some(b) = binary {
+            p.push(("application.process.binary", b));
+        }
+        p.into_iter().collect::<junc_core::graph::Props>()
+    };
+    g.nodes.insert(
+        3,
+        junc_core::graph::Node {
+            id: 3,
+            props: node("paplay", "paplay", Some("pacat")),
+        },
+    );
+    g.nodes.insert(
+        4,
+        junc_core::graph::Node {
+            id: 4,
+            props: node("alsa_playback.cliamp", "PipeWire ALSA [cliamp]", None),
+        },
+    );
+    g.nodes.insert(
+        5,
+        junc_core::graph::Node {
+            id: 5,
+            props: node("pw-cat", "zztone", None),
+        },
+    );
+    for (binary, want) in [("paplay", 3), ("pacat", 3), ("cliamp", 4), ("zztone", 5)] {
+        assert_eq!(
+            resolve(&app(Some(binary), None, None), Use::Input, &g),
+            [want],
+            "{binary}"
+        );
+    }
+    assert!(resolve(&app(Some("mpv"), None, None), Use::Input, &g).is_empty());
+}

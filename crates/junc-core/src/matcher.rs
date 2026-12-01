@@ -86,15 +86,21 @@ fn app_matches(m: &Match, n: &Node) -> bool {
         want.as_ref()
             .is_none_or(|w| p.get(key).is_some_and(|v| v.eq_ignore_ascii_case(w)))
     };
-    let binary_ok = m.binary.as_ref().is_none_or(|want| {
-        p.get("application.process.binary")
-            .is_some_and(|b| b == want || b.rsplit('/').next() == Some(want.as_str()))
-    });
-    let app_ok = m.app.as_ref().is_none_or(|w| {
+    let named = |w: &str| {
         n.app_name().is_some_and(|v| {
             v.eq_ignore_ascii_case(w) || alsa_wrapped(v).is_some_and(|p| p.eq_ignore_ascii_case(w))
         })
+    };
+    // A binary also finds an app by the name it shows (owner's walkthrough,
+    // 2026-12-01): some streams carry no binary (PipeWire's ALSA plugin,
+    // pw-cat) or another one than people type (paplay runs as pacat), and
+    // the CLI, Cables and template slots name apps by binary.
+    let binary_ok = m.binary.as_ref().is_none_or(|want| {
+        p.get("application.process.binary")
+            .is_some_and(|b| b == want || b.rsplit('/').next() == Some(want.as_str()))
+            || named(want)
     });
+    let app_ok = m.app.as_ref().is_none_or(|w| named(w));
     binary_ok && app_ok && eq_ci(&m.role, "media.role") && eq_ci(&m.node, "node.name")
 }
 
