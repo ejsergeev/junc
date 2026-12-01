@@ -71,6 +71,15 @@ export component JPicker inherits Rectangle {
     function step(d: int) {
         root.cursor = clamp(root.cursor + d, 0, max(0, root.items.length - 1));
     }
+    // Tab and Shift+Tab go round the list (owner, 2026-12-01).
+    function cycle(d: int) {
+        if root.items.length == 0 { return; }
+        if d > 0 {
+            root.cursor = root.cursor + 1 >= root.items.length ? 0 : root.cursor + 1;
+        } else {
+            root.cursor = root.cursor <= 0 ? root.items.length - 1 : root.cursor - 1;
+        }
+    }
     function choose() {
         if root.cursor < root.items.length && !root.items[root.cursor].added && !root.items[root.cursor].warn {
             root.picked(root.cursor);
@@ -123,8 +132,10 @@ export component JPicker inherits Rectangle {
                     if e.text == "\n" { root.choose(); return accept; }
                     if e.text == Key.Escape { root.closed(); return accept; }
                     if root.flyout && e.text == Key.LeftArrow && root.search == "" { root.closed(); return accept; }
-                    // Focus trap: Tab stays in the picker.
-                    if e.text == Key.Tab || e.text == Key.Backtab { return accept; }
+                    // Focus trap: Tab and Shift+Tab stay in the picker and go
+                    // round its rows.
+                    if e.text == Key.Tab { root.cycle(1); return accept; }
+                    if e.text == Key.Backtab { root.cycle(-1); return accept; }
                     reject
                 }
             }

@@ -1481,3 +1481,34 @@ fn esc_leaves_settings_after_a_click_anywhere_on_it() {
         drop((w, _app, mock));
     }
 }
+
+#[test]
+fn tab_goes_round_menus_and_pickers_and_never_out() {
+    i_slint_backend_testing::init_no_event_loop();
+    // Owner, 2026-12-01: in every popup Tab and Shift+Tab stay inside. In
+    // a menu or a picker they move through its rows like ↓ and ↑ and wrap.
+    let (w, _app, mock) = open("contextMenu");
+    let view = w.global::<View>();
+    view.set_menu_cursor(0);
+    key(&w, Key::Tab);
+    assert_eq!(view.get_menu_cursor(), 1);
+    key(&w, Key::Backtab);
+    key(&w, Key::Backtab);
+    let last = view.get_menu_cursor();
+    assert!(last > 1, "Shift+Tab on the first row wraps to the last");
+    key(&w, Key::Tab);
+    assert_eq!(view.get_menu_cursor(), 0, "Tab on the last row wraps");
+    assert_eq!(view.get_menu_index(), 0, "the menu is still open");
+    drop((w, _app, mock));
+
+    let (w, _app, mock) = open("commandPalette");
+    let view = w.global::<View>();
+    assert!(view.get_palette_open());
+    let start = view.get_palette_cursor();
+    key(&w, Key::Tab);
+    assert_eq!(view.get_palette_cursor(), start + 1);
+    key(&w, Key::Backtab);
+    assert_eq!(view.get_palette_cursor(), start);
+    assert!(view.get_palette_open(), "the palette is still open");
+    drop((w, _app, mock));
+}

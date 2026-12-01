@@ -44,6 +44,16 @@ export component JSelect inherits Rectangle {
             if root.open {
                 if e.text == Key.DownArrow { root.cursor = min(root.cursor + 1, root.options.length - 1); return accept; }
                 if e.text == Key.UpArrow { root.cursor = max(root.cursor - 1, 0); return accept; }
+                // Open, Tab and Shift+Tab go round its options and stay in
+                // the list (owner, 2026-12-01).
+                if e.text == Key.Tab {
+                    root.cursor = root.cursor + 1 >= root.options.length ? 0 : root.cursor + 1;
+                    return accept;
+                }
+                if e.text == Key.Backtab {
+                    root.cursor = root.cursor <= 0 ? root.options.length - 1 : root.cursor - 1;
+                    return accept;
+                }
                 if e.text == "\n" || e.text == " " { root.pick(root.cursor); return accept; }
                 if e.text == Key.Escape { root.open = false; return accept; }
                 return reject;

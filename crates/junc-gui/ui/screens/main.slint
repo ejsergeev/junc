@@ -438,6 +438,9 @@ component DefaultMenu inherits Rectangle {
         key-pressed(e) => {
             if e.text == Key.DownArrow { root.cursor = 1; return accept; }
             if e.text == Key.UpArrow { root.cursor = 0; return accept; }
+            // Tab and Shift+Tab switch between the two rows and stay in the
+            // menu (owner, 2026-12-01).
+            if e.text == Key.Tab || e.text == Key.Backtab { root.cursor = 1 - root.cursor; return accept; }
             if e.text == " " || e.text == "\n" { root.toggle(root.cursor); return accept; }
             if e.text == Key.Escape { root.closed(); return accept; }
             reject

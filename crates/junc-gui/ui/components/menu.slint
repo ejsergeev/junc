@@ -46,6 +46,16 @@ export component JMenu inherits Rectangle {
         key-pressed(e) => {
             if e.text == Key.DownArrow { root.cursor = min(root.cursor + 1, root.items.length - 1); return accept; }
             if e.text == Key.UpArrow { root.cursor = max(root.cursor - 1, 0); return accept; }
+            // Tab and Shift+Tab stay in the menu and go round its rows,
+            // never out to the window behind it (owner, 2026-12-01).
+            if e.text == Key.Tab {
+                root.cursor = root.cursor + 1 >= root.items.length ? 0 : root.cursor + 1;
+                return accept;
+            }
+            if e.text == Key.Backtab {
+                root.cursor = root.cursor <= 0 ? root.items.length - 1 : root.cursor - 1;
+                return accept;
+            }
             if e.text == "\n" { root.run(root.cursor); return accept; }
             if e.text == Key.Escape { root.closed(); return accept; }
             if root.flyout >= 0 && e.text == Key.RightArrow {
