@@ -456,13 +456,14 @@ fn listen_title(d: &Describe, l: &ListenView) -> String {
 }
 
 /// Channels of a card from the links in use; two while unknown.
+/// The highest channel on `side` of `links` and `suppressed`, 0 for none.
 fn width(links: &[[u8; 2]], suppressed: &[[u8; 2]], side: usize) -> u8 {
     links
         .iter()
         .chain(suppressed)
         .map(|p| p[side])
         .max()
-        .unwrap_or(2)
+        .unwrap_or(0)
 }
 
 fn channels(n: u8, node: &str) -> Vec<Channel> {
@@ -579,7 +580,11 @@ fn listen_card(d: &Describe, j: &JunctionView, l: &ListenView) -> Card {
         exclusive: false,
         volume: l.volume,
         channels: channels(
-            width(&l.links, &l.suppressed, 1).max(l.channels),
+            // An output not known yet draws as stereo.
+            match width(&l.links, &l.suppressed, 1).max(l.channels) {
+                0 => 2,
+                n => n,
+            },
             &listen_node_name(&j.id, &l.id),
         ),
         groups: Vec::new(),
@@ -935,6 +940,21 @@ mod tests {
         };
         let m = main(&d, "virtual-mic-for-zoom").expect("junction");
         assert_eq!(m.inputs[0].title, "cliamp");
+    }
+
+    #[test]
+    fn a_mono_mic_with_every_link_removed_stays_mono() {
+        // Owner, 2026-12-02: a Bluetooth mic with both links deleted drew
+        // as stereo, and as mono again once linked.
+        let mut d = golden();
+        let mic = &mut d.junctions[0].inputs[2];
+        mic.channels = 1;
+        mic.links.clear();
+        mic.suppressed.clear();
+        mic.custom_links = true;
+        let m = main(&d, "virtual-mic-for-zoom").expect("junction");
+        assert_eq!(m.inputs[2].channels.len(), 1);
+        assert!(m.links.iter().all(|l| l.owner != "usb-mic"));
     }
 
     #[test]
