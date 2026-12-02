@@ -231,7 +231,7 @@ impl Item {
 
     #[zbus(property)]
     fn title(&self) -> &str {
-        "JUNC"
+        "Junc"
     }
 
     #[zbus(property)]

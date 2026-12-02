@@ -604,7 +604,7 @@ pub fn main(d: &Describe, id: &str) -> Option<Main> {
             continue;
         }
         let waiting = i.status == State::Waiting;
-        let pairs = if i.links.is_empty() && waiting {
+        let pairs = if i.links.is_empty() && waiting && !i.custom_links {
             default_map(2, usize::from(j.channels))
         } else {
             i.links.clone()
@@ -888,6 +888,7 @@ mod tests {
         j.inputs[1].enabled = false;
         j.inputs[2].status = State::Waiting;
         j.inputs[2].links.clear();
+        j.inputs[2].custom_links = false;
         j.inputs[2].name = Some("USB Microphone".into());
         j.inputs[0].status = State::Waiting;
         let m = main(&d, "virtual-mic-for-zoom").expect("junction");
@@ -954,6 +955,20 @@ mod tests {
         mic.custom_links = true;
         let m = main(&d, "virtual-mic-for-zoom").expect("junction");
         assert_eq!(m.inputs[2].channels.len(), 1);
+        assert!(m.links.iter().all(|l| l.owner != "usb-mic"));
+    }
+
+    #[test]
+    fn an_offline_device_with_every_link_removed_draws_no_wires() {
+        // Owner, 2026-12-02: AirPods with no wires got dashed wires as
+        // soon as they went back in the case.
+        let mut d = golden();
+        let mic = &mut d.junctions[0].inputs[2];
+        mic.status = State::Waiting;
+        mic.links.clear();
+        mic.suppressed.clear();
+        mic.custom_links = true;
+        let m = main(&d, "virtual-mic-for-zoom").expect("junction");
         assert!(m.links.iter().all(|l| l.owner != "usb-mic"));
     }
 
