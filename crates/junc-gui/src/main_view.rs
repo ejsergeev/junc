@@ -549,9 +549,15 @@ fn input_card(d: &Describe, j: &JunctionView, i: &InputView) -> Card {
         .map_or(0, |dev| u8::try_from(dev.input_channels).unwrap_or(u8::MAX));
     // Every channel of the source, linked or not: linking one channel of a
     // stereo app must not hide the other.
-    let n = width(&links, &i.suppressed, 0)
+    // Nothing known at all (a device away, its links removed): stereo, so
+    // the card still has channels to link.
+    let n = match width(&links, &i.suppressed, 0)
         .max(card_width)
-        .max(source_channels(i));
+        .max(source_channels(i))
+    {
+        0 => 2,
+        n => n,
+    };
     Card {
         id: i.id.clone(),
         title: input_title(d, i),
@@ -970,6 +976,20 @@ mod tests {
         mic.custom_links = true;
         let m = main(&d, "virtual-mic-for-zoom").expect("junction");
         assert!(m.links.iter().all(|l| l.owner != "usb-mic"));
+    }
+
+    #[test]
+    fn a_device_of_unknown_width_without_links_still_has_channels() {
+        // Owner, 2026-12-02 (r718): AirPods with every link removed and
+        // no source yet drew no channels, so nothing could be linked.
+        let mut d = golden();
+        let mic = &mut d.junctions[0].inputs[2];
+        mic.channels = 0;
+        mic.links.clear();
+        mic.suppressed.clear();
+        mic.custom_links = true;
+        let m = main(&d, "virtual-mic-for-zoom").expect("junction");
+        assert_eq!(m.inputs[2].channels.len(), 2);
     }
 
     #[test]
