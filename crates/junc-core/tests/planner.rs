@@ -272,6 +272,62 @@ fn rename_recreates_when_idle_and_waits_while_in_use() {
 }
 
 #[test]
+fn nodes_from_before_link_groups_are_renewed_when_idle() {
+    let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));
+    let zoom = cfg(ZOOM);
+    converge(&mut b, &zoom, &Held::new());
+    // Every node of a Junction shares one link group (WirePlumber follows
+    // it to switch a Bluetooth headset mic to its call profile).
+    for n in b.graph().nodes.values().filter(|n| n.is_junc()) {
+        assert_eq!(
+            n.props.get("node.link-group"),
+            Some("junc-zoom"),
+            "{}",
+            n.name()
+        );
+    }
+    // Nodes made by an older juncd have none: renewed, but the source an app
+    // records from waits.
+    let src = node_id(&b, "junc.zoom");
+    let sink = node_id(&b, "junc.zoom.sink");
+    for id in [src, sink] {
+        b.graph_mut()
+            .nodes
+            .get_mut(&id)
+            .expect("node")
+            .props
+            .remove("node.link-group");
+    }
+    let discord = node_id(&b, "Discord");
+    let out = b
+        .graph()
+        .ports_of(src, Direction::Out)
+        .next()
+        .expect("port")
+        .id;
+    let inp = b
+        .graph()
+        .ports_of(discord, Direction::In)
+        .next()
+        .expect("port")
+        .id;
+    let rec = b.add_foreign_link(out, inp).expect("link");
+    let p = plan(&zoom, b.graph(), &Held::new());
+    assert_eq!(p.deferred, ["junc.zoom"]);
+    assert!(p.actions.contains(&Action::DestroyNode { node: sink }));
+    assert!(!p.actions.contains(&Action::DestroyNode { node: src }));
+    b.remove_link(rec);
+    converge(&mut b, &zoom, &Held::new());
+    assert_eq!(
+        b.graph()
+            .node_by_name("junc.zoom")
+            .and_then(|n| n.props.get("node.link-group")),
+        Some("junc-zoom")
+    );
+    assert!(plan(&zoom, b.graph(), &Held::new()).actions.is_empty());
+}
+
+#[test]
 fn bus_resize_recreates_the_nodes() {
     let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));
     converge(&mut b, &cfg(ZOOM), &Held::new());

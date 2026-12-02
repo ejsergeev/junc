@@ -543,6 +543,9 @@ fn capture(
         // Its links never keep a driver running; it only listens in.
         "node.passive" => "true",
         "stream.dont-remix" => "true",
+        // A level meter, not a recording: WirePlumber switches a Bluetooth
+        // headset to its call profile for capture streams, not monitors.
+        "stream.monitor" => "true",
         "junc.role" => "meter",
     };
     let stream = pw::stream::StreamRc::new(core.clone(), NODE_NAME, props)?;

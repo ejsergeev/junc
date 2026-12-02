@@ -448,13 +448,25 @@ As built in B3 (daemon and CLI; the picker is the GUI's, B9+):
 From `device.api = bluez5` and `api.bluez5.profile`: the picker marks a
 headset mic that is in A2DP with the HFP warning and offers "Add anyway" /
 "Choose another mic" (design `btWarning`); the active profile is a badge on the
-device card. JUNC never switches the Bluetooth profile itself; adding the mic
-lets WirePlumber switch.
+device card. JUNC never switches the Bluetooth profile itself; WirePlumber
+does, when an app records from a Junction that takes the mic.
+
+WirePlumber's autoswitch (`autoswitch-bluetooth-profile.lua`) only reacts
+to an app's capture stream (`Stream/Input/Audio`, not `stream.monitor`)
+linked to the headset's `bluez_input` loopback source, directly or through
+nodes sharing a `node.link-group` (a filter chain). JUNC's nodes are
+`Audio/Duplex/Internal`, so a Junction alone hid the mic from it and the
+headset stayed in A2DP: silence (owner, 2026-12-02). Every node of a
+Junction now carries `node.link-group = junc-<id>`: an app recording the
+Junction switches the headset to HFP, and it goes back to A2DP when the app
+stops. Nodes made before that are renewed when idle, as a rename is. The
+GUI's meter stream is `stream.monitor`, so an open window never switches a
+headset.
 
 Step 0 detail: with WirePlumber 0.5 a headset in A2DP already exposes a
-virtual mic `bluez_input.<address>` (plus `bluez_capture_internal`); linking
-it is what triggers the switch to HFP. The warning is attached to exactly
-that node. Call quality differs by codec (AirPods mSBC, Pixel Buds 2a
+virtual mic `bluez_input.<address>` (plus `bluez_capture_internal`); an app's
+capture stream linked to it is what triggers the switch to HFP. The warning is attached to exactly
+that node (see above for what does trigger it). Call quality differs by codec (AirPods mSBC, Pixel Buds 2a
 LC3-SWB), so the warning names the codec class from `api.bluez5.codec` of the
 HFP profile where known.
 

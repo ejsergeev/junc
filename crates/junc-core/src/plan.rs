@@ -154,8 +154,12 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
                 // node.description is fixed at creation (spike S10), so a
                 // rename recreates the node. While apps use it, that would
                 // move them to the default device for a moment (a recording
-                // app would hear the real mic), so the rename waits.
-                if n.description() != spec.description {
+                // app would hear the real mic), so the rename waits. A node
+                // made before Junctions had a link group is renewed the same
+                // way.
+                if n.description() != spec.description
+                    || n.props.get("node.link-group") != Some(spec.link_group().as_str())
+                {
                     if is_busy(n.id, graph) {
                         out.deferred.push(spec.name.clone());
                     } else {

@@ -54,6 +54,15 @@ pub struct NodeSpec {
 }
 
 impl NodeSpec {
+    /// `node.link-group` shared by every node of one Junction. WirePlumber
+    /// follows a link group from an app's capture stream to what feeds it,
+    /// as it does through a filter chain, so an app recording a Junction
+    /// that takes a Bluetooth headset mic switches the headset to its call
+    /// profile, and back when it stops (F18; owner, 2026-12-02).
+    pub fn link_group(&self) -> String {
+        format!("junc-{}", self.junction)
+    }
+
     /// Full property set, including the ownership tags and `object.linger`.
     pub fn props(&self) -> Props {
         let positions = channel_positions(self.channels).join(" ");
@@ -65,6 +74,7 @@ impl NodeSpec {
             ("audio.channels", self.channels.to_string()),
             ("audio.position", format!("[ {positions} ]")),
             ("monitor.channel-volumes", "true".to_owned()),
+            ("node.link-group", self.link_group()),
             ("node.autoconnect", "false".to_owned()),
             ("node.dont-reconnect", "true".to_owned()),
             // Never the graph's driver: a null sink drives by default, and a
