@@ -383,7 +383,7 @@ export component AppWindow inherits Window {
                 background: Tokens.line-divider;
             }
             VerticalLayout {
-                // Heading: Junctions and their count, Settings.
+                // Heading: Junctions, Settings.
                 // Design: 52 px, padding 14 × 18 × 10, centred on a 28 px row.
                 Rectangle {
                     height: 52px * Tokens.scale;
@@ -393,8 +393,8 @@ export component AppWindow inherits Window {
                         padding-top: 14px * Tokens.scale;
                         padding-bottom: 10px * Tokens.scale;
                         spacing: Tokens.space-row-gap;
-                        // Design (canvas 1795974879): the mark, the title
-                        // and a count chip, shown only when there are rows.
+                        // Design (canvas 1795974879): the mark and the title;
+                        // the count chip was dropped at the owner's ask.
                         VerticalLayout {
                             alignment: center;
                             JIcon {
@@ -410,27 +410,6 @@ export component AppWindow inherits Window {
                             vertical-alignment: center;
                             // A long translation gives way, not Settings.
                             overflow: elide;
-                        }
-                        if View.junctions.length > 0: VerticalLayout {
-                            alignment: center;
-                            Rectangle {
-                                height: 18px * Tokens.scale;
-                                background: Tokens.control-selected-fill;
-                                HorizontalLayout {
-                                    padding-left: 5px * Tokens.scale;
-                                    padding-right: 5px * Tokens.scale;
-                                    Text {
-                                        text: View.junctions.length;
-                                        min-width: 8px * Tokens.scale;
-                                        color: Tokens.accent;
-                                        font-size: Tokens.type-body-small;
-                                        font-weight: 500;
-                                        horizontal-alignment: center;
-                                        vertical-alignment: center;
-                                        accessible-role: none;
-                                    }
-                                }
-                            }
                         }
                         Rectangle { horizontal-stretch: 1; }
                         JIconButton {

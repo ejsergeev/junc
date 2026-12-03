@@ -141,7 +141,7 @@ export component JCard inherits Rectangle {
                 // and below 180 px only the dot stays (the footer says
                 // why); the title keeps the room and the switch always
                 // stays inside the card.
-                if root.wide && root.exclusive && root.state == "ok": Text {
+                if root.wide && root.exclusive && root.on && root.state == "ok": Text {
                     text: @tr("Exclusive");
                     color: Tokens.accent;
                     font-size: Tokens.type-body-small;

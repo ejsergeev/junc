@@ -1656,6 +1656,7 @@ fn open_options_hold_the_canvas_still() {
 
 #[test]
 fn an_open_picker_shows_a_device_plugged_in_meanwhile() {
+    i_slint_backend_testing::init_no_event_loop();
     // Owner, 2026-12-03: headphones connected while the Add Input picker
     // was open showed up only after closing and opening it again.
     let (w, app, _mock) = open("picker");
@@ -1676,4 +1677,19 @@ fn an_open_picker_shows_a_device_plugged_in_meanwhile() {
     settle();
     assert!(view.get_picker_open());
     assert_eq!(view.get_picker_items().row_count(), before + 1);
+}
+
+#[test]
+fn an_input_that_is_off_shows_no_exclusive_tag() {
+    i_slint_backend_testing::init_no_event_loop();
+    // Owner, 2026-12-03: "Exclusive" next to an off card's switch read as
+    // the switch's name.
+    let (w, _app, mock) = open("default");
+    let view = w.global::<View>();
+    assert!(has(&w, "Exclusive"), "Spotify is Exclusive and on");
+    view.invoke_card_toggled(0, 0, false);
+    settle();
+    mock.flush();
+    settle();
+    assert!(!has(&w, "Exclusive"));
 }
