@@ -3,7 +3,7 @@
   "metrics": {
     "added_latency_frames": 0.0,
     "anon_huge_kb": 0.0,
-    "binary_size_bytes": 3127024.0,
+    "binary_size_bytes": 3451128.0,
     "bit_exact": 1.0,
     "cli_enable_p95_ms": 3.4484820000000003,
     "idle_wakeups_per_s": 0.0,
