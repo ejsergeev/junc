@@ -6,7 +6,7 @@
 
 import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "../components/icon.slint";
-import { JButton } from "../components/button.slint";
+import { JButton, JIconButton } from "../components/button.slint";
 import { JSwitch } from "../components/switch.slint";
 import { JPicker, PickerItem } from "../components/picker.slint";
 
@@ -83,51 +83,6 @@ component Fixed inherits Rectangle {
         d: Icons.chevD;
         size: 12px * Tokens.scale;
         color: Tokens.text-subtle;
-    }
-}
-
-// A link in running text (board 25's License row): accent, underlined;
-// Tab reachable, Enter or Space opens it.
-component TextLink inherits Rectangle {
-    in property <string> text;
-    callback clicked();
-    // Gained or lost, not counting the window's own activation.
-    callback focus-changed(bool);
-    forward-focus: focus;
-    width: label.preferred-width;
-    height: Tokens.size-control;
-    accessible-role: button;
-    accessible-label: root.text;
-    accessible-action-default => { root.clicked(); }
-    label := Text {
-        text: root.text;
-        color: Tokens.accent;
-        vertical-alignment: center;
-        accessible-role: none;
-    }
-    Rectangle {
-        y: (parent.height + Tokens.type-body) / 2 + 1px;
-        height: focus.has-focus || touch.has-hover ? 2px : Tokens.border;
-        background: Tokens.accent;
-    }
-    touch := TouchArea {
-        mouse-cursor: pointer;
-        clicked => {
-            focus.focus();
-            root.clicked();
-        }
-    }
-    focus := FocusScope {
-        focus-on-click: false;
-        focus-gained(r) => { root.focus-changed(true); }
-        focus-lost(r) => { if r != FocusReason.window-activation { root.focus-changed(false); } }
-        key-pressed(e) => {
-            if e.text == "\n" || e.text == " " {
-                root.clicked();
-                return accept;
-            }
-            reject
-        }
     }
 }
 
@@ -366,8 +321,8 @@ export component SettingsScreen inherits Rectangle {
                         Row {
                             title: @tr("License");
                             detail: @tr("Free software under the GNU GPL.");
-                            // The licence, then where the source is (design;
-                            // no third-party list is installed to link to).
+                            // The licence, then where the source is: GitHub's
+                            // mark, "Source code" on hover (owner, 2026-12-03).
                             // On a narrow window the link goes under the licence.
                             if root.wide: HorizontalLayout {
                                 spacing: 14px * Tokens.scale;
@@ -376,11 +331,13 @@ export component SettingsScreen inherits Rectangle {
                                     color: Tokens.text-default;
                                     vertical-alignment: center;
                                 }
-                                TextLink {
+                                JIconButton {
                                     y: (parent.height - self.height) / 2;
-                                    text: @tr("Source code");
+                                    icon: Icons.github;
+                                    icon-size: 16px * Tokens.scale;
+                                    tooltip: @tr("Source code");
                                     clicked => { root.open-source(); }
-                                    focus-changed(f) => { root.link-focused = f; }
+                                    changed has-focus => { root.link-focused = self.has-focus; }
                                     init => { if root.link-focused { self.focus(); } }
                                 }
                             }
@@ -394,10 +351,12 @@ export component SettingsScreen inherits Rectangle {
                                 }
                                 HorizontalLayout {
                                     alignment: end;
-                                    TextLink {
-                                        text: @tr("Source code");
+                                    JIconButton {
+                                        icon: Icons.github;
+                                        icon-size: 16px * Tokens.scale;
+                                        tooltip: @tr("Source code");
                                         clicked => { root.open-source(); }
-                                        focus-changed(f) => { root.link-focused = f; }
+                                        changed has-focus => { root.link-focused = self.has-focus; }
                                         init => { if root.link-focused { self.focus(); } }
                                     }
                                 }

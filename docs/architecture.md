@@ -1426,7 +1426,7 @@ end of onboarding enables it (F9, on by default after onboarding).
 Follow Omarchy theme is kept in the GUI's state file (`follow_theme`
 beside `onboarded`); off, the window takes the built-in theme for the
 portal's colour scheme and ignores theme changes until it is on again.
-About shows the version, the licence with Source code (`xdg-open` on
+About shows the version, the licence with a GitHub icon button, "Source code" on hover (`xdg-open` on
 the repository), Import… (board 24), and Open logs. Greyed until their
 stage: the default sample rate (juncd has no such setting yet), the
 language rows (B20), Copy bug report… and Run checks (B22). Not built:
