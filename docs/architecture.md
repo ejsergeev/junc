@@ -907,7 +907,7 @@ codes are stable and documented in the skill's reference guide.
 | `~/.config/junc/settings.toml` | GUI + daemon | Start at login, language, theme, sample rate default. |
 | `~/.config/junc/presets/*.toml` | user | Exported presets (F22). |
 | `/usr/share/junc/templates/*.toml` | package | Built-in templates (F24). |
-| `~/.local/state/junc/state.toml` | daemon | Saved previous defaults, notices, last seen versions. Not user intent. |
+| `~/.local/state/junc/state.toml` | daemon | Saved previous defaults, notices, last seen versions, the last channel count of each Input (a device away keeps its width on screen). Not user intent. |
 | `~/.local/state/junc/last-good.toml` | daemon | Last valid `junctions.toml`. |
 
 ### 6.2 `junctions.toml`

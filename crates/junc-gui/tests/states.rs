@@ -1653,3 +1653,27 @@ fn open_options_hold_the_canvas_still() {
     wheel();
     assert!(card() < before - 1.0, "the wheel scrolls once they close");
 }
+
+#[test]
+fn an_open_picker_shows_a_device_plugged_in_meanwhile() {
+    // Owner, 2026-12-03: headphones connected while the Add Input picker
+    // was open showed up only after closing and opening it again.
+    let (w, app, _mock) = open("picker");
+    let view = w.global::<View>();
+    assert!(view.get_picker_open());
+    let before = view.get_picker_items().row_count();
+    let mut d = app.borrow().received().cloned().expect("describe");
+    let mut c = d
+        .candidates
+        .iter()
+        .find(|c| c.kind == "source")
+        .cloned()
+        .expect("a hardware input");
+    c.node = "bluez_input.headset".into();
+    c.description = "Headset Microphone".into();
+    d.candidates.push(c);
+    app.borrow_mut().update(Some(d));
+    settle();
+    assert!(view.get_picker_open());
+    assert_eq!(view.get_picker_items().row_count(), before + 1);
+}

@@ -746,6 +746,11 @@ pub fn install(
 }
 
 impl App {
+    /// juncd's latest snapshot, `None` while it is away.
+    pub fn received(&self) -> Option<&Describe> {
+        self.received.as_ref()
+    }
+
     /// juncd's new snapshot, or `None` while it is away.
     pub fn update(&mut self, describe: Option<Describe>) {
         // Board 20: PipeWire went away; doctor says what is wrong.

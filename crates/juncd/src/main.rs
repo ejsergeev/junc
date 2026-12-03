@@ -69,6 +69,14 @@ enum Msg {
 struct State {
     #[serde(default)]
     defaults: DefaultsState,
+    /// The last channel count seen for each Input, by "junction/input":
+    /// a device away (AirPods in their case) keeps its width on screen.
+    #[serde(default)]
+    widths: std::collections::BTreeMap<String, u8>,
+}
+
+fn width_key(junction: &str, input: &str) -> String {
+    format!("{junction}/{input}")
 }
 
 fn xdg(var: &str, fallback: &str, rest: &str) -> Option<PathBuf> {
@@ -325,6 +333,11 @@ impl Daemon {
         let new_config = step.config.take();
         let status_changed = step.plan.status != self.statuses;
         self.statuses.clone_from(&step.plan.status);
+        if self.remember_widths()
+            && let Some(p) = &self.state_path
+        {
+            save_state(p, &self.state);
+        }
         // Clients re-read Describe on GraphChanged: a device or an app that
         // comes or goes changes what they offer even when no Junction's
         // status moves (with no Junctions at all, nothing else would tell
@@ -464,6 +477,31 @@ impl Daemon {
         Ok(Resp::Revision(self.store.revision()))
     }
 
+    /// Records the width of every Input matched now and forgets Inputs
+    /// that are gone; true if anything changed.
+    fn remember_widths(&mut self) -> bool {
+        let Some(graph) = self.graph.as_ref() else {
+            return false;
+        };
+        let mut widths = std::collections::BTreeMap::new();
+        for j in &self.store.config().junction {
+            let view = view::junction(j, &self.statuses, Some(graph));
+            for i in &view.inputs {
+                let key = width_key(&j.id, &i.id);
+                let n = match i.channels {
+                    0 => self.state.widths.get(&key).copied().unwrap_or(0),
+                    n => n,
+                };
+                if n > 0 {
+                    widths.insert(key, n);
+                }
+            }
+        }
+        let changed = widths != self.state.widths;
+        self.state.widths = widths;
+        changed
+    }
+
     fn describe(&self) -> String {
         let file = self.config_path.display().to_string();
         let info = view::DaemonInfo {
@@ -472,12 +510,22 @@ impl Daemon {
             config_file: &file,
             config_error: self.store.error(),
         };
-        json(&view::describe(
+        let mut d = view::describe(
             info,
             self.store.config(),
             &self.statuses,
             self.graph.as_ref(),
-        ))
+        );
+        for j in &mut d.junctions {
+            for i in &mut j.inputs {
+                if i.channels == 0
+                    && let Some(&n) = self.state.widths.get(&width_key(&j.id, &i.id))
+                {
+                    i.channels = n;
+                }
+            }
+        }
+        json(&d)
     }
 
     fn handle(&mut self, req: Req, backend: &PwBackend) -> Reply {
