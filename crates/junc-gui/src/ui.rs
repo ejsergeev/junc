@@ -106,6 +106,75 @@ pub fn set_language(code: &str) {
         "en"
     };
     LANGUAGE.with(|l| lang.clone_into(&mut l.borrow_mut()));
+    prefer_han(code);
+}
+
+/// The Noto CJK family whose Han shapes `code` reads, if it has its own.
+pub fn han_family(code: &str) -> Option<&'static str> {
+    match code {
+        "ja" => Some("Noto Sans CJK JP"),
+        "ko" => Some("Noto Sans CJK KR"),
+        "zh_CN" => Some("Noto Sans CJK SC"),
+        "zh_TW" => Some("Noto Sans CJK TC"),
+        _ => None,
+    }
+}
+
+use slint::fontique_012::fontique::{FallbackKey as Fallback, FamilyId, Script};
+
+/// A fallback key and its families, in order.
+type Fallbacks = Vec<(Fallback, Vec<FamilyId>)>;
+
+thread_local! {
+    /// Han and common-script fallbacks as they were before the first
+    /// language switch: what any other language keeps.
+    static FALLBACKS: std::cell::RefCell<Option<Fallbacks>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+/// Draws Han characters (and CJK punctuation) in the shapes of the UI
+/// language: Slint gives font fallback no language, so whatever CJK
+/// family fontconfig lists first (often Japanese) would draw Chinese and
+/// Korean too. The language's Noto CJK family, when installed, goes first;
+/// other languages get the original order back.
+fn prefer_han(code: &str) {
+    let mut fonts = slint::fontique_012::shared_collection();
+    let original = FALLBACKS.with(|f| {
+        f.borrow_mut()
+            .get_or_insert_with(|| {
+                [*b"Hani", *b"Zyyy"]
+                    .into_iter()
+                    .map(|s| {
+                        let key = Fallback::new(Script::from_bytes(s), None);
+                        let families = fonts.fallback_families(key).collect();
+                        (key, families)
+                    })
+                    .collect()
+            })
+            .clone()
+    });
+    let first = han_family(code).and_then(|name| fonts.family_id(name));
+    for (key, families) in original {
+        let mut order = families;
+        if let Some(id) = first {
+            order.retain(|f| *f != id);
+            order.insert(0, id);
+        }
+        fonts.set_fallbacks(key, order.into_iter());
+    }
+}
+
+/// The family Han characters fall back to first (tests).
+pub fn han_fallback() -> Option<String> {
+    let mut fonts = slint::fontique_012::shared_collection();
+    // fontique caches the last key's answer without looking for changes
+    // made through another clone: ask for another script first.
+    let _ = fonts
+        .fallback_families(Fallback::new(Script::from_bytes(*b"Latn"), None))
+        .next();
+    let key = Fallback::new(Script::from_bytes(*b"Hani"), None);
+    let id = fonts.fallback_families(key).next()?;
+    fonts.family(id).map(|f| f.name().to_owned())
 }
 
 /// How names are listed in the UI language: "a, b" or "a、b".

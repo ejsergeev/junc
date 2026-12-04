@@ -71,7 +71,9 @@ impl Platform for Offscreen {
 pub fn install(width: u32, height: u32) -> Result<Rc<MinimalSoftwareWindow>, PlatformError> {
     let mut fonts = fontique::Collection::new(fontique::CollectionOptions {
         system_fonts: false,
-        ..Default::default()
+        // Shared, as Slint's own: ui::set_language reorders fallbacks
+        // through slint::fontique_012::shared_collection().
+        shared: true,
     });
     let ids = fonts.register_fonts(
         fontique::Blob::new(std::sync::Arc::new(FONT.to_vec())),

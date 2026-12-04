@@ -14,8 +14,9 @@ workspace = true
 
 [dependencies]
 # No Qt backend: winit with femtovg (GPU) and the software renderer
-# fallback (architecture §7.1); winit-030 for bringing the window forward.
-slint = { version = "1.19.1", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-femtovg", "renderer-software", "accessibility", "unstable-winit-030"] }
+# fallback (architecture §7.1); winit-030 for bringing the window forward;
+# fontique-012 to draw Han in the shapes of the UI language (ui.rs).
+slint = { version = "1.19.1", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-femtovg", "renderer-software", "accessibility", "unstable-winit-030", "unstable-fontique-012"] }
 junc-core.workspace = true
 futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
 inotify = "0.11"
@@ -40,7 +41,7 @@ skrifa = "0.44"
 [features]
 # GUI scenarios (architecture §7.5): `--scenario`, the mock IPC and
 # deterministic snapshots with the bundled font. Not in release builds.
-scenarios = ["dep:serde", "dep:png", "slint/unstable-fontique-012"]
+scenarios = ["dep:serde", "dep:png"]
 
 [[test]]
 name = "snapshots"

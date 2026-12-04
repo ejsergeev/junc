@@ -94,3 +94,29 @@ fn every_character_of_every_language_has_a_glyph() {
         missing.into_iter().collect::<Vec<_>>().join("\n")
     );
 }
+
+/// Han characters take the shapes of the UI language: Chinese and Korean
+/// put their own Noto CJK family first, any other language gets the
+/// original order back (Japanese first in snapshots).
+#[test]
+fn han_follows_the_language() {
+    // Offscreen, with the snapshot fonts: never a window on the desktop.
+    snapshot::install(200, 100).expect("offscreen platform");
+    let _w = junc_gui::ui::AppWindow::new().expect("window");
+    for (lang, family) in [
+        ("zh_CN", "Noto Sans CJK SC"),
+        ("zh_TW", "Noto Sans CJK TC"),
+        ("ko", "Noto Sans CJK KR"),
+        ("de", "Noto Sans CJK JP"),
+        ("ja", "Noto Sans CJK JP"),
+        ("zh_CN", "Noto Sans CJK SC"),
+        ("en", "Noto Sans CJK JP"),
+    ] {
+        junc_gui::ui::set_language(lang);
+        assert_eq!(
+            junc_gui::ui::han_fallback().as_deref(),
+            Some(family),
+            "{lang}"
+        );
+    }
+}
