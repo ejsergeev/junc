@@ -122,9 +122,14 @@ in 10 s while hidden (well under one tick); worth a look in v1.
 7. **WirePlumber's default-node history** may pick a Junction for a moment
    at login (owner decision 2026-11-29, unchanged).
 
+## Owner decisions (2026-12-04)
+
+- **Go**: tag `v0.1.0-beta` on main.
+- **Known issue 1 first**: the CLI gaps are fixed in a small batch before
+  the tag.
+
 ## After go
 
 The developer tags main as `v0.1.0-beta` (annotated, by the owner's
-identity, no AI mention) and pushes the tag; v1 starts with V1. Known
-issue 1 can go in first as a small CLI batch if the owner wants it before
-v1's translations.
+identity, no AI mention) once the CLI batch is on main, and pushes the
+tag; v1 starts with V1.
