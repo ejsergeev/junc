@@ -330,6 +330,22 @@ pub fn check_catalog(name: &str, po: &Po, template: &Po) -> Vec<String> {
     {
         out.push(format!("{name}: {e}"));
     }
+    // PRD: every catalog says whether a machine drafted it; `no` once a
+    // person has reviewed it.
+    match po
+        .header
+        .lines()
+        .find_map(|l| l.strip_prefix("X-Junc-Machine-Drafted:"))
+        .map(str::trim)
+    {
+        Some("yes" | "no") => {}
+        Some(v) => out.push(format!(
+            "{name}: X-Junc-Machine-Drafted is {v:?}, not yes or no"
+        )),
+        None => out.push(format!(
+            "{name}: no X-Junc-Machine-Drafted header (yes, or no once a person reviewed it)"
+        )),
+    }
     let have: BTreeMap<&str, &Entry> = po.entries.iter().map(|e| (e.msgid.as_str(), e)).collect();
     for t in &template.entries {
         let Some(e) = have.get(t.msgid.as_str()) else {
@@ -566,6 +582,7 @@ msgstr[1] ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Junc-Machine-Drafted: yes\n"
 
 msgid "Turned {name} off."
 msgstr "{name} "
@@ -634,6 +651,14 @@ icon: "\u{f0415}";"#;
             (
                 DE.replace("plural=(n != 1)", "plural=(n = 1)"),
                 "plural expression",
+            ),
+            (
+                DE.replace("\"X-Junc-Machine-Drafted: yes\\n\"\n", ""),
+                "no X-Junc-Machine-Drafted",
+            ),
+            (
+                DE.replace("Drafted: yes", "Drafted: maybe"),
+                "not yes or no",
             ),
         ];
         for (text, want) in cases {
