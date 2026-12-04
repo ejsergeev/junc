@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "E_CONFIG_MIC_FOR",
+    "hint": "An app records from one Junction: keep it in one `mic_for` list.",
+    "location": {
+      "column": 33,
+      "file": "tests/fixtures/configs/invalid/mic-for-duplicate.toml",
+      "line": 12
+    },
+    "message": "'a' and 'b' are both the microphone of one app"
+  },
+  "junc": 1,
+  "ok": false
+}

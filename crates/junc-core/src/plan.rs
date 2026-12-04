@@ -47,6 +47,8 @@ pub enum Entity {
     Listen(String),
     /// The app a Cable delivers to.
     CableTarget,
+    /// An app this Junction is the microphone of, by its place in `mic_for`.
+    MicFor(usize),
 }
 
 /// Status of an entry, with the nodes it resolved to.
@@ -285,6 +287,15 @@ pub fn stream_targets(config: &Config, graph: &Graph) -> Vec<StreamTarget> {
                 want(s, &name, j, "cable");
             }
         }
+        let name = junction_node_name(&j.id);
+        // Only once the Junction exists, as for Exclusive below.
+        if j.kind == Kind::Junction && graph.node_by_name(&name).is_some_and(Node::is_junc) {
+            for app in &j.mic_for {
+                for s in resolve(app, Use::MicFor, graph) {
+                    want(s, &name, j, "mic");
+                }
+            }
+        }
         for i in j.input.iter().filter(|i| i.enabled && i.exclusive) {
             // Only once the gain node exists: a target that names no node
             // sends the app back to the default output.
@@ -303,8 +314,8 @@ pub fn stream_targets(config: &Config, graph: &Graph) -> Vec<StreamTarget> {
 }
 
 /// Hold reference for a stream target: by `object.serial`, so an override
-/// of one stream does not hold back the app's next one. `kind` is `cable`
-/// or `exclusive`.
+/// of one stream does not hold back the app's next one. `kind` is `cable`,
+/// `exclusive` or `mic`.
 pub fn stream_target_ref(kind: &str, graph: &Graph, stream: u32) -> String {
     let serial = graph
         .nodes
@@ -324,6 +335,7 @@ pub fn stream_target_serial(reference: &str) -> Option<&str> {
     reference
         .strip_prefix("cable/target/")
         .or_else(|| reference.strip_prefix("exclusive/target/"))
+        .or_else(|| reference.strip_prefix("mic/target/"))
 }
 
 /// An app (or another tool) uses the node: any link touching it that JUNC
@@ -570,5 +582,23 @@ fn junction_links(
             (true, false) => Status::Active,
         };
         status.push(st(Entity::CableTarget, s, targets));
+    }
+
+    // Like a Cable's app: WirePlumber links the app's capture streams here
+    // once `stream_targets` names this Junction as their target.
+    if j.kind == Kind::Junction {
+        for (n, app) in j.mic_for.iter().enumerate() {
+            let streams = if j.enabled {
+                resolve(app, Use::MicFor, graph)
+            } else {
+                Vec::new()
+            };
+            let s = match (j.enabled, streams.is_empty()) {
+                (false, _) => Status::Disabled,
+                (true, true) => Status::Waiting,
+                (true, false) => Status::Active,
+            };
+            status.push(st(Entity::MicFor(n), s, streams));
+        }
     }
 }

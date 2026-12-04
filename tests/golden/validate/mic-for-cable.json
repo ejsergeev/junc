@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "E_CONFIG_MIC_FOR",
+    "hint": "A Cable's app is `cable.to`; use `mic_for` on a Junction.",
+    "location": {
+      "column": 12,
+      "file": "tests/fixtures/configs/invalid/mic-for-cable.toml",
+      "line": 8
+    },
+    "message": "Cable 'ff-obs' has `mic_for`"
+  },
+  "junc": 1,
+  "ok": false
+}

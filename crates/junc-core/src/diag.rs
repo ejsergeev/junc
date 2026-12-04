@@ -162,6 +162,9 @@ pub mod codes {
     pub const CYCLE: &str = "E_CONFIG_CYCLE";
     /// A Cable is not shaped like a Cable.
     pub const CABLE: &str = "E_CONFIG_CABLE";
+    /// A `mic_for` entry is not an app, is on a Cable, or names an app
+    /// that another entry already has.
+    pub const MIC_FOR: &str = "E_CONFIG_MIC_FOR";
     /// A template slot in a config that is not a preset.
     pub const SLOT_OUTSIDE_PRESET: &str = "E_CONFIG_SLOT_OUTSIDE_PRESET";
     /// A preset's slot is undeclared, declared twice, unused, or used where

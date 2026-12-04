@@ -153,6 +153,19 @@ pub struct ListenView {
     pub channels: u8,
 }
 
+/// An app a Junction is the microphone of (`mic_for`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MicForView {
+    /// The app.
+    #[serde(rename = "match")]
+    pub matcher: Match,
+    /// `active` while the app records (its capture streams are sent to the
+    /// Junction), `waiting` while it does not, `disabled` with the Junction.
+    pub status: State,
+    /// Names of the capture streams it matched now.
+    pub matched: Vec<String>,
+}
+
 /// A Junction or Cable with its state.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct JunctionView {
@@ -180,6 +193,9 @@ pub struct JunctionView {
     pub inputs: Vec<InputView>,
     /// Listen outputs.
     pub listens: Vec<ListenView>,
+    /// Apps this Junction is the microphone of.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub mic_for: Vec<MicForView>,
     /// For a Cable: state of the app it delivers to.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cable_target: Option<State>,
@@ -426,6 +442,19 @@ pub fn junction(j: &Junction, statuses: &[EntityStatus], graph: Option<&Graph>) 
                     custom_links: l.links.is_some(),
                     suppressed: l.suppressed.clone(),
                     channels: output.map_or(0, |n| u8::try_from(n).unwrap_or(u8::MAX)),
+                }
+            })
+            .collect(),
+        mic_for: j
+            .mic_for
+            .iter()
+            .enumerate()
+            .map(|(n, m)| {
+                let (status, nodes) = status_of(statuses, &j.id, &Entity::MicFor(n));
+                MicForView {
+                    matcher: m.clone(),
+                    status,
+                    matched: names(graph, &nodes),
                 }
             })
             .collect(),

@@ -48,6 +48,7 @@ kind = "junction"
 enabled = true
 volume = 100
 default = "input"
+mic_for = [{ binary = "chromium" }]  # apps that record from it whatever mic they picked
 rate = "follow"
 bus = { channels = 4 }
 

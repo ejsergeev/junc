@@ -108,6 +108,8 @@ fn full_example_reads_as_documented() {
     assert_eq!(cfg.junction.len(), 2);
     let zoom = &cfg.junction[0];
     assert_eq!(zoom.bus.channels, 4);
+    assert_eq!(zoom.mic_for.len(), 1);
+    assert_eq!(zoom.mic_for[0].binary.as_deref(), Some("chromium"));
     assert_eq!(zoom.rate, Rate::default());
     assert_eq!(zoom.input[0].volume, 70);
     assert!(zoom.input[0].exclusive);

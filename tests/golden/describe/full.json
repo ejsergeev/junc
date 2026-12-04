@@ -123,6 +123,15 @@
             "volume": 80
           }
         ],
+        "mic_for": [
+          {
+            "match": {
+              "binary": "chromium"
+            },
+            "matched": [],
+            "status": "unknown"
+          }
+        ],
         "name": "Virtual Mic for Zoom",
         "node": "junc.virtual_mic_for_zoom",
         "path": "/io/github/ejsergeev/Junc1/junction/virtual_2dmic_2dfor_2dzoom",

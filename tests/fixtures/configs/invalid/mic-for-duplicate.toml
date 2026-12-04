@@ -1,0 +1,12 @@
+# expect: E_CONFIG_MIC_FOR 12:33
+schema = 1
+
+[[junction]]
+id = "a"
+name = "A"
+mic_for = [{ binary = "chromium" }]
+
+[[junction]]
+id = "b"
+name = "B"
+mic_for = [{ binary = "zoom" }, { binary = "chromium" }]

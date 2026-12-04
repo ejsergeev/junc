@@ -38,6 +38,28 @@ pub struct Config {
     pub junction: Vec<Junction>,
 }
 
+impl Config {
+    /// Index of the Junction that is the microphone of `app` (`mic_for`).
+    pub fn mic_of(&self, app: &Match) -> Option<usize> {
+        self.junction.iter().position(|j| j.mic_for.contains(app))
+    }
+
+    /// Makes Junction `index` the microphone of `app`, taking the app from
+    /// the Junction that had it (an app records from one Junction). Returns
+    /// that Junction's index, `None` if no other had it.
+    pub fn set_mic_for(&mut self, index: usize, app: Match) -> Option<usize> {
+        let prev = self.mic_of(&app).filter(|&p| p != index);
+        if let Some(p) = prev {
+            self.junction[p].mic_for.retain(|m| m != &app);
+        }
+        let j = &mut self.junction[index];
+        if !j.mic_for.contains(&app) {
+            j.mic_for.push(app);
+        }
+        prev
+    }
+}
+
 impl Default for Config {
     fn default() -> Self {
         Self {
@@ -71,6 +93,11 @@ pub struct Junction {
     /// Use this Junction as the system default input or output (F16).
     #[serde(default)]
     pub default: DefaultRole,
+    /// Apps that record from this Junction whatever microphone they picked
+    /// (app matches only): JUNC moves their capture streams here, as for a
+    /// Cable's target app. An app is the microphone of one Junction at most.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub mic_for: Vec<Match>,
     /// Sample rate: `"follow"` the graph, or a fixed rate in Hz.
     #[serde(default)]
     pub rate: Rate,

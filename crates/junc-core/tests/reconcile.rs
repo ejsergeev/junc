@@ -563,3 +563,91 @@ fn exclusive_off_after_a_restart_returns_the_streams() {
         assert_eq!(b.graph().targets.get(s), None, "stream {s}");
     }
 }
+
+const MIC_FOR: &str = r#"
+schema = 1
+[[junction]]
+id = "call"
+name = "Call Mic"
+mic_for = [{ binary = "Discord" }]
+[[junction.input]]
+id = "firefox"
+match = { binary = "firefox" }
+"#;
+
+#[test]
+fn mic_for_sends_the_apps_capture_to_the_junction_and_back() {
+    let p = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests/fixtures/graphs/apps-browser-two-streams.json");
+    let g = Graph::from_pw_dump(&std::fs::read_to_string(p).expect("fixture")).expect("graph");
+    let cfg = config::load(MIC_FOR, "t.toml").expect("config").config;
+    let mut b = MockBackend::new(g);
+    let mut r = Reconciler::new();
+    // Discord also records a tab's sound: a monitor capture keeps its source.
+    let first = discord(&b)[0];
+    let monitor = 9_000;
+    let mut tab = b.graph().nodes[&first].clone();
+    tab.id = monitor;
+    tab.props.set("object.serial", "9000");
+    tab.props.set("stream.capture.sink", "true");
+    b.graph_mut().nodes.insert(monitor, tab);
+    assert!(discord(&b).contains(&monitor));
+    let app = junc_core::model::Match {
+        binary: Some("Discord".into()),
+        ..Default::default()
+    };
+    let streams = junc_core::matcher::resolve(&app, junc_core::matcher::Use::MicFor, b.graph());
+    assert_eq!(streams, [first]);
+    for _ in 0..4 {
+        step(&mut b, &cfg, &mut r);
+    }
+    assert!(r.on_graph(&cfg, b.graph()).actions.is_empty(), "converged");
+    assert_eq!(b.graph().targets.get(&monitor), None);
+    let mics = streams;
+    for s in &mics {
+        assert_eq!(
+            b.graph().targets.get(s).map(String::as_str),
+            Some("junc.call"),
+            "stream {s}"
+        );
+    }
+    let statuses = junc_core::plan::plan(&cfg, b.graph(), &Default::default()).status;
+    let st = statuses
+        .iter()
+        .find(|s| s.entity == junc_core::plan::Entity::MicFor(0))
+        .expect("mic_for status");
+    assert_eq!(st.status, junc_core::plan::Status::Active);
+
+    // Picking another mic by hand is the user's choice: held and reported.
+    if let Some(&d) = mics.first() {
+        b.graph_mut().targets.insert(d, "fake.hwin".into());
+        let s = step(&mut b, &cfg, &mut r);
+        let reference = junc_core::plan::stream_target_ref("mic", b.graph(), d);
+        assert!(reference.starts_with("mic/target/"));
+        assert_eq!(s.notices, [overridden("call", &reference)]);
+        assert!(s.actions.is_empty(), "{:?}", s.actions);
+        r.resolve(&cfg, "call", &reference, Resolution::Restore);
+        step(&mut b, &cfg, &mut r);
+        assert_eq!(
+            b.graph().targets.get(&d).map(String::as_str),
+            Some("junc.call")
+        );
+    }
+
+    // Turning the Junction off gives the app its own microphone back.
+    let off = config::load(
+        &MIC_FOR.replace(
+            "name = \"Call Mic\"",
+            "name = \"Call Mic\"\nenabled = false",
+        ),
+        "t.toml",
+    )
+    .expect("config")
+    .config;
+    for _ in 0..3 {
+        step(&mut b, &off, &mut r);
+    }
+    for s in &mics {
+        assert_eq!(b.graph().targets.get(s), None, "stream {s} still targeted");
+    }
+}

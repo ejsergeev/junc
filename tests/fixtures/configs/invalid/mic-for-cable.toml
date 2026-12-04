@@ -1,0 +1,13 @@
+# expect: E_CONFIG_MIC_FOR 8:12
+schema = 1
+
+[[junction]]
+id = "ff-obs"
+name = "Firefox to OBS"
+kind = "cable"
+mic_for = [{ binary = "chromium" }]
+[[junction.input]]
+id = "firefox"
+match = { binary = "firefox" }
+[junction.cable]
+to = { binary = "obs" }

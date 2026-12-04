@@ -252,6 +252,8 @@ pub fn validate(config: &Config, flavor: Flavor) -> Vec<Finding> {
 
     let mut ids = HashSet::new();
     let mut defaults: HashMap<&str, usize> = HashMap::new();
+    // App match (as written) → the Junction that is its microphone.
+    let mut mics: HashMap<String, usize> = HashMap::new();
     for (j, junc) in config.junction.iter().enumerate() {
         let at = |k: &'static str| [jp(j), vec![Seg::Key(k)]].concat();
         check_id(&junc.id, at("id"), &mut push);
@@ -304,6 +306,42 @@ pub fn validate(config: &Config, flavor: Flavor) -> Vec<Finding> {
                 )
                 .with_hint(format!("Keep `default = \"{role}\"` on one Junction only.")),
             );
+        }
+
+        for (m, app) in junc.mic_for.iter().enumerate() {
+            let mp = [jp(j), vec![Seg::Key("mic_for"), Seg::Index(m)]].concat();
+            check_match(app, mp.clone(), flavor, &mut push);
+            if app.kinds() != [MatchKind::App] {
+                push(
+                    mp.clone(),
+                    Diagnostic::error(codes::MIC_FOR, "mic_for names something that is not an app")
+                        .with_hint("Use app keys only: `{ binary = \"chromium\" }` or `{ app = \"Zoom\" }`."),
+                );
+            }
+            if junc.kind == Kind::Cable {
+                push(
+                    mp.clone(),
+                    Diagnostic::error(codes::MIC_FOR, format!("Cable '{}' has `mic_for`", junc.id))
+                        .with_hint("A Cable's app is `cable.to`; use `mic_for` on a Junction."),
+                );
+            }
+            if let Some(prev) = mics.insert(app_key(app), j) {
+                let other = &config.junction[prev].id;
+                let msg = if prev == j {
+                    format!("'{}' lists the same app twice in `mic_for`", junc.id)
+                } else {
+                    format!(
+                        "'{other}' and '{}' are both the microphone of one app",
+                        junc.id
+                    )
+                };
+                push(
+                    mp,
+                    Diagnostic::error(codes::MIC_FOR, msg).with_hint(
+                        "An app records from one Junction: keep it in one `mic_for` list.",
+                    ),
+                );
+            }
         }
 
         let mut input_ids = HashSet::new();
@@ -485,6 +523,14 @@ fn check_volume(v: u16, path: Vec<Seg>, push: &mut impl FnMut(Vec<Seg>, Diagnost
                 .with_hint(format!("Volume is a percentage from 0 to {MAX_VOLUME}.")),
         );
     }
+}
+
+/// One string per app match, to find an app listed twice.
+fn app_key(m: &crate::model::Match) -> String {
+    format!(
+        "{:?}|{:?}|{:?}|{:?}|{:?}",
+        m.app, m.binary, m.role, m.node, m.slot
+    )
 }
 
 fn check_match(

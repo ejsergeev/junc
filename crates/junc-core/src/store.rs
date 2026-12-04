@@ -230,7 +230,9 @@ fn merge_table(doc: &mut Table, old: &toml::Table, new: &toml::Table) {
                 }
             }
             (Some(item), Some(toml::Value::Array(oa)), toml::Value::Array(na))
-                if item.is_array_of_tables() && na.iter().all(toml::Value::is_table) =>
+                if item.is_array_of_tables()
+                    && !INLINE_LISTS.contains(&key.as_str())
+                    && na.iter().all(toml::Value::is_table) =>
             {
                 merge_tables_by_id(item, oa, na);
             }
@@ -241,9 +243,7 @@ fn merge_table(doc: &mut Table, old: &toml::Table, new: &toml::Table) {
                     *v.decor_mut() = d;
                 }
             }
-            (None, _, toml::Value::Array(na))
-                if !na.is_empty() && na.iter().all(toml::Value::is_table) =>
-            {
+            (None, _, v @ toml::Value::Array(na)) if is_sections(key, v) && !na.is_empty() => {
                 let mut aot = toml_edit::ArrayOfTables::new();
                 for t in na {
                     if let toml::Value::Table(t) = t {
@@ -326,13 +326,22 @@ fn is_array_of_tables(v: &toml::Value) -> bool {
         .is_some_and(|a| !a.is_empty() && a.iter().all(toml::Value::is_table))
 }
 
+/// Lists of small tables written inline (`mic_for = [{ binary = "…" }]`)
+/// rather than as `[[…]]` sections.
+const INLINE_LISTS: &[&str] = &["mic_for"];
+
+/// An array of tables written as `[[key]]` sections.
+fn is_sections(key: &str, v: &toml::Value) -> bool {
+    !INLINE_LISTS.contains(&key) && is_array_of_tables(v)
+}
+
 /// A new table for the document: model field order, defaults left out,
 /// small subtables inline, nested arrays of tables (`[[junction.input]]`)
 /// built the same way.
 fn to_table(t: &toml::Table) -> Table {
     let values: toml::Table = t
         .iter()
-        .filter(|(k, v)| !is_default(k, v) && !is_array_of_tables(v))
+        .filter(|(k, v)| !is_default(k, v) && !is_sections(k, v))
         .map(|(k, v)| (k.clone(), v.clone()))
         .collect();
     let text = toml::to_string(&values).unwrap_or_default();
@@ -351,7 +360,7 @@ fn to_table(t: &toml::Table) -> Table {
     };
     table.sort_values_by(|k1, _, k2, _| pos(k1.get()).cmp(&pos(k2.get())));
     toml_edit::TableLike::fmt(&mut table);
-    for (k, v) in t.iter().filter(|(_, v)| is_array_of_tables(v)) {
+    for (k, v) in t.iter().filter(|(k, v)| is_sections(k, v)) {
         let mut aot = toml_edit::ArrayOfTables::new();
         for sub in v
             .as_array()
@@ -384,8 +393,19 @@ fn clear_positions(t: &mut Table) {
 /// Writes nested plain tables (`match`, `bus`, `cable`) inline, the way the
 /// documented examples do; arrays of tables stay `[[…]]` sections.
 fn inline_subtables(t: &mut Table) {
-    for (_, item) in t.iter_mut() {
-        if let Some(aot) = item.as_array_of_tables_mut() {
+    for (key, item) in t.iter_mut() {
+        if INLINE_LISTS.contains(&key.get())
+            && let Some(aot) = item.as_array_of_tables()
+        {
+            let mut list = toml_edit::Array::new();
+            for sub in aot.iter() {
+                let mut sub = sub.clone();
+                inline_subtables(&mut sub);
+                list.push(sub.into_inline_table());
+            }
+            list.fmt();
+            *item = Item::Value(toml_edit::Value::Array(list));
+        } else if let Some(aot) = item.as_array_of_tables_mut() {
             for sub in aot.iter_mut() {
                 inline_subtables(sub);
             }

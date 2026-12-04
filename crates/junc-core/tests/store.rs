@@ -203,3 +203,44 @@ fn new_entries_are_written_without_defaults() {
          [[junction.input]]\nid = \"spotify\"\nmatch = { binary = \"spotify\" }\n"
     );
 }
+
+#[test]
+fn mic_for_is_one_inline_list() {
+    use junc_core::model::Match;
+    let app = |b: &str| Match {
+        binary: Some(b.to_owned()),
+        ..Match::default()
+    };
+    let mut s = store();
+    let text = write(&mut s, |c| c.junction[0].mic_for.push(app("chromium")));
+    assert!(
+        text.contains("mic_for = [{ binary = \"chromium\" }]"),
+        "{text}"
+    );
+    assert!(!text.contains("[[junction.mic_for]]"), "{text}");
+    keeps_all_comments(&text);
+    // Before the Inputs: still part of the Junction's own table.
+    assert!(
+        text.find("mic_for").expect("mic_for") < text.find("[[junction.input]]").expect("input")
+    );
+    let text = write(&mut s, |c| c.junction[0].mic_for.push(app("zoom")));
+    assert!(
+        text.contains("mic_for = [{ binary = \"chromium\" }, { binary = \"zoom\" }]"),
+        "{text}"
+    );
+    let text = write(&mut s, |c| c.junction[0].mic_for.clear());
+    assert!(!text.contains("mic_for"), "{text}");
+    keeps_all_comments(&text);
+    // A new Junction with a microphone app writes it inline too.
+    let text = write(&mut s, |c| {
+        let mut j = c.junction[1].clone();
+        j.id = "call".into();
+        j.mic_for.push(app("chromium"));
+        c.junction.push(j);
+    });
+    assert!(
+        text.contains("mic_for = [{ binary = \"chromium\" }]"),
+        "{text}"
+    );
+    assert!(!text.contains("[[junction.mic_for]]"), "{text}");
+}

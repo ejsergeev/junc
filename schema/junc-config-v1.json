@@ -217,6 +217,13 @@
             "$ref": "#/$defs/Listen"
           }
         },
+        "mic_for": {
+          "description": "Apps that record from this Junction whatever microphone they picked\n(app matches only): JUNC moves their capture streams here, as for a\nCable's target app. An app is the microphone of one Junction at most.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Match"
+          }
+        },
         "name": {
           "description": "Name shown to people and to other apps (any script).",
           "type": "string"

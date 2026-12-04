@@ -259,6 +259,7 @@ fn draft_view(d: &Draft) -> JunctionView {
             })
             .collect(),
         listens: Vec::new(),
+        mic_for: Vec::new(),
         cable_target: d.to.as_ref().map(|_| State::Active),
         cable_to: d.to.as_ref().map(|(m, _)| m.clone()),
     }

@@ -683,6 +683,107 @@ fn cable_delivers_one_app_to_another_bit_exact() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+// --- V12: a Junction as an app's microphone ----------------------------------
+
+const MIC_FOR: &str = r#"schema = 1
+[[junction]]
+id = "call"
+name = "Call Mic"
+mic_for = [{ app = "junc-recorder" }]
+[[junction.input]]
+id = "player"
+match = { app = "junc-player" }
+"#;
+
+/// V12 (B30): an app that records from the default microphone, as Zoom in
+/// Chromium does whatever it picked, records the Junction instead, bit-exact;
+/// without `mic_for` it gets its own microphone back.
+#[test]
+fn mic_for_gives_an_app_the_junction_as_its_microphone() {
+    if !enabled() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("juncd-micfor-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("tmp dir");
+    let (_d, log) = run_juncd(&dir, "micfor", MIC_FOR);
+    let (tx, rx) = channel();
+    let _observer = PwBackend::spawn(move |e| {
+        let _ = tx.send(e);
+    })
+    .expect("observer");
+    let mut g = Graph::default();
+
+    let src = noise(2 * RATE);
+    let src_file = dir.join("src.raw");
+    let bytes: Vec<u8> = src.iter().flat_map(|s| s.to_le_bytes()).collect();
+    std::fs::write(&src_file, bytes).expect("write source");
+    let rec_file = dir.join("rec.raw");
+
+    // No target: the recorder asks for the default microphone.
+    let recorder = pw_cat("-r", "junc-recorder", &rec_file);
+    let fed_by = |g: &Graph| -> Vec<String> {
+        let Some(rec) = g.node_by_name("junc-recorder") else {
+            return Vec::new();
+        };
+        g.links
+            .values()
+            .filter(|l| l.input_node == rec.id)
+            .filter_map(|l| g.nodes.get(&l.output_node))
+            .map(|n| n.name().to_owned())
+            .collect()
+    };
+    let only_call = |g: &Graph| {
+        let into = fed_by(g);
+        g.node_by_name("junc-recorder")
+            .is_some_and(|r| g.targets.get(&r.id).map(String::as_str) == Some("junc.call"))
+            && !into.is_empty()
+            && into.iter().all(|n| n == "junc.call")
+    };
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(10), only_call).is_some(),
+        "the recorder does not record the Junction alone: {:?}\n{}",
+        fed_by(&g),
+        read(&log)
+    );
+
+    let mut player = pw_cat("-p", "junc-player", &src_file);
+    let end = Instant::now() + Duration::from_secs(10);
+    while player.0.try_wait().ok().flatten().is_none() && Instant::now() < end {
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    std::thread::sleep(Duration::from_millis(300));
+
+    // Without `mic_for` the recorder goes back to what it asked for.
+    std::fs::write(
+        dir.join("micfor.toml"),
+        MIC_FOR.replace("mic_for = [{ app = \"junc-recorder\" }]\n", ""),
+    )
+    .expect("write");
+    let released = |g: &Graph| {
+        g.node_by_name("junc-recorder")
+            .is_some_and(|r| !g.targets.contains_key(&r.id))
+            && !fed_by(g).iter().any(|n| n == "junc.call")
+    };
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(10), released).is_some(),
+        "the recorder still records the Junction: {:?}\n{}",
+        fed_by(&g),
+        read(&log)
+    );
+    let _ = Command::new("kill")
+        .arg("-INT")
+        .arg(recorder.0.id().to_string())
+        .status();
+    std::thread::sleep(Duration::from_millis(300));
+    drop(recorder);
+
+    let n = bit_exact_frames(&src, &read_s16(&rec_file));
+    eprintln!("mic_for: {n} frames bit-exact");
+    drop(_d);
+    clean(&dir, &rx, &mut g);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Frames of `src` found unchanged in `rec`, starting from the middle of
 /// the source. pw-cat exits without playing its last partial buffer, so
 /// the very end of the source may be missing: that tail must be silence

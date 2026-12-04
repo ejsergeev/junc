@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "E_CONFIG_MIC_FOR",
+    "hint": "Use app keys only: `{ binary = \"chromium\" }` or `{ app = \"Zoom\" }`.",
+    "location": {
+      "column": 12,
+      "file": "tests/fixtures/configs/invalid/mic-for-device.toml",
+      "line": 7
+    },
+    "message": "mic_for names something that is not an app"
+  },
+  "junc": 1,
+  "ok": false
+}

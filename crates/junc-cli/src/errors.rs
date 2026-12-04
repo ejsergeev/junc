@@ -106,6 +106,11 @@ pub const CODES: &[Code] = &[
         "A Cable needs exactly one app Input and `[junction.cable] to = { … }`.",
     ),
     c(
+        "E_CONFIG_MIC_FOR",
+        3,
+        "`mic_for` lists apps only, not on a Cable, each app on one Junction. Move an app with `junc mic-for add`.",
+    ),
+    c(
         "E_CONFIG_SLOT_OUTSIDE_PRESET",
         3,
         "Template slots are only for presets; use real values in the config.",

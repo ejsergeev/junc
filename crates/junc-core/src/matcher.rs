@@ -15,6 +15,10 @@ pub enum Use {
     Input,
     /// The app a Cable delivers to: app capture streams.
     CableTarget,
+    /// An app a Junction is the microphone of (`mic_for`): app capture
+    /// streams that record a microphone, not an output's monitor (a
+    /// browser sharing a tab's sound keeps that).
+    MicFor,
 }
 
 /// `node.name` of the Junction source for a Junction id (`virtual-mic` →
@@ -37,9 +41,16 @@ pub fn resolve(m: &Match, usage: Use, graph: &Graph) -> Vec<u32> {
     if m.app.is_some() || m.binary.is_some() || m.role.is_some() || m.node.is_some() {
         let want = match usage {
             Use::Input => NodeKind::AppPlayback,
-            Use::CableTarget => NodeKind::AppCapture,
+            Use::CableTarget | Use::MicFor => NodeKind::AppCapture,
         };
-        return pick(&|n| n.kind() == want && n.is_app_stream() && app_matches(m, n));
+        let monitor =
+            |n: &Node| n.props.flag("stream.capture.sink") || n.props.flag("stream.monitor");
+        return pick(&|n| {
+            n.kind() == want
+                && n.is_app_stream()
+                && app_matches(m, n)
+                && !(usage == Use::MicFor && monitor(n))
+        });
     }
     if usage != Use::Input {
         return Vec::new();
