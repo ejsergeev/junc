@@ -18,6 +18,45 @@ pub const FAMILY: &str = "JetBrainsMono Nerd Font";
 /// Japanese, which the snapshot font lacks: a subset of Noto Sans CJK JP
 /// with what the ja catalog uses, the fallback for Japanese scripts.
 pub const CJK: &[u8] = include_bytes!("../fonts/NotoSansCJKjp-JuncSubset.otf");
+/// The other scripts of the 46 languages (`fonts/README.md`): Noto
+/// subsets with what each catalog and the language picker use, and the
+/// scripts each is the fallback for. Han takes Japanese first, then
+/// Chinese and Korean, so every catalog's characters are drawn.
+pub const SCRIPTS: &[(&[u8], &[[u8; 4]])] = &[
+    (CJK, &[*b"Hira", *b"Kana", *b"Hani", *b"Jpan", *b"Zyyy"]),
+    (
+        include_bytes!("../fonts/NotoSansCJKsc-JuncSubset.otf"),
+        &[*b"Hani", *b"Zyyy"],
+    ),
+    (
+        include_bytes!("../fonts/NotoSansCJKtc-JuncSubset.otf"),
+        &[*b"Hani", *b"Zyyy"],
+    ),
+    (
+        include_bytes!("../fonts/NotoSansCJKkr-JuncSubset.otf"),
+        &[*b"Hang", *b"Kore", *b"Hani", *b"Zyyy"],
+    ),
+    (
+        include_bytes!("../fonts/NotoSansBengali-JuncSubset.ttf"),
+        &[*b"Beng"],
+    ),
+    (
+        include_bytes!("../fonts/NotoSansDevanagari-JuncSubset.ttf"),
+        &[*b"Deva"],
+    ),
+    (
+        include_bytes!("../fonts/NotoSansSinhala-JuncSubset.ttf"),
+        &[*b"Sinh"],
+    ),
+    (
+        include_bytes!("../fonts/NotoSansTamil-JuncSubset.ttf"),
+        &[*b"Taml"],
+    ),
+    (
+        include_bytes!("../fonts/NotoSansThai-JuncSubset.ttf"),
+        &[*b"Thai"],
+    ),
+];
 
 struct Offscreen(Rc<MinimalSoftwareWindow>);
 
@@ -38,16 +77,17 @@ pub fn install(width: u32, height: u32) -> Result<Rc<MinimalSoftwareWindow>, Pla
         fontique::Blob::new(std::sync::Arc::new(FONT.to_vec())),
         None,
     );
-    let cjk = fonts.register_fonts(fontique::Blob::new(std::sync::Arc::new(CJK.to_vec())), None);
-    for script in [*b"Hira", *b"Kana", *b"Hani", *b"Jpan", *b"Zyyy"] {
-        fonts.append_fallbacks(
-            (fontique::Script::from_bytes(script), "ja"),
-            cjk.iter().map(|(family, _)| *family),
+    for (data, scripts) in SCRIPTS {
+        let font = fonts.register_fonts(
+            fontique::Blob::new(std::sync::Arc::new(data.to_vec())),
+            None,
         );
-        fonts.append_fallbacks(
-            fontique::FallbackKey::new(fontique::Script::from_bytes(script), None),
-            cjk.iter().map(|(family, _)| *family),
-        );
+        for script in *scripts {
+            fonts.append_fallbacks(
+                fontique::FallbackKey::new(fontique::Script::from_bytes(*script), None),
+                font.iter().map(|(family, _)| *family),
+            );
+        }
     }
     for generic in [
         fontique::GenericFamily::SansSerif,

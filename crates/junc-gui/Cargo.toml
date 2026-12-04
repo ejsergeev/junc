@@ -34,6 +34,8 @@ slint-build = "1.19.1"
 
 [dev-dependencies]
 i-slint-backend-testing = "1.19.1"
+# Reads the snapshot fonts' character maps (tests/fonts.rs).
+skrifa = "0.44"
 
 [features]
 # GUI scenarios (architecture §7.5): `--scenario`, the mock IPC and
@@ -42,6 +44,10 @@ scenarios = ["dep:serde", "dep:png", "slint/unstable-fontique-012"]
 
 [[test]]
 name = "snapshots"
+required-features = ["scenarios"]
+
+[[test]]
+name = "fonts"
 required-features = ["scenarios"]
 
 [[test]]
