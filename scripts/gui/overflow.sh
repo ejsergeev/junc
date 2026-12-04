@@ -2,8 +2,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Every scenario in every language (plan V2): renders each offscreen with
 # the snapshot fonts into DIR/<scenario>/<lang>.png and fails listing
-# every text that does not fit (JText's `overflows`; a debug build keeps
-# what the check reads). The nightly CI job runs it and keeps DIR.
+# every text that does not fit (JText's `overflows`, or a text running
+# past an element around it; a debug build keeps what the check reads).
+# The pseudo-locale en_XA (+40 %) goes to DIR/pseudo.txt: a hint where a
+# long translation would break first, not a failure (it does not fit
+# everywhere at the narrowest windows). The nightly CI job runs it and
+# keeps the report.
 #
 # usage: scripts/gui/overflow.sh [DIR] [SCENARIO…]
 #   needs: cargo build -p junc-gui --features scenarios
@@ -27,7 +31,11 @@ for s in "${scenarios[@]}"; do
   for l in "${langs[@]}"; do echo "$s $l"; done
 done | xargs -P "${JUNC_OVERFLOW_JOBS:-2}" -L 1 sh -c \
   '"$0" --scenario "$2" --lang "$3" --snapshot "$1/$2/$3.png" --overflow 2>/dev/null || true' \
-  "$bin" "$out" >"$report"
+  "$bin" "$out" >"$out/all.txt"
+grep ' en_XA: ' "$out/all.txt" >"$out/pseudo.txt" || true
+grep -v ' en_XA: ' "$out/all.txt" >"$report" || true
+rm "$out/all.txt"
 n=$(grep -c . "$report" || true)
-echo "overflow: ${#scenarios[@]} scenarios × ${#langs[@]} languages, $n texts do not fit ($report)"
+p=$(grep -c . "$out/pseudo.txt" || true)
+echo "overflow: ${#scenarios[@]} scenarios × ${#langs[@]} languages, $n texts do not fit ($report); en_XA: $p ($out/pseudo.txt)"
 ((n == 0))

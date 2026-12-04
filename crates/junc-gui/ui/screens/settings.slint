@@ -9,7 +9,7 @@ import { JIcon, Icons } from "../components/icon.slint";
 import { JButton, JIconButton } from "../components/button.slint";
 import { JSwitch } from "../components/switch.slint";
 import { JPicker, PickerItem } from "../components/picker.slint";
-import { JText } from "../components/text.slint";
+import { JText, JQuietText } from "../components/text.slint";
 
 // One row: a title, a line under it, the control at the right.
 component Row inherits Rectangle {
@@ -158,7 +158,7 @@ export component SettingsScreen inherits Rectangle {
             if root.warming { root.warmed = true; root.warming = false; } else { root.warming = true; }
         }
     }
-    if root.warming: JText {
+    if root.warming: JQuietText {
         x: 0;
         y: 0;
         width: root.width;

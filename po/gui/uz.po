@@ -662,7 +662,7 @@ msgstr "Kanal {0} uzatadi"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove input"
-msgstr "Kirishni olib tashlash"
+msgstr "Kirishni oʻchirish"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Default device"

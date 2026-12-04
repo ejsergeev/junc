@@ -7,7 +7,7 @@
 import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "icon.slint";
 import { JButton } from "button.slint";
-import { JText } from "text.slint";
+import { JText, JQuietText } from "text.slint";
 
 export component JReport inherits Rectangle {
     in property <string> preview;
@@ -52,20 +52,30 @@ export component JReport inherits Rectangle {
                 line-height-factor: Tokens.line-block;
                 wrap: word-wrap;
             }
-            Rectangle {
+            box := Rectangle {
                 background: Tokens.surface-card;
                 border-width: Tokens.border;
                 border-color: Tokens.line-divider;
+                // What goes in, the titles in one column as wide as the
+                // longest (140 px, more in a long language).
+                property <[{on: bool, title: string, text: string}]> rows: [
+                    { on: true, title: @tr("Versions"), text: @tr("JUNC, PipeWire, WirePlumber, kernel") },
+                    { on: true, title: @tr("Junction graph"), text: @tr("Junctions, Cables, Links, sample rate, quantum") },
+                    { on: true, title: @tr("Recent logs"), text: @tr("Last {0} lines of {1}", 200, "journalctl --user -u juncd") },
+                    { on: false, title: @tr("Audio"), text: @tr("Never included") },
+                    { on: false, title: @tr("Personal data"), text: @tr("User name and home paths replaced with ~") },
+                ];
+                property <length> title-w: max(140px * Tokens.scale, probe.preferred-width);
+                probe := VerticalLayout {
+                    visible: false;
+                    height: 0;
+                    for r in box.rows: Text { text: r.title; }
+                }
                 VerticalLayout {
                     padding: Tokens.border;
-                    for r[i] in [
-                        { on: true, title: @tr("Versions"), text: @tr("JUNC, PipeWire, WirePlumber, kernel") },
-                        { on: true, title: @tr("Junction graph"), text: @tr("Junctions, Cables, Links, sample rate, quantum") },
-                        { on: true, title: @tr("Recent logs"), text: @tr("Last {0} lines of {1}", 200, "journalctl --user -u juncd") },
-                        { on: false, title: @tr("Audio"), text: @tr("Never included") },
-                        { on: false, title: @tr("Personal data"), text: @tr("User name and home paths replaced with ~") },
-                    ]: Rectangle {
-                        height: 32px * Tokens.scale;
+                    // A detail too long for the row wraps; the row grows.
+                    for r[i] in box.rows: Rectangle {
+                        height: max(32px * Tokens.scale, row.preferred-height);
                         accessible-role: list-item;
                         accessible-label: r.title;
                         accessible-description: r.text;
@@ -74,8 +84,11 @@ export component JReport inherits Rectangle {
                             height: Tokens.border;
                             background: Tokens.line-divider;
                         }
-                        HorizontalLayout {
+                        row := HorizontalLayout {
                             padding-left: 14px * Tokens.scale;
+                            padding-right: 14px * Tokens.scale;
+                            padding-top: 7px * Tokens.scale;
+                            padding-bottom: 7px * Tokens.scale;
                             spacing: 10px * Tokens.scale;
                             Rectangle {
                                 width: 16px * Tokens.scale;
@@ -91,15 +104,17 @@ export component JReport inherits Rectangle {
                                     color: r.on ? Tokens.status-ok : Tokens.text-subtle;
                                 }
                             }
-                            JText {
-                                width: 140px * Tokens.scale;
+                            JQuietText {
+                                width: box.title-w;
                                 text: r.title;
                                 color: Tokens.text-strong;
                                 vertical-alignment: center;
                                 accessible-role: none;
                             }
-                            JText {
+                            JQuietText {
                                 text: r.text;
+                                horizontal-stretch: 1;
+                                wrap: word-wrap;
                                 color: Tokens.text-subtle;
                                 font-size: Tokens.type-body-small;
                                 vertical-alignment: center;

@@ -673,6 +673,22 @@ msgid "Apps that follow the system default use this Junction. Turning it off or 
 msgstr ""
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}"
+msgstr ""
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "In {0}–{1}"
+msgstr ""
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} linked"
+msgstr ""
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Pro Audio"
+msgstr ""
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "{n} App"
 msgid_plural "{n} Apps"
 msgstr[0] ""
@@ -768,22 +784,6 @@ msgstr ""
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "mono"
-msgstr ""
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "Pro Audio"
-msgstr ""
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "{0} linked"
-msgstr ""
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "In {0}–{1}"
-msgstr ""
-
-#: crates/junc-gui/ui/screens/main.slint
-msgid "In {0}"
 msgstr ""
 
 #: crates/junc-gui/ui/screens/main.slint

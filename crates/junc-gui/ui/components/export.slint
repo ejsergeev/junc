@@ -10,7 +10,7 @@ import { JButton } from "button.slint";
 import { JBadge } from "badge.slint";
 import { JCheckBox } from "check.slint";
 import { ExportRow } from "../view.slint";
-import { JText } from "text.slint";
+import { JText, JQuietText } from "text.slint";
 
 export component JExport inherits Rectangle {
     in property <string> title;
@@ -29,6 +29,22 @@ export component JExport inherits Rectangle {
     accessible-label: @tr("Export preset");
 
     public function open() { name.focus(); name.select-all(); }
+
+    // Label columns as wide as their longest label in the language, at
+    // least the design's 90 and 80.
+    property <length> label-w: max(90px * Tokens.scale, label-probe.preferred-width);
+    property <length> title-w: max(80px * Tokens.scale, title-probe.preferred-width);
+    label-probe := VerticalLayout {
+        visible: false;
+        height: 0;
+        Text { text: @tr("File name"); }
+        Text { text: @tr("Save to"); }
+    }
+    title-probe := VerticalLayout {
+        visible: false;
+        height: 0;
+        for r in root.rows: Text { text: r.title; }
+    }
 
     // Esc anywhere in it cancels. A modal: Tab and Shift+Tab go round it
     // and never out to the window behind it.
@@ -61,7 +77,7 @@ export component JExport inherits Rectangle {
             HorizontalLayout {
                 spacing: Tokens.space-panel-gap;
                 JText {
-                    width: 90px * Tokens.scale;
+                    width: root.label-w;
                     text: @tr("File name");
                     color: Tokens.text-subtle;
                     vertical-alignment: center;
@@ -92,7 +108,7 @@ export component JExport inherits Rectangle {
             HorizontalLayout {
                 spacing: Tokens.space-panel-gap;
                 JText {
-                    width: 90px * Tokens.scale;
+                    width: root.label-w;
                     text: @tr("Save to");
                     color: Tokens.text-subtle;
                     vertical-alignment: center;
@@ -135,14 +151,14 @@ export component JExport inherits Rectangle {
                                 y: (parent.height - self.height) / 2;
                                 checked: true;
                             }
-                            JText {
-                                width: 80px * Tokens.scale;
+                            JQuietText {
+                                width: root.title-w;
                                 text: r.title;
                                 color: Tokens.text-strong;
                                 vertical-alignment: center;
                                 accessible-role: none;
                             }
-                            JText {
+                            JQuietText {
                                 may-elide: true;
                                 horizontal-stretch: 1;
                                 text: r.detail;

@@ -18,3 +18,19 @@ export component JText inherits Text {
             ? self.preferred-width > self.width + 0.5px
             : self.preferred-height > self.height + 0.5px);
 }
+
+// A JText hidden from assistive technology (its words are said by the
+// element around it). Slint gives the Text at a component's root its
+// role and label before an instance's `accessible-role: none` can drop
+// them, so the hidden kind is its own component with none at the root.
+export component JQuietText inherits Text {
+    in property <bool> may-elide: false;
+    accessible-role: none;
+    @testable out property <string> shown: self.text;
+    @testable out property <length> needs: self.wrap == TextWrap.no-wrap ? self.preferred-width : self.preferred-height;
+    @testable out property <length> has: self.wrap == TextWrap.no-wrap ? self.width : self.height;
+    @testable out property <bool> overflows: !self.may-elide && self.visible && self.text != ""
+        && (self.wrap == TextWrap.no-wrap
+            ? self.preferred-width > self.width + 0.5px
+            : self.preferred-height > self.height + 0.5px);
+}

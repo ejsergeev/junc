@@ -19,7 +19,7 @@ import { JEmptyState } from "../components/empty-state.slint";
 import { JInlineField } from "../components/inline-field.slint";
 import { JPicker, PickerItem } from "../components/picker.slint";
 import { CardItem, ChannelItem, ChannelRow } from "main.slint";
-import { JText } from "../components/text.slint";
+import { JText, JQuietText } from "../components/text.slint";
 
 // "From" or "To" over its card: the heading and what the app does.
 component Side inherits VerticalLayout {
@@ -191,7 +191,7 @@ export component CableScreen inherits Rectangle {
                 padding-right: root.pad;
                 padding-top: root.head-top;
                 spacing: Tokens.space-row-gap;
-                if !root.renaming: JText {
+                if !root.renaming: JQuietText {
                     may-elide: true;
                     text: root.title;
                     color: Tokens.text-strong;
@@ -393,8 +393,10 @@ export component CableScreen inherits Rectangle {
                             color: Tokens.text-subtle;
                             font-size: Tokens.type-body-small;
                             vertical-alignment: center;
+                            // The select (device names, which elide) gives
+                            // way before the hint's words.
                             overflow: elide;
-                            min-width: 0;
+                            min-width: self.preferred-width;
                         }
                         Rectangle { }
                     }

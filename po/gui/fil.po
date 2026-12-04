@@ -768,7 +768,7 @@ msgstr "Pakinggan ang Junction na ito sa isang output."
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
-msgstr "Magdagdag ng output ng pakikinig"
+msgstr "Magdagdag ng pakikinig"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "stereo"

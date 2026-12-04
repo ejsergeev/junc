@@ -26,7 +26,7 @@ import { JMeter } from "components/meter.slint";
 import { JSwitch } from "components/switch.slint";
 import { JSlider } from "components/slider.slint";
 import { JButton, JIconButton } from "components/button.slint";
-import { JText } from "components/text.slint";
+import { JText, JQuietText } from "components/text.slint";
 export { TipLayer } from "components/tooltip.slint";
 export { Tokens, View, Words, JunctionItem, CheckItem, SlotItem, PickerItem, CardItem, PortItem, LinkItem, ChannelItem, ImportItem }
 export { GalleryWindow } from "gallery.slint";
@@ -75,7 +75,7 @@ component SidebarRow inherits Rectangle {
         HorizontalLayout {
             height: 20px * Tokens.scale;
             spacing: Tokens.space-row-gap;
-            JText {
+            JQuietText {
                 may-elide: true;
                 text: root.item.name;
                 font-size: Tokens.type-title;
@@ -411,7 +411,10 @@ export component AppWindow inherits Window {
                             color: Tokens.text-strong;
                             font-size: Tokens.type-heading;
                             vertical-alignment: center;
-                            // A long translation gives way, not Settings.
+                            // A long translation gives way, not Settings
+                            // (every language fits; en_XA's +40 % does not
+                            // in a 240 px sidebar).
+                            may-elide: true;
                             overflow: elide;
                         }
                         Rectangle { horizontal-stretch: 1; }
@@ -428,9 +431,23 @@ export component AppWindow inherits Window {
                     }
                 }
                 // Board 20: PipeWire does not answer; nothing is routed.
-                if View.daemon-state == "waiting_for_pipewire": Rectangle {
-                    height: 28px * Tokens.scale;
+                if View.daemon-state == "waiting_for_pipewire": strip := Rectangle {
+                    // One line; two when the words do not fit beside each
+                    // other (a long language).
+                    property <bool> stack: down-probe.preferred-width + paused-probe.preferred-width
+                        + 6px + 12px + 2 * Tokens.space-panel-pad > self.width;
+                    height: (self.stack ? 44px : 28px) * Tokens.scale;
                     background: Tokens.status-urgent.with-alpha(0.08);
+                    down-probe := Text {
+                        visible: false;
+                        text: @tr("Audio service down");
+                        font-size: Tokens.type-body-small;
+                    }
+                    paused-probe := Text {
+                        visible: false;
+                        text: @tr("routing paused");
+                        font-size: Tokens.type-body-small;
+                    }
                     Rectangle {
                         y: 0;
                         height: Tokens.border;
@@ -441,29 +458,40 @@ export component AppWindow inherits Window {
                         height: Tokens.border;
                         background: Tokens.status-urgent;
                     }
-                    HorizontalLayout {
+                    VerticalLayout {
                         padding-left: Tokens.space-panel-pad;
                         padding-right: Tokens.space-panel-pad;
-                        spacing: 6px;
-                        Rectangle {
-                            width: 6px;
-                            height: 6px;
-                            y: (parent.height - self.height) / 2;
-                            background: Tokens.status-urgent;
+                        alignment: center;
+                        HorizontalLayout {
+                            spacing: 6px;
+                            Rectangle {
+                                width: 6px;
+                                height: 6px;
+                                y: (parent.height - self.height) / 2;
+                                background: Tokens.status-urgent;
+                            }
+                            JText {
+                                text: @tr("Audio service down");
+                                color: Tokens.status-urgent;
+                                font-size: Tokens.type-body-small;
+                                vertical-alignment: center;
+                                horizontal-stretch: 1;
+                                overflow: elide;
+                            }
+                            if !strip.stack: JText {
+                                text: @tr("routing paused");
+                                color: Tokens.text-subtle;
+                                font-size: Tokens.type-body-small;
+                                vertical-alignment: center;
+                            }
                         }
-                        JText {
-                            text: @tr("Audio service down");
-                            color: Tokens.status-urgent;
-                            font-size: Tokens.type-body-small;
-                            vertical-alignment: center;
-                            horizontal-stretch: 1;
-                            overflow: elide;
-                        }
-                        JText {
-                            text: @tr("routing paused");
-                            color: Tokens.text-subtle;
-                            font-size: Tokens.type-body-small;
-                            vertical-alignment: center;
+                        if strip.stack: HorizontalLayout {
+                            padding-left: 12px;
+                            JText {
+                                text: @tr("routing paused");
+                                color: Tokens.text-subtle;
+                                font-size: Tokens.type-body-small;
+                            }
                         }
                     }
                 }
@@ -773,7 +801,7 @@ export component AppWindow inherits Window {
                 ? self.row-top + 34px * Tokens.scale
                 : max(8px, self.row-top - self.preferred-height - 4px);
             height: self.preferred-height;
-            width: 240px * Tokens.scale;
+            menu-width: 240px;
             title: parent.item.name;
             cursor <=> View.menu-cursor;
             items: [

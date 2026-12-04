@@ -5,7 +5,7 @@
 // fill and border (board 16).
 
 import { Tokens } from "../tokens.slint";
-import { JText } from "text.slint";
+import { JText, JQuietText } from "text.slint";
 
 export component JRadioGroup inherits Rectangle {
     forward-focus: keys;
@@ -63,14 +63,14 @@ export component JRadioGroup inherits Rectangle {
                         background: Tokens.accent;
                     }
                 }
-                JText {
+                JQuietText {
                     text: o;
                     vertical-alignment: center;
                     color: keys.has-focus && i == root.selected ? Tokens.accent : Tokens.text-default;
                     horizontal-stretch: 1;
                     accessible-role: none;
                 }
-                if i < root.details.length: JText {
+                if i < root.details.length: JQuietText {
                     text: root.details[i];
                     vertical-alignment: center;
                     color: Tokens.text-subtle;

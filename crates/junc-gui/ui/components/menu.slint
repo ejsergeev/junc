@@ -5,7 +5,7 @@
 
 import { Tokens } from "../tokens.slint";
 import { JIcon } from "icon.slint";
-import { JText } from "text.slint";
+import { JText, JQuietText } from "text.slint";
 
 export struct MenuItem {
     text: string,
@@ -31,7 +31,10 @@ export component JMenu inherits Rectangle {
     callback activated(int);
     callback closed();
 
-    width: 320px * Tokens.scale;
+    // 320 (Spec), 240 for the context menus; wider when a long language's
+    // row needs it.
+    in property <length> menu-width: 320px;
+    width: max(root.menu-width * Tokens.scale, probe.preferred-width + 2 * Tokens.space-control-pad-x + 12px);
     background: Tokens.surface-window;
     border-width: Tokens.border-popover;
     border-color: Tokens.accent;
@@ -43,6 +46,29 @@ export component JMenu inherits Rectangle {
         if i < root.items.length && root.items[i].enabled { root.activated(i); }
     }
 
+    // Its widest row: icon, text and shortcut, or the detail line.
+    probe := VerticalLayout {
+        visible: false;
+        height: 0;
+        for item in root.items: HorizontalLayout {
+            spacing: item.icon != "" ? 10px * Tokens.scale : Tokens.space-row-gap;
+            if item.icon != "": Rectangle { width: 14px * Tokens.scale; }
+            VerticalLayout {
+                HorizontalLayout {
+                    spacing: Tokens.space-row-gap;
+                    Text { text: item.text; }
+                    if item.shortcut != "": Text {
+                        text: item.shortcut;
+                        font-size: Tokens.type-body-small;
+                    }
+                }
+                Text {
+                    text: item.detail;
+                    font-size: Tokens.type-body-small;
+                }
+            }
+        }
+    }
     keys := FocusScope {
         key-pressed(e) => {
             if e.text == Key.DownArrow { root.cursor = min(root.cursor + 1, root.items.length - 1); return accept; }
@@ -118,7 +144,7 @@ export component JMenu inherits Rectangle {
                         horizontal-stretch: 1;
                         HorizontalLayout {
                             spacing: Tokens.space-row-gap;
-                            JText {
+                            JQuietText {
                                 text: item.text;
                                 horizontal-stretch: 1;
                                 vertical-alignment: center;
@@ -127,7 +153,7 @@ export component JMenu inherits Rectangle {
                                     : item.icon != "" ? Tokens.text-strong : Tokens.text-default;
                                 accessible-role: none;
                             }
-                            if item.shortcut != "": JText {
+                            if item.shortcut != "": JQuietText {
                                 text: item.shortcut;
                                 horizontal-stretch: 0;
                                 vertical-alignment: center;
@@ -136,7 +162,7 @@ export component JMenu inherits Rectangle {
                                 accessible-role: none;
                             }
                         }
-                        if item.detail != "": JText {
+                        if item.detail != "": JQuietText {
                             text: item.detail;
                             color: Tokens.text-subtle;
                             font-size: Tokens.type-body-small;

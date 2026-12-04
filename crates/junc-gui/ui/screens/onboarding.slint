@@ -12,7 +12,7 @@ import { JCheckRow, CheckWords } from "../components/check-row.slint";
 import { JLogo } from "../components/logo.slint";
 import { CheckItem, SlotItem } from "../view.slint";
 import { JPicker, PickerItem } from "../components/picker.slint";
-import { JText } from "../components/text.slint";
+import { JText, JQuietText } from "../components/text.slint";
 
 export component OnboardingCheck inherits Rectangle {
     in property <[CheckItem]> checks;
@@ -128,7 +128,7 @@ export component OnboardingCheck inherits Rectangle {
                 font-size: Tokens.type-body-small;
                 horizontal-alignment: right;
                 vertical-alignment: center;
-                overflow: elide;
+                wrap: word-wrap;
             }
         }
     }
@@ -184,21 +184,21 @@ component TemplateCard inherits Rectangle {
             spacing: 6px * Tokens.scale;
             alignment: start;
             horizontal-stretch: 1;
-            JText {
+            JQuietText {
                 text: root.item.title;
                 font-size: Tokens.type-title;
                 line-height-factor: Tokens.line-title;
                 color: root.current ? Tokens.accent : Tokens.text-strong;
                 accessible-role: none;
             }
-            JText {
+            JQuietText {
                 text: root.item.text;
                 color: Tokens.text-default;
                 line-height-factor: Tokens.line-block;
                 wrap: word-wrap;
                 accessible-role: none;
             }
-            JText {
+            JQuietText {
                 text: root.item.example;
                 color: Tokens.text-subtle;
                 font-size: Tokens.type-body-small;

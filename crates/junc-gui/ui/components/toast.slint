@@ -8,7 +8,7 @@
 import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "icon.slint";
 import { JButton, JIconButton } from "button.slint";
-import { JText } from "text.slint";
+import { JText, JQuietText } from "text.slint";
 
 export component JToast inherits Rectangle {
     in property <string> text;
@@ -60,7 +60,7 @@ export component JToast inherits Rectangle {
             size: 14px * Tokens.scale;
             color: Tokens.accent;
         }
-        JText {
+        JQuietText {
             text: root.text;
             color: Tokens.text-strong;
             vertical-alignment: center;

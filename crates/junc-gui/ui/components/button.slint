@@ -13,7 +13,7 @@ import { Tokens } from "../tokens.slint";
 import { ControlState } from "state.slint";
 import { TipLayer } from "tooltip.slint";
 import { JIcon } from "icon.slint";
-import { JText } from "text.slint";
+import { JText, JQuietText } from "text.slint";
 
 export component JButton inherits Rectangle {
     forward-focus: focus;
@@ -173,7 +173,7 @@ export component JButton inherits Rectangle {
             size: root.icon-size;
             color: label.color;
         }
-        label := JText {
+        label := JQuietText {
             horizontal-stretch: root.spread ? 1 : 0;
             overflow: elide;
             text: root.text;

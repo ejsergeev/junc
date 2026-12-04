@@ -8,7 +8,7 @@ import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "icon.slint";
 import { JButton } from "button.slint";
 import { JCheckBox } from "check.slint";
-import { JText } from "text.slint";
+import { JText, JQuietText } from "text.slint";
 
 export struct ImportItem {
     id: string,
@@ -79,14 +79,14 @@ component ImportRow inherits Rectangle {
             alignment: center;
             spacing: 2px;
             horizontal-stretch: 1;
-            JText {
+            JQuietText {
                 may-elide: true;
                 text: root.item.name;
                 color: focus.has-focus ? Tokens.accent : Tokens.text-strong;
                 overflow: elide;
                 accessible-role: none;
             }
-            JText {
+            JQuietText {
                 may-elide: true;
                 text: root.kind-word + " · " + root.what;
                 color: Tokens.text-subtle;
@@ -95,7 +95,7 @@ component ImportRow inherits Rectangle {
                 accessible-role: none;
             }
         }
-        JText {
+        JQuietText {
             text: @tr("Import as");
             color: Tokens.text-subtle;
             font-size: Tokens.type-body-small;

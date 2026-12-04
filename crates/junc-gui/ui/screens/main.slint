@@ -25,7 +25,7 @@ import { JRadioGroup } from "../components/radio-group.slint";
 import { JSelect } from "../components/select.slint";
 import { JSwitch } from "../components/switch.slint";
 import { JCheckBox } from "../components/check.slint";
-import { JText } from "../components/text.slint";
+import { JText, JQuietText } from "../components/text.slint";
 
 export struct ChannelItem {
     number: int,
@@ -182,7 +182,7 @@ component ColumnHeading inherits Rectangle {
         width: root.width - Tokens.size-control - Tokens.space-row-gap;
         alignment: start;
         spacing: 4px * Tokens.scale;
-        JText {
+        JQuietText {
             may-elide: true;
             text: root.title;
             color: Tokens.text-strong;
@@ -191,7 +191,7 @@ component ColumnHeading inherits Rectangle {
             overflow: elide;
             accessible-role: none;
         }
-        count-text := JText {
+        count-text := JQuietText {
             may-elide: true;
             property <length> full: measure.preferred-width;
             text: self.full <= self.width ? root.count : root.short;
@@ -203,7 +203,7 @@ component ColumnHeading inherits Rectangle {
         }
     }
     // Measures `count` at the heading's type, unseen.
-    measure := JText {
+    measure := JQuietText {
         visible: false;
         text: root.count;
         font-size: Tokens.type-body-small;
@@ -262,7 +262,7 @@ component AddBus inherits Rectangle {
         lay := VerticalLayout {
             padding: Tokens.space-popup-pad;
             spacing: Tokens.space-row-gap;
-            JText {
+            JQuietText {
                 text: @tr("Add Bus channels");
                 color: Tokens.text-strong;
                 font-size: Tokens.type-title;
@@ -341,7 +341,7 @@ component InputOptions inherits Rectangle {
         VerticalLayout {
             padding: Tokens.space-popup-pad;
             spacing: Tokens.space-row-gap;
-            JText {
+            JQuietText {
                 may-elide: true;
                 text: @tr("{0} options", root.title);
                 color: Tokens.text-strong;
@@ -362,7 +362,7 @@ component InputOptions inherits Rectangle {
                 }
                 VerticalLayout {
                     spacing: 4px * Tokens.scale;
-                    JText {
+                    JQuietText {
                         text: @tr("Exclusive");
                         color: Tokens.text-strong;
                         accessible-role: none;
@@ -395,7 +395,7 @@ component InputOptions inherits Rectangle {
                     position: ch.position;
                     accessible-role: none;
                 }
-                JText {
+                JQuietText {
                     text: "→";
                     height: Tokens.size-control;
                     color: Tokens.text-subtle;
@@ -490,7 +490,7 @@ component DefaultMenu inherits Rectangle {
                     size: 14px * Tokens.scale;
                     checked: row.on;
                 }
-                JText {
+                JQuietText {
                     text: row.text;
                     color: line.current ? Tokens.accent : Tokens.text-default;
                     vertical-alignment: center;
@@ -503,7 +503,7 @@ component DefaultMenu inherits Rectangle {
             padding-right: Tokens.space-control-pad-x;
             padding-top: 6px * Tokens.scale;
             padding-bottom: 4px * Tokens.scale;
-            JText {
+            JQuietText {
                 text: @tr("Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default.");
                 color: Tokens.text-subtle;
                 font-size: Tokens.type-body-small;
@@ -516,6 +516,45 @@ component DefaultMenu inherits Rectangle {
 }
 
 export component MainScreen inherits Rectangle {
+    // The multichannel rows' label columns: as wide as their widest label
+    // (two-digit channels) in the language, at least the design's 48 and 72.
+    property <length> in-w: max(48px * Tokens.scale, in-probe.preferred-width);
+    property <length> in-group-w: max(72px * Tokens.scale, in-group-probe.preferred-width);
+    in-probe := Text {
+        visible: false;
+        text: @tr("In {0}", 88);
+        font-size: Tokens.type-body;
+    }
+    in-group-probe := Text {
+        visible: false;
+        text: @tr("In {0}–{1}", 88, 88);
+        font-size: Tokens.type-body;
+    }
+    // The multichannel card's counts at their widest (two- and
+    // three-digit numbers), to choose the long or short form.
+    property <length> counts-w: counts-probe.preferred-width;
+    property <length> of-linked-w: of-linked-probe.preferred-width;
+    property <length> ch-w: ch-probe.preferred-width;
+    ch-probe := Text {
+        visible: false;
+        text: @tr("{0} ch", 8);
+        font-size: Tokens.type-body-small;
+    }
+    property <length> badge-w: max(badge-probe.min-width, badge-probe.preferred-width);
+    counts-probe := Text {
+        visible: false;
+        text: @tr("{0} ch", 888) + " · " + @tr("{0} linked", 888);
+        font-size: Tokens.type-body-small;
+    }
+    of-linked-probe := Text {
+        visible: false;
+        text: @tr("{0} of {1} linked", 8, 8);
+        font-size: Tokens.type-body-small;
+    }
+    badge-probe := JBadge {
+        visible: false;
+        text: @tr("Pro Audio");
+    }
     // The Junction.
     in property <string> title;
     in property <string> node;
@@ -629,7 +668,7 @@ export component MainScreen inherits Rectangle {
     in-out property <bool> defaults-open;
     // Where the Default button sits: after the title and the pencil.
     property <length> defaults-x: root.pad + title-width.preferred-width + 2 * Tokens.space-row-gap + Tokens.size-control;
-    title-width := JText {
+    title-width := JQuietText {
         visible: false;
         text: root.title;
         font-size: Tokens.type-display;
@@ -713,7 +752,7 @@ export component MainScreen inherits Rectangle {
                 padding-right: root.pad;
                 padding-top: root.head-top;
                 spacing: Tokens.space-row-gap;
-                if !root.renaming: JText {
+                if !root.renaming: JQuietText {
                     may-elide: true;
                     text: root.title;
                     color: Tokens.text-strong;
@@ -749,7 +788,9 @@ export component MainScreen inherits Rectangle {
                     }
                 }
                 // Board 11 has no Default menu until something feeds it.
+                // Never narrower than its label: the title elides first.
                 if root.apps + root.devices > 0: JButton {
+                    min-width: self.preferred-width;
                     y: root.head-top + (root.head-row - self.height) / 2;
                     text: root.default-role == "input" ? @tr("Default input")
                         : root.default-role == "output" ? @tr("Default output") : @tr("Default");
@@ -780,6 +821,7 @@ export component MainScreen inherits Rectangle {
                 width: parent.width - 2 * root.pad;
                 kind: "error";
                 text: root.config-error;
+                may-elide: true;
                 action: @tr("Open file");
                 secondary: @tr("Dismiss");
                 secondary-key: "Esc";
@@ -976,6 +1018,9 @@ export component MainScreen inherits Rectangle {
                 // Board 36: many channels, in groups of eight.
                 if c.rows.length > 0: VerticalLayout {
                     spacing: 0;
+                    // In a long language, where the counts do not fit
+                    // the card, only the linked count (the groups show
+                    // how many channels there are).
                     HorizontalLayout {
                         height: 20px * Tokens.scale;
                         spacing: 6px;
@@ -985,7 +1030,9 @@ export component MainScreen inherits Rectangle {
                             text: @tr("Pro Audio");
                         }
                         JText {
-                            text: @tr("{0} ch", c.total) + " · " + @tr("{0} linked", c.linked);
+                            text: root.counts-w + (c.pro-audio ? root.badge-w + 6px : 0) + 20px * Tokens.scale + 2 * Tokens.border <= c.w
+                                ? @tr("{0} ch", c.total) + " · " + @tr("{0} linked", c.linked)
+                                : @tr("{0} linked", c.linked);
                             color: Tokens.text-subtle;
                             font-size: Tokens.type-body-small;
                             vertical-alignment: center;
@@ -1006,13 +1053,16 @@ export component MainScreen inherits Rectangle {
                                 color: Tokens.text-subtle;
                             }
                             JText {
-                                width: 72px * Tokens.scale;
+                                width: root.in-group-w;
                                 text: @tr("In {0}–{1}", row.first, row.last);
                                 color: Tokens.text-strong;
                                 font-size: Tokens.type-body;
                                 vertical-alignment: center;
                             }
-                            if !row.expanded: HorizontalLayout {
+                            // The group's meters, where they fit beside
+                            // its label and count (not in en_XA).
+                            if !row.expanded && root.in-group-w + root.ch-w + 12px + 4 * 6px + row.meters.length * 8px
+                                + 20px * Tokens.scale + 2 * Tokens.border <= c.w: HorizontalLayout {
                                 spacing: 2px;
                                 for m in row.meters: Rectangle {
                                     width: 6px;
@@ -1028,8 +1078,12 @@ export component MainScreen inherits Rectangle {
                             }
                             Rectangle { horizontal-stretch: 1; }
                             JText {
-                                text: row.expanded ? @tr("{0} of {1} linked", row.linked, row.last - row.first + 1)
-                                    : @tr("{0} ch", row.last - row.first + 1);
+                                // "2 of 8 linked", or "2 linked" where that
+                                // does not fit (a long language).
+                                text: !row.expanded ? @tr("{0} ch", row.last - row.first + 1)
+                                    : root.of-linked-w + root.in-group-w + 12px + 3 * 6px + 20px * Tokens.scale + 2 * Tokens.border <= c.w
+                                    ? @tr("{0} of {1} linked", row.linked, row.last - row.first + 1)
+                                    : @tr("{0} linked", row.linked);
                                 color: Tokens.text-subtle;
                                 font-size: Tokens.type-body-small;
                                 vertical-alignment: center;
@@ -1039,7 +1093,7 @@ export component MainScreen inherits Rectangle {
                             padding-left: 24px * Tokens.scale;
                             spacing: Tokens.space-row-gap;
                             JText {
-                                width: 48px * Tokens.scale;
+                                width: root.in-w;
                                 text: @tr("In {0}", row.first);
                                 color: Tokens.text-subtle;
                                 font-size: Tokens.type-body;
@@ -1122,7 +1176,7 @@ export component MainScreen inherits Rectangle {
                 JMenu {
                     x: root.card-menu-x;
                     y: root.card-menu-y;
-                    width: 240px * Tokens.scale;
+                    menu-width: 240px;
                     height: self.preferred-height;
                     title: root.card-menu-title;
                     items: root.card-menu-column == 0 ? [
@@ -1309,6 +1363,8 @@ export component MainScreen inherits Rectangle {
         TouchArea { clicked => { root.picker-closed(); } }
         picker := JPicker {
             x: root.picker-listen ? root.pad + root.col-x2 + root.col-w2 - self.width : root.pad + root.col-x0;
+            // Wider for a long search hint, never past the window's padding.
+            room: root.picker-listen ? root.col-x2 + root.col-w2 : root.width - 2 * root.pad - root.col-x0;
             // 46 px under the heading's top (design), or the stacked
             // Listen heading's in the canvas.
             // Never so low that fewer than four rows fit.

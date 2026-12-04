@@ -1116,28 +1116,6 @@ fn link(spec: &str, keys: bool, app: &Rc<RefCell<App>>) -> bool {
     true
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn the_default_scenario_settles_like_juncd() {
-        let s = load("default").expect("scenario");
-        assert_eq!((s.theme.as_str(), s.size), ("dark", (1440, 900)));
-        let d = s.describe.expect("juncd up");
-        let names: Vec<&str> = d.junctions.iter().map(|j| j.name.as_str()).collect();
-        assert_eq!(names, ["Virtual Mic for Zoom", "Firefox → OBS"]);
-        let status = |i: usize| serde_json::to_value(d.junctions[i].status).expect("json");
-        assert_eq!(status(0), "active", "settled, not still being built");
-        assert!(
-            d.capture_apps.iter().any(|a| a == "Spotify"),
-            "{:?}",
-            d.capture_apps
-        );
-        assert!(load("no-such-scenario").is_err());
-    }
-}
-
 /// Every text of the window that does not fit (plan V2): JText's
 /// `overflows`, with its string and the room it needs and has, in logical
 /// pixels. Debug builds only (Slint keeps the testable properties there).
@@ -1163,5 +1141,72 @@ pub fn overflowing(w: &crate::ui::AppWindow) -> Vec<String> {
             out.push(line);
         }
     }
+    out.extend(spilling(w));
     out
+}
+
+/// Texts that fit their own box but stick out of an element around them:
+/// a row whose texts together are wider than the dialog holding it (a
+/// layout cannot shrink a text that does not wrap or elide).
+fn spilling(w: &crate::ui::AppWindow) -> Vec<String> {
+    use i_slint_backend_testing::ElementQuery;
+    let is_text = |e: &i_slint_backend_testing::ElementHandle| {
+        e.testable_property_value("shown")
+            .is_some_and(|s| !s.is_empty())
+    };
+    // Per text (its string and place), the innermost box it leaves.
+    let mut out = std::collections::BTreeMap::<(String, i64, i64), (f32, String)>::new();
+    let boxes = ElementQuery::from_root(w)
+        .match_descendants()
+        .match_predicate(|e| e.layout_kind().is_none() && e.size().width > 0.0)
+        .find_all();
+    for b in boxes {
+        if b.type_name().is_some_and(|t| t.contains("Flickable")) {
+            continue;
+        }
+        let (bx, bw) = (b.absolute_position().x, b.size().width);
+        for t in b.query_descendants().match_predicate(is_text).find_all() {
+            let (p, tw) = (t.absolute_position(), t.size().width);
+            let past = (p.x + tw) - (bx + bw);
+            if past <= 0.5 {
+                continue;
+            }
+            let shown = t
+                .testable_property_value("shown")
+                .unwrap_or_default()
+                .to_string();
+            let line = format!(
+                "{shown:?} runs {past} px past its {} ({})",
+                b.type_name().unwrap_or_default(),
+                b.id().unwrap_or_default()
+            );
+            let key = (shown, p.x as i64, p.y as i64);
+            if out.get(&key).is_none_or(|(w, _)| bw < *w) {
+                out.insert(key, (bw, line));
+            }
+        }
+    }
+    out.into_values().map(|(_, line)| line).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_default_scenario_settles_like_juncd() {
+        let s = load("default").expect("scenario");
+        assert_eq!((s.theme.as_str(), s.size), ("dark", (1440, 900)));
+        let d = s.describe.expect("juncd up");
+        let names: Vec<&str> = d.junctions.iter().map(|j| j.name.as_str()).collect();
+        assert_eq!(names, ["Virtual Mic for Zoom", "Firefox → OBS"]);
+        let status = |i: usize| serde_json::to_value(d.junctions[i].status).expect("json");
+        assert_eq!(status(0), "active", "settled, not still being built");
+        assert!(
+            d.capture_apps.iter().any(|a| a == "Spotify"),
+            "{:?}",
+            d.capture_apps
+        );
+        assert!(load("no-such-scenario").is_err());
+    }
 }

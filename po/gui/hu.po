@@ -662,7 +662,7 @@ msgstr "{0}. csatorna ide küld:"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Remove input"
-msgstr "Bemenet eltávolítása"
+msgstr "Bemenet törlése"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "Default device"
@@ -768,7 +768,7 @@ msgstr "Hallgasd ezt a Junctiont egy kimeneten."
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
-msgstr "Belehallgató kimenet hozzáadása"
+msgstr "Belehallgatás hozzáadása"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "stereo"

@@ -27,13 +27,13 @@ import { JCheckRow } from "components/check-row.slint";
 import { JBanner } from "components/banner.slint";
 import { JToast } from "components/toast.slint";
 import { JLanguageRow } from "components/language-row.slint";
-import { JText } from "components/text.slint";
+import { JText, JQuietText } from "components/text.slint";
 
 component Row inherits HorizontalLayout {
     in property <string> name;
     spacing: Tokens.space-panel-gap;
     alignment: start;
-    JText {
+    JQuietText {
         text: root.name;
         width: 140px;
         color: Tokens.text-strong;

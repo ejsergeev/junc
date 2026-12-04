@@ -7,12 +7,15 @@
 
 import { Tokens } from "../tokens.slint";
 import { JButton } from "button.slint";
-import { JText } from "text.slint";
+import { JText, JQuietText } from "text.slint";
 
 export component JBanner inherits Rectangle {
     // "neutral", "warning", "error"
     in property <string> kind: "neutral";
     in property <string> text;
+    // The text carries data of any length (a parser's message): it may
+    // elide, like the names elsewhere.
+    in property <bool> may-elide;
     in property <string> action;
     // The action's key, drawn as a chip on its button (board 18).
     in property <string> action-key;
@@ -51,7 +54,8 @@ export component JBanner inherits Rectangle {
             y: (parent.height - self.height) / 2;
             background: root.tone;
         }
-        JText {
+        JQuietText {
+            may-elide: root.may-elide;
             text: root.text;
             horizontal-stretch: 1;
             vertical-alignment: center;

@@ -15,7 +15,7 @@ import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "icon.slint";
 import { JButton } from "button.slint";
 import { ControlState } from "state.slint";
-import { JText } from "text.slint";
+import { JText, JQuietText } from "text.slint";
 
 export struct PickerItem {
     // Caption shown above this item when it starts a group.
@@ -63,7 +63,11 @@ export component JPicker inherits Rectangle {
     in property <length> panel-width: 320px;
     // At most this wide: a narrow window keeps the dialog inside it.
     in property <length> room: 100000px;
-    width: min(root.panel-width * Tokens.scale, root.room);
+    // Wider when the search hint needs it (a long language), never past
+    // `room`.
+    property <length> fit: hint.preferred-width + Tokens.space-control-pad-x + 22px * Tokens.scale
+        + Tokens.space-control-pad-x + 2 * (Tokens.space-popup-pad + Tokens.border-popover + Tokens.border);
+    width: min(max(root.panel-width * Tokens.scale, root.fit), root.room);
     background: Tokens.surface-window;
     border-width: Tokens.border-popover;
     border-color: Tokens.accent;
@@ -142,7 +146,8 @@ export component JPicker inherits Rectangle {
                     reject
                 }
             }
-            if root.search == "": JText {
+            hint := JQuietText {
+                visible: root.search == "";
                 x: parent.text-x;
                 width: parent.width - parent.text-x - Tokens.space-control-pad-x;
                 horizontal-alignment: left;
@@ -214,7 +219,7 @@ export component JPicker inherits Rectangle {
                         size: 14px * Tokens.scale;
                         color: item.added ? Tokens.text-subtle : i == root.cursor ? Tokens.accent : Tokens.text-default;
                     }
-                    JText {
+                    JQuietText {
                         may-elide: true;
                         text: item.text;
                         vertical-alignment: center;
@@ -223,7 +228,7 @@ export component JPicker inherits Rectangle {
                         color: item.added ? Tokens.text-subtle : i == root.cursor ? Tokens.accent : Tokens.text-default;
                         accessible-role: none;
                     }
-                    JText {
+                    JQuietText {
                         text: item.added ? @tr("added") : item.detail;
                         vertical-alignment: center;
                         color: Tokens.text-subtle;
