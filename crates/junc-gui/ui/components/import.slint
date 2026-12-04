@@ -8,6 +8,7 @@ import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "icon.slint";
 import { JButton } from "button.slint";
 import { JCheckBox } from "check.slint";
+import { JText } from "text.slint";
 
 export struct ImportItem {
     id: string,
@@ -78,13 +79,15 @@ component ImportRow inherits Rectangle {
             alignment: center;
             spacing: 2px;
             horizontal-stretch: 1;
-            Text {
+            JText {
+                may-elide: true;
                 text: root.item.name;
                 color: focus.has-focus ? Tokens.accent : Tokens.text-strong;
                 overflow: elide;
                 accessible-role: none;
             }
-            Text {
+            JText {
+                may-elide: true;
                 text: root.kind-word + " · " + root.what;
                 color: Tokens.text-subtle;
                 font-size: Tokens.type-body-small;
@@ -92,7 +95,7 @@ component ImportRow inherits Rectangle {
                 accessible-role: none;
             }
         }
-        Text {
+        JText {
             text: @tr("Import as");
             color: Tokens.text-subtle;
             font-size: Tokens.type-body-small;
@@ -158,13 +161,13 @@ export component JImport inherits Rectangle {
         VerticalLayout {
             padding: Tokens.space-panel-pad;
             spacing: Tokens.space-panel-gap;
-            Text {
+            JText {
                 text: @tr("Import existing setups");
                 font-size: Tokens.type-heading;
                 line-height-factor: Tokens.line-heading;
                 color: Tokens.text-strong;
             }
-            Text {
+            JText {
                 text: @tr("Found in the running PipeWire graph. Imported setups become Junctions or Cables that JUNC keeps alive; remove the old modules yourself when you're happy.");
                 color: Tokens.text-default;
                 line-height-factor: Tokens.line-block;
@@ -181,7 +184,7 @@ export component JImport inherits Rectangle {
                         toggled => { root.toggled(i); }
                         cable(on) => { root.cable(i, on); }
                     }
-                    if root.items.length == 0: Text {
+                    if root.items.length == 0: JText {
                         height: 52px * Tokens.scale;
                         text: root.scanning ? @tr("Looking for setups…") : @tr("No null sinks or loopbacks to import.");
                         color: Tokens.text-subtle;

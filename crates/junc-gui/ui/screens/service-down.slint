@@ -9,6 +9,7 @@ import { JIcon, Icons } from "../components/icon.slint";
 import { JButton } from "../components/button.slint";
 import { JCheckRow } from "../components/check-row.slint";
 import { CheckItem } from "../view.slint";
+import { JText } from "../components/text.slint";
 
 export component ServiceDown inherits Rectangle {
     in property <[CheckItem]> checks;
@@ -64,7 +65,7 @@ export component ServiceDown inherits Rectangle {
                         color: Tokens.status-urgent;
                     }
                 }
-                Text {
+                JText {
                     text: @tr("Can't reach the audio service");
                     color: Tokens.text-strong;
                     font-size: Tokens.type-display;
@@ -72,7 +73,7 @@ export component ServiceDown inherits Rectangle {
                     accessible-role: AccessibleRole.text;
                 }
             }
-            Text {
+            JText {
                 text: @tr("Your Junctions are saved. Nothing is routed until PipeWire answers again.");
                 color: Tokens.text-default;
                 font-size: Tokens.type-lede;
@@ -136,7 +137,7 @@ export component ServiceDown inherits Rectangle {
                     shortcut: "L";
                     clicked => { root.open-logs(); }
                 }
-                Text {
+                JText {
                     horizontal-stretch: 1;
                     text: root.checking ? @tr("Checking…") : @tr("Opens {0}", "journalctl --user -u juncd");
                     color: Tokens.text-subtle;

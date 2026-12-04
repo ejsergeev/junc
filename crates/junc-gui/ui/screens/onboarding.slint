@@ -12,6 +12,7 @@ import { JCheckRow, CheckWords } from "../components/check-row.slint";
 import { JLogo } from "../components/logo.slint";
 import { CheckItem, SlotItem } from "../view.slint";
 import { JPicker, PickerItem } from "../components/picker.slint";
+import { JText } from "../components/text.slint";
 
 export component OnboardingCheck inherits Rectangle {
     in property <[CheckItem]> checks;
@@ -43,7 +44,7 @@ export component OnboardingCheck inherits Rectangle {
         width: min(680px * Tokens.scale, parent.width - 48px);
         height: self.preferred-height;
         spacing: Tokens.space-panel-gap;
-        Text {
+        JText {
             text: @tr("Step {0} of {1}", 1, 2) + " · " + @tr("System check");
             color: Tokens.text-subtle;
             font-size: Tokens.type-body-small;
@@ -53,7 +54,7 @@ export component OnboardingCheck inherits Rectangle {
             spacing: 14px * Tokens.scale;
             alignment: start;
             JLogo { size: 32px * Tokens.scale; }
-            Text {
+            JText {
                 text: @tr("Welcome to JUNC");
                 color: Tokens.text-strong;
                 font-size: Tokens.type-display;
@@ -61,7 +62,7 @@ export component OnboardingCheck inherits Rectangle {
                 accessible-role: AccessibleRole.text;
             }
         }
-        Text {
+        JText {
             text: @tr("JUNC builds on PipeWire. Checking that the pieces it needs are installed and running.");
             color: Tokens.text-default;
             font-size: Tokens.type-lede;
@@ -92,7 +93,7 @@ export component OnboardingCheck inherits Rectangle {
                         copy(t) => { root.copy(t); }
                     }
                 }
-                if root.checks.length == 0: Text {
+                if root.checks.length == 0: JText {
                     height: 44px * Tokens.scale;
                     text: root.checking ? @tr("Checking…") : @tr("junc doctor did not answer.");
                     color: Tokens.text-subtle;
@@ -120,7 +121,7 @@ export component OnboardingCheck inherits Rectangle {
                 enabled: root.passed;
                 clicked => { root.continue(); }
             }
-            Text {
+            JText {
                 horizontal-stretch: 1;
                 text: root.checking ? @tr("Checking…") : root.passed ? "" : @tr("Install the missing package, then Re-check");
                 color: Tokens.text-subtle;
@@ -183,21 +184,21 @@ component TemplateCard inherits Rectangle {
             spacing: 6px * Tokens.scale;
             alignment: start;
             horizontal-stretch: 1;
-            Text {
+            JText {
                 text: root.item.title;
                 font-size: Tokens.type-title;
                 line-height-factor: Tokens.line-title;
                 color: root.current ? Tokens.accent : Tokens.text-strong;
                 accessible-role: none;
             }
-            Text {
+            JText {
                 text: root.item.text;
                 color: Tokens.text-default;
                 line-height-factor: Tokens.line-block;
                 wrap: word-wrap;
                 accessible-role: none;
             }
-            Text {
+            JText {
                 text: root.item.example;
                 color: Tokens.text-subtle;
                 font-size: Tokens.type-body-small;
@@ -257,19 +258,19 @@ export component OnboardingTemplates inherits Rectangle {
         width: min(680px * Tokens.scale, parent.width - 48px);
         height: self.preferred-height;
         spacing: Tokens.space-panel-gap;
-        Text {
+        JText {
             text: @tr("Step {0} of {1}", 2, 2) + " · " + @tr("Start");
             color: Tokens.text-subtle;
             font-size: Tokens.type-body-small;
             line-height-factor: Tokens.line-small;
         }
-        Text {
+        JText {
             text: @tr("Pick a starting point");
             color: Tokens.text-strong;
             font-size: Tokens.type-display;
             accessible-role: AccessibleRole.text;
         }
-        Text {
+        JText {
             text: @tr("Everything is editable afterwards. Your audio stack checked out.");
             color: Tokens.text-default;
             font-size: Tokens.type-lede;
@@ -298,7 +299,7 @@ export component OnboardingTemplates inherits Rectangle {
                 shortcut: "Esc";
                 clicked => { root.back(); }
             }
-            Text {
+            JText {
                 horizontal-stretch: 1;
                 text: "↑ ↓ ← → " + @tr("choose");
                 color: Tokens.text-subtle;
@@ -358,19 +359,19 @@ export component OnboardingSlots inherits Rectangle {
         width: min(680px * Tokens.scale, parent.width - 48px);
         height: self.preferred-height;
         spacing: Tokens.space-panel-gap;
-        Text {
+        JText {
             text: @tr("Step {0} of {1}", 2, 2) + " · " + root.title;
             color: Tokens.text-subtle;
             font-size: Tokens.type-body-small;
             line-height-factor: Tokens.line-small;
         }
-        Text {
+        JText {
             text: root.title;
             color: Tokens.text-strong;
             font-size: Tokens.type-display;
             accessible-role: AccessibleRole.text;
         }
-        Text {
+        JText {
             // Mic + App says what it asks for (design board 49).
             text: root.template == "mic-plus-app" ? @tr("Pick the mic and the app. You can change both later.")
                 : @tr("Pick what the template needs. You can change everything later.");
@@ -398,13 +399,13 @@ export component OnboardingSlots inherits Rectangle {
                         padding-left: 14px * Tokens.scale;
                         padding-right: 14px * Tokens.scale;
                         spacing: 14px * Tokens.scale;
-                        Text {
+                        JText {
                             width: 60px * Tokens.scale;
                             text: s.label;
                             color: Tokens.text-strong;
                             vertical-alignment: center;
                         }
-                        Text {
+                        JText {
                             horizontal-stretch: 1;
                             text: s.detail;
                             color: Tokens.text-subtle;
@@ -429,7 +430,7 @@ export component OnboardingSlots inherits Rectangle {
                 }
             }
         }
-        if root.template == "mic-plus-app": Text {
+        if root.template == "mic-plus-app": JText {
             text: @tr("Creates a Junction with both on Bus Ch 1–2 and no Listen output.");
             color: Tokens.text-subtle;
             font-size: Tokens.type-body-small;

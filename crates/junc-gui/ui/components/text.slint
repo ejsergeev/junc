@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+// Every text of the UI (plan V2): a Text that tells the overflow check
+// when its string needs more room than it got, in any of the 46
+// languages: wider than a single line allows, or taller than its box
+// when it wraps.
+export component JText inherits Text {
+    // Elision is by design here (a user's or an app's name), not a
+    // translation that does not fit.
+    in property <bool> may-elide: false;
+    // What the overflow check reports: the string, and the room it needs
+    // and has along the axis that overflows.
+    @testable out property <string> shown: self.text;
+    @testable out property <length> needs: self.wrap == TextWrap.no-wrap ? self.preferred-width : self.preferred-height;
+    @testable out property <length> has: self.wrap == TextWrap.no-wrap ? self.width : self.height;
+    @testable out property <bool> overflows: !self.may-elide && self.visible && self.text != ""
+        && (self.wrap == TextWrap.no-wrap
+            ? self.preferred-width > self.width + 0.5px
+            : self.preferred-height > self.height + 0.5px);
+}

@@ -9,6 +9,7 @@ import { JIcon, Icons } from "../components/icon.slint";
 import { JButton, JIconButton } from "../components/button.slint";
 import { JSwitch } from "../components/switch.slint";
 import { JPicker, PickerItem } from "../components/picker.slint";
+import { JText } from "../components/text.slint";
 
 // One row: a title, a line under it, the control at the right.
 component Row inherits Rectangle {
@@ -40,12 +41,12 @@ component Row inherits Rectangle {
             spacing: 2px * Tokens.scale;
             horizontal-stretch: 1;
             min-width: root.width * 0.45;
-            Text {
+            JText {
                 text: root.title;
                 wrap: word-wrap;
                 color: root.active ? Tokens.accent : root.later ? Tokens.text-subtle : Tokens.text-strong;
             }
-            Text {
+            JText {
                 text: root.detail;
                 wrap: word-wrap;
                 color: Tokens.text-subtle;
@@ -69,7 +70,7 @@ component Fixed inherits Rectangle {
     border-width: Tokens.border;
     border-color: Tokens.control-normal-border;
     opacity: 0.6;
-    Text {
+    JText {
         x: Tokens.space-control-pad-x;
         width: parent.width - 2 * Tokens.space-control-pad-x - 16px * Tokens.scale;
         text: root.text;
@@ -90,7 +91,7 @@ component Fixed inherits Rectangle {
 component Section inherits VerticalLayout {
     in property <string> title;
     spacing: Tokens.space-row-gap;
-    Text {
+    JText {
         text: root.title;
         color: Tokens.text-strong;
         font-size: Tokens.type-heading;
@@ -157,7 +158,7 @@ export component SettingsScreen inherits Rectangle {
             if root.warming { root.warmed = true; root.warming = false; } else { root.warming = true; }
         }
     }
-    if root.warming: Text {
+    if root.warming: JText {
         x: 0;
         y: 0;
         width: root.width;
@@ -206,7 +207,7 @@ export component SettingsScreen inherits Rectangle {
                 alignment: start;
                 HorizontalLayout {
                     height: 32px * Tokens.scale;
-                    Text {
+                    JText {
                         text: @tr("Settings");
                         color: Tokens.text-strong;
                         font-size: Tokens.type-display;
@@ -312,7 +313,7 @@ export component SettingsScreen inherits Rectangle {
                             first: true;
                             title: @tr("Version");
                             detail: @tr("JUNC for Linux");
-                            Text {
+                            JText {
                                 text: root.version;
                                 color: Tokens.text-default;
                                 vertical-alignment: center;
@@ -326,7 +327,7 @@ export component SettingsScreen inherits Rectangle {
                             // On a narrow window the link goes under the licence.
                             if root.wide: HorizontalLayout {
                                 spacing: 14px * Tokens.scale;
-                                Text {
+                                JText {
                                     text: "GPL-3.0-or-later";
                                     color: Tokens.text-default;
                                     vertical-alignment: center;
@@ -344,7 +345,7 @@ export component SettingsScreen inherits Rectangle {
                             if !root.wide: VerticalLayout {
                                 alignment: center;
                                 spacing: 4px * Tokens.scale;
-                                Text {
+                                JText {
                                     text: "GPL-3.0-or-later";
                                     color: Tokens.text-default;
                                     horizontal-alignment: right;

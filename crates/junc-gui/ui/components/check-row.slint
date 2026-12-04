@@ -8,6 +8,7 @@
 import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "icon.slint";
 import { JButton } from "button.slint";
+import { JText } from "text.slint";
 
 // What a check is, in the UI language.
 export component CheckWords {
@@ -81,7 +82,7 @@ export component JCheckRow inherits Rectangle {
                     color: parent.border-color;
                 }
             }
-            Text {
+            JText {
                 text: root.name;
                 width: root.stacked ? self.preferred-width : root.name-width;
                 color: Tokens.text-strong;
@@ -90,7 +91,7 @@ export component JCheckRow inherits Rectangle {
                 accessible-role: none;
             }
             if root.stacked: Rectangle { horizontal-stretch: 1; }
-            if !root.stacked: Text {
+            if !root.stacked: JText {
                 text: root.detail;
                 horizontal-stretch: 1;
                 color: Tokens.text-subtle;
@@ -98,7 +99,7 @@ export component JCheckRow inherits Rectangle {
                 wrap: word-wrap;
                 accessible-role: none;
             }
-            Text {
+            JText {
                 text: root.word;
                 color: root.ink;
                 vertical-alignment: center;
@@ -107,7 +108,7 @@ export component JCheckRow inherits Rectangle {
         }
         if root.stacked: HorizontalLayout {
             padding-left: 28px * Tokens.scale;
-            Text {
+            JText {
                 horizontal-stretch: 1;
                 text: root.detail;
                 color: Tokens.text-subtle;
@@ -124,7 +125,8 @@ export component JCheckRow inherits Rectangle {
                 background: Tokens.surface-sidebar;
                 border-width: Tokens.border;
                 border-color: Tokens.control-normal-border;
-                Text {
+                JText {
+                    may-elide: true;
                     x: Tokens.space-control-pad-x;
                     width: parent.width - 2 * Tokens.space-control-pad-x;
                     text: root.code;

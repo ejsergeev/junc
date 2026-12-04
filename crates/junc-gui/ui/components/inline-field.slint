@@ -7,6 +7,7 @@
 
 import { Tokens } from "../tokens.slint";
 import { JKbd } from "kbd.slint";
+import { JText } from "text.slint";
 
 export component JInlineField inherits HorizontalLayout {
     in property <string> label;
@@ -81,8 +82,8 @@ export component JInlineField inherits HorizontalLayout {
     HorizontalLayout {
         spacing: 6px * Tokens.scale;
         JKbd { text: "Enter"; ink: Tokens.text-default; y: (parent.height - self.height) / 2; }
-        Text { text: @tr("save"); color: Tokens.text-subtle; vertical-alignment: center; font-size: Tokens.type-body-small; }
+        JText { text: @tr("save"); color: Tokens.text-subtle; vertical-alignment: center; font-size: Tokens.type-body-small; }
         JKbd { text: "Esc"; ink: Tokens.text-default; y: (parent.height - self.height) / 2; }
-        Text { text: @tr("cancel"); color: Tokens.text-subtle; vertical-alignment: center; font-size: Tokens.type-body-small; }
+        JText { text: @tr("cancel"); color: Tokens.text-subtle; vertical-alignment: center; font-size: Tokens.type-body-small; }
     }
 }

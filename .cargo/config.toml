@@ -1,2 +1,7 @@
 [alias]
 xtask = "run --quiet --package xtask --"
+
+[env]
+# `@testable` (Slint 1.19, experimental) on JText's `overflows`, which the
+# all-language overflow check reads (plan V2; ui/components/text.slint).
+SLINT_ENABLE_EXPERIMENTAL_FEATURES = "testable"

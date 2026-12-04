@@ -15,6 +15,7 @@ import { JSwitch } from "switch.slint";
 import { JSlider } from "slider.slint";
 import { JButton } from "button.slint";
 import { JIcon, Icons } from "icon.slint";
+import { JText } from "text.slint";
 
 export component JCard inherits Rectangle {
     forward-focus: focus;
@@ -128,7 +129,8 @@ export component JCard inherits Rectangle {
                     size: 14px * Tokens.scale;
                     color: root.state == "offline" ? Tokens.status-urgent : Tokens.text-default;
                 }
-                Text {
+                JText {
+                    may-elide: true;
                     text: root.title;
                     font-size: Tokens.type-title;
                     vertical-alignment: center;
@@ -141,7 +143,7 @@ export component JCard inherits Rectangle {
                 // and below 180 px only the dot stays (the footer says
                 // why); the title keeps the room and the switch always
                 // stays inside the card.
-                if root.wide && root.exclusive && root.on && root.state == "ok": Text {
+                if root.wide && root.exclusive && root.on && root.state == "ok": JText {
                     text: @tr("Exclusive");
                     color: Tokens.accent;
                     font-size: Tokens.type-body-small;
@@ -157,7 +159,7 @@ export component JCard inherits Rectangle {
                         y: (parent.height - self.height) / 2;
                         background: Tokens.status-urgent;
                     }
-                    if root.wide: Text {
+                    if root.wide: JText {
                         text: @tr("Offline");
                         color: Tokens.status-urgent;
                         font-size: Tokens.type-body-small;
@@ -174,7 +176,7 @@ export component JCard inherits Rectangle {
                         y: (parent.height - self.height) / 2;
                         background: Tokens.text-subtle;
                     }
-                    if root.wide: Text {
+                    if root.wide: JText {
                         text: @tr("Not running");
                         color: Tokens.text-subtle;
                         font-size: Tokens.type-body-small;
@@ -182,7 +184,7 @@ export component JCard inherits Rectangle {
                         overflow: elide;
                     }
                 }
-                if root.wide && root.tag != "": Text {
+                if root.wide && root.tag != "": JText {
                     text: root.tag;
                     color: Tokens.text-subtle;
                     font-size: Tokens.type-body-small;
@@ -249,14 +251,15 @@ export component JCard inherits Rectangle {
                     changed(v) => { root.volume-changed(v); }
                 }
                 // Waiting, in red while the device is gone (design).
-                if root.state == "offline": Text {
+                if root.state == "offline": JText {
                     text: @tr("Waiting for device…");
                     overflow: elide;
                     horizontal-stretch: 1;
                     color: Tokens.status-urgent;
                     vertical-alignment: center;
                 }
-                if root.state == "not-running": Text {
+                if root.state == "not-running": JText {
+                    may-elide: true;
                     text: @tr("Waiting for {0}…", root.app);
                     overflow: elide;
                     horizontal-stretch: 1;

@@ -8,6 +8,7 @@ import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "icon.slint";
 import { JMeter } from "meter.slint";
 import { Direction } from "direction.slint";
+import { JText } from "text.slint";
 
 export struct Channel {
     label: string,
@@ -62,7 +63,7 @@ export component JChannelGroup inherits Rectangle {
                     size: 12px * Tokens.scale;
                     color: Tokens.text-subtle;
                 }
-                Text {
+                JText {
                     text: root.label;
                     vertical-alignment: center;
                     color: focus.has-focus ? Tokens.accent : Tokens.text-default;
@@ -83,7 +84,7 @@ export component JChannelGroup inherits Rectangle {
                     }
                 }
                 Rectangle { horizontal-stretch: 1; }
-                Text {
+                JText {
                     text: root.status;
                     color: Tokens.text-subtle;
                     font-size: Tokens.type-body-small;
@@ -97,7 +98,7 @@ export component JChannelGroup inherits Rectangle {
                 HorizontalLayout {
                     padding-left: 24px;
                     spacing: Tokens.space-row-gap;
-                    Text {
+                    JText {
                         text: c.label;
                         width: 48px;
                         vertical-alignment: center;

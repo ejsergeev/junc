@@ -9,6 +9,7 @@ import { Icons } from "../components/icon.slint";
 import { JButton } from "../components/button.slint";
 import { JCheckRow, CheckWords } from "../components/check-row.slint";
 import { FindingItem } from "../view.slint";
+import { JText } from "../components/text.slint";
 
 export component DoctorScreen inherits Rectangle {
     in property <[FindingItem]> items;
@@ -43,19 +44,19 @@ export component DoctorScreen inherits Rectangle {
             width: min(680px * Tokens.scale, parent.width - 48px);
             height: self.preferred-height;
             spacing: Tokens.space-panel-gap;
-            Text {
+            JText {
                 text: @tr("Settings") + " › " + @tr("Run checks");
                 color: Tokens.text-subtle;
                 font-size: Tokens.type-body-small;
                 line-height-factor: Tokens.line-small;
             }
-            Text {
+            JText {
                 text: @tr("System check");
                 color: Tokens.text-strong;
                 font-size: Tokens.type-display;
                 accessible-role: AccessibleRole.text;
             }
-            Text {
+            JText {
                 text: root.checking ? @tr("Checking…")
                     : root.issues == 0 ? @tr("Everything checks out.")
                     : @tr("{n} issue found." | "{n} issues found." % root.issues)

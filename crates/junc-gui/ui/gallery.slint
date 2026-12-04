@@ -27,12 +27,13 @@ import { JCheckRow } from "components/check-row.slint";
 import { JBanner } from "components/banner.slint";
 import { JToast } from "components/toast.slint";
 import { JLanguageRow } from "components/language-row.slint";
+import { JText } from "components/text.slint";
 
 component Row inherits HorizontalLayout {
     in property <string> name;
     spacing: Tokens.space-panel-gap;
     alignment: start;
-    Text {
+    JText {
         text: root.name;
         width: 140px;
         color: Tokens.text-strong;
@@ -96,15 +97,15 @@ export component GalleryWindow inherits Window {
                 glyph: Icons.music;
                 exclusive: true;
                 volume: 70;
-                Text { text: "Ch 1   L"; color: Tokens.text-default; }
-                Text { text: "Ch 2   R"; color: Tokens.text-default; }
+                JText { text: "Ch 1   L"; color: Tokens.text-default; }
+                JText { text: "Ch 2   R"; color: Tokens.text-default; }
             }
             JCard {
                 width: 230px;
                 title: "USB Microphone";
                 glyph: Icons.mic;
                 state: "offline";
-                Text { text: "Ch 1"; color: Tokens.text-default; }
+                JText { text: "Ch 1"; color: Tokens.text-default; }
             }
             JCard {
                 width: 230px;
@@ -112,13 +113,13 @@ export component GalleryWindow inherits Window {
                 glyph: Icons.globe;
                 state: "not-running";
                 app: "Firefox";
-                Text { text: "Ch 1   L"; color: Tokens.text-default; }
+                JText { text: "Ch 1   L"; color: Tokens.text-default; }
             }
             JCard {
                 width: 230px;
                 title: "Soundux";
                 on: false;
-                Text { text: "Ch 1   L"; color: Tokens.text-default; }
+                JText { text: "Ch 1   L"; color: Tokens.text-default; }
             }
         }
         Row {
@@ -245,7 +246,7 @@ export component GalleryWindow inherits Window {
         width: 460px;
         spacing: Tokens.space-panel-gap;
         alignment: start;
-        Text { text: "Empty state"; color: Tokens.text-strong; }
+        JText { text: "Empty state"; color: Tokens.text-strong; }
         JEmptyState {
             height: 150px;
             title: "No inputs yet";
@@ -254,7 +255,7 @@ export component GalleryWindow inherits Window {
             shortcut: "Ctrl+N";
             activated => { root.last-event = "empty action"; }
         }
-        Text { text: "Checklist rows"; color: Tokens.text-strong; }
+        JText { text: "Checklist rows"; color: Tokens.text-strong; }
         JCheckRow { name: "PipeWire"; detail: "Audio server · running"; state: "ok"; }
         JCheckRow { name: "WirePlumber"; detail: "Session manager · starting"; state: "waiting"; }
         JCheckRow {
@@ -264,13 +265,13 @@ export component GalleryWindow inherits Window {
             code: "pw-metadata -n settings 0 clock.allowed-rates \"[ 44100 48000 ]\"";
             copy(c) => { root.last-event = "copy " + c; }
         }
-        Text { text: "Banners"; color: Tokens.text-strong; }
+        JText { text: "Banners"; color: Tokens.text-strong; }
         JBanner { kind: "neutral"; text: "JUNC was updated to 0.2.0."; dismissible: true; }
         JBanner { kind: "warning"; text: "USB Microphone is offline; its links wait for it."; action: "Use default"; }
         JBanner { kind: "error"; text: "The config file has an error at line 12."; action: "Open file"; secondary: "Details"; }
-        Text { text: "Toast"; color: Tokens.text-strong; }
+        JText { text: "Toast"; color: Tokens.text-strong; }
         JToast { text: "Default input restored."; action: "Undo"; activated => { root.last-event = "undo"; } }
-        Text { text: "Language"; color: Tokens.text-strong; }
+        JText { text: "Language"; color: Tokens.text-strong; }
         JLanguageRow { current: "Deutsch"; }
     }
     }

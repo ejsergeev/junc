@@ -19,19 +19,21 @@ import { JEmptyState } from "../components/empty-state.slint";
 import { JInlineField } from "../components/inline-field.slint";
 import { JPicker, PickerItem } from "../components/picker.slint";
 import { CardItem, ChannelItem, ChannelRow } from "main.slint";
+import { JText } from "../components/text.slint";
 
 // "From" or "To" over its card: the heading and what the app does.
 component Side inherits VerticalLayout {
     in property <string> title;
     in property <string> detail;
     spacing: 4px * Tokens.scale;
-    Text {
+    JText {
         text: root.title;
         color: Tokens.text-strong;
         font-size: Tokens.type-heading;
         line-height-factor: Tokens.line-heading;
     }
-    Text {
+    JText {
+        may-elide: true;
         text: root.detail;
         color: Tokens.text-subtle;
         font-size: Tokens.type-body-small;
@@ -111,7 +113,7 @@ component AppCard inherits VerticalLayout {
 }
 
 // A label in the options' first column.
-component OptionLabel inherits Text {
+component OptionLabel inherits JText {
     width: 124px * Tokens.scale;
     color: Tokens.text-default;
     vertical-alignment: center;
@@ -189,7 +191,8 @@ export component CableScreen inherits Rectangle {
                 padding-right: root.pad;
                 padding-top: root.head-top;
                 spacing: Tokens.space-row-gap;
-                if !root.renaming: Text {
+                if !root.renaming: JText {
+                    may-elide: true;
                     text: root.title;
                     color: Tokens.text-strong;
                     font-size: Tokens.type-display;
@@ -222,7 +225,8 @@ export component CableScreen inherits Rectangle {
                         root.rename(root.title);
                     }
                 }
-                Text {
+                JText {
+                    may-elide: true;
                     text: @tr("Cable") + " · " + root.node + " · " + @tr("{0} ch", root.bus-channels);
                     color: Tokens.text-subtle;
                     font-size: Tokens.type-body-small;
@@ -384,7 +388,7 @@ export component CableScreen inherits Rectangle {
                             selected: root.listen-index;
                             changed(i) => { root.listen-target(i); }
                         }
-                        Text {
+                        JText {
                             text: @tr("Hear the Cable on an output");
                             color: Tokens.text-subtle;
                             font-size: Tokens.type-body-small;
@@ -404,7 +408,8 @@ export component CableScreen inherits Rectangle {
                             checked: root.exclusive;
                             toggled(v) => { root.exclusive-changed(v); }
                         }
-                        Text {
+                        JText {
+                            may-elide: true;
                             text: @tr("{0} is muted in your speakers while the Cable carries it", root.from);
                             color: Tokens.text-subtle;
                             font-size: Tokens.type-body-small;

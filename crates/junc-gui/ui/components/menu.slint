@@ -5,6 +5,7 @@
 
 import { Tokens } from "../tokens.slint";
 import { JIcon } from "icon.slint";
+import { JText } from "text.slint";
 
 export struct MenuItem {
     text: string,
@@ -117,7 +118,7 @@ export component JMenu inherits Rectangle {
                         horizontal-stretch: 1;
                         HorizontalLayout {
                             spacing: Tokens.space-row-gap;
-                            Text {
+                            JText {
                                 text: item.text;
                                 horizontal-stretch: 1;
                                 vertical-alignment: center;
@@ -126,7 +127,7 @@ export component JMenu inherits Rectangle {
                                     : item.icon != "" ? Tokens.text-strong : Tokens.text-default;
                                 accessible-role: none;
                             }
-                            if item.shortcut != "": Text {
+                            if item.shortcut != "": JText {
                                 text: item.shortcut;
                                 horizontal-stretch: 0;
                                 vertical-alignment: center;
@@ -135,7 +136,7 @@ export component JMenu inherits Rectangle {
                                 accessible-role: none;
                             }
                         }
-                        if item.detail != "": Text {
+                        if item.detail != "": JText {
                             text: item.detail;
                             color: Tokens.text-subtle;
                             font-size: Tokens.type-body-small;

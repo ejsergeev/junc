@@ -7,6 +7,7 @@
 
 import { Tokens } from "../tokens.slint";
 import { JButton } from "button.slint";
+import { JText } from "text.slint";
 
 export component JBanner inherits Rectangle {
     // "neutral", "warning", "error"
@@ -50,7 +51,7 @@ export component JBanner inherits Rectangle {
             y: (parent.height - self.height) / 2;
             background: root.tone;
         }
-        Text {
+        JText {
             text: root.text;
             horizontal-stretch: 1;
             vertical-alignment: center;

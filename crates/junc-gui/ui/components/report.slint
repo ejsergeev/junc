@@ -7,6 +7,7 @@
 import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "icon.slint";
 import { JButton } from "button.slint";
+import { JText } from "text.slint";
 
 export component JReport inherits Rectangle {
     in property <string> preview;
@@ -39,13 +40,13 @@ export component JReport inherits Rectangle {
         VerticalLayout {
             padding: Tokens.space-panel-pad;
             spacing: Tokens.space-panel-gap;
-            Text {
+            JText {
                 text: @tr("Copy bug report");
                 font-size: Tokens.type-heading;
                 line-height-factor: Tokens.line-heading;
                 color: Tokens.text-strong;
             }
-            Text {
+            JText {
                 text: @tr("Paste it into an issue. JUNC sends nothing by itself.");
                 color: Tokens.text-default;
                 line-height-factor: Tokens.line-block;
@@ -90,14 +91,14 @@ export component JReport inherits Rectangle {
                                     color: r.on ? Tokens.status-ok : Tokens.text-subtle;
                                 }
                             }
-                            Text {
+                            JText {
                                 width: 140px * Tokens.scale;
                                 text: r.title;
                                 color: Tokens.text-strong;
                                 vertical-alignment: center;
                                 accessible-role: none;
                             }
-                            Text {
+                            JText {
                                 text: r.text;
                                 color: Tokens.text-subtle;
                                 font-size: Tokens.type-body-small;
@@ -115,7 +116,7 @@ export component JReport inherits Rectangle {
                 border-color: Tokens.line-divider;
                 // Tall enough for every line: nothing past its border.
                 height: max(80px * Tokens.scale, preview.preferred-height + 20px * Tokens.scale);
-                preview := Text {
+                preview := JText {
                     x: 14px * Tokens.scale;
                     y: 10px * Tokens.scale;
                     width: parent.width - 28px * Tokens.scale;
@@ -134,13 +135,13 @@ export component JReport inherits Rectangle {
                     horizontal-stretch: 1;
                     alignment: center;
                     spacing: 2px * Tokens.scale;
-                    Text {
+                    JText {
                         text: @tr("Same report in a terminal:");
                         color: Tokens.text-subtle;
                         font-size: Tokens.type-body-small;
                         wrap: word-wrap;
                     }
-                    Text {
+                    JText {
                         text: "junc doctor --bug-report";
                         color: Tokens.text-strong;
                         font-size: Tokens.type-body-small;

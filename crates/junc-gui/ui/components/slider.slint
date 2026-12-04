@@ -6,6 +6,7 @@
 
 import { Tokens } from "../tokens.slint";
 import { Direction } from "direction.slint";
+import { JText } from "text.slint";
 
 export component JSlider inherits Rectangle {
     forward-focus: focus;
@@ -88,7 +89,7 @@ export component JSlider inherits Rectangle {
         border-width: Tokens.border;
         border-color: Tokens.surface-window;
     }
-    Text {
+    JText {
         x: root.width - root.value-width;
         width: root.value-width;
         height: root.height;

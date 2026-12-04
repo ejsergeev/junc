@@ -9,6 +9,7 @@
 import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "icon.slint";
 import { ControlState } from "state.slint";
+import { JText } from "text.slint";
 
 export component JSelect inherits Rectangle {
     forward-focus: focus;
@@ -81,7 +82,8 @@ export component JSelect inherits Rectangle {
                 padding-left: Tokens.space-control-pad-x;
                 padding-right: Tokens.space-control-pad-x;
                 spacing: 8px * Tokens.scale;
-                Text {
+                JText {
+                    may-elide: true;
                     text: root.selected >= 0 && root.selected < root.options.length ? root.options[root.selected] : "";
                     color: focus.has-focus ? Tokens.accent : Tokens.text-default;
                     vertical-alignment: center;
@@ -120,7 +122,7 @@ export component JSelect inherits Rectangle {
                         // Hover moves the cursor (`moved` fires only while pressed).
                     changed has-hover => { if self.has-hover { root.cursor = i; } }
                     }
-                    Text {
+                    JText {
                         x: Tokens.space-control-pad-x;
                         text: o;
                         vertical-alignment: center;

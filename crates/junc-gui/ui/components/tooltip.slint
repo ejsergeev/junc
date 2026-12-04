@@ -6,6 +6,7 @@
 
 import { Tokens } from "../tokens.slint";
 import { JKbd } from "kbd.slint";
+import { JText } from "text.slint";
 
 export component JTooltip inherits Rectangle {
     in property <string> text;
@@ -27,7 +28,7 @@ export component JTooltip inherits Rectangle {
         HorizontalLayout {
             alignment: start;
             spacing: Tokens.space-row-gap;
-            Text {
+            JText {
                 text: root.text;
                 color: Tokens.text-strong;
                 font-size: root.compact ? Tokens.type-body-small : Tokens.type-body;
@@ -35,7 +36,7 @@ export component JTooltip inherits Rectangle {
             }
             if root.shortcut != "": JKbd { text: root.shortcut; }
         }
-        if root.detail != "": Text {
+        if root.detail != "": JText {
             text: root.detail;
             color: Tokens.text-subtle;
             font-size: Tokens.type-body-small;

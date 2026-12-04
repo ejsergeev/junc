@@ -8,6 +8,7 @@ import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "icon.slint";
 import { JSwitch } from "switch.slint";
 import { JButton } from "button.slint";
+import { JText } from "text.slint";
 
 export component JLanguageRow inherits VerticalLayout {
     in-out property <bool> follow: true;
@@ -27,8 +28,8 @@ export component JLanguageRow inherits VerticalLayout {
             VerticalLayout {
                 alignment: center;
                 horizontal-stretch: 1;
-                Text { text: @tr("Follow Omarchy (Setup > Language)"); color: Tokens.text-strong; }
-                Text {
+                JText { text: @tr("Follow Omarchy (Setup > Language)"); color: Tokens.text-strong; }
+                JText {
                     text: @tr("Current: {0}", root.current);
                     color: Tokens.text-subtle;
                     font-size: Tokens.type-body-small;
@@ -49,7 +50,7 @@ export component JLanguageRow inherits VerticalLayout {
             padding-left: Tokens.space-row-pad-x;
             padding-right: Tokens.space-row-pad-x;
             spacing: Tokens.space-row-gap;
-            Text {
+            JText {
                 text: @tr("Language");
                 color: root.follow ? Tokens.text-subtle : Tokens.text-strong;
                 vertical-alignment: center;

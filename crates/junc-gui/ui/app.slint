@@ -26,6 +26,7 @@ import { JMeter } from "components/meter.slint";
 import { JSwitch } from "components/switch.slint";
 import { JSlider } from "components/slider.slint";
 import { JButton, JIconButton } from "components/button.slint";
+import { JText } from "components/text.slint";
 export { TipLayer } from "components/tooltip.slint";
 export { Tokens, View, Words, JunctionItem, CheckItem, SlotItem, PickerItem, CardItem, PortItem, LinkItem, ChannelItem, ImportItem }
 export { GalleryWindow } from "gallery.slint";
@@ -74,7 +75,8 @@ component SidebarRow inherits Rectangle {
         HorizontalLayout {
             height: 20px * Tokens.scale;
             spacing: Tokens.space-row-gap;
-            Text {
+            JText {
+                may-elide: true;
                 text: root.item.name;
                 font-size: Tokens.type-title;
                 color: root.item.enabled ? Tokens.text-strong : Tokens.text-subtle;
@@ -114,7 +116,8 @@ component SidebarRow inherits Rectangle {
                     color: Tokens.text-subtle;
                 }
             }
-            Text {
+            JText {
+                may-elide: true;
                 text: !root.item.enabled ? @tr("Off · apps see silence")
                     : root.item.draft ? @tr("Cable") + " · " + @tr("not set up")
                     : root.item.cable ? @tr("Cable")
@@ -124,12 +127,12 @@ component SidebarRow inherits Rectangle {
                 overflow: elide;
                 horizontal-stretch: 1;
             }
-            if root.item.offline > 0: Text {
+            if root.item.offline > 0: JText {
                 text: "· " + @tr("{0} offline", root.item.offline);
                 color: Tokens.status-urgent;
                 font-size: Tokens.type-body-small;
             }
-            if root.item.waiting > 0: Text {
+            if root.item.waiting > 0: JText {
                 text: "· " + @tr("{0} waiting", root.item.waiting);
                 color: Tokens.text-subtle;
                 font-size: Tokens.type-body-small;
@@ -403,7 +406,7 @@ export component AppWindow inherits Window {
                                 color: Tokens.accent;
                             }
                         }
-                        Text {
+                        JText {
                             text: @tr("Junctions");
                             color: Tokens.text-strong;
                             font-size: Tokens.type-heading;
@@ -448,7 +451,7 @@ export component AppWindow inherits Window {
                             y: (parent.height - self.height) / 2;
                             background: Tokens.status-urgent;
                         }
-                        Text {
+                        JText {
                             text: @tr("Audio service down");
                             color: Tokens.status-urgent;
                             font-size: Tokens.type-body-small;
@@ -456,7 +459,7 @@ export component AppWindow inherits Window {
                             horizontal-stretch: 1;
                             overflow: elide;
                         }
-                        Text {
+                        JText {
                             text: @tr("routing paused");
                             color: Tokens.text-subtle;
                             font-size: Tokens.type-body-small;
@@ -489,7 +492,7 @@ export component AppWindow inherits Window {
                         if View.junctions.length == 0: HorizontalLayout {
                             padding-left: Tokens.space-panel-pad;
                             padding-right: Tokens.space-panel-pad;
-                            Text {
+                            JText {
                                 width: root.sidebar-width - 2 * Tokens.space-panel-pad;
                                 text: View.daemon-state == "down" ? @tr("juncd is not running") : @tr("No Junctions or Cables yet.");
                                 font-size: Tokens.type-body-small;

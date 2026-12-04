@@ -8,6 +8,7 @@ import { Tokens } from "../tokens.slint";
 import { Icons } from "icon.slint";
 import { JButton } from "button.slint";
 import { JDashedBox } from "dashed.slint";
+import { JText } from "text.slint";
 
 export component JEmptyState inherits JDashedBox {
     in property <string> title;
@@ -22,7 +23,7 @@ export component JEmptyState inherits JDashedBox {
         alignment: center;
         padding: Tokens.space-panel-pad;
         spacing: Tokens.space-row-gap;
-        Text {
+        JText {
             text: root.title;
             font-size: Tokens.type-title;
             line-height-factor: Tokens.line-title;
@@ -31,7 +32,7 @@ export component JEmptyState inherits JDashedBox {
             // A narrow column wraps the title too, never cuts it.
             wrap: word-wrap;
         }
-        Text {
+        JText {
             text: root.text;
             color: Tokens.text-subtle;
             font-size: Tokens.type-body-small;

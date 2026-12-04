@@ -9,6 +9,7 @@
 
 import { Tokens } from "../tokens.slint";
 import { JButton } from "button.slint";
+import { JText } from "text.slint";
 
 export component JConfirm inherits Rectangle {
     in property <string> title;
@@ -48,14 +49,14 @@ export component JConfirm inherits Rectangle {
         VerticalLayout {
             padding: Tokens.space-panel-pad;
             spacing: Tokens.space-panel-gap;
-            Text {
+            JText {
                 text: root.title;
                 font-size: Tokens.type-heading;
                 line-height-factor: Tokens.line-heading;
                 color: Tokens.text-strong;
                 wrap: word-wrap;
             }
-            if root.lead != "": Text {
+            if root.lead != "": JText {
                 text: root.lead;
                 color: Tokens.text-default;
                 line-height-factor: Tokens.line-block;
@@ -72,18 +73,18 @@ export component JConfirm inherits Rectangle {
                     padding-top: root.heading == "" ? 10px : 8px * Tokens.scale;
                     padding-bottom: root.heading == "" ? 10px : 8px * Tokens.scale;
                     spacing: root.heading == "" ? Tokens.space-label-gap : 6px * Tokens.scale;
-                    if root.heading != "": Text {
+                    if root.heading != "": JText {
                         text: root.heading;
                         color: Tokens.text-subtle;
                         font-size: Tokens.type-caption;
                         letter-spacing: Tokens.type-caption * 0.06;
                     }
-                    for c in root.consequences: Text {
+                    for c in root.consequences: JText {
                         text: (root.heading == "" ? "· " : "") + c;
                         color: Tokens.text-default;
                         wrap: word-wrap;
                     }
-                    if root.note != "": Text {
+                    if root.note != "": JText {
                         text: root.note;
                         color: Tokens.text-subtle;
                         font-size: Tokens.type-body-small;
