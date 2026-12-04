@@ -107,3 +107,4 @@ application name='junc-gui' states=[]
     panel name='Default device' states=[enabled,sensitive,showing,visible]
       check box name='Use as default input' states=[focusable,checkable,checked,enabled,sensitive,showing,visible] actions=click
       check box name='Use as default output' states=[focusable,checkable,enabled,sensitive,showing,visible] actions=click
+      check box name='OBS' desc='Recording' states=[focusable,checkable,enabled,sensitive,showing,visible] actions=click
