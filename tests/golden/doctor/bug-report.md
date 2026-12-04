@@ -22,6 +22,8 @@ config: ~/.config/junc/junctions.toml (valid)
 ```
 Virtual Mic for Zoom (virtual-mic-for-zoom): unknown
   default input, volume 100%, 4 Bus channels, node junc.virtual_mic_for_zoom
+  Microphone of:
+    chromium  unknown
   Inputs:
     spotify  app spotify                                                    unknown  70%   1→1 2→2
     soundux  app soundux                                                    unknown  100%  1→3 2→4

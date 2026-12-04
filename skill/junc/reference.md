@@ -39,6 +39,7 @@ With `--json`, every command prints one document:
 | `E_CONFIG_JUNCTION_UNKNOWN` | 3 | A nested Junction id does not exist. |
 | `E_CONFIG_CYCLE` | 3 | Nesting would make audio feed back. Remove one Junction Input of the loop. |
 | `E_CONFIG_CABLE` | 3 | A Cable needs exactly one app Input and `[junction.cable] to = { … }`. |
+| `E_CONFIG_MIC_FOR` | 3 | `mic_for` lists apps only, not on a Cable, each app on one Junction. Move an app with `junc mic-for add`. |
 | `E_CONFIG_SLOT_OUTSIDE_PRESET` | 3 | Template slots are only for presets; use real values in the config. |
 | `E_PRESET_SLOT` | 3 | A preset's slot is undeclared, declared twice, unused, or of a kind that does not fit where it is used. |
 | `E_PRESET_FILL` | 2 | A template needs a value for each of its slots (`--slot ID=VALUE`), and only for those. The hint lists them. |
@@ -82,6 +83,7 @@ Commands:
   default    Make a Junction the default input or output, or stop that
   volume     Set the volume of a Junction, one of its Inputs, or a Listen output
   input      Add, remove, enable or disable Inputs
+  mic-for    Make a Junction the microphone of an app, whatever microphone the app picked itself (its recording streams are moved to the Junction)
   bus        Add or remove Bus channels
   link       Link an Input channel to a Bus channel (`mic:1 2`), or a Bus channel to a Listen output channel (`1 speakers:2`)
   unlink     Remove a link (same arguments as `link`)
@@ -490,6 +492,64 @@ Arguments:
   <NAME>   Junction id or name (any case)
   <INPUT>  Input id (see `junc status NAME`)
   <STATE>  [possible values: on, off]
+
+Options:
+      --json         Print one JSON document instead of text
+  -q, --quiet        Print nothing on success
+      --no-color     Do not color the output
+      --lang <CODE>  Language for messages (e.g. de, pt_BR)
+  -h, --help         Print help
+```
+
+### `junc mic-for`
+
+```text
+Make a Junction the microphone of an app, whatever microphone the app picked itself (its recording streams are moved to the Junction)
+
+Usage: junc mic-for [OPTIONS] <COMMAND>
+
+Commands:
+  add     The app records from this Junction (moved from another Junction if one had it)
+  remove  The app records from the microphone it picked itself again
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+      --json         Print one JSON document instead of text
+  -q, --quiet        Print nothing on success
+      --no-color     Do not color the output
+      --lang <CODE>  Language for messages (e.g. de, pt_BR)
+  -h, --help         Print help
+```
+
+### `junc mic-for add`
+
+```text
+The app records from this Junction (moved from another Junction if one had it)
+
+Usage: junc mic-for add [OPTIONS] <NAME> <APP>
+
+Arguments:
+  <NAME>  Junction id or name (any case)
+  <APP>   The app's executable (`binary` in `junc describe`), e.g. chromium
+
+Options:
+      --json         Print one JSON document instead of text
+  -q, --quiet        Print nothing on success
+      --no-color     Do not color the output
+      --lang <CODE>  Language for messages (e.g. de, pt_BR)
+  -h, --help         Print help
+```
+
+### `junc mic-for remove`
+
+```text
+The app records from the microphone it picked itself again
+
+Usage: junc mic-for remove [OPTIONS] <NAME> <APP>
+
+Arguments:
+  <NAME>  Junction id or name (any case)
+  <APP>   The app's executable, as added
 
 Options:
       --json         Print one JSON document instead of text
