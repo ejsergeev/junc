@@ -2231,19 +2231,29 @@ As built (A16), requirement → test (`crates/<crate>/tests/<file>`):
 | F22 | Hand edits applied live; a bad edit keeps the last good config | `juncd/live.rs` `hand_edits_apply_live_and_bad_edits_keep_the_last_good_config` |
 | F25 | A dry run changes no node, link or file; doctor sees a healthy session | `junc-cli/cli.rs` `live_dry_run_changes_nothing_and_doctor_is_happy` |
 | §3.6 | PipeWire restarts: Junctions rebuilt (≈ 0.3 s after PipeWire is back) | `juncd/live.rs` `junctions_come_back_after_pipewire_restarts` |
-
+| F6/F8 | An Input off is silent and back at unity when on; Listen plays only the chosen Bus channels | `juncd/live.rs` `on_off_and_listen_channels` |
+| F7 | Input, master and Listen volumes scale the audio | `juncd/live.rs` `volumes_scale_the_audio` |
+| F7 | Meters report levels, pause without leftover links, cost nothing for a missing node | `junc-pw/meter.rs` `meters_levels_and_leaves_nothing_behind_when_paused`, `a_missing_node_costs_nothing` |
+| F11 | Exclusive takes the app off the speakers and gives it back | `juncd/live.rs` `exclusive_takes_the_app_off_the_speakers_and_back` |
+| F13 | Null sinks and `pw-loopback`s are imported as Junctions and Cables | `junc-cli/cli.rs` `import_turns_null_sinks_and_loopbacks_into_junctions_and_cables` |
+| F2 | An app that starts or stops playing changes what the pickers offer (`GraphChanged`) | `juncd/dbus.rs` `live_graph_changed_when_the_offer_changes` |
+| F23 | `junc watch` reports an app captured into a Junction | `junc-cli/cli.rs` `watch_reports_captured_apps` |
 | F20 | pacman replaces juncd mid-playback: it waits for the lock, re-execs in place, adopts every object; a counter signal arrives unbroken | `juncd/live.rs` `an_upgrade_reexecs_without_an_audio_gap` |
 | F20 | `junc teardown` leaves no `junc.managed` object and gives the default input back; `pre_remove` runs it per logged-in user | `junc-cli/cli.rs` `teardown_leaves_no_junc_object`, `pre_remove_tears_down_every_logged_in_session` |
 
-Still to come: the long nightly soak.
+Still to come (v1): the long nightly soak (V3). Not covered live:
+monitor Inputs, systemd restarting a crashed juncd, a Junction as the
+default output, a real Pro Audio switch and Bluetooth (no bluez in CI).
+The owner's walkthrough (B27) killed juncd and used the Bluetooth
+microphone by hand; the Komplete Audio 2 has no wider Pro Audio profile.
 
 ### 11.3 GUI tests
 
 - **Screenshots**: `junc-gui --scenario X --lang L --theme T --size WxH
   --snapshot out.png` (software renderer, deterministic fonts installed in the
-  CI image). Every PR: all 49 scenarios × {en, en_XA, de, ja} × tokyo, plus
-  the flexoki and narrow variants the canvas has. Nightly: all scenarios × 46
-  languages. Compared to goldens in `tests/golden/` with a perceptual
+  CI image). Every PR: all scenarios (46 today) × {en, en_XA, de, ja} × tokyo, plus
+  the flexoki and narrow variants the canvas has. Nightly (v1, V2): all
+  scenarios × 46 languages. Compared to goldens in `tests/golden/` with a perceptual
   tolerance; goldens update in their own commit. Overflow check: any text
   element reporting elision outside allowed elements fails.
 - **Design comparison**: the developer compares goldens side by side with the
@@ -2251,7 +2261,8 @@ Still to come: the long nightly soak.
 - **AT-SPI**: from the validation harness (`env-up.sh`, `atspi_dump.py`,
   `keyboard_walk.sh`, `interaction_test.sh`): role/name/state tree per
   scenario compared to an expected dump; Tab order; switch/slider/picker
-  keyboard behaviour. CI on Xvfb + headless Weston.
+  keyboard behaviour. CI on Xvfb (headless Weston was
+  planned and is not used).
 As built (B14): `junc-gui --scenario X [--theme light|dark] [--size WxH]
 [--snapshot OUT.png]` (feature `scenarios`). A fixture
 (`tests/fixtures/scenarios/<name>.toml`) gives a config, a graph from
