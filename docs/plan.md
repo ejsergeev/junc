@@ -641,9 +641,15 @@ Omarchy and packaging:
 Exit criteria (PRD): all 46 LTR languages present and marked machine-drafted;
 no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
 
-- [ ] **V1** [auto] Machine-drafted translations for the 45 non-English LTR
+- [x] **V1** [auto] Machine-drafted translations for the 45 non-English LTR
   languages (GUI, CLI, tray), marked machine-drafted; catalog
   checks green. Req: F14.
+  Done 2026-12-04: the catalogs came on 2026-11-29 (43 languages, CLI
+  and GUI; the tray's labels are in the GUI catalog) and follow every
+  message since; all 45 have every message of both templates. Every
+  catalog now carries `X-Junc-Machine-Drafted: yes`, and `cargo xtask
+  i18n check` fails on one without it. Reading the text in each script
+  is V2's screenshots.
 - [ ] **V2** [auto] Nightly all-language × all-scenario screenshots clean
   (no overflow, no tofu); per-language font choices for `ja`, `zh-*`, `ko`.
   Req: F14.

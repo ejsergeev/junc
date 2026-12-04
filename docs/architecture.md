@@ -1889,8 +1889,9 @@ headless; `docs/design/gallery/`) and in `junc-gui/tests/components.rs`:
   per-language `default-font-family` for `ja`/`zh-*`/`ko` Han variants.
 - **Workflow**: English `.pot` extracted by `cargo xtask i18n extract`
   (`slint-tr-extractor` + `xgettext` for Rust); translations machine-drafted
-  and marked `#, fuzzy`-free with a `X-Junc-Machine-Drafted: yes` header and a
-  per-entry `#. machine-drafted` comment; Weblate later. CI fails on malformed
+  and marked `#, fuzzy`-free with a `X-Junc-Machine-Drafted: yes` header
+  (`no` once a person reviewed the catalog; `i18n check` requires one of
+  the two); Weblate later. CI fails on malformed
   catalogs, missing keys versus the template, or mismatched placeholders —
   never on pending translations. A pseudo-locale `en_XA` (+40 %, accented,
   bracketed) runs in screenshot tests.
