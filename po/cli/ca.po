@@ -789,3 +789,47 @@ msgstr "S'ha deixat {from} → {to} sense enllaçar a {name}."
 #: crates/junc-cli/src/main.rs
 msgid "Put {from} → {to} back in {name}."
 msgstr "S'ha tornat a posar {from} → {to} a {name}."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is a Cable; it already delivers to its app."
+msgstr "{name} és un cable; ja lliura a la seva app."
+
+#: crates/junc-cli/src/edit.rs
+msgid "It is not the microphone of any app."
+msgstr "No és el micròfon de cap app."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "It is the microphone of: {apps}."
+msgstr "És el micròfon de: {apps}."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is not the microphone of {app}."
+msgstr "{name} no és el micròfon de {app}."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid ""
+"{app} keeps recording from {other}; move it with: junc mic-for add {id} {app}"
+msgstr "{app} continua enregistrant de {other}; mou-la amb: junc mic-for add {id} {app}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Microphone of:"
+msgstr "Micròfon de:"
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from {name} now, whatever microphone it picked."
+msgstr "{app} ara enregistra de {name}, triï el micròfon que triï."
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "It no longer records from {other}."
+msgstr "Ja no enregistra de {other}."
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from the microphone it picked again."
+msgstr "{app} torna a enregistrar del micròfon que va triar."

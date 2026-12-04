@@ -794,3 +794,47 @@ msgstr "{from} → {to} a rămas nelegat în {name}."
 #: crates/junc-cli/src/main.rs
 msgid "Put {from} → {to} back in {name}."
 msgstr "{from} → {to} a fost refăcut în {name}."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is a Cable; it already delivers to its app."
+msgstr "{name} este un cablu; livrează deja către aplicația sa."
+
+#: crates/junc-cli/src/edit.rs
+msgid "It is not the microphone of any app."
+msgstr "Nu este microfonul niciunei aplicații."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "It is the microphone of: {apps}."
+msgstr "Este microfonul pentru: {apps}."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is not the microphone of {app}."
+msgstr "{name} nu este microfonul pentru {app}."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid ""
+"{app} keeps recording from {other}; move it with: junc mic-for add {id} {app}"
+msgstr "{app} înregistrează în continuare din {other}; mutați-o cu: junc mic-for add {id} {app}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Microphone of:"
+msgstr "Microfon pentru:"
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from {name} now, whatever microphone it picked."
+msgstr "{app} înregistrează acum din {name}, oricare ar fi microfonul ales."
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "It no longer records from {other}."
+msgstr "Nu mai înregistrează din {other}."
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from the microphone it picked again."
+msgstr "{app} înregistrează din nou din microfonul ales de ea."

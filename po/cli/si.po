@@ -789,3 +789,47 @@ msgstr "{name} හි {from} → {to} සම්බන්ධ නොකර තැ�
 #: crates/junc-cli/src/main.rs
 msgid "Put {from} → {to} back in {name}."
 msgstr "{name} හි {from} → {to} නැවත දැමුවා."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is a Cable; it already delivers to its app."
+msgstr "{name} කේබලයකි; එය දැනටමත් තම යෙදුමට ලබා දෙයි."
+
+#: crates/junc-cli/src/edit.rs
+msgid "It is not the microphone of any app."
+msgstr "එය කිසිදු යෙදුමක මයික්‍රොෆෝනය නොවේ."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "It is the microphone of: {apps}."
+msgstr "එය මේවායේ මයික්‍රොෆෝනයයි: {apps}."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is not the microphone of {app}."
+msgstr "{name} යනු {app} හි මයික්‍රොෆෝනය නොවේ."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid ""
+"{app} keeps recording from {other}; move it with: junc mic-for add {id} {app}"
+msgstr "{app} තවමත් {other} වෙතින් පටිගත කරයි; ගෙන යාමට: junc mic-for add {id} {app}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Microphone of:"
+msgstr "මයික්‍රොෆෝනය:"
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from {name} now, whatever microphone it picked."
+msgstr "{app} දැන් කුමන මයික්‍රොෆෝනය තෝරා ගත්තද {name} වෙතින් පටිගත කරයි."
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "It no longer records from {other}."
+msgstr "එය තවදුරටත් {other} වෙතින් පටිගත නොකරයි."
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from the microphone it picked again."
+msgstr "{app} නැවතත් තමා තෝරාගත් මයික්‍රොෆෝනයෙන් පටිගත කරයි."

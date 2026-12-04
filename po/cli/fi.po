@@ -789,3 +789,47 @@ msgstr "{from} → {to} jätettiin yhdistämättä kohteessa {name}."
 #: crates/junc-cli/src/main.rs
 msgid "Put {from} → {to} back in {name}."
 msgstr "{from} → {to} palautettiin kohteeseen {name}."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is a Cable; it already delivers to its app."
+msgstr "{name} on kaapeli; se välittää jo sovellukselleen."
+
+#: crates/junc-cli/src/edit.rs
+msgid "It is not the microphone of any app."
+msgstr "Se ei ole minkään sovelluksen mikrofoni."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "It is the microphone of: {apps}."
+msgstr "Se on mikrofoni sovelluksille: {apps}."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is not the microphone of {app}."
+msgstr "{name} ei ole sovelluksen {app} mikrofoni."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid ""
+"{app} keeps recording from {other}; move it with: junc mic-for add {id} {app}"
+msgstr "{app} tallentaa yhä lähteestä {other}; siirrä: junc mic-for add {id} {app}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Microphone of:"
+msgstr "Mikrofoni sovelluksille:"
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from {name} now, whatever microphone it picked."
+msgstr "{app} tallentaa nyt lähteestä {name}, valitsi se minkä mikrofonin tahansa."
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "It no longer records from {other}."
+msgstr "Se ei enää tallenna lähteestä {other}."
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from the microphone it picked again."
+msgstr "{app} tallentaa taas itse valitsemastaan mikrofonista."

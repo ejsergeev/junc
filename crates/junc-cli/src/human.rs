@@ -216,6 +216,24 @@ pub fn junction(j: &JunctionView) -> String {
             trf("Delivers to {app}: {st}", &[("app", &shown), ("st", &st)])
         );
     }
+    if !j.mic_for.is_empty() {
+        let _ = writeln!(out, "  {}", tr("Microphone of:"));
+        let rows: Vec<Vec<String>> = j
+            .mic_for
+            .iter()
+            .map(|m| {
+                let shown = m
+                    .matcher
+                    .app
+                    .as_ref()
+                    .or(m.matcher.binary.as_ref())
+                    .cloned()
+                    .unwrap_or_default();
+                vec![format!("    {shown}"), state(m.status)]
+            })
+            .collect();
+        out.push_str(&table(&rows));
+    }
     if !j.inputs.is_empty() {
         let _ = writeln!(out, "  {}", tr("Inputs:"));
         let rows: Vec<Vec<String>> = j

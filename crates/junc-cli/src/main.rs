@@ -25,8 +25,8 @@ use clap::Parser;
 use client::Client;
 use edit::{End, Result, Source, usage};
 use junc_cli::args::{
-    BusCmd, Cli, Cmd, ConfigCmd, Create, InputCmd, ListenCmd, OmarchyCmd, PresetCmd, Role,
-    ServiceCmd, SkillCmd, SourceArgs, TemplateCmd,
+    BusCmd, Cli, Cmd, ConfigCmd, Create, InputCmd, ListenCmd, MicForCmd, OmarchyCmd, PresetCmd,
+    Role, ServiceCmd, SkillCmd, SourceArgs, TemplateCmd,
 };
 use junc_ipc::ErrorBody;
 use junc_l10n::{tr, trf};
@@ -509,6 +509,50 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
         }
         Cmd::Volume { name, args, listen } => volume(&c, &name, &args, listen.as_deref()),
         Cmd::Input(cmd) => input(&c, cmd),
+        Cmd::MicFor(MicForCmd::Add { name, app }) => {
+            let mut shown = String::new();
+            let ((id, from), rev) = c.edit(|cfg| {
+                let i = named(cfg, &name, &mut shown)?;
+                let prev = edit::mic_for_add(cfg, i, &app)?;
+                Ok((
+                    cfg.junction[i].id.clone(),
+                    prev.map(|p| (cfg.junction[p].id.clone(), cfg.junction[p].name.clone())),
+                ))
+            })?;
+            let mut text = trf(
+                "{app} records from {name} now, whatever microphone it picked.",
+                &[("app", &app), ("name", &shown)],
+            );
+            if let Some((_, other)) = &from {
+                text.push('\n');
+                text.push_str(&trf(
+                    "It no longer records from {other}.",
+                    &[("other", other)],
+                ));
+            }
+            Ok(done(
+                rev,
+                json!({ "id": id, "app": { "binary": app }, "moved_from": from.map(|(id, _)| id) }),
+                text,
+            ))
+        }
+        Cmd::MicFor(MicForCmd::Remove { name, app }) => {
+            let mut shown = String::new();
+            let (id, rev) = c.edit(|cfg| {
+                let i = named(cfg, &name, &mut shown)?;
+                edit::mic_for_remove(cfg, i, &app)?;
+                Ok(cfg.junction[i].id.clone())
+            })?;
+            let text = trf(
+                "{app} records from the microphone it picked again.",
+                &[("app", &app)],
+            );
+            Ok(done(
+                rev,
+                json!({ "id": id, "app": { "binary": app } }),
+                text,
+            ))
+        }
         Cmd::Bus(BusCmd::Add { name, mono, count }) => {
             let per = if mono { 1 } else { 2 };
             let n = count.saturating_mul(per);

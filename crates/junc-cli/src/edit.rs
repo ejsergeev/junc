@@ -8,7 +8,7 @@ use junc_core::config::slugify;
 use junc_core::model::{Cable, Config, DefaultRole, Input, Junction, Kind, Listen, Match};
 use junc_ipc::ErrorBody;
 use junc_ipc::view::JunctionView;
-use junc_l10n::trf;
+use junc_l10n::{tr, trf};
 
 /// Result of a step that can fail with a user-facing error.
 pub type Result<T> = std::result::Result<T, ErrorBody>;
@@ -186,6 +186,8 @@ pub fn duplicate(config: &mut Config, index: usize, name: Option<&str>) -> Strin
     );
     copy.id = unique_id(&copy.name, config.junction.iter().map(|j| j.id.as_str()));
     copy.default = DefaultRole::None;
+    // An app records from one Junction: the original keeps its apps.
+    copy.mic_for.clear();
     let id = copy.id.clone();
     config.junction.insert(index + 1, copy);
     id
@@ -290,6 +292,51 @@ pub fn input_exclusive(config: &mut Config, index: usize, id: &str, on: bool) ->
     let j = &mut config.junction[index];
     let i = input_index(j, id)?;
     j.input[i].exclusive = on;
+    Ok(())
+}
+
+/// Makes Junction `index` the microphone of app `binary`; returns the
+/// index of the Junction that had the app before, if another had it.
+pub fn mic_for_add(config: &mut Config, index: usize, binary: &str) -> Result<Option<usize>> {
+    if config.junction[index].kind == Kind::Cable {
+        return Err(usage(
+            trf(
+                "{name} is a Cable; it already delivers to its app.",
+                &[("name", &config.junction[index].name)],
+            ),
+            "Make a Junction the microphone of an app instead.",
+        ));
+    }
+    Ok(config.set_mic_for(index, app(binary)))
+}
+
+/// The app records from its own microphone choice again.
+pub fn mic_for_remove(config: &mut Config, index: usize, binary: &str) -> Result<()> {
+    let j = &mut config.junction[index];
+    let before = j.mic_for.len();
+    j.mic_for.retain(|m| m.binary.as_deref() != Some(binary));
+    if j.mic_for.len() == before {
+        let listed: Vec<&str> = j
+            .mic_for
+            .iter()
+            .filter_map(|m| m.binary.as_deref())
+            .collect();
+        let hint = if listed.is_empty() {
+            tr("It is not the microphone of any app.").to_string()
+        } else {
+            trf(
+                "It is the microphone of: {apps}.",
+                &[("apps", &listed.join(", "))],
+            )
+        };
+        return Err(not_found(
+            trf(
+                "{name} is not the microphone of {app}.",
+                &[("name", &j.name), ("app", &binary)],
+            ),
+            hint,
+        ));
+    }
     Ok(())
 }
 
@@ -556,6 +603,26 @@ pub fn add_junction(
         ));
         j.default = DefaultRole::None;
     }
+    // An app another Junction is the microphone of stays with that one.
+    j.mic_for.retain(|app| {
+        let Some(other) = config.mic_of(app) else {
+            return true;
+        };
+        let shown = app
+            .app
+            .as_deref()
+            .or(app.binary.as_deref())
+            .unwrap_or_default();
+        notes.push(trf(
+            "{app} keeps recording from {other}; move it with: junc mic-for add {id} {app}",
+            &[
+                ("app", &shown),
+                ("other", &config.junction[other].name),
+                ("id", &j.id),
+            ],
+        ));
+        false
+    });
     let id = j.id.clone();
     config.junction.push(j);
     (id, notes)

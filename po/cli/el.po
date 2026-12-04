@@ -789,3 +789,47 @@ msgstr "Το {from} → {to} έμεινε αποσυνδεδεμένο στο {n
 #: crates/junc-cli/src/main.rs
 msgid "Put {from} → {to} back in {name}."
 msgstr "Το {from} → {to} επανήλθε στο {name}."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is a Cable; it already delivers to its app."
+msgstr "Το {name} είναι καλώδιο· ήδη στέλνει στην εφαρμογή του."
+
+#: crates/junc-cli/src/edit.rs
+msgid "It is not the microphone of any app."
+msgstr "Δεν είναι μικρόφωνο καμίας εφαρμογής."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "It is the microphone of: {apps}."
+msgstr "Είναι το μικρόφωνο των: {apps}."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is not the microphone of {app}."
+msgstr "Το {name} δεν είναι το μικρόφωνο του {app}."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid ""
+"{app} keeps recording from {other}; move it with: junc mic-for add {id} {app}"
+msgstr "Το {app} συνεχίζει να ηχογραφεί από το {other}· μετακινήστε το με: junc mic-for add {id} {app}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Microphone of:"
+msgstr "Μικρόφωνο των:"
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from {name} now, whatever microphone it picked."
+msgstr "Το {app} ηχογραφεί τώρα από το {name}, όποιο μικρόφωνο κι αν διάλεξε."
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "It no longer records from {other}."
+msgstr "Δεν ηχογραφεί πια από το {other}."
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from the microphone it picked again."
+msgstr "Το {app} ηχογραφεί ξανά από το μικρόφωνο που διάλεξε."

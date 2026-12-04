@@ -789,3 +789,47 @@ msgstr "{name} में {from} → {to} बिना लिंक छोड़�
 #: crates/junc-cli/src/main.rs
 msgid "Put {from} → {to} back in {name}."
 msgstr "{name} में {from} → {to} वापस लगाया गया।"
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is a Cable; it already delivers to its app."
+msgstr "{name} एक केबल है; यह पहले से अपने ऐप तक पहुँचाता है।"
+
+#: crates/junc-cli/src/edit.rs
+msgid "It is not the microphone of any app."
+msgstr "यह किसी ऐप का माइक्रोफ़ोन नहीं है।"
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "It is the microphone of: {apps}."
+msgstr "यह इनका माइक्रोफ़ोन है: {apps}।"
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is not the microphone of {app}."
+msgstr "{name}, {app} का माइक्रोफ़ोन नहीं है।"
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid ""
+"{app} keeps recording from {other}; move it with: junc mic-for add {id} {app}"
+msgstr "{app} अब भी {other} से रिकॉर्ड करता है; बदलने के लिए: junc mic-for add {id} {app}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Microphone of:"
+msgstr "इनका माइक्रोफ़ोन:"
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from {name} now, whatever microphone it picked."
+msgstr "{app} अब {name} से रिकॉर्ड करता है, चाहे उसने कोई भी माइक्रोफ़ोन चुना हो।"
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "It no longer records from {other}."
+msgstr "यह अब {other} से रिकॉर्ड नहीं करता।"
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from the microphone it picked again."
+msgstr "{app} फिर से अपने चुने माइक्रोफ़ोन से रिकॉर्ड करता है।"

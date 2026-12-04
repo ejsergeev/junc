@@ -195,6 +195,25 @@ msgstr ""
 
 #: crates/junc-cli/src/edit.rs
 #, rust-format
+msgid "{name} is a Cable; it already delivers to its app."
+msgstr ""
+
+#: crates/junc-cli/src/edit.rs
+msgid "It is not the microphone of any app."
+msgstr ""
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "It is the microphone of: {apps}."
+msgstr ""
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is not the microphone of {app}."
+msgstr ""
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
 msgid "'{j}' already has a Listen output '{id}'."
 msgstr ""
 
@@ -228,6 +247,12 @@ msgstr ""
 msgid ""
 "{other} stays the default {role}; make this one the default with: junc "
 "switch {id}"
+msgstr ""
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid ""
+"{app} keeps recording from {other}; move it with: junc mic-for add {id} {app}"
 msgstr ""
 
 #: crates/junc-cli/src/edit.rs
@@ -351,6 +376,10 @@ msgstr ""
 #: crates/junc-cli/src/human.rs
 #, rust-format
 msgid "Delivers to {app}: {st}"
+msgstr ""
+
+#: crates/junc-cli/src/human.rs
+msgid "Microphone of:"
 msgstr ""
 
 #: crates/junc-cli/src/human.rs
@@ -514,6 +543,21 @@ msgstr ""
 #: crates/junc-cli/src/main.rs
 #, rust-format
 msgid "{name} is now the default {role}."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from {name} now, whatever microphone it picked."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "It no longer records from {other}."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from the microphone it picked again."
 msgstr ""
 
 #: crates/junc-cli/src/main.rs

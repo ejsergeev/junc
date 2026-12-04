@@ -296,6 +296,60 @@ fn commands_change_the_config_and_keep_comments() {
     );
 }
 
+/// V12: a Junction is the microphone of an app, and an app has one.
+#[test]
+fn mic_for_moves_an_app_between_junctions() {
+    let Some(e) = start("micfor", true, false) else {
+        return;
+    };
+    e.ok(&["create", "junction", "Call Mic"]);
+    e.ok(&["create", "junction", "Music"]);
+    e.ok(&["create", "cable", "firefox", "obs"]);
+
+    let doc = e
+        .junc(&["--json", "mic-for", "add", "call-mic", "chromium"])
+        .json();
+    assert_eq!(doc["ok"], true, "{doc}");
+    assert_eq!(doc["data"]["app"]["binary"], "chromium");
+    assert_eq!(doc["data"]["moved_from"], Value::Null);
+    let j = e.status("call-mic");
+    assert_eq!(j["mic_for"][0]["match"]["binary"], "chromium");
+    // No PipeWire here: the app is not recording.
+    assert_eq!(j["mic_for"][0]["status"], "unknown");
+    assert!(
+        e.file().contains("mic_for = [{ binary = \"chromium\" }]"),
+        "{}",
+        e.file()
+    );
+    assert!(e.ok(&["status", "call-mic"]).contains("chromium"));
+
+    // Adding it to another Junction moves it there.
+    let doc = e
+        .junc(&["--json", "mic-for", "add", "music", "chromium"])
+        .json();
+    assert_eq!(doc["data"]["moved_from"], "call-mic", "{doc}");
+    assert!(e.status("call-mic").get("mic_for").is_none());
+    assert_eq!(
+        e.status("music")["mic_for"][0]["match"]["binary"],
+        "chromium"
+    );
+
+    // Errors: not listed, a Cable.
+    let out = e.junc(&["--json", "mic-for", "remove", "call-mic", "chromium"]);
+    assert_eq!(out.code, 4, "{}", out.stdout);
+    assert_eq!(out.json()["error"]["code"], "E_NOT_FOUND");
+    let out = e.junc(&["--json", "mic-for", "add", "firefox-to-obs", "zoom"]);
+    assert_eq!(out.code, 2, "{}", out.stdout);
+    assert_eq!(out.json()["error"]["code"], "E_USAGE");
+
+    // A copy is not the app's microphone; the original stays.
+    e.ok(&["duplicate", "music", "--name", "Music 2"]);
+    assert!(e.status("music-2").get("mic_for").is_none());
+
+    e.ok(&["mic-for", "remove", "music", "chromium"]);
+    assert!(!e.file().contains("mic_for"), "{}", e.file());
+}
+
 #[test]
 fn failures_have_codes_hints_and_exit_codes() {
     let Some(e) = start("errors", true, false) else {

@@ -131,6 +131,10 @@ pub enum Cmd {
     /// Add, remove, enable or disable Inputs.
     #[command(subcommand)]
     Input(InputCmd),
+    /// Make a Junction the microphone of an app, whatever microphone the
+    /// app picked itself (its recording streams are moved to the Junction).
+    #[command(subcommand)]
+    MicFor(MicForCmd),
     /// Add or remove Bus channels.
     #[command(subcommand)]
     Bus(BusCmd),
@@ -411,6 +415,25 @@ pub enum InputCmd {
         input: String,
         #[arg(value_parser = ["on", "off"])]
         state: String,
+    },
+}
+
+#[derive(Debug, Subcommand)]
+pub enum MicForCmd {
+    /// The app records from this Junction (moved from another Junction if
+    /// one had it).
+    Add {
+        /// Junction id or name (any case).
+        name: String,
+        /// The app's executable (`binary` in `junc describe`), e.g. chromium.
+        app: String,
+    },
+    /// The app records from the microphone it picked itself again.
+    Remove {
+        /// Junction id or name (any case).
+        name: String,
+        /// The app's executable, as added.
+        app: String,
     },
 }
 

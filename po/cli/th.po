@@ -784,3 +784,47 @@ msgstr "ปล่อย {from} → {to} ใน {name} ไว้โดยไม�
 #: crates/junc-cli/src/main.rs
 msgid "Put {from} → {to} back in {name}."
 msgstr "นำ {from} → {to} ใน {name} กลับมาแล้ว"
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is a Cable; it already delivers to its app."
+msgstr "{name} เป็นเคเบิล ซึ่งส่งไปยังแอปของตัวเองอยู่แล้ว"
+
+#: crates/junc-cli/src/edit.rs
+msgid "It is not the microphone of any app."
+msgstr "ไม่ได้เป็นไมโครโฟนของแอปใด"
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "It is the microphone of: {apps}."
+msgstr "เป็นไมโครโฟนของ: {apps}"
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is not the microphone of {app}."
+msgstr "{name} ไม่ได้เป็นไมโครโฟนของ {app}"
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid ""
+"{app} keeps recording from {other}; move it with: junc mic-for add {id} {app}"
+msgstr "{app} ยังบันทึกจาก {other}; ย้ายด้วย: junc mic-for add {id} {app}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Microphone of:"
+msgstr "เป็นไมโครโฟนของ:"
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from {name} now, whatever microphone it picked."
+msgstr "{app} บันทึกจาก {name} แล้ว ไม่ว่าจะเลือกไมโครโฟนใด"
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "It no longer records from {other}."
+msgstr "ไม่ได้บันทึกจาก {other} อีกต่อไป"
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from the microphone it picked again."
+msgstr "{app} กลับไปบันทึกจากไมโครโฟนที่เลือกเอง"

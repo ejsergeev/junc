@@ -784,3 +784,47 @@ msgstr "{name}에서 {from} → {to}을(를) 연결하지 않은 채로 두었�
 #: crates/junc-cli/src/main.rs
 msgid "Put {from} → {to} back in {name}."
 msgstr "{name}에서 {from} → {to}을(를) 되돌렸습니다."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is a Cable; it already delivers to its app."
+msgstr "{name}은(는) 케이블입니다. 이미 자신의 앱으로 보냅니다."
+
+#: crates/junc-cli/src/edit.rs
+msgid "It is not the microphone of any app."
+msgstr "어떤 앱의 마이크도 아닙니다."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "It is the microphone of: {apps}."
+msgstr "마이크로 쓰는 앱: {apps}."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is not the microphone of {app}."
+msgstr "{name}은(는) {app}의 마이크가 아닙니다."
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid ""
+"{app} keeps recording from {other}; move it with: junc mic-for add {id} {app}"
+msgstr "{app}은(는) 계속 {other}에서 녹음합니다. 옮기려면: junc mic-for add {id} {app}"
+
+#: crates/junc-cli/src/human.rs
+msgid "Microphone of:"
+msgstr "마이크로 쓰는 앱:"
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from {name} now, whatever microphone it picked."
+msgstr "{app}은(는) 이제 고른 마이크와 상관없이 {name}에서 녹음합니다."
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "It no longer records from {other}."
+msgstr "더 이상 {other}에서 녹음하지 않습니다."
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from the microphone it picked again."
+msgstr "{app}은(는) 다시 직접 고른 마이크에서 녹음합니다."
