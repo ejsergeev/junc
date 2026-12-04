@@ -1137,3 +1137,31 @@ mod tests {
         assert!(load("no-such-scenario").is_err());
     }
 }
+
+/// Every text of the window that does not fit (plan V2): JText's
+/// `overflows`, with its string and the room it needs and has, in logical
+/// pixels. Debug builds only (Slint keeps the testable properties there).
+pub fn overflowing(w: &crate::ui::AppWindow) -> Vec<String> {
+    use i_slint_backend_testing::ElementQuery;
+    let mut out = Vec::new();
+    let over = ElementQuery::from_root(w)
+        .match_descendants()
+        .match_predicate(|e| e.testable_property_value("overflows").as_deref() == Some("true"))
+        .find_all();
+    // A text inside nested components is found once per level: keep one.
+    let mut seen = std::collections::BTreeSet::new();
+    for e in over {
+        let value = |p: &str| e.testable_property_value(p).unwrap_or_default();
+        let line = format!(
+            "{:?} needs {} px, has {} px ({})",
+            value("shown").as_str(),
+            value("needs"),
+            value("has"),
+            e.id().unwrap_or_default()
+        );
+        if seen.insert(line.clone()) {
+            out.push(line);
+        }
+    }
+    out
+}

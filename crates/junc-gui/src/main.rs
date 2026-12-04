@@ -192,10 +192,12 @@ fn arg<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
 }
 
 /// `--scenario NAME [--theme light|dark] [--size WxH] [--lang L]
-/// [--snapshot OUT.png] [--scale N] [--meters]` (architecture §7.5, §11.3): the window fed by a scenario
+/// [--snapshot OUT.png [--overflow]] [--scale N] [--meters]` (architecture §7.5, §11.3): the window fed by a scenario
 /// fixture through the mock IPC, or the component gallery (`gallery`). With
 /// `--snapshot` it renders once offscreen with the bundled font and
-/// writes a PNG; otherwise it opens a normal window (AT-SPI checks).
+/// writes a PNG, and with `--overflow` fails listing every text that
+/// does not fit (plan V2); otherwise it opens a normal window (AT-SPI
+/// checks).
 /// `--meters` meters the scenario's Junctions on the PipeWire it finds (the
 /// hidden-window gate); snapshots never do.
 #[cfg(feature = "scenarios")]
@@ -279,11 +281,29 @@ fn scenario(name: &str, args: &[String]) -> Result<(), slint::PlatformError> {
         gallery = Some(w);
     }
     match (offscreen, shot) {
-        (Some(window), Some(path)) => {
-            let rgb = snapshot::render(&window, pixels.0, pixels.1);
+        (Some(o), Some(path)) => {
+            let rgb = snapshot::render(&o, pixels.0, pixels.1);
             snapshot::write_png(&path, pixels.0, pixels.1, &rgb).map_err(fail)?;
-            drop((gallery, window, controller, meters));
-            Ok(())
+            let over = if args.iter().any(|a| a == "--overflow") {
+                window
+                    .as_ref()
+                    .map(scenario::overflowing)
+                    .unwrap_or_default()
+            } else {
+                Vec::new()
+            };
+            drop((gallery, o, window, controller, meters));
+            if over.is_empty() {
+                Ok(())
+            } else {
+                for line in &over {
+                    println!("{name} {lang}: {line}");
+                }
+                Err(fail(format!(
+                    "{name} {lang}: {} texts do not fit",
+                    over.len()
+                )))
+            }
         }
         _ => {
             if let Some(w) = &window {
