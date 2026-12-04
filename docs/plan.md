@@ -557,9 +557,23 @@ Omarchy and packaging:
   Mesa's threads; owner decision below). Found on the way: the real
   junc-gui did not start at all after B25's app id (fixed in #76, and
   the package smoke test now starts it). PSS is 1–2 MB under its target.
-- [ ] **B27** [owner] Beta walkthrough with the real USB interface, once,
+- [x] **B27** [owner] Beta walkthrough with the real USB interface, once,
   following a script the developer writes (every screen, every F-ID). Owner
   reports issues; developer files them.
+  Done 2026-12-04: a checklist page of 18 sections and 52 steps
+  (installation from the signed repository to the update without a gap),
+  run on the owner's M1 with the Komplete Audio 2, AirPods, Pixel Buds,
+  Zoom and Omarchy's tray from packages r698–r722. 50 steps marked, none
+  failed (Pro Audio skipped: the Komplete has 2 channels either way); the
+  owner tried the other two (Bluetooth microphone, log out and in) by hand and closed the checklist ("works"). Fixed on
+  the way (PR #94): Exclusive kept after Omarchy's output switch (a
+  `target.object` of a serial or `-1`), the Bluetooth microphone switches
+  the headset profile (Junction nodes share `node.link-group`), juncd
+  remembers each Input's channel count while its device is away, Del and
+  Enter delete, column width caps, narrow dialogs. Small findings left for
+  B28's list: `junc status` does not mention a config error; the CLI cannot
+  restore an overridden link, turn Exclusive on for an existing Input or
+  add an app without an executable (pw-cat, ALSA clients).
 - [x] **B29** [auto] Re-link latency in a busy desktop session: A19 measured
   p95 81/90/101 ms live (6–9 ms in CI). Split the observer's own batching from
   juncd's bind/sync gating, measure with a lighter observer, and fix what is
@@ -726,3 +740,5 @@ decisions log once the owner answers.
 | 2026-12-01 | The Omarchy bar plugin lives in its own repository, `ejsergeev/junc-omarchy-plugin` (installed with `omarchy plugin add`); nothing of it stays in JUNC's repository, packages or catalogs. `junc omarchy` only adds the menu row | owner |
 | 2026-12-01 | Settings › Show icon in tray; without the icon, closing the window quits JUNC. Bus channels are removed from their card's menu | owner |
 | 2026-12-01 | An Exclusive stream moved to the system output (Omarchy's output switch moves every app stream) is sent back to its gain node; a move to another output is still held as the user's choice (F17) | owner |
+| 2026-12-03 | The bench baseline's `binary_size_bytes` moves to the size of the binary after PR #94 (both arches); no threshold changes | owner |
+| 2026-12-04 | B27 is closed without the last two checklist marks: the owner tried everything by hand and it works | owner |
