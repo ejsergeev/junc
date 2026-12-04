@@ -687,11 +687,21 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
 - [ ] **V11** [auto prepares, owner opens] Upstream PRs after stable:
   omacom/omarchy-pkgs (`pkgbuilds/junc`), omacom/omarchy (menu entry +
   `menu.json` key, skill pointer in `system.md`).
-- [ ] **V12** [auto] "Use this Junction as the microphone of app X", set
+- [x] **V12** [auto] "Use this Junction as the microphone of app X", set
   per app (F16 neighbour): Zoom in Chromium keeps Chromium's default
   capture stream and ignores its own microphone choice (B30). Moving the
   stream by hand worked; WirePlumber then remembers it for every Chromium
   capture.
+  Done 2026-12-04: `mic_for = [{ binary = "chromium" }]` on a Junction;
+  juncd holds the app's capture streams there with `target.object` like a
+  Cable's app (monitor captures keep their source), a move by hand is held
+  and reported. `junc mic-for add|remove` (`--json`), `mic_for` in the
+  view and Describe, "Microphone for apps" in board 37's Default menu.
+  Tests: live `mic_for_gives_an_app_the_junction_as_its_microphone`
+  (bit-exact, and released), CLI `mic_for_moves_an_app_between_junctions`,
+  GUI scenario `appMic` with goldens and a states test. The Default menu
+  now stays inside narrow windows. Check on the owner laptop: Zoom in
+  Chromium hears the Junction without moving the stream by hand.
 - [ ] **V13** [auto] Warn in the Input picker and on the card when an app
   captures from the Junction its Input feeds (a browser playing music and
   running Zoom fed the call back into itself and stalled, B30).
@@ -762,4 +772,6 @@ decisions log once the owner answers.
 | 2026-12-01 | An Exclusive stream moved to the system output (Omarchy's output switch moves every app stream) is sent back to its gain node; a move to another output is still held as the user's choice (F17) | owner |
 | 2026-12-03 | The bench baseline's `binary_size_bytes` moves to the size of the binary after PR #94 (both arches); no threshold changes | owner |
 | 2026-12-04 | B27 is closed without the last two checklist marks: the owner tried everything by hand and it works | owner |
+| 2026-12-04 | V12: an app's microphone is held with the stream's `target.object` (as Cables and Exclusive), not WirePlumber's stream-restore state or a WirePlumber rule | owner |
+| 2026-12-04 | V12: the setting is a list on the Junction (`mic_for = [{ … }]`, next to `default`); an app is the microphone of one Junction | owner |
 | 2026-12-04 | V2: Han takes the UI language's CJK family through Slint's unstable fontique API (1A); every UI text is checked for fit in every language by a testable text element, nightly (2A) | owner |
