@@ -395,6 +395,28 @@ login or a PipeWire restart it can be the default for the moment before the
 configured device appears (about 1.5 s on the owner's laptop); WirePlumber
 switches when the device does. JUNC leaves WirePlumber's state alone.
 
+As built (V12, owner choices 2026-12-04): **an app's microphone**. Zoom in
+Chromium ignores the microphone picked in Zoom and keeps Chromium's default
+capture stream (B30). A Junction's `mic_for` lists apps that record from
+it whatever they picked. juncd sets their capture streams' `target.object`
+to the Junction's source, as for a Cable's target app (`plan::stream_targets`,
+reference `mic/target/<object.serial>`), once the Junction's node exists:
+WirePlumber relinks the stream there. Owner choice: this mechanism rather
+than WirePlumber's stream-restore state or a WirePlumber rule, so nothing
+stays in WirePlumber when juncd stops or the entry goes. A stream the user
+moves elsewhere is held and reported (`link_overridden`, Restore / Leave as
+is); turning the Junction off or removing the app clears only the values
+juncd wrote. Streams that capture an output's monitor
+(`stream.capture.sink`, `stream.monitor`: a browser sharing a tab's sound)
+keep their source (`matcher::Use::MicFor`). Owner choice: the setting lives
+on the Junction (`mic_for = [{ … }]`, next to `default`), each app on one
+Junction; `junc mic-for add` and the GUI move an app from the Junction that
+had it, a duplicate or an imported preset leaves it with the original.
+Status per app: `active` while it records, `waiting` while it does not
+(`MicForView` in the view, Describe and `junc status`). The GUI lists the
+Junction's apps and every app recording now under "Microphone for apps"
+in board 37's Default menu (scenario `appMic`).
+
 ### 3.8 Pro Audio profile switching (F15)
 
 - For each ALSA device the backend reads `EnumProfile`/`Profile` params.
@@ -673,7 +695,7 @@ and `BugReport` (F19), `Defaults` and `PipeWire` properties, ObjectManager.
 
 ### 4.3 `Junction` interface (v1.0)
 
-Properties: `Id` s, `Name` s, `Enabled` b, `View` s (JSON: kind, volume,
+Properties: `Id` s, `Name` s, `Enabled` b, `View` s (JSON: kind, volume, `mic_for` apps with their state,
 default, channels, node name, status, inputs with matchers, statuses and
 matched nodes, listens).
 
@@ -733,6 +755,7 @@ junc delete NAME --yes                     # refuses without --yes when not a TT
 junc enable|disable|toggle NAME
 junc switch NAME [--as input|output]       # enable + make default (F12, story 7)
 junc default NAME --as input|output | --clear
+junc mic-for add|remove NAME APP           # the Junction is APP's microphone (V12)
 junc volume NAME [INPUT|--listen ID] PERCENT
 junc input add NAME (--app BIN | --device NODE | --monitor SINK | --junction J) [--exclusive]
 junc input remove|enable|disable NAME INPUT
@@ -923,6 +946,7 @@ kind = "junction"                  # "junction" | "cable"
 enabled = true
 volume = 100                       # percent, 0–150, cubic like PulseAudio
 default = "input"                  # "none" | "input" | "output"
+mic_for = [{ binary = "chromium" }] # apps that record from it whatever mic they picked (V12)
 rate = "follow"                    # "follow" or 44100…192000
 bus = { channels = 4 }             # 1–64; layout FL FR for 2, AUX0… otherwise
 
@@ -990,6 +1014,8 @@ Rules (enforced by the validator, all with file, line and column):
   included).
 - `kind = "cable"` needs `[junction.cable] to = { … }` and exactly one app
   Input; a `cable` table on a Junction is an error.
+- `mic_for` lists app matches only, is not allowed on a Cable, and an app
+  (the same match) is in one Junction's list at most.
 
 Diagnostic codes (stable; also listed in the skill reference):
 
@@ -1005,6 +1031,7 @@ Diagnostic codes (stable; also listed in the skill reference):
 | `E_CONFIG_MATCH_KIND` | Empty or mixed match |
 | `E_CONFIG_JUNCTION_UNKNOWN` / `E_CONFIG_CYCLE` | Bad nesting |
 | `E_CONFIG_CABLE` | Cable shaped wrong |
+| `E_CONFIG_MIC_FOR` | `mic_for` names something not an app, is on a Cable, or repeats an app |
 | `E_CONFIG_SLOT_OUTSIDE_PRESET` | Template slot in a config |
 | `E_PRESET_SLOT` | Preset slot undeclared, declared twice, unused, or of a kind that does not fit |
 | `E_PRESET_FILL` | Template slot values missing or naming slots it lacks |
@@ -2271,6 +2298,7 @@ As built (A16), requirement → test (`crates/<crate>/tests/<file>`):
 | F10 | 60 app restarts re-linked, p95 < 100 ms | `juncd/live.rs` `relinks_on_churn_and_does_not_fight_overrides` |
 | F10 | A device unplugged and plugged back 10 times, re-linked every time | `juncd/live.rs` `a_device_that_comes_and_goes_is_relinked_every_time` |
 | F16 | Default input set, restored, cleared; Listen follows the default output | `juncd/live.rs` `default_input_set_restored_and_cleared`, `listen_default_follows_the_system_output` |
+| F16 (V12) | An app recording the default mic records the Junction it is `mic_for` of, bit-exact, and gets its own mic back without it | `juncd/live.rs` `mic_for_gives_an_app_the_junction_as_its_microphone` |
 | F17 | A JUNC link removed by another tool is reported, not recreated; foreign links untouched | `juncd/live.rs` `relinks_on_churn_and_does_not_fight_overrides` |
 | F22 | Hand edits applied live; a bad edit keeps the last good config | `juncd/live.rs` `hand_edits_apply_live_and_bad_edits_keep_the_last_good_config` |
 | F25 | A dry run changes no node, link or file; doctor sees a healthy session | `junc-cli/cli.rs` `live_dry_run_changes_nothing_and_doctor_is_happy` |
