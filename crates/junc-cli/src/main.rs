@@ -381,10 +381,12 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
                     None,
                 )
             })?;
+            let mut text = human::junction(j);
+            text.push_str(&human::config_error_note(&d));
             Ok(done(
                 d.revision,
-                json!({ "junction": j }),
-                human::junction(j),
+                json!({ "junction": j, "config_error": d.config_error }),
+                text,
             ))
         }
         Cmd::Create(Create::Junction {

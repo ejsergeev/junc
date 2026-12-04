@@ -670,6 +670,18 @@ fn nesting_loops_are_refused_before_any_change() {
     });
     let a = e.status("a");
     assert!(a["inputs"].as_array().is_none_or(Vec::is_empty), "{a}");
+    // One Junction's status says the file is broken too (B27: it did not).
+    let d = e.junc(&["--json", "status", "a"]).json();
+    assert_eq!(
+        d["data"]["config_error"][0]["code"], "E_CONFIG_CYCLE",
+        "{d}"
+    );
+    let out = e.junc(&["--lang", "en", "status", "a"]);
+    assert!(
+        out.stdout.contains("the last good config is in use"),
+        "{}",
+        out.stdout
+    );
 }
 
 /// F9: `junc service` drives `systemctl --user` on juncd.service (a fake

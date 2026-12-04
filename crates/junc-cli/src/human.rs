@@ -84,12 +84,20 @@ pub fn list(d: &Describe) -> String {
         ]);
     }
     let mut out = table(&rows);
-    if !d.config_error.is_empty() {
-        out.push_str(&tr(
-            "The config file has errors; the last good config is in use. See: junc status",
-        ));
-        out.push('\n');
+    out.push_str(&config_error_note(d));
+    out
+}
+
+/// One line under `list` and `status NAME` while the file on disk is
+/// broken: what is shown is the last good config, not the file.
+pub fn config_error_note(d: &Describe) -> String {
+    if d.config_error.is_empty() {
+        return String::new();
     }
+    let mut out =
+        tr("The config file has errors; the last good config is in use. See: junc status")
+            .into_owned();
+    out.push('\n');
     out
 }
 
