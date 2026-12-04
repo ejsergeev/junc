@@ -650,9 +650,23 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
   catalog now carries `X-Junc-Machine-Drafted: yes`, and `cargo xtask
   i18n check` fails on one without it. Reading the text in each script
   is V2's screenshots.
-- [ ] **V2** [auto] Nightly all-language × all-scenario screenshots clean
+- [x] **V2** [auto] Nightly all-language × all-scenario screenshots clean
   (no overflow, no tofu); per-language font choices for `ja`, `zh-*`, `ko`.
   Req: F14.
+  Done 2026-12-04: snapshot fonts for every script of the 46 languages
+  and a test that no character of a catalog or language name is tofu;
+  Han in the UI language's Noto CJK family (JP, KR, SC, TC; owner choice
+  1A, Slint's `unstable-fontique-012`). Every text is a `JText` that
+  says when it does not fit (owner choice 2A); `--overflow` also finds
+  texts running past their container. The first run over 47 scenarios
+  × 47 languages found 386 texts in 17 scenarios (search hints, label
+  columns, menus, the service-down strip, card statuses, multichannel
+  counts, buttons); the pickers, menus and label columns now grow with
+  their longest string, counts take a short form where the long one
+  does not fit, and three translations (hu, fil, uz) are shorter. All
+  45 languages and English are clean; en_XA (+40 %) leaves 16 lines at
+  the narrowest windows, kept as a hint (`pseudo.txt`), not a failure.
+  `.github/workflows/nightly.yml` runs it every night (§8, §11.3).
 - [ ] **V3** [auto] 24 h soak on the owner laptop (xruns, PSS flat, wakeups
   via `powertop`), scaling runs 1/8/16/64 ch. Req: PRD performance.
 - [ ] **V4** [auto drives, owner listens] Orca under Hyprland on the final
@@ -748,3 +762,4 @@ decisions log once the owner answers.
 | 2026-12-01 | An Exclusive stream moved to the system output (Omarchy's output switch moves every app stream) is sent back to its gain node; a move to another output is still held as the user's choice (F17) | owner |
 | 2026-12-03 | The bench baseline's `binary_size_bytes` moves to the size of the binary after PR #94 (both arches); no threshold changes | owner |
 | 2026-12-04 | B27 is closed without the last two checklist marks: the owner tried everything by hand and it works | owner |
+| 2026-12-04 | V2: Han takes the UI language's CJK family through Slint's unstable fontique API (1A); every UI text is checked for fit in every language by a testable text element, nightly (2A) | owner |

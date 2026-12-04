@@ -1967,6 +1967,49 @@ CLI test reads Omarchy's `de` and `ja`, and `ar` shows English, as does
 the GUI (`tests/states.rs`, board 32). The design's boards 33 and 34
 are the `default` scenario's `de` and `ja` goldens.
 
+As built (V2), every script and the Han variants:
+
+- Snapshot fonts: Noto subsets for every script of the 46 languages
+  (`crates/junc-gui/fonts/`, made by `scripts/gui/subset-font.sh` from
+  the catalogs and the registry names): CJK JP, KR, SC, TC; Bengali,
+  Devanagari, Sinhala, Tamil and Thai as whole Unicode blocks, since
+  their shaping composes marks the catalogs never spell out (Thai ำ is
+  ํ + า). `tests/fonts.rs` fails on any character of a GUI catalog or a
+  language name that no snapshot font draws (tofu).
+- Han: Slint asks fontique for a fallback by script alone, with no
+  locale, so the same Han character would take the first CJK family
+  installed. The release build enables Slint's `unstable-fontique-012`;
+  `ui::set_language` puts the language's Noto Sans CJK family (JP, KR,
+  SC, TC) first in the shared collection's Hani and Zyyy fallbacks, and
+  every other language gets the original order back (Japanese first).
+  fontique keeps a one-entry fallback cache that a reorder of the same
+  key does not clear; the next lookup of another script does, which
+  `ui::han_fallback` relies on. `tests/fonts.rs` checks zh_CN → SC,
+  zh_TW → TC, ko → KR and ja, de, en → JP.
+- Fit: every text of the UI is a `JText` (`ui/components/text.slint`), a
+  `Text` that says when its string does not fit: `overflows` (wanted
+  width, or height when wrapping, over what it has by more than half a
+  pixel), with `shown`, `needs` and `has` beside it. Texts that elide
+  data by design (names of apps and devices, codes) set `may-elide`.
+  `JQuietText` is the same for texts hidden from assistive technology
+  (`accessible-role: none` at its root): Slint gives the Text at a
+  component's root a role and label before an instance's none can drop
+  them, and the AT-SPI tree then gained empty `unknown` nodes.
+  The properties are `@testable` (Slint's experimental feature, switched
+  on in `.cargo/config.toml`) and readable in debug builds;
+  `junc-gui --scenario X --lang L --snapshot OUT --overflow` lists the
+  texts that do not fit and fails. It also lists texts that fit their
+  own box but run past an element around them (a row of texts wider
+  than its dialog: a layout cannot shrink a text that neither wraps nor
+  elides); Flickables are left out, their content may be wider.
+  `scripts/gui/overflow.sh` runs every scenario in en, en_XA and every
+  GUI catalog and writes `report.txt`, which must be empty, and
+  `pseudo.txt`, en_XA's lines: where a longer translation would break
+  first (+40 % does not fit everywhere at the narrowest windows), a hint
+  and not a failure; the nightly workflow (`.github/workflows/nightly.yml`,
+  `scripts/ci/nightly.sh`) runs it on x86_64 and keeps the report and the
+  failing screens.
+
 ---
 
 ## 9. Agent skill
@@ -2253,10 +2296,11 @@ microphone by hand; the Komplete Audio 2 has no wider Pro Audio profile.
 - **Screenshots**: `junc-gui --scenario X --lang L --theme T --size WxH
   --snapshot out.png` (software renderer, deterministic fonts installed in the
   CI image). Every PR: all scenarios (46 today) × {en, en_XA, de, ja} × tokyo, plus
-  the flexoki and narrow variants the canvas has. Nightly (v1, V2): all
+  the flexoki and narrow variants the canvas has. Nightly (V2): all
   scenarios × 46 languages. Compared to goldens in `tests/golden/` with a perceptual
   tolerance; goldens update in their own commit. Overflow check: any text
-  element reporting elision outside allowed elements fails.
+  that does not fit, outside the ones that may elide, fails (as built in
+  §8, V2: `JText`, `--overflow`, `scripts/gui/overflow.sh`, nightly).
 - **Design comparison**: the developer compares goldens side by side with the
   reference renders in `docs/design/` (same numbering as §7.5) at each stage.
 - **AT-SPI**: from the validation harness (`env-up.sh`, `atspi_dump.py`,
