@@ -1405,3 +1405,27 @@ msgstr[0] "{n} 个监听输出"
 msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} 照常播放。"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Microphone for apps"
+msgstr "应用的麦克风"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "No app is recording. Apps show up here while they record."
+msgstr "没有应用在录音。应用录音时会显示在这里。"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A checked app records from this Junction even if it picked another microphone."
+msgstr "勾选的应用即使选了其他麦克风，也会从此 Junction 录音。"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "App microphone"
+msgstr "应用麦克风"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Recording"
+msgstr "正在录音"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Uses {0}"
+msgstr "使用 {0}"

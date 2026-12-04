@@ -1425,3 +1425,27 @@ msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} turpina skanēt kā iepriekš."
 msgstr[1] "{0} turpina skanēt kā iepriekš."
 msgstr[2] "{0} turpina skanēt kā iepriekš."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Microphone for apps"
+msgstr "Lietotņu mikrofons"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "No app is recording. Apps show up here while they record."
+msgstr "Neviena lietotne neieraksta. Lietotnes šeit parādās, kamēr ieraksta."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A checked app records from this Junction even if it picked another microphone."
+msgstr "Atzīmēta lietotne ieraksta no šī Junction, pat ja izvēlējās citu mikrofonu."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "App microphone"
+msgstr "Lietotnes mikrofons"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Recording"
+msgstr "Ieraksta"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Uses {0}"
+msgstr "Lieto {0}"

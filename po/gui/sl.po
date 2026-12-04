@@ -1435,3 +1435,27 @@ msgstr[0] "{0} še naprej predvaja kot prej."
 msgstr[1] "{0} še naprej predvajata kot prej."
 msgstr[2] "{0} še naprej predvajajo kot prej."
 msgstr[3] "{0} še naprej predvajajo kot prej."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Microphone for apps"
+msgstr "Mikrofon za aplikacije"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "No app is recording. Apps show up here while they record."
+msgstr "Nobena aplikacija ne snema. Aplikacije so tu prikazane, dokler snemajo."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A checked app records from this Junction even if it picked another microphone."
+msgstr "Označena aplikacija snema iz tega Junctiona, tudi če je izbrala drug mikrofon."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "App microphone"
+msgstr "Mikrofon aplikacije"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Recording"
+msgstr "Snema"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Uses {0}"
+msgstr "Uporablja {0}"

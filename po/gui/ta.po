@@ -1415,3 +1415,27 @@ msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} முன்புபோலவே இயங்கும்."
 msgstr[1] "{0} முன்புபோலவே இயங்கும்."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Microphone for apps"
+msgstr "ஆப்ஸுக்கான மைக்ரோஃபோன்"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "No app is recording. Apps show up here while they record."
+msgstr "எந்த ஆப்பும் பதிவு செய்யவில்லை. பதிவு செய்யும்போது ஆப்ஸ் இங்கே தோன்றும்."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A checked app records from this Junction even if it picked another microphone."
+msgstr "தேர்ந்த ஆப் வேறு மைக்ரோஃபோனைத் தேர்ந்திருந்தாலும் இந்த Junction-இலிருந்து பதிவு செய்யும்."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "App microphone"
+msgstr "ஆப் மைக்ரோஃபோன்"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Recording"
+msgstr "பதிவு செய்கிறது"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Uses {0}"
+msgstr "{0} பயன்படுத்துகிறது"

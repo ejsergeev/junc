@@ -1693,3 +1693,54 @@ fn an_input_that_is_off_shows_no_exclusive_tag() {
     settle();
     assert!(!has(&w, "Exclusive"));
 }
+
+/// V12: the Default menu's "Microphone for apps". Chromium records from
+/// Virtual Mic for Zoom; Discord from Music. ↓↓ to Chromium, Space lets it
+/// go; ↓ to Discord (after it), Space moves it here from Music.
+#[test]
+fn the_default_menu_sets_an_apps_microphone() {
+    i_slint_backend_testing::init_no_event_loop();
+    let (w, _app, mock) = open("appMic");
+    let view = w.global::<View>();
+    let mic_for = |m: &Mock, j: usize| -> Vec<String> {
+        m.config().expect("config").junction[j]
+            .mic_for
+            .iter()
+            .filter_map(|a| a.binary.clone())
+            .collect()
+    };
+    assert!(view.get_defaults_open());
+    assert_eq!(view.get_mic_on(), 1);
+    let names: Vec<String> = view
+        .get_mic_apps()
+        .iter()
+        .map(|a| format!("{} {} {}", a.name, a.on, a.note))
+        .collect();
+    assert_eq!(
+        names,
+        [
+            "Chromium true Recording",
+            "Discord false Uses Music",
+            "OBS false Recording"
+        ]
+    );
+    assert!(has(&w, "Chromium") && has(&w, "Discord"));
+
+    key(&w, Key::DownArrow);
+    key(&w, Key::DownArrow);
+    key(&w, " ");
+    settle();
+    assert!(mic_for(&mock, 0).is_empty());
+    assert_eq!(view.get_mic_on(), 0);
+
+    // The list keeps its rows; Discord is still the row after Chromium.
+    key(&w, Key::DownArrow);
+    key(&w, " ");
+    settle();
+    assert_eq!(mic_for(&mock, 0), ["Discord"]);
+    assert!(mic_for(&mock, 1).is_empty(), "Music still has Discord");
+    assert_eq!(view.get_mic_on(), 1);
+    key(&w, Key::Escape);
+    settle();
+    assert!(!view.get_defaults_open());
+}

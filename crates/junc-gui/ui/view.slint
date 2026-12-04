@@ -2,7 +2,7 @@
 // What Rust gives the window and what the window asks Rust to do (ui.rs,
 // app.rs). One global keeps the plumbing in one place.
 
-import { CardItem, PortItem, LinkItem, ChannelItem } from "screens/main.slint";
+import { CardItem, PortItem, LinkItem, ChannelItem, MicItem } from "screens/main.slint";
 import { PickerItem } from "components/picker.slint";
 import { ImportItem } from "components/import.slint";
 
@@ -127,6 +127,11 @@ export global Words {
     public pure function config-error(message: string) -> string {
         @tr("Config error: {0}. Using last good config.", message)
     }
+    // V12: beside an app in the Default menu: it records now.
+    public pure function mic-recording() -> string { @tr("Recording") }
+    // TRANSLATORS: beside an app in the Default menu; {0} is the Junction
+    // it records from now (checking it here moves it).
+    public pure function mic-elsewhere(junction: string) -> string { @tr("Uses {0}", junction) }
     // TRANSLATORS: board 38's toast; {0} is the device now the default.
     public pure function default-input-restored(device: string) -> string { @tr("Default input restored to {0}", device) }
     public pure function default-output-restored(device: string) -> string { @tr("Default output restored to {0}", device) }
@@ -358,6 +363,10 @@ export global View {
     // Board 37: the selected Junction's default role, its menu open.
     in-out property <string> default-role: "none";
     in-out property <bool> defaults-open;
+    // V12: apps the Default menu offers to record from the selected
+    // Junction, and how many do.
+    in-out property <[MicItem]> mic-apps;
+    in-out property <int> mic-on;
     // Board 39: a link another tool removed, for the selected Junction.
     in-out property <string> overridden;
     // Board 47: the config file's error, the banner's text.
@@ -441,6 +450,9 @@ export global View {
     callback toast-dismissed();
     // Board 37: make the selected Junction the default `role`, or none.
     callback set-default(string);
+    // V12: app `k` of `mic-apps` records from the selected Junction, or no
+    // longer does.
+    callback mic-toggled(int);
     // Board 21: a copy of Junction `id` after it.
     callback duplicate(string);
     // Board 26: a new name for the selected Junction.

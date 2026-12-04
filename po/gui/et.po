@@ -1415,3 +1415,27 @@ msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} mängib edasi nagu enne."
 msgstr[1] "{0} mängivad edasi nagu enne."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Microphone for apps"
+msgstr "Rakenduste mikrofon"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "No app is recording. Apps show up here while they record."
+msgstr "Ükski rakendus ei salvesta. Rakendused ilmuvad siia salvestamise ajal."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A checked app records from this Junction even if it picked another microphone."
+msgstr "Märgitud rakendus salvestab sellest Junctionist ka siis, kui valis teise mikrofoni."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "App microphone"
+msgstr "Rakenduse mikrofon"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Recording"
+msgstr "Salvestab"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Uses {0}"
+msgstr "Kasutab: {0}"

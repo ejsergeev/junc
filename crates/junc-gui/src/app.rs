@@ -39,6 +39,8 @@ pub struct App {
     sidebar: Snapshot,
     selected: Option<String>,
     main: Option<Main>,
+    /// V12: the apps the selected Junction's Default menu lists.
+    mic_apps: Vec<main_view::MicApp>,
     layout: Option<Layout>,
     /// The canvas width, set by the window (also while the controller is
     /// busy, so it lives outside the RefCell).
@@ -340,6 +342,7 @@ pub fn install(
         sidebar: state::snapshot(None),
         selected: None,
         main: None,
+        mic_apps: Vec::new(),
         layout: None,
         width: width.clone(),
         hovered: None,
@@ -538,6 +541,8 @@ pub fn install(
                 }
             });
         });
+        let c = call.clone();
+        view.on_mic_toggled(move |k| c(&|a| a.toggle_mic(k)));
         let c = call.clone();
         view.on_follow_language_changed(move |on| {
             c(&|a| a.choose_language((!on).then(ui::language)));
@@ -2060,6 +2065,24 @@ impl App {
         }
     }
 
+    /// V12: app `k` of the Default menu records from the selected Junction
+    /// (taken from the one it used), or no longer does.
+    pub fn toggle_mic(&self, k: i32) {
+        let (Some(id), Some(app)) = (
+            self.selected.clone(),
+            usize::try_from(k).ok().and_then(|k| self.mic_apps.get(k)),
+        ) else {
+            return;
+        };
+        self.actions.send(Command::Edit {
+            junction: id,
+            edit: Edit::MicFor {
+                app: Box::new(app.matcher.clone()),
+                on: !app.on,
+            },
+        });
+    }
+
     /// Board 21: a copy of Junction `id` after it, named "<name> copy".
     pub fn duplicate(&self, id: &str) {
         let Some(w) = self.window.upgrade() else {
@@ -3027,6 +3050,29 @@ impl App {
                     }
                     .into(),
                 );
+                self.mic_apps = self
+                    .describe
+                    .as_ref()
+                    .map(|d| main_view::mic_apps(d, &m.id))
+                    .unwrap_or_default();
+                let words = w.global::<Words>();
+                let items: Vec<ui::MicItem> = self
+                    .mic_apps
+                    .iter()
+                    .map(|a| ui::MicItem {
+                        name: a.name.as_str().into(),
+                        on: a.on,
+                        note: match (&a.elsewhere, a.recording) {
+                            (Some(o), _) => words.invoke_mic_elsewhere(o.as_str().into()),
+                            (None, true) => words.invoke_mic_recording(),
+                            (None, false) => SharedString::new(),
+                        },
+                    })
+                    .collect();
+                view.set_mic_on(
+                    i32::try_from(self.mic_apps.iter().filter(|a| a.on).count()).unwrap_or(0),
+                );
+                view.set_mic_apps(ModelRc::new(VecModel::from(items)));
                 let (lines, note) = removal_words(&w.global::<Words>(), &main_view::removal(m));
                 view.set_delete_lines(ModelRc::new(VecModel::from(lines)));
                 view.set_delete_note(note);

@@ -1405,3 +1405,27 @@ msgstr[0] "{n} đầu ra nghe"
 msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} vẫn phát như trước."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Microphone for apps"
+msgstr "Micrô cho ứng dụng"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "No app is recording. Apps show up here while they record."
+msgstr "Không có ứng dụng nào đang ghi. Ứng dụng hiện ở đây khi đang ghi."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A checked app records from this Junction even if it picked another microphone."
+msgstr "Ứng dụng được chọn sẽ ghi từ Junction này dù đã chọn micrô khác."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "App microphone"
+msgstr "Micrô của ứng dụng"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Recording"
+msgstr "Đang ghi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Uses {0}"
+msgstr "Dùng {0}"

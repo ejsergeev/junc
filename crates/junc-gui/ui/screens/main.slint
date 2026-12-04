@@ -27,6 +27,15 @@ import { JSwitch } from "../components/switch.slint";
 import { JCheckBox } from "../components/check.slint";
 import { JText, JQuietText } from "../components/text.slint";
 
+// V12: an app the Default menu offers to record from this Junction.
+export struct MicItem {
+    name: string,
+    // This Junction is its microphone (`mic_for`).
+    on: bool,
+    // Beside the name: "Recording", or the Junction it records from now.
+    note: string,
+}
+
 export struct ChannelItem {
     number: int,
     // "L", "R" or "".
@@ -435,9 +444,13 @@ component InputOptions inherits Rectangle {
 // time: checking the other moves it), Esc closes.
 component DefaultMenu inherits Rectangle {
     in property <string> role;
+    // V12: apps that record now or record from this Junction.
+    in property <[MicItem]> apps;
     in-out property <int> cursor;
     callback chosen(string);
+    callback mic-toggled(int);
     callback closed();
+    property <int> rows: 2 + root.apps.length;
     width: 320px * Tokens.scale;
     background: Tokens.surface-window;
     border-width: Tokens.border-popover;
@@ -448,14 +461,16 @@ component DefaultMenu inherits Rectangle {
     function toggle(i: int) {
         if i == 0 { root.chosen(root.role == "input" ? "none" : "input"); }
         if i == 1 { root.chosen(root.role == "output" ? "none" : "output"); }
+        if i >= 2 { root.mic-toggled(i - 2); }
     }
     keys := FocusScope {
         key-pressed(e) => {
-            if e.text == Key.DownArrow { root.cursor = 1; return accept; }
-            if e.text == Key.UpArrow { root.cursor = 0; return accept; }
-            // Tab and Shift+Tab switch between the two rows and stay in the
-            // menu (owner, 2026-12-01).
-            if e.text == Key.Tab || e.text == Key.Backtab { root.cursor = 1 - root.cursor; return accept; }
+            if e.text == Key.DownArrow { root.cursor = Math.min(root.cursor + 1, root.rows - 1); return accept; }
+            if e.text == Key.UpArrow { root.cursor = Math.max(root.cursor - 1, 0); return accept; }
+            // Tab and Shift+Tab go round the rows and stay in the menu
+            // (owner, 2026-12-01).
+            if e.text == Key.Tab { root.cursor = Math.mod(root.cursor + 1, root.rows); return accept; }
+            if e.text == Key.Backtab { root.cursor = Math.mod(root.cursor + root.rows - 1, root.rows); return accept; }
             if e.text == " " || e.text == "\n" { root.toggle(root.cursor); return accept; }
             if e.text == Key.Escape { root.closed(); return accept; }
             reject
@@ -505,6 +520,85 @@ component DefaultMenu inherits Rectangle {
             padding-bottom: 4px * Tokens.scale;
             JQuietText {
                 text: @tr("Apps that follow the system default use this Junction. Turning it off or deleting it restores the previous default.");
+                color: Tokens.text-subtle;
+                font-size: Tokens.type-body-small;
+                line-height-factor: Tokens.line-small;
+                wrap: word-wrap;
+                accessible-role: none;
+            }
+        }
+        // V12: apps that ignore their own microphone choice (Zoom in
+        // Chromium) record from this Junction anyway.
+        Rectangle {
+            height: Tokens.border;
+            background: Tokens.line-divider;
+        }
+        HorizontalLayout {
+            padding-left: Tokens.space-control-pad-x;
+            padding-right: Tokens.space-control-pad-x;
+            padding-top: 8px * Tokens.scale;
+            padding-bottom: 2px * Tokens.scale;
+            JQuietText {
+                text: @tr("Microphone for apps");
+                color: Tokens.text-strong;
+                font-size: Tokens.type-body-small;
+                overflow: elide;
+                accessible-role: none;
+            }
+        }
+        for app[k] in root.apps: mic := Rectangle {
+            height: Tokens.size-control;
+            property <bool> current: k + 2 == root.cursor;
+            background: self.current ? Tokens.control-hover-fill : transparent;
+            border-width: self.current ? Tokens.border : 0;
+            border-color: Tokens.control-hover-border;
+            accessible-role: checkbox;
+            accessible-label: app.name;
+            accessible-description: app.note;
+            accessible-checkable: true;
+            accessible-checked: app.on;
+            accessible-action-default => { root.toggle(k + 2); }
+            TouchArea {
+                clicked => { root.cursor = k + 2; root.toggle(k + 2); }
+                changed has-hover => { if self.has-hover { root.cursor = k + 2; } }
+            }
+            HorizontalLayout {
+                padding-left: Tokens.space-control-pad-x;
+                padding-right: Tokens.space-control-pad-x;
+                spacing: Tokens.space-row-gap;
+                JCheckBox {
+                    y: (parent.height - self.height) / 2;
+                    size: 14px * Tokens.scale;
+                    checked: app.on;
+                }
+                JQuietText {
+                    text: app.name;
+                    color: mic.current ? Tokens.accent : Tokens.text-default;
+                    vertical-alignment: center;
+                    overflow: elide;
+                    horizontal-stretch: 1;
+                    accessible-role: none;
+                }
+                if app.note != "": JQuietText {
+                    text: app.note;
+                    color: Tokens.text-subtle;
+                    font-size: Tokens.type-body-small;
+                    vertical-alignment: center;
+                    horizontal-alignment: right;
+                    overflow: elide;
+                    accessible-role: none;
+                }
+            }
+        }
+        HorizontalLayout {
+            padding-left: Tokens.space-control-pad-x;
+            padding-right: Tokens.space-control-pad-x;
+            padding-top: 4px * Tokens.scale;
+            padding-bottom: 4px * Tokens.scale;
+            JQuietText {
+                text: root.apps.length == 0
+                    ? @tr("No app is recording. Apps show up here while they record.")
+                    : @tr("A checked app records from this Junction even if it picked another microphone.");
                 color: Tokens.text-subtle;
                 font-size: Tokens.type-body-small;
                 line-height-factor: Tokens.line-small;
@@ -666,6 +760,10 @@ export component MainScreen inherits Rectangle {
     // Board 37: its default role, the menu open, where it opens.
     in property <string> default-role: "none";
     in-out property <bool> defaults-open;
+    // V12: apps the Default menu offers; how many record from it.
+    in property <[MicItem]> mic-apps;
+    in property <int> mic-on;
+    callback mic-toggled(int);
     // Where the Default button sits: after the title and the pencil.
     property <length> defaults-x: root.pad + title-width.preferred-width + 2 * Tokens.space-row-gap + Tokens.size-control;
     title-width := JQuietText {
@@ -793,10 +891,11 @@ export component MainScreen inherits Rectangle {
                     min-width: self.preferred-width;
                     y: root.head-top + (root.head-row - self.height) / 2;
                     text: root.default-role == "input" ? @tr("Default input")
-                        : root.default-role == "output" ? @tr("Default output") : @tr("Default");
+                        : root.default-role == "output" ? @tr("Default output")
+                        : root.mic-on > 0 ? @tr("App microphone") : @tr("Default");
                     trailing-icon: Icons.chevD;
                     controlled: true;
-                    checked: root.default-role != "none";
+                    checked: root.default-role != "none" || root.mic-on > 0;
                     clicked => { root.defaults-open = true; }
                 }
                 JText {
@@ -1418,13 +1517,17 @@ export component MainScreen inherits Rectangle {
     if root.defaults-open: Rectangle {
         TouchArea { clicked => { root.defaults-open = false; root.defaults-closed(); } }
         DefaultMenu {
-            x: root.defaults-x;
+            // Under its button, but inside the screen when the title is long
+            // or the window narrow (900 px).
+            x: Math.max(0, Math.min(root.defaults-x, root.width - self.width - 8px * Tokens.scale));
             // 34 px under the button's top (design).
             y: root.head-top + (root.head-row - Tokens.size-control) / 2 + 34px * Tokens.scale;
             height: self.preferred-height;
             role: root.default-role;
+            apps: root.mic-apps;
             init => { self.open(); }
             chosen(r) => { root.set-default(r); }
+            mic-toggled(k) => { root.mic-toggled(k); }
             closed => { root.defaults-open = false; root.defaults-closed(); }
         }
     }

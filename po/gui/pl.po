@@ -1425,3 +1425,27 @@ msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} gra dalej jak wcześniej."
 msgstr[1] "{0} grają dalej jak wcześniej."
 msgstr[2] "{0} grają dalej jak wcześniej."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Microphone for apps"
+msgstr "Mikrofon dla aplikacji"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "No app is recording. Apps show up here while they record."
+msgstr "Żadna aplikacja nie nagrywa. Aplikacje pojawiają się tu, gdy nagrywają."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A checked app records from this Junction even if it picked another microphone."
+msgstr "Zaznaczona aplikacja nagrywa z tej Junction, nawet jeśli wybrała inny mikrofon."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "App microphone"
+msgstr "Mikrofon aplikacji"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Recording"
+msgstr "Nagrywa"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Uses {0}"
+msgstr "Używa {0}"

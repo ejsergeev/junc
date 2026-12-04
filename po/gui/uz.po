@@ -1415,3 +1415,27 @@ msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0} avvalgidek ijro etishda davom etadi."
 msgstr[1] "{0} avvalgidek ijro etishda davom etadi."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Microphone for apps"
+msgstr "Ilovalar uchun mikrofon"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "No app is recording. Apps show up here while they record."
+msgstr "Hech bir ilova yozib olmayapti. Ilovalar yozib olayotganda shu yerda chiqadi."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A checked app records from this Junction even if it picked another microphone."
+msgstr "Belgilangan ilova boshqa mikrofon tanlagan boʻlsa ham shu Junctiondan yozib oladi."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "App microphone"
+msgstr "Ilova mikrofoni"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Recording"
+msgstr "Yozmoqda"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Uses {0}"
+msgstr "{0} ishlatadi"

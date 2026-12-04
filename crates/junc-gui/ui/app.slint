@@ -13,7 +13,7 @@ import { View, Words, JunctionItem, CheckItem, SlotItem } from "view.slint";
 import { OnboardingCheck, OnboardingTemplates, OnboardingSlots } from "screens/onboarding.slint";
 import { EmptyNone } from "screens/empty.slint";
 import { PickerItem } from "components/picker.slint";
-import { MainScreen, CardItem, PortItem, LinkItem, ChannelItem } from "screens/main.slint";
+import { MainScreen, CardItem, PortItem, LinkItem, ChannelItem, MicItem } from "screens/main.slint";
 import { CableScreen } from "screens/cable.slint";
 import { ServiceDown } from "screens/service-down.slint";
 import { SettingsScreen } from "screens/settings.slint";
@@ -28,7 +28,7 @@ import { JSlider } from "components/slider.slint";
 import { JButton, JIconButton } from "components/button.slint";
 import { JText, JQuietText } from "components/text.slint";
 export { TipLayer } from "components/tooltip.slint";
-export { Tokens, View, Words, JunctionItem, CheckItem, SlotItem, PickerItem, CardItem, PortItem, LinkItem, ChannelItem, ImportItem }
+export { Tokens, View, Words, JunctionItem, CheckItem, SlotItem, PickerItem, CardItem, PortItem, LinkItem, ChannelItem, MicItem, ImportItem }
 export { GalleryWindow } from "gallery.slint";
 
 // One Junction in the sidebar: name and switch; what feeds it; its meter
@@ -670,6 +670,9 @@ export component AppWindow inherits Window {
             on: View.junction-on;
             default-role: View.default-role;
             set-default(r) => { View.set-default(r); }
+            mic-apps: View.mic-apps;
+            mic-on: View.mic-on;
+            mic-toggled(k) => { View.mic-toggled(k); }
             defaults-open <=> View.defaults-open;
             defaults-closed => { shortcuts.focus(); }
             overridden: View.overridden;

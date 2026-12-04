@@ -1,0 +1,78 @@
+# GUI scenario: board 37's Default menu with V12's "Microphone for apps":
+# Zoom in Chromium records from Virtual Mic for Zoom whatever microphone it
+# picked (checked, recording); Discord records from Music (checking it here
+# moves it); OBS records from its Cable.
+board = 37
+title = "Microphone for apps"
+base = "default"
+defaults = true
+config = """
+schema = 1
+
+[[junction]]
+id = "virtual-mic-for-zoom"
+name = "Virtual Mic for Zoom"
+volume = 50
+mic_for = [{ binary = "chromium" }]
+bus = { channels = 4 }
+
+[[junction.input]]
+id = "spotify"
+match = { binary = "spotify" }
+volume = 70
+exclusive = true
+
+[[junction.input]]
+id = "soundux"
+match = { binary = "soundux" }
+links = [[1, 3], [2, 4]]
+
+[[junction.input]]
+id = "mic"
+match = { device = "alsa_input.usb-Generic_USB_Microphone-00.analog-stereo" }
+name = "USB Microphone"
+
+[[junction.listen]]
+id = "builtin"
+target = "default"
+volume = 80
+links = [[1, 1], [2, 2]]
+
+[[junction.listen]]
+id = "hdmi"
+target = "alsa_output.platform-hdmi.hdmi-stereo"
+links = [[1, 1], [2, 2], [3, 1], [4, 2]]
+
+[[junction]]
+id = "music"
+name = "Music"
+mic_for = [{ binary = "Discord" }]
+
+[[junction.input]]
+id = "spotify"
+match = { binary = "spotify" }
+
+[[junction]]
+id = "firefox-to-obs"
+name = "Firefox → OBS"
+kind = "cable"
+
+[[junction.input]]
+id = "firefox"
+match = { binary = "firefox" }
+
+[junction.cable]
+to = { binary = "obs" }
+"""
+
+[[node]]
+name = "chromium-capture"
+class = "Stream/Input/Audio"
+app = "Chromium"
+binary = "chromium"
+
+[[node]]
+name = "discord-capture"
+class = "Stream/Input/Audio"
+app = "Discord"
+binary = "Discord"

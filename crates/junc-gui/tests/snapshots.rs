@@ -61,6 +61,7 @@ const SCENARIOS: &[&str] = &[
     "import",
     "langPicker",
     "useDefault",
+    "appMic",
     "defaultRestored",
     "linkOverridden",
     "proAudio",

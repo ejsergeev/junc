@@ -76,6 +76,9 @@ pub enum Edit {
     /// A Junction a template made (board 49), after the others; its id is
     /// made unique.
     AddJunction(Box<junc_core::model::Junction>),
+    /// V12: the Junction is the microphone of app `app` (taking it from
+    /// the Junction that had it), or no longer is.
+    MicFor { app: Box<Match>, on: bool },
     /// A new Cable (board 27) named `name` from app `from` (its Input's id
     /// from `label`) to app `to`, after the others.
     NewCable {
@@ -123,6 +126,17 @@ pub fn apply(config: &mut Config, junction: &str, edit: &Edit) -> bool {
         config.junction.push(j);
         return true;
     }
+    if let Edit::MicFor { app, on } = edit {
+        let Some(i) = config.junction.iter().position(|j| j.id == junction) else {
+            return false;
+        };
+        if *on {
+            config.set_mic_for(i, (**app).clone());
+        } else {
+            config.junction[i].mic_for.retain(|m| m != &**app);
+        }
+        return true;
+    }
     if let Edit::Duplicate(name) = edit {
         let Some(i) = config.junction.iter().position(|j| j.id == junction) else {
             return false;
@@ -131,6 +145,8 @@ pub fn apply(config: &mut Config, junction: &str, edit: &Edit) -> bool {
         copy.id = unique_id(name, config.junction.iter().map(|j| j.id.as_str()));
         copy.name.clone_from(name);
         copy.default = DefaultRole::None;
+        // An app records from one Junction: the original keeps its apps.
+        copy.mic_for.clear();
         config.junction.insert(i + 1, copy);
         return true;
     }
@@ -197,7 +213,9 @@ pub fn apply(config: &mut Config, junction: &str, edit: &Edit) -> bool {
             return true;
         }
         // Done above: they add a Junction rather than change one.
-        Edit::Duplicate(_) | Edit::NewCable { .. } | Edit::AddJunction(_) => return true,
+        Edit::Duplicate(_) | Edit::NewCable { .. } | Edit::AddJunction(_) | Edit::MicFor { .. } => {
+            return true;
+        }
         Edit::RemoveInput(id) => {
             let before = j.input.len();
             j.input.retain(|i| &i.id != id);

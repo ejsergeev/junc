@@ -673,6 +673,18 @@ msgid "Apps that follow the system default use this Junction. Turning it off or 
 msgstr ""
 
 #: crates/junc-gui/ui/screens/main.slint
+msgid "Microphone for apps"
+msgstr ""
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "No app is recording. Apps show up here while they record."
+msgstr ""
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A checked app records from this Junction even if it picked another microphone."
+msgstr ""
+
+#: crates/junc-gui/ui/screens/main.slint
 msgid "In {0}"
 msgstr ""
 
@@ -724,6 +736,10 @@ msgstr ""
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "stacked"
+msgstr ""
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "App microphone"
 msgstr ""
 
 #: crates/junc-gui/ui/screens/main.slint
@@ -1326,6 +1342,14 @@ msgstr ""
 
 #: crates/junc-gui/ui/view.slint
 msgid "Config error: {0}. Using last good config."
+msgstr ""
+
+#: crates/junc-gui/ui/view.slint
+msgid "Recording"
+msgstr ""
+
+#: crates/junc-gui/ui/view.slint
+msgid "Uses {0}"
 msgstr ""
 
 #: crates/junc-gui/ui/view.slint

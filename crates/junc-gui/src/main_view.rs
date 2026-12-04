@@ -715,6 +715,94 @@ pub fn cable_to(d: &Describe, id: &str) -> Option<CableTo> {
     })
 }
 
+/// V12: an app the Default menu offers to record from a Junction whatever
+/// microphone it picked (`mic_for`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MicApp {
+    /// What the config stores for it.
+    pub matcher: Match,
+    /// The app's name.
+    pub name: String,
+    /// This Junction is its microphone.
+    pub on: bool,
+    /// It records now.
+    pub recording: bool,
+    /// The other Junction it records from, by name.
+    pub elsewhere: Option<String>,
+}
+
+fn same_app(m: &Match, c: &junc_ipc::view::Candidate) -> bool {
+    match (&m.binary, &m.app) {
+        (Some(b), _) => c.binary.as_ref() == Some(b),
+        (None, Some(a)) => c.app.as_ref() == Some(a),
+        _ => false,
+    }
+}
+
+/// The apps Junction `id`'s Default menu lists: its own `mic_for` apps,
+/// then every other app recording now (by binary, once each), in name
+/// order. A Cable has none.
+pub fn mic_apps(d: &Describe, id: &str) -> Vec<MicApp> {
+    let Some(j) = d.junctions.iter().find(|j| j.id == id) else {
+        return Vec::new();
+    };
+    if j.kind == Kind::Cable {
+        return Vec::new();
+    }
+    let recording: Vec<&junc_ipc::view::Candidate> = d
+        .candidates
+        .iter()
+        .filter(|c| c.kind == "app_capture" && c.binary.as_deref() != Some("junc-gui"))
+        .collect();
+    let name_of = |m: &Match| {
+        recording
+            .iter()
+            .find(|c| same_app(m, c))
+            .and_then(|c| crate::app_name::display(c.app.as_deref(), c.binary.as_deref()))
+            .or_else(|| crate::app_name::display(m.app.as_deref(), m.binary.as_deref()))
+            .or_else(|| m.binary.as_deref().map(app_word))
+            .unwrap_or_default()
+    };
+    let owner = |m: &Match| {
+        d.junctions
+            .iter()
+            .find(|o| o.id != j.id && o.mic_for.iter().any(|v| &v.matcher == m))
+            .map(|o| o.name.clone())
+    };
+    let mut out: Vec<MicApp> = j
+        .mic_for
+        .iter()
+        .map(|m| MicApp {
+            matcher: m.matcher.clone(),
+            name: name_of(&m.matcher),
+            on: true,
+            recording: recording.iter().any(|c| same_app(&m.matcher, c)),
+            elsewhere: None,
+        })
+        .collect();
+    let mut others: Vec<MicApp> = Vec::new();
+    for c in &recording {
+        let Some(binary) = &c.binary else { continue };
+        let m = Match {
+            binary: Some(binary.clone()),
+            ..Match::default()
+        };
+        if out.iter().chain(&others).any(|a| same_app(&a.matcher, c)) {
+            continue;
+        }
+        others.push(MicApp {
+            name: name_of(&m),
+            elsewhere: owner(&m),
+            matcher: m,
+            on: false,
+            recording: true,
+        });
+    }
+    others.sort_by_key(|a| a.name.to_lowercase());
+    out.extend(others);
+    out
+}
+
 /// Per channel of Input card `card`: the Bus channel it feeds (the first,
 /// when several), 0 for none (Input Options, board 15).
 pub fn feeds(m: &Main, card: usize) -> Vec<i32> {

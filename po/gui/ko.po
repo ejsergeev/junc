@@ -1405,3 +1405,27 @@ msgstr[0] "모니터링 출력 {n}개"
 msgid "{0} keeps playing as before."
 msgid_plural "{0} keep playing as before."
 msgstr[0] "{0}은(는) 이전처럼 계속 재생됩니다."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Microphone for apps"
+msgstr "앱용 마이크"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "No app is recording. Apps show up here while they record."
+msgstr "녹음 중인 앱이 없습니다. 앱이 녹음하는 동안 여기에 표시됩니다."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A checked app records from this Junction even if it picked another microphone."
+msgstr "선택한 앱은 다른 마이크를 골랐어도 이 Junction에서 녹음합니다."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "App microphone"
+msgstr "앱 마이크"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Recording"
+msgstr "녹음 중"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Uses {0}"
+msgstr "{0} 사용 중"

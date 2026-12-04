@@ -1445,3 +1445,27 @@ msgstr[1] "Leanann {0} ag seinm mar a bhí."
 msgstr[2] "Leanann {0} ag seinm mar a bhí."
 msgstr[3] "Leanann {0} ag seinm mar a bhí."
 msgstr[4] "Leanann {0} ag seinm mar a bhí."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "Microphone for apps"
+msgstr "Micreafón d’aipeanna"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "No app is recording. Apps show up here while they record."
+msgstr "Níl aon aip ag taifeadadh. Taispeántar aipeanna anseo fad is atá siad ag taifeadadh."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "A checked app records from this Junction even if it picked another microphone."
+msgstr "Taifeadann aip roghnaithe ón Junction seo fiú má roghnaigh sí micreafón eile."
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "App microphone"
+msgstr "Micreafón aipe"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Recording"
+msgstr "Ag taifeadadh"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Uses {0}"
+msgstr "Úsáideann {0}"
