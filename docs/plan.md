@@ -570,10 +570,10 @@ Omarchy and packaging:
   `target.object` of a serial or `-1`), the Bluetooth microphone switches
   the headset profile (Junction nodes share `node.link-group`), juncd
   remembers each Input's channel count while its device is away, Del and
-  Enter delete, column width caps, narrow dialogs. Small findings left for
-  B28's list: `junc status` does not mention a config error; the CLI cannot
-  restore an overridden link, turn Exclusive on for an existing Input or
-  add an app without an executable (pw-cat, ALSA clients).
+  Enter delete, column width caps, narrow dialogs. CLI findings: `junc relink`,
+  `junc input exclusive` and finding an app by the name it shows came the
+  same day; `junc status NAME` reporting a broken config file came with
+  B28.
 - [x] **B29** [auto] Re-link latency in a busy desktop session: A19 measured
   p95 81/90/101 ms live (6–9 ms in CI). Split the observer's own batching from
   juncd's bind/sync gating, measure with a lighter observer, and fix what is

@@ -11,9 +11,8 @@ after the owner says go.
 the GUI or the CLI as the PRD places it, has automated tests that CI runs
 on both architectures, and was run by the owner on the laptop with the
 Komplete Audio 2, Bluetooth headsets, Zoom and Omarchy (B27). Every
-performance target is met on the owner's M1. What is left is a few CLI
-gaps, test depth in places where CI has no hardware, and v1 work already
-in the plan.
+performance target is met on the owner's M1. What is left is test
+depth where CI has no hardware, and v1 work already in the plan.
 
 ## Exit criteria
 
@@ -97,11 +96,11 @@ in 10 s while hidden (well under one tick); worth a look in v1.
 
 ## Known issues
 
-1. **CLI gaps** found in the walkthrough: `junc status` does not mention
-   a config error (the GUI banner and the journal do); the CLI cannot
-   restore or leave an overridden link (the GUI can), turn Exclusive on
-   for an existing Input, or add an app Input for a client without an
-   executable (`pw-cat`, ALSA clients); the GUI picker can.
+1. **CLI gaps** noted in the walkthrough: three were already closed the
+   same evening and are in r722 (`junc relink … [--leave]`, `junc input
+   exclusive NAME INPUT on|off`, `--app` also finds an app by the name it
+   shows, for `pw-cat` and ALSA clients). The fourth, `junc status NAME`
+   not mentioning a broken config file, is fixed before the tag.
 2. **Zoom in Chromium ignores its own microphone choice** and keeps
    Chromium's default capture stream. v1 task V12 (owner, 2026-12-01).
 3. **An Input of an app that also records** can feed a call back into
@@ -126,7 +125,8 @@ in 10 s while hidden (well under one tick); worth a look in v1.
 
 - **Go**: tag `v0.1.0-beta` on main.
 - **Known issue 1 first**: the CLI gaps are fixed in a small batch before
-  the tag.
+  the tag. Three turned out to be fixed already (2026-12-01); the batch is
+  `junc status NAME` reporting a broken config file.
 
 ## After go
 
