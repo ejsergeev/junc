@@ -674,6 +674,14 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
 - [ ] **V5** [auto] Skill final: all topic guides, reference regenerated,
   agent acceptance run on the owner laptop with three requests (Zoom mic,
   stream mix, Firefox → OBS cable). Req: F25.
+  Prepared 2026-12-05: the guides cover V12's `mic_for` (junctions.md, a
+  browser call in recipes.md, presets, devices) and V13's feedback warning
+  (`recorded_by`, `feedback`), `junc relink` and target overrides in
+  troubleshooting.md; recipes match the three requests (Zoom mic also in a
+  browser, a stream mix you hear, Firefox → OBS Cable); `junc create cable
+  --name` documented; reference regenerated, skill-check green. The run
+  itself is the owner's: docs/skill-acceptance.md (setup, the three
+  requests verbatim, what passes).
 - [ ] **V6** [auto] Docs: README (install from the signed repo), user manual,
   `man junc`, `man juncd`, D-Bus reference, `docs/compatibility.md`.
 - [ ] **V7** [auto] Bug bash against the PRD: every F-ID has a passing
@@ -791,3 +799,4 @@ decisions log once the owner answers.
 | 2026-12-04 | V12: the setting is a list on the Junction (`mic_for = [{ … }]`, next to `default`); an app is the microphone of one Junction | owner |
 | 2026-12-04 | V2: Han takes the UI language's CJK family through Slint's unstable fontique API (1A); every UI text is checked for fit in every language by a testable text element, nightly (2A) | owner |
 | 2026-12-05 | V13: an app that plays into a Junction and records from it is warned about, not refused (a test call may want both); only direct loops are followed, not through nested Junctions | developer |
+| 2026-12-05 | V5: the acceptance run is the owner's, on the laptop, from docs/skill-acceptance.md; the agent sees only the linked skill (empty folder) | developer |

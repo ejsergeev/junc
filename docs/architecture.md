@@ -2089,6 +2089,12 @@ As built (A18): the skill lives in `skill/junc/` (installed to
 never creates one; the automatic link on juncd's first start comes with
 packaging.
 
+As built (V5): the guides follow v1's features: `mic_for` and its
+browser-call recipe, the feedback warning (`recorded_by`, `feedback`),
+`junc relink` and moved app targets, and recipes for the three acceptance
+requests (Zoom mic, stream mix, Firefox → OBS). The acceptance run on the
+owner's laptop follows `docs/skill-acceptance.md`.
+
 ### 9.2 Contents outline (`SKILL.md`)
 
 1. When to use: any request about virtual mics, routing app audio, combining
