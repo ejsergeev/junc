@@ -7,7 +7,7 @@
 
 use junc_core::config;
 use junc_core::diag::{Diagnostic, Location, Severity};
-use junc_core::graph::{Direction, Graph, NodeKind};
+use junc_core::graph::{Direction, Graph, Node, NodeKind};
 use junc_core::matcher::resolve_output;
 use junc_core::model::{Config, DefaultRole, Junction, Kind, Match};
 use junc_core::plan::{Entity, EntityStatus, Status, default_map};
@@ -126,6 +126,10 @@ pub struct InputView {
     /// shows them all, linked or not.
     #[serde(default)]
     pub channels: u8,
+    /// The app it takes also records from this Junction (`recorded_by`):
+    /// what the app plays comes back to it, so a call hears itself (V13).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub feedback: bool,
 }
 
 /// One Listen output with its state.
@@ -166,6 +170,19 @@ pub struct MicForView {
     pub matched: Vec<String>,
 }
 
+/// An app recording from a Junction now: one of its capture streams is
+/// linked from the Junction's source (or its sink's monitor).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RecorderView {
+    /// `application.name` (or the node name).
+    pub app: String,
+    /// `application.process.binary`, when the stream has one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub binary: Option<String>,
+    /// `node.name` of the capture stream.
+    pub node: String,
+}
+
 /// A Junction or Cable with its state.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct JunctionView {
@@ -196,6 +213,9 @@ pub struct JunctionView {
     /// Apps this Junction is the microphone of.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub mic_for: Vec<MicForView>,
+    /// Apps recording from it now (V13), by app name.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub recorded_by: Vec<RecorderView>,
     /// For a Cable: state of the app it delivers to.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cable_target: Option<State>,
@@ -380,6 +400,14 @@ fn names(graph: Option<&Graph>, ids: &[u32]) -> Vec<String> {
 /// The view of one Junction.
 pub fn junction(j: &Junction, statuses: &[EntityStatus], graph: Option<&Graph>) -> JunctionView {
     let (status, _) = status_of(statuses, &j.id, &Entity::Junction);
+    let node = junc_core::matcher::junction_node_name(&j.id);
+    let recorders = graph.map(|g| recorders(g, &node)).unwrap_or_default();
+    // Apps that record from here, by what names them across their streams
+    // (as `Node::app_identity`).
+    let recording: Vec<&str> = recorders
+        .iter()
+        .map(|r| r.binary.as_deref().unwrap_or(&r.app))
+        .collect();
     JunctionView {
         id: j.id.clone(),
         name: j.name.clone(),
@@ -388,7 +416,7 @@ pub fn junction(j: &Junction, statuses: &[EntityStatus], graph: Option<&Graph>) 
         volume: j.volume,
         default: j.default,
         channels: j.bus.channels,
-        node: junc_core::matcher::junction_node_name(&j.id),
+        node,
         path: crate::junction_path(&j.id),
         status,
         inputs: j
@@ -417,6 +445,7 @@ pub fn junction(j: &Junction, statuses: &[EntityStatus], graph: Option<&Graph>) 
                     custom_links: i.links.is_some(),
                     suppressed: i.suppressed.clone(),
                     channels: source.map_or(0, |n| u8::try_from(n).unwrap_or(u8::MAX)),
+                    feedback: feeds_back(graph, &nodes, &recording),
                 }
             })
             .collect(),
@@ -458,10 +487,48 @@ pub fn junction(j: &Junction, statuses: &[EntityStatus], graph: Option<&Graph>) 
                 }
             })
             .collect(),
+        recorded_by: recorders,
         cable_target: (j.kind == Kind::Cable)
             .then(|| status_of(statuses, &j.id, &Entity::CableTarget).0),
         cable_to: j.cable.as_ref().map(|c| c.to.clone()),
     }
+}
+
+/// The ids of a Junction's own nodes: its source `node` and its sink.
+fn own_nodes(g: &Graph, node: &str) -> Vec<u32> {
+    [node.to_owned(), format!("{node}.sink")]
+        .iter()
+        .filter_map(|n| g.node_by_name(n))
+        .map(|n| n.id)
+        .collect()
+}
+
+/// The apps recording from the Junction whose source is `node`, by app
+/// name, each stream once.
+fn recorders(g: &Graph, node: &str) -> Vec<RecorderView> {
+    let mut out: Vec<RecorderView> = g
+        .recorders(&own_nodes(g, node))
+        .into_iter()
+        .map(|n| RecorderView {
+            app: n.app_name().unwrap_or(n.name()).to_owned(),
+            binary: n.props.get("application.process.binary").map(str::to_owned),
+            node: n.name().to_owned(),
+        })
+        .collect();
+    out.sort_by(|a, b| (&a.app, &a.node).cmp(&(&b.app, &b.node)));
+    out
+}
+
+/// Whether an Input that matched `nodes` takes an app that also records
+/// from its Junction (`recording`: the recorders' app identities).
+fn feeds_back(graph: Option<&Graph>, nodes: &[u32], recording: &[&str]) -> bool {
+    let Some(g) = graph else { return false };
+    nodes
+        .iter()
+        .filter_map(|id| g.nodes.get(id))
+        .filter(|n| n.is_app_stream())
+        .filter_map(Node::app_identity)
+        .any(|app| recording.contains(&app))
 }
 
 /// Apps captured into an enabled Junction: the `application.name` (or node

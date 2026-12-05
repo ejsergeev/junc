@@ -154,6 +154,16 @@ impl Node {
         })
     }
 
+    /// What names the app across its streams: its executable
+    /// (`application.process.binary`), else its app name. A browser's
+    /// playback ("Chromium") and capture ("Chromium input") streams differ
+    /// in name but share the binary.
+    pub fn app_identity(&self) -> Option<&str> {
+        self.props
+            .get("application.process.binary")
+            .or_else(|| self.app_name())
+    }
+
     /// Created and owned by JUNC (`junc.managed`).
     pub fn is_junc(&self) -> bool {
         self.props.flag("junc.managed")
@@ -373,6 +383,24 @@ impl Graph {
     pub fn channel_port(&self, node: u32, direction: Direction, ch: u8) -> Option<&Port> {
         self.ports_of(node, direction)
             .nth(usize::from(ch).checked_sub(1)?)
+    }
+
+    /// App capture streams linked from any of `nodes` (a Junction's source
+    /// and sink, whose monitor apps can record too), each once, by id.
+    /// JUNC's own streams (meters, Listen) and plumbing are not apps.
+    pub fn recorders(&self, nodes: &[u32]) -> Vec<&Node> {
+        let mut ids: Vec<u32> = self
+            .links
+            .values()
+            .filter(|l| nodes.contains(&l.output_node))
+            .map(|l| l.input_node)
+            .collect();
+        ids.sort_unstable();
+        ids.dedup();
+        ids.iter()
+            .filter_map(|id| self.nodes.get(id))
+            .filter(|n| n.kind() == NodeKind::AppCapture && n.is_app_stream())
+            .collect()
     }
 
     /// Device of a node.

@@ -185,3 +185,75 @@ fn junc_helper_streams_are_not_candidates() {
     let names: Vec<String> = view::candidates(&g).into_iter().map(|c| c.node).collect();
     assert_eq!(names, ["obs"]);
 }
+
+/// A browser plays into a Junction and records from it (B30): the Input
+/// says it feeds back, and the Junction lists who records from it; JUNC's
+/// own meter stream is not an app.
+#[test]
+fn an_input_of_an_app_that_records_from_the_junction_feeds_back() {
+    let node = |id: u32, props: &str| {
+        format!(r#"{{"id":{id},"type":"PipeWire:Interface:Node","info":{{"props":{{{props}}}}}}}"#)
+    };
+    let link = |id: u32, out: u32, inn: u32| {
+        format!(
+            r#"{{"id":{id},"type":"PipeWire:Interface:Link","info":{{"output-node-id":{out},"output-port-id":0,"input-node-id":{inn},"input-port-id":0}}}}"#
+        )
+    };
+    let dump = format!(
+        "[{}]",
+        [
+            node(10, r#""node.name":"junc.zoom","media.class":"Audio/Source/Virtual","junc.managed":"true""#),
+            node(11, r#""node.name":"junc.zoom.sink","media.class":"Audio/Sink","junc.managed":"true""#),
+            node(20, r#""node.name":"Chromium","media.class":"Stream/Output/Audio","application.name":"Chromium","application.process.binary":"chromium""#),
+            node(21, r#""node.name":"Chromium input","media.class":"Stream/Input/Audio","application.name":"Chromium input","application.process.binary":"chromium""#),
+            node(30, r#""node.name":"spotify","media.class":"Stream/Output/Audio","application.name":"Spotify","application.process.binary":"spotify""#),
+            node(40, r#""node.name":"junc-gui.meter","media.class":"Stream/Input/Audio","application.name":"JUNC","junc.role":"meter""#),
+            link(100, 10, 21),
+            link(101, 10, 40),
+        ]
+        .join(",")
+    );
+    let graph = Graph::from_pw_dump(&dump).expect("graph");
+    let cfg = config::load(
+        r#"schema = 1
+[[junction]]
+id = "zoom"
+name = "Zoom"
+[[junction.input]]
+id = "chromium"
+match = { binary = "chromium" }
+[[junction.input]]
+id = "spotify"
+match = { binary = "spotify" }
+"#,
+        "junctions.toml",
+    )
+    .expect("config")
+    .config;
+    let st = |entity, nodes| EntityStatus {
+        junction: "zoom".into(),
+        entity,
+        status: Status::Active,
+        nodes,
+    };
+    let statuses = [
+        st(Entity::Junction, vec![]),
+        st(Entity::Input("chromium".into()), vec![20]),
+        st(Entity::Input("spotify".into()), vec![30]),
+    ];
+    let j = view::junction(&cfg.junction[0], &statuses, Some(&graph));
+    assert_eq!(j.recorded_by.len(), 1, "the meter is JUNC's own");
+    assert_eq!(j.recorded_by[0].app, "Chromium input");
+    assert_eq!(j.recorded_by[0].binary.as_deref(), Some("chromium"));
+    assert!(
+        j.inputs[0].feedback,
+        "Chromium plays here and records from here"
+    );
+    assert!(!j.inputs[1].feedback);
+    let json = serde_json::to_value(&j).expect("json");
+    assert!(json["inputs"][0]["feedback"].as_bool().expect("set"));
+    assert!(
+        json["inputs"][1].get("feedback").is_none(),
+        "false is left out"
+    );
+}
