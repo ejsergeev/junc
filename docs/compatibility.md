@@ -81,8 +81,6 @@ Checked by hand on the owner's laptop:
 | cliamp, `pw-cat` | as Inputs (found by the name they show) |
 | Omarchy | theme and language follow, menu row, `omarchy update` keeps audio playing |
 
-The acceptance run of the agent skill (V5) adds OBS and Firefox.
-
 ## Known issues below JUNC
 
 Seen on the owner's laptop, not caused by JUNC:
