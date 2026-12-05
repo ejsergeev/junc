@@ -1439,3 +1439,27 @@ msgstr "Spelar in"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Använder {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Rundgång: appen spelar också in från den här Junction"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Rundgång"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} spelar också in från den här Junction: det den spelar här kommer tillbaka till den, och ett samtal hör sig självt. Stäng av den här ingången eller ge samtalet en egen Junction."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Spelar in härifrån"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Den spelar också in från den här Junction: det den spelar skulle komma tillbaka till den, och ett samtal skulle höra sig självt."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Välj en annan ingång"

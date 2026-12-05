@@ -833,3 +833,12 @@ msgstr "Non registra più da {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} registra di nuovo dal microfono che ha scelto."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} va in retroazione: l'app registra anche da questa Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Registrato da:"

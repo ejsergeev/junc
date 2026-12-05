@@ -1439,3 +1439,27 @@ msgstr "Rögzít"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Ezt használja: {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Visszacsatolás: az alkalmazás erről a Junctionről is felvesz"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Visszacsatolás"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} erről a Junctionről is felvesz: amit ide lejátszik, visszajut hozzá, és a hívás önmagát hallja. Kapcsold ki ezt a bemenetet, vagy adj a hívásnak saját Junctiont."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Innen vesz fel"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Erről a Junctionről is felvesz: amit lejátszik, visszajutna hozzá, és a hívás önmagát hallaná."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Másik bemenet választása"

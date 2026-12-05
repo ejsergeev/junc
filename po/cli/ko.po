@@ -828,3 +828,12 @@ msgstr "더 이상 {other}에서 녹음하지 않습니다."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app}은(는) 다시 직접 고른 마이크에서 녹음합니다."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input}에서 피드백 발생: 앱이 이 Junction에서도 녹음합니다"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "녹음 중인 앱:"

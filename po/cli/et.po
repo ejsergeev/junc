@@ -833,3 +833,12 @@ msgstr "See ei salvesta enam allikast {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} salvestab taas enda valitud mikrofonist."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} tekitab tagasisidet: rakendus salvestab ka sellest Junctionist"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Salvestajad:"

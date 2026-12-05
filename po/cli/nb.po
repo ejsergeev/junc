@@ -833,3 +833,12 @@ msgstr "Den tar ikke lenger opp fra {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} tar igjen opp fra mikrofonen den valgte."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} gir tilbakekobling: appen tar også opp fra denne Junctionen"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Tas opp av:"

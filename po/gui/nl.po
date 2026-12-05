@@ -1439,3 +1439,27 @@ msgstr "Neemt op"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Gebruikt {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Terugkoppeling: de app neemt ook op van deze Junction"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Terugkoppeling"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} neemt ook op van deze Junction: wat het hier afspeelt, komt bij hem terug, en een gesprek hoort zichzelf. Zet deze ingang uit of geef het gesprek een eigen Junction."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Neemt hier op"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Het neemt ook op van deze Junction: wat het afspeelt, zou bij hem terugkomen, en een gesprek zou zichzelf horen."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Andere ingang kiezen"

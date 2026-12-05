@@ -1439,3 +1439,27 @@ msgstr "පටිගත කරමින්"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "{0} භාවිත කරයි"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "ප්‍රතිපෝෂණය: යෙදුම මෙම Junction එකෙන්ද පටිගත කරයි"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "ප්‍රතිපෝෂණය"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} මෙම Junction එකෙන්ද පටිගත කරයි: එය මෙහි වාදනය කරන දේ එයටම ආපසු එන අතර ඇමතුමට තමන්වම ඇසේ. මෙම ආදානය අක්‍රිය කරන්න, නැතහොත් ඇමතුමට වෙනම Junction එකක් දෙන්න."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "මෙතැනින් පටිගත කරයි"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "එය මෙම Junction එකෙන්ද පටිගත කරයි: එය වාදනය කරන දේ එයටම ආපසු එන අතර ඇමතුමට තමන්වම ඇසෙනු ඇත."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "වෙනත් ආදානයක් තෝරන්න"

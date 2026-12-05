@@ -1439,3 +1439,27 @@ msgstr "Inarekodi"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Inatumia {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Mwangwi: programu pia hurekodi kutoka Junction hii"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Mwangwi"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} pia hurekodi kutoka Junction hii: inachocheza hapa kinairudia, na simu inajisikia yenyewe. Zima ingizo hili, au ipe simu Junction yake."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Hurekodi kutoka hapa"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Pia hurekodi kutoka Junction hii: inachocheza kingeirudia, na simu ingejisikia yenyewe."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Chagua ingizo jingine"

@@ -1439,3 +1439,27 @@ msgstr "Yozmoqda"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "{0} ishlatadi"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Teskari aloqa: ilova bu Junctiondan ham yozib oladi"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Teskari aloqa"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} bu Junctiondan ham yozib oladi: bu yerda ijro etgani oʻziga qaytadi va qoʻngʻiroq oʻzini eshitadi. Bu kirishni oʻchiring yoki qoʻngʻiroqqa alohida Junction bering."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Shu yerdan yozib oladi"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "U bu Junctiondan ham yozib oladi: ijro etgani oʻziga qaytadi va qoʻngʻiroq oʻzini eshitadi."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Boshqa kirishni tanlash"

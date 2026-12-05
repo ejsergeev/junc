@@ -1439,3 +1439,27 @@ msgstr "Enregistre"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Utilise {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Boucle : l'app enregistre aussi depuis cette Junction"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Boucle"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} enregistre aussi depuis cette Junction : ce qu'il y joue lui revient, et un appel s'entend lui-même. Désactivez cette entrée ou donnez à l'appel sa propre Junction."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Enregistre d'ici"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Elle enregistre aussi depuis cette Junction : ce qu'elle joue lui reviendrait, et un appel s'entendrait lui-même."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Choisir une autre entrée"

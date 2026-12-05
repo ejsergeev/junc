@@ -1469,3 +1469,27 @@ msgstr "Ag taifeadadh"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Úsáideann {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Aiseolas: taifeadann an aip ón Junction seo freisin"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Aiseolas"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "Taifeadann {0} ón Junction seo freisin: filleann an méid a sheinneann sé anseo air, agus cloiseann glao é féin. Múch an t-ionchur seo, nó tabhair a Junction féin don ghlao."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Taifeadann as seo"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Taifeadann sé ón Junction seo freisin: d'fhillfeadh an méid a sheinneann sé air, agus chloisfeadh glao é féin."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Roghnaigh ionchur eile"

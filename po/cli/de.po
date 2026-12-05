@@ -957,3 +957,12 @@ msgstr "Sie nimmt nicht mehr von {other} auf."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} nimmt wieder vom selbst gewählten Mikrofon auf."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} koppelt zurück: die App nimmt auch von dieser Junction auf"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Aufgenommen von:"

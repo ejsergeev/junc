@@ -1439,3 +1439,27 @@ msgstr "Registra"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Usa {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Retroazione: l'app registra anche da questa Junction"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Retroazione"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} registra anche da questa Junction: ciò che vi riproduce gli ritorna, e una chiamata sente se stessa. Disattiva questo ingresso o dai alla chiamata una Junction tutta sua."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Registra da qui"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Registra anche da questa Junction: ciò che riproduce gli tornerebbe, e una chiamata sentirebbe se stessa."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Scegli un altro ingresso"

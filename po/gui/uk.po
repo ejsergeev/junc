@@ -1449,3 +1449,27 @@ msgstr "Записує"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Бере {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Зворотний зв'язок: застосунок ще й записує з цієї Junction"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Зворотний зв'язок"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} ще й записує з цієї Junction: те, що він тут відтворює, повертається до нього, і дзвінок чує сам себе. Вимкніть цей вхід або дайте дзвінку окрему Junction."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Записує звідси"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Він ще й записує з цієї Junction: те, що він відтворює, повертатиметься до нього, і дзвінок чутиме сам себе."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Вибрати інший вхід"

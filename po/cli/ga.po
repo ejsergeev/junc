@@ -848,3 +848,12 @@ msgstr "Ní thaifeadann sé ó {other} a thuilleadh."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "Taifeadann {app} ón micreafón a roghnaigh sé arís."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! Cruthaíonn {input} aiseolas: taifeadann an aip ón Junction seo freisin"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Á thaifeadadh ag:"

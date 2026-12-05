@@ -1439,3 +1439,27 @@ msgstr "Kayıt yapıyor"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "{0} kullanıyor"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Geri besleme: uygulama bu Junction'dan da kayıt alıyor"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Geri besleme"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} bu Junction'dan da kayıt alıyor: burada çaldığı ses kendisine geri dönüyor ve görüşme kendini duyuyor. Bu girişi kapatın ya da görüşmeye kendi Junction'ını verin."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Buradan kayıt alıyor"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Bu Junction'dan da kayıt alıyor: çaldığı ses kendisine geri döner ve görüşme kendini duyar."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Başka bir giriş seçin"

@@ -1439,3 +1439,27 @@ msgstr "Tallentaa"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Käyttää: {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Takaisinkytkentä: sovellus tallentaa myös tästä Junctionista"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Takaisinkytkentä"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} tallentaa myös tästä Junctionista: mitä se soittaa tänne, palaa sille takaisin, ja puhelu kuulee itsensä. Poista tämä tulo käytöstä tai anna puhelulle oma Junction."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Tallentaa täältä"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Se tallentaa myös tästä Junctionista: mitä se soittaa, palaisi sille takaisin, ja puhelu kuulisi itsensä."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Valitse toinen tulo"

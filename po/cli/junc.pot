@@ -387,6 +387,15 @@ msgid "Inputs:"
 msgstr ""
 
 #: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr ""
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr ""
+
+#: crates/junc-cli/src/human.rs
 msgid "Listen:"
 msgstr ""
 

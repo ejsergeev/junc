@@ -1449,3 +1449,27 @@ msgstr "Nahrává"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Používá {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Zpětná vazba: aplikace z této Junction také nahrává"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Zpětná vazba"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} z této Junction také nahrává: co sem přehrává, se mu vrací, a hovor slyší sám sebe. Vypněte tento vstup, nebo dejte hovoru vlastní Junction."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Nahrává odsud"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Z této Junction také nahrává: co přehrává, by se mu vracelo, a hovor by slyšel sám sebe."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Vybrat jiný vstup"

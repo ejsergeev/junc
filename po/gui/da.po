@@ -1439,3 +1439,27 @@ msgstr "Optager"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Bruger {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Rundgang: appen optager også fra denne Junction"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Rundgang"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} optager også fra denne Junction: det, den afspiller her, kommer tilbage til den, og et opkald hører sig selv. Slå denne indgang fra, eller giv opkaldet sin egen Junction."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Optager herfra"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Den optager også fra denne Junction: det, den afspiller, ville komme tilbage til den, og et opkald ville høre sig selv."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Vælg en anden indgang"

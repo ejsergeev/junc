@@ -838,3 +838,12 @@ msgstr "Už nenahrává z {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} opět nahrává z mikrofonu, který si vybrala."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} vytváří zpětnou vazbu: aplikace z této Junction také nahrává"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Nahrává:"

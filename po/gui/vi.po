@@ -1429,3 +1429,27 @@ msgstr "Đang ghi"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Dùng {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Vọng lại: ứng dụng cũng ghi âm từ Junction này"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Vọng lại"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} cũng ghi âm từ Junction này: những gì nó phát ở đây quay lại chính nó, và cuộc gọi nghe thấy chính mình. Hãy tắt đầu vào này, hoặc cho cuộc gọi một Junction riêng."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Ghi âm từ đây"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Ứng dụng này cũng ghi âm từ Junction này: những gì nó phát sẽ quay lại chính nó, và cuộc gọi sẽ nghe thấy chính mình."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Chọn đầu vào khác"

@@ -1449,3 +1449,27 @@ msgstr "Снима"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Користи {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Повратна спрега: апликација такође снима са овог Junction-а"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Повратна спрега"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} такође снима са овог Junction-а: оно што овде пушта враћа му се, а позив чује сам себе. Искључите овај улаз или дајте позиву сопствени Junction."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Снима одавде"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Такође снима са овог Junction-а: оно што пушта враћало би му се, а позив би чуо сам себе."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Изаберите други улаз"

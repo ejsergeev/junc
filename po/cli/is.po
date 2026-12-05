@@ -833,3 +833,12 @@ msgstr "Það tekur ekki lengur upp úr {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} tekur aftur upp úr hljóðnemanum sem það valdi."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} veldur afturverkun: forritið tekur líka upp frá þessari Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Tekið upp af:"

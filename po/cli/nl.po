@@ -833,3 +833,12 @@ msgstr "Hij neemt niet meer op van {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} neemt weer op van de microfoon die hij koos."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} koppelt terug: de app neemt ook op van deze Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Opgenomen door:"

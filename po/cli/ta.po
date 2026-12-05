@@ -833,3 +833,12 @@ msgstr "இது இனி {other}-இலிருந்து பதிவு 
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} மீண்டும் தான் தேர்ந்த மைக்ரோஃபோனிலிருந்து பதிவு செய்கிறது."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} பின்னூட்டத்தை உருவாக்குகிறது: பயன்பாடு இந்த Junction-இலிருந்தும் பதிவுசெய்கிறது"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "பதிவுசெய்பவை:"

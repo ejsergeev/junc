@@ -833,3 +833,12 @@ msgstr "Вече не записва от {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} отново записва от избрания от него микрофон."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} създава обратна връзка: приложението също записва от този Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Записва се от:"

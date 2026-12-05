@@ -838,3 +838,12 @@ msgstr "Nebeįrašinėja iš {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} vėl įrašinėja iš savo pasirinkto mikrofono."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} sukelia grįžtamąjį ryšį: programa taip pat įrašo iš šios Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Įrašo:"

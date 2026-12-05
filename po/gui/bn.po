@@ -1439,3 +1439,27 @@ msgstr "রেকর্ড হচ্ছে"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "{0} ব্যবহার করে"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "ফিডব্যাক: অ্যাপটি এই Junction থেকেও রেকর্ড করে"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "ফিডব্যাক"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} এই Junction থেকেও রেকর্ড করে: এখানে যা বাজায় তা তার কাছেই ফিরে যায়, আর কলে নিজের আওয়াজ শোনা যায়। এই ইনপুট বন্ধ করুন, অথবা কলের জন্য আলাদা Junction দিন।"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "এখান থেকে রেকর্ড করে"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "এটি এই Junction থেকেও রেকর্ড করে: যা বাজায় তা তার কাছেই ফিরে যাবে, আর কলে নিজের আওয়াজ শোনা যাবে।"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "অন্য ইনপুট বেছে নিন"

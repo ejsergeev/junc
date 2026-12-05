@@ -838,3 +838,12 @@ msgstr "З {other} він більше не записує."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} знову записує з вибраного ним мікрофона."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} створює зворотний зв'язок: застосунок ще й записує з цієї Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Записують:"

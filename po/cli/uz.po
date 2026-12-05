@@ -833,3 +833,12 @@ msgstr "U endi {other} dan yozib olmaydi."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} yana oʻzi tanlagan mikrofondan yozib oladi."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} teskari aloqa beradi: ilova bu Junctiondan ham yozib oladi"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Yozib olayotganlar:"

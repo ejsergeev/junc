@@ -833,3 +833,12 @@ msgstr "Már nem innen rögzít: {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} ismét a saját választott mikrofonjáról rögzít."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} visszacsatol: az alkalmazás erről a Junctionről is felvesz"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Felveszi:"

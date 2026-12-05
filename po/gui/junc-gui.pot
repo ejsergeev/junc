@@ -153,7 +153,15 @@ msgid "Offline"
 msgstr ""
 
 #: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr ""
+
+#: crates/junc-gui/ui/components/card.slint
 msgid "Not running"
+msgstr ""
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
 msgstr ""
 
 #: crates/junc-gui/ui/components/card.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
@@ -638,6 +646,10 @@ msgstr ""
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "{0} options"
+msgstr ""
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
 msgstr ""
 
 #: crates/junc-gui/ui/screens/main.slint
@@ -1268,6 +1280,18 @@ msgstr ""
 
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another mic"
+msgstr ""
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr ""
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr ""
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
 msgstr ""
 
 #: crates/junc-gui/ui/view.slint

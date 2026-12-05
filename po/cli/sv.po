@@ -833,3 +833,12 @@ msgstr "Den spelar inte längre in från {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} spelar åter in från mikrofonen den valde."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} ger rundgång: appen spelar också in från den här Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Spelas in av:"

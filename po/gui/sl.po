@@ -1459,3 +1459,27 @@ msgstr "Snema"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Uporablja {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Povratna zanka: aplikacija snema tudi s tega Junctiona"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Povratna zanka"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} snema tudi s tega Junctiona: kar tu predvaja, se mu vrača, in klic sliši samega sebe. Izklopite ta vhod ali dajte klicu lasten Junction."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Snema od tod"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Snema tudi s tega Junctiona: kar predvaja, bi se mu vračalo, in klic bi slišal samega sebe."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Izberi drug vhod"

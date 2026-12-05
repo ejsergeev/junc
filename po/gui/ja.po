@@ -1427,3 +1427,27 @@ msgstr "録音中"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "{0} を使用"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "フィードバック: このアプリはこのジャンクションからも録音しています"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "フィードバック"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} はこのジャンクションからも録音しています。ここで再生した音が自分に戻り、通話に自分の声が聞こえます。この入力をオフにするか、通話専用のジャンクションを使ってください。"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "ここから録音中"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "このジャンクションからも録音しています。再生した音が自分に戻り、通話に自分の声が聞こえてしまいます。"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "別の入力を選ぶ"

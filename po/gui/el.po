@@ -1439,3 +1439,27 @@ msgstr "Ηχογραφεί"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Χρησιμοποιεί {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Ανάδραση: η εφαρμογή ηχογραφεί επίσης από αυτό το Junction"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Ανάδραση"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "Το {0} ηχογραφεί επίσης από αυτό το Junction: ό,τι παίζει εδώ επιστρέφει σε αυτό, και μια κλήση ακούει τον εαυτό της. Απενεργοποιήστε αυτή την είσοδο ή δώστε στην κλήση δικό της Junction."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Ηχογραφεί από εδώ"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Ηχογραφεί επίσης από αυτό το Junction: ό,τι παίζει θα επέστρεφε σε αυτό, και μια κλήση θα άκουγε τον εαυτό της."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Επιλογή άλλης εισόδου"

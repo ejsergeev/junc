@@ -952,3 +952,12 @@ msgstr "{other} からは録音しなくなりました。"
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} は自分で選んだマイクから録音します。"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} はフィードバックします: このアプリはこのジャンクションからも録音しています"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "録音中のアプリ:"

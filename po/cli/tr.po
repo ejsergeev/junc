@@ -833,3 +833,12 @@ msgstr "Artık {other} kaynağından kayıt yapmıyor."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} yeniden kendi seçtiği mikrofondan kayıt yapıyor."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} geri besleme yapıyor: uygulama bu Junction'dan da kayıt alıyor"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Kaydedenler:"

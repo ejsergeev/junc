@@ -833,3 +833,12 @@ msgstr "එය තවදුරටත් {other} වෙතින් පටිග�
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} නැවතත් තමා තෝරාගත් මයික්‍රොෆෝනයෙන් පටිගත කරයි."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} ප්‍රතිපෝෂණය ඇති කරයි: යෙදුම මෙම Junction එකෙන්ද පටිගත කරයි"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "පටිගත කරන්නේ:"

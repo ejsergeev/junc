@@ -833,3 +833,12 @@ msgstr "Δεν ηχογραφεί πια από το {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "Το {app} ηχογραφεί ξανά από το μικρόφωνο που διάλεξε."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! Το {input} κάνει ανάδραση: η εφαρμογή ηχογραφεί επίσης από αυτό το Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Ηχογραφείται από:"

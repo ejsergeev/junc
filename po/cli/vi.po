@@ -828,3 +828,12 @@ msgstr "Nó không còn ghi từ {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} lại ghi từ micrô mà nó đã chọn."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} gây vọng lại: ứng dụng cũng ghi âm từ Junction này"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Đang ghi âm:"

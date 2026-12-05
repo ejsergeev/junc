@@ -1439,3 +1439,27 @@ msgstr "Nagre-record"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Gumagamit ng {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Feedback: nagre-record din ang app mula sa Junction na ito"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Feedback"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "Nagre-record din ang {0} mula sa Junction na ito: bumabalik dito ang pinapatugtog nito rito, at naririnig ng tawag ang sarili nito. I-off ang input na ito, o bigyan ang tawag ng sarili nitong Junction."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Nagre-record mula rito"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Nagre-record din ito mula sa Junction na ito: babalik dito ang pinapatugtog nito, at maririnig ng tawag ang sarili nito."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Pumili ng ibang input"

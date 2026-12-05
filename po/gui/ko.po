@@ -1429,3 +1429,27 @@ msgstr "녹음 중"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "{0} 사용 중"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "피드백: 앱이 이 Junction에서도 녹음합니다"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "피드백"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0}이(가) 이 Junction에서도 녹음합니다. 여기서 재생한 소리가 다시 돌아가 통화에서 자기 소리가 들립니다. 이 입력을 끄거나 통화에 별도의 Junction을 쓰세요."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "여기서 녹음 중"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "이 앱은 이 Junction에서도 녹음합니다. 재생한 소리가 다시 돌아가 통화에서 자기 소리가 들리게 됩니다."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "다른 입력 선택"

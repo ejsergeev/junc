@@ -833,3 +833,12 @@ msgstr "এটি আর {other} থেকে রেকর্ড করে ন�
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} আবার নিজের বেছে নেওয়া মাইক্রোফোন থেকে রেকর্ড করে।"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} ফিডব্যাক তৈরি করে: অ্যাপটি এই Junction থেকেও রেকর্ড করে"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "যারা রেকর্ড করছে:"

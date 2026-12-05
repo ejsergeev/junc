@@ -1449,3 +1449,27 @@ msgstr "Înregistrează"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Folosește {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Reacție: aplicația înregistrează și din acest Junction"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Reacție"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} înregistrează și din acest Junction: ce redă aici se întoarce la el, iar un apel se aude pe sine. Oprește această intrare sau dă apelului propriul Junction."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Înregistrează de aici"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Înregistrează și din acest Junction: ce redă s-ar întoarce la el, iar un apel s-ar auzi pe sine."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Alege altă intrare"

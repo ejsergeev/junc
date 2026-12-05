@@ -828,3 +828,12 @@ msgstr "它不再从 {other} 录音。"
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} 重新从它自己选的麦克风录音。"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} 会形成回授：该应用也在从此 Junction 录音"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "正在录音的应用："

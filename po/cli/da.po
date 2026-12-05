@@ -833,3 +833,12 @@ msgstr "Den optager ikke længere fra {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} optager igen fra den mikrofon, den valgte."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} giver rundgang: appen optager også fra denne Junction"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Optages af:"

@@ -1429,3 +1429,27 @@ msgstr "Merakam"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Guna {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Suap balik: apl juga merakam daripada Junction ini"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Suap balik"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} juga merakam daripada Junction ini: apa yang dimainkannya di sini kembali kepadanya, dan panggilan mendengar dirinya sendiri. Matikan input ini, atau beri panggilan Junction sendiri."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Merakam dari sini"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Ia juga merakam daripada Junction ini: apa yang dimainkannya akan kembali kepadanya, dan panggilan akan mendengar dirinya sendiri."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Pilih input lain"

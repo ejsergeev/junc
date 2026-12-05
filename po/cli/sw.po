@@ -833,3 +833,12 @@ msgstr "Hairekodi tena kutoka {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} inarekodi tena kutoka maikrofoni iliyochagua."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} husababisha mwangwi: programu pia hurekodi kutoka Junction hii"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Inarekodiwa na:"

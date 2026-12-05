@@ -833,3 +833,12 @@ msgstr "Se ei enää tallenna lähteestä {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "{app} tallentaa taas itse valitsemastaan mikrofonista."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! {input} kiertää takaisin: sovellus tallentaa myös tästä Junctionista"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Tallentajat:"

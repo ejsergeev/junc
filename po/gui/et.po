@@ -1439,3 +1439,27 @@ msgstr "Salvestab"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Kasutab: {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Tagasiside: rakendus salvestab ka sellest Junctionist"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Tagasiside"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} salvestab ka sellest Junctionist: mida see siin esitab, tuleb sellele tagasi ja kõne kuuleb iseennast. Lülita see sisend välja või anna kõnele oma Junction."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Salvestab siit"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "See salvestab ka sellest Junctionist: mida see esitab, tuleks sellele tagasi ja kõne kuuleks iseennast."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Vali teine sisend"

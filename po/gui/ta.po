@@ -1439,3 +1439,27 @@ msgstr "பதிவு செய்கிறது"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "{0} பயன்படுத்துகிறது"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "பின்னூட்டம்: பயன்பாடு இந்த Junction-இலிருந்தும் பதிவுசெய்கிறது"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "பின்னூட்டம்"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} இந்த Junction-இலிருந்தும் பதிவுசெய்கிறது: இங்கே அது இயக்குவது அதற்கே திரும்புகிறது, அழைப்பு தன்னையே கேட்கிறது. இந்த உள்ளீட்டை அணைக்கவும், அல்லது அழைப்புக்குத் தனி Junction கொடுக்கவும்."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "இங்கிருந்து பதிவுசெய்கிறது"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "இது இந்த Junction-இலிருந்தும் பதிவுசெய்கிறது: அது இயக்குவது அதற்கே திரும்பும், அழைப்பு தன்னையே கேட்கும்."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "வேறு உள்ளீட்டைத் தேர்வுசெய்"

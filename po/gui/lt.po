@@ -1449,3 +1449,27 @@ msgstr "Įrašinėja"
 #: crates/junc-gui/ui/view.slint
 msgid "Uses {0}"
 msgstr "Naudoja {0}"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back: the app also records from this Junction"
+msgstr "Grįžtamasis ryšys: programa taip pat įrašo iš šios Junction"
+
+#: crates/junc-gui/ui/components/card.slint
+msgid "Feeds back"
+msgstr "Grįžtamasis ryšys"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."
+msgstr "{0} taip pat įrašo iš šios Junction: tai, ką čia groja, grįžta jai pačiai, o skambutis girdi save. Išjunkite šią įvestį arba skirkite skambučiui atskirą Junction."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Records from here"
+msgstr "Įrašo iš čia"
+
+#: crates/junc-gui/ui/view.slint
+msgid "It also records from this Junction: what it plays would come back to it, and a call would hear itself."
+msgstr "Ji taip pat įrašo iš šios Junction: tai, ką groja, grįžtų jai pačiai, o skambutis girdėtų save."
+
+#: crates/junc-gui/ui/view.slint
+msgid "Choose another input"
+msgstr "Pasirinkti kitą įvestį"

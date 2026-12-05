@@ -833,3 +833,12 @@ msgstr "Hindi na ito nagre-record mula sa {other}."
 #, rust-format
 msgid "{app} records from the microphone it picked again."
 msgstr "Muling nagre-record ang {app} mula sa mikroponong pinili nito."
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "! {input} feeds back: the app also records from this Junction"
+msgstr "! Nagfi-feedback ang {input}: nagre-record din ang app mula sa Junction na ito"
+
+#: crates/junc-cli/src/human.rs
+msgid "Recorded by:"
+msgstr "Nire-record ng:"
