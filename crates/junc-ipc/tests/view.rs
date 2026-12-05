@@ -206,10 +206,12 @@ fn an_input_of_an_app_that_records_from_the_junction_feeds_back() {
             node(11, r#""node.name":"junc.zoom.sink","media.class":"Audio/Sink","junc.managed":"true""#),
             node(20, r#""node.name":"Chromium","media.class":"Stream/Output/Audio","application.name":"Chromium","application.process.binary":"chromium""#),
             node(21, r#""node.name":"Chromium input","media.class":"Stream/Input/Audio","application.name":"Chromium input","application.process.binary":"chromium""#),
+            node(22, r#""node.name":"Chromium input","media.class":"Stream/Input/Audio","application.name":"Chromium input","application.process.binary":"chromium""#),
             node(30, r#""node.name":"spotify","media.class":"Stream/Output/Audio","application.name":"Spotify","application.process.binary":"spotify""#),
             node(40, r#""node.name":"junc-gui.meter","media.class":"Stream/Input/Audio","application.name":"JUNC","junc.role":"meter""#),
             link(100, 10, 21),
             link(101, 10, 40),
+            link(102, 10, 22),
         ]
         .join(",")
     );
@@ -242,7 +244,11 @@ match = { binary = "spotify" }
         st(Entity::Input("spotify".into()), vec![30]),
     ];
     let j = view::junction(&cfg.junction[0], &statuses, Some(&graph));
-    assert_eq!(j.recorded_by.len(), 1, "the meter is JUNC's own");
+    assert_eq!(
+        j.recorded_by.len(),
+        1,
+        "the meter is JUNC's own, and a browser's second stream is listed once"
+    );
     assert_eq!(j.recorded_by[0].app, "Chromium input");
     assert_eq!(j.recorded_by[0].binary.as_deref(), Some("chromium"));
     assert!(

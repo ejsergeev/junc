@@ -516,6 +516,9 @@ fn recorders(g: &Graph, node: &str) -> Vec<RecorderView> {
         })
         .collect();
     out.sort_by(|a, b| (&a.app, &a.node).cmp(&(&b.app, &b.node)));
+    // One app often opens several capture streams with the same name (a
+    // browser per tab): list it once.
+    out.dedup_by(|a, b| (&a.app, &a.binary, &a.node) == (&b.app, &b.binary, &b.node));
     out
 }
 
