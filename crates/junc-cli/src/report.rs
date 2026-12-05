@@ -358,8 +358,14 @@ user alicex, malice, macbookpro stay; <user>@<host> goes"
     fn the_report_matches_the_golden_file() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
         let read = |p: &str| std::fs::read_to_string(root.join(p)).expect(p);
-        let describe: serde_json::Value =
+        let mut describe: serde_json::Value =
             serde_json::from_str(&read("tests/golden/describe/full.json")).expect("json");
+        // V13: Soundux plays into the first Junction and records from it.
+        let first = &mut describe["data"]["junctions"][0];
+        first["inputs"][1]["feedback"] = true.into();
+        first["recorded_by"] = serde_json::json!([
+            { "app": "Soundux", "binary": "soundux", "node": "soundux.capture" }
+        ]);
         let daemon = serde_json::from_value(describe["data"].clone()).expect("describe");
         let facts = Facts {
             pipewire_version: Some("1.6.9".into()),

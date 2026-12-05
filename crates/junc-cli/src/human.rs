@@ -250,6 +250,27 @@ pub fn junction(j: &JunctionView) -> String {
             })
             .collect();
         out.push_str(&table(&rows));
+        // V13: an app that plays into the Junction and records from it
+        // hears itself (a call fed back into itself, B30).
+        for i in j.inputs.iter().filter(|i| i.feedback) {
+            let _ = writeln!(
+                out,
+                "  {}",
+                trf(
+                    "! {input} feeds back: the app also records from this Junction",
+                    &[("input", &i.id)]
+                )
+            );
+        }
+    }
+    if !j.recorded_by.is_empty() {
+        let _ = writeln!(out, "  {}", tr("Recorded by:"));
+        let rows: Vec<Vec<String>> = j
+            .recorded_by
+            .iter()
+            .map(|r| vec![format!("    {}", r.app), r.node.clone()])
+            .collect();
+        out.push_str(&table(&rows));
     }
     if !j.listens.is_empty() {
         let _ = writeln!(out, "  {}", tr("Listen:"));

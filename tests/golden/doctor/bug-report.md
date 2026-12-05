@@ -28,6 +28,9 @@ Virtual Mic for Zoom (virtual-mic-for-zoom): unknown
     spotify  app spotify                                                    unknown  70%   1→1 2→2
     soundux  app soundux                                                    unknown  100%  1→3 2→4
     usb-mic  device alsa_input.usb-Generic_USB_Microphone-00.mono-fallback  unknown  100%  1→1 1→2
+  ! soundux feeds back: the app also records from this Junction
+  Recorded by:
+    Soundux  soundux.capture
   Listen:
     builtin  default  unknown  80%  1→1 2→2
 Firefox → OBS (firefox-to-obs): unknown
