@@ -109,19 +109,45 @@ the others follow at once.
 ## Quick start
 
 > [!NOTE]
-> The daemon and CLI are released as
-> [`v0.1.0-alpha`](https://github.com/ejsergeev/junc/releases/tag/v0.1.0-alpha);
-> the desktop app is in **beta testing**. The signed pacman repository comes
-> with the beta. Until then, build from source.
+> JUNC is in **beta** ([`v0.1.0-beta`](https://github.com/ejsergeev/junc/tree/v0.1.0-beta)).
+> Packages come from the signed `junc-testing` repository, which follows
+> every change; the stable `junc` repository starts with 1.0.
 
 ### Requirements
 
-- Linux with **PipeWire** and **WirePlumber** in a systemd user session.
-  Tested with PipeWire 1.6 and WirePlumber 0.5 on Arch Linux and Arch Linux
-  ARM (CI on every change), and on Asahi Linux on Apple Silicon.
-- **Rust 1.99+**, `clang` and `pkgconf` to build.
+- Linux with **PipeWire** (1.0 or newer) and **WirePlumber** in a systemd
+  user session. Tested with PipeWire 1.6 and WirePlumber 0.5 on Arch Linux
+  and Arch Linux ARM (CI on every change), and on Asahi Linux on Apple
+  Silicon. Which hardware has been checked: [`docs/compatibility.md`](docs/compatibility.md).
 
-### Build and install
+### Install from the signed repository
+
+Arch Linux and Arch Linux ARM, x86_64 and aarch64. Trust JUNC's signing key
+once (fingerprint `B130 F900 1007 A789 6B80  6280 A114 4334 DB94 F1F1`),
+add the repository and install:
+
+```sh
+curl -fsSL https://ejsergeev.github.io/junc-pkgs/junc.asc -o /tmp/junc.asc
+sudo pacman-key --add /tmp/junc.asc
+sudo pacman-key --lsign-key B130F9001007A7896B806280A1144334DB94F1F1
+printf '\n[junc-testing]\nServer = https://ejsergeev.github.io/junc-pkgs/$repo/$arch\n' \
+  | sudo tee -a /etc/pacman.conf
+sudo pacman -Syu junc-keyring junc-gui    # or just `junc` without a desktop
+
+junc service enable   # start juncd now and at every login
+junc doctor           # check PipeWire, WirePlumber, pipewire-pulse, JACK and juncd
+```
+
+`junc-keyring` keeps the key current from then on. On Omarchy, which runs
+system upgrades through `omarchy update`, run that instead of `pacman -Syu`,
+then `sudo pacman -S junc-keyring junc-gui`.
+
+The packages bring `man junc`, `man juncd` and the
+[user manual](docs/manual.md) (`/usr/share/doc/junc/manual.md`).
+
+### Build from source
+
+Needs **Rust 1.99+**, `clang` and `pkgconf`.
 
 ```sh
 # Arch Linux / Arch Linux ARM
@@ -151,7 +177,8 @@ junc service enable   # start juncd now and at every login
 junc doctor           # check PipeWire, WirePlumber, pipewire-pulse, JACK and juncd
 ```
 
-Updating: install the new binaries the same way. A running `juncd` notices
+Updating: with the packages, a normal system upgrade; from source, install
+the new binaries the same way. A running `juncd` notices
 its executable was replaced (it waits for pacman to finish) and restarts
 itself in place; audio keeps playing because its devices and links live on
 in PipeWire.
@@ -327,8 +354,8 @@ A performance gate runs on every pull request.
 | Stage | Scope | State |
 | --- | --- | --- |
 | **Alpha** | `juncd`, CLI, agent skill, systemd and D-Bus integration | ✅ `v0.1.0-alpha` |
-| **Beta** | Volumes ✅, Exclusive ✅, Pro Audio ✅, Bluetooth warnings ✅, import of existing setups ✅, presets and templates ✅, desktop app and tray ✅ (in testing), signed pacman repository | 🚧 in progress |
-| **v1** | Translations checked in every language, 24 h soak, accessibility pass, user manual, stable channel | planned |
+| **Beta** | Volumes, Exclusive, Pro Audio, Bluetooth warnings, import of existing setups, presets and templates, desktop app and tray, signed pacman repository | ✅ `v0.1.0-beta` |
+| **v1** | App microphones ✅, feedback warning ✅, user manual and man pages ✅, 24 h soak, accessibility pass, stable channel | 🚧 in progress |
 
 Known limitations right now:
 - The translations are machine-drafted. Corrections are welcome.
@@ -338,7 +365,8 @@ The full plan, including known issues, is in [`docs/plan.md`](docs/plan.md).
 
 ## Troubleshooting
 
-Start with `junc doctor`. It checks PipeWire, WirePlumber, pipewire-pulse,
+The [user manual](docs/manual.md) walks through the app, common setups and
+the warnings it shows. Start with `junc doctor`. It checks PipeWire, WirePlumber, pipewire-pulse,
 JACK, the clock and `juncd`, and prints a fix for anything wrong. More help is
 in [`skill/junc/troubleshooting.md`](skill/junc/troubleshooting.md). Notes on
 Bluetooth and Apple Silicon are in [`skill/junc/devices.md`](skill/junc/devices.md).
