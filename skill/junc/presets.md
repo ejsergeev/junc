@@ -58,6 +58,9 @@ junc preset import zoom-mic.toml --name "Zoom Mic (laptop)"
   or output, the imported one is not made default; the result's `notes`
   say how to switch.
 - `junc preset import` also takes a template file, with `--slot` values.
+- `mic_for` is exported too, but an app is the microphone of one Junction
+  only: when the app already belongs to another Junction, the import
+  leaves it there (as `junc duplicate` does); `junc mic-for add` moves it.
 - Import a file only when the user gave it to you or asked for it, and say
   what it captures, as for any change.
 

@@ -1,6 +1,6 @@
 ---
 name: junc
-description: Route audio on Linux with JUNC (PipeWire). Use for virtual microphones ("make a mic for Zoom with my USB mic and Spotify"), routing one app's audio into another app, combining or mixing inputs, sending a mix to headphones, separate tracks for streaming, the default input or output, saving or sharing a setup as a preset, templates, and anything about junc, juncd, Junctions or Cables.
+description: Route audio on Linux with JUNC (PipeWire). Use for virtual microphones ("make a mic for Zoom with my USB mic and Spotify"), routing one app's audio into another app, an app that ignores the mic picked in it (calls in a browser), a call that hears itself, combining or mixing inputs, sending a mix to headphones, separate tracks for streaming, the default input or output, saving or sharing a setup as a preset, templates, and anything about junc, juncd, Junctions or Cables.
 ---
 
 # JUNC
@@ -23,6 +23,8 @@ daemon `juncd` keeps the routing alive while apps and devices come and go.
 - **Cable**: one app straight into another app.
 - **Exclusive**: the app's audio goes only into the Junction, not to the
   speakers too (app Inputs only).
+- **Microphone of an app** (`mic_for`): the app records from the Junction
+  whatever microphone it picked itself (for calls in a browser).
 
 ## First, always
 
@@ -88,8 +90,9 @@ immediately; there is no dry run for them.
 
 ## Safety rules
 
-- Never delete a Junction, change the default device, or capture an app the
-  user did not name, without asking first.
+- Never delete a Junction, change the default device, capture an app or
+  change an app's microphone (`mic_for`) the user did not name, without
+  asking first.
 - Always validate and dry-run before applying; show the planned change in
   plain words.
 - Capturing an app's audio shows up in the capture indicator; say so when
@@ -124,6 +127,9 @@ junctions.md.
 - `exclusive` takes the app off the speakers while the Junction captures
   it, and gives it back when turned off. If the user then moves the app to
   another output themselves, JUNC reports it and does not move it back.
+- `mic_for` makes a Junction an app's microphone (junctions.md). If an
+  Input shows `feedback: true`, that app also records from the Junction
+  and hears itself: tell the user (junctions.md, "Feedback").
 - Templates and presets: presets.md. A template makes the Junction at once
   (no dry run); for anything it does not cover, write the config from
   recipes.md.
@@ -131,7 +137,8 @@ junctions.md.
 ## More
 
 - presets.md: templates, and exporting and importing presets.
-- recipes.md: Zoom mic, stream mix, app to app, combine inputs.
+- recipes.md: Zoom mic (also in a browser), stream mix, app to app,
+  separate tracks, nesting, importing an existing setup.
 - junctions.md: the config format in detail.
 - devices.md: finding apps and devices; Bluetooth and Apple Silicon notes.
 - defaults.md: default input and output.

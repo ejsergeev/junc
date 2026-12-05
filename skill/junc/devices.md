@@ -5,7 +5,7 @@
 | `kind` | Use as | Key to copy |
 | --- | --- | --- |
 | `app_playback` | an Input (the app's sound) | `binary`, or `app` |
-| `app_capture` | a Cable target (an app that records) | `binary`, or `app` |
+| `app_capture` | a Cable target, or a `mic_for` app (an app that records) | `binary`, or `app` |
 | `source` | an Input (a mic or line in) | `node` → `match.device` |
 | `sink` | a Listen target, or an Input via `monitor` | `node` |
 | `junction` | an Input of another Junction | its id (`node` is `junc.<id>`) |

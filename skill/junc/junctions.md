@@ -16,6 +16,7 @@ volume = 100                 # percent, 0–150
 default = "none"             # "input" or "output" makes it the system default
 rate = "follow"              # or a fixed rate, 44100–192000
 bus = { channels = 2 }       # 1–64
+mic_for = [{ binary = "chromium" }]  # apps that record from this Junction, whatever mic they picked
 
 [[junction.input]]
 id = "spotify"
@@ -50,6 +51,42 @@ Exactly one kind per Input:
 
 An app that is not running yet is fine: the Input waits and is routed when
 the app starts, every time it starts.
+
+## An app's microphone: `mic_for`
+
+Some apps ignore the microphone the user picks inside them: Zoom or Meet in
+a browser keeps recording from the browser's own choice. `mic_for` makes
+the Junction the microphone of those apps anyway: JUNC points every
+recording stream of the app at the Junction while the Junction is on.
+
+```sh
+junc mic-for add zoom-mic chromium
+junc mic-for remove zoom-mic chromium
+```
+
+`APP` is the app's `binary` from `junc describe --json` (a browser's
+recording stream carries the browser's binary, e.g. `chromium`, `chrome`,
+`firefox`). Each app can be on one Junction only; `add` moves it from the
+Junction that had it. Apps only, not on a Cable (`E_CONFIG_MIC_FOR`). In
+`junc status NAME --json`, `mic_for` lists each app with `status`:
+`active` while it records, `waiting` while it does not. Turning the
+Junction off or removing the app gives the app its own choice back. A
+browser sharing a tab's sound keeps that stream as it is.
+
+Ask the user before adding an app: it changes what the app records.
+
+## Feedback: an app that hears itself
+
+An app that plays into a Junction (it is an Input) and also records from
+it hears itself: a browser playing music into "Zoom Mic" while the call in
+the same browser records from "Zoom Mic" sends the call back into itself.
+JUNC warns and does not refuse. In `junc status NAME --json` and
+`junc describe --json`, each Junction has `recorded_by` (the apps
+recording from it now: `app`, `binary`, `node`) and such an Input has
+`feedback: true`. If you see it, tell the user and offer to turn that
+Input off (`junc input disable NAME INPUT`) or to give the call its own
+Junction. Never set up a Junction whose `mic_for` app is also one of its
+Inputs without saying so.
 
 ## Links
 

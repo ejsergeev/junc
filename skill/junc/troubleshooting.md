@@ -30,8 +30,19 @@ for problems a `fix`: show it to the user and run it only if they agree
   `candidates` in `junc describe --json` for the exact name. Right after
   an apply, a status can lag for a moment while the new nodes appear;
   look again before concluding anything.
-- **`link_overridden`**: another tool removed one of JUNC's links. JUNC
-  does not put it back on its own; the user can restore it.
+- **`link_overridden`**: another tool removed one of JUNC's links (`junc
+  watch --json` reports it, with a `ref`). JUNC does not put it back on its
+  own. With the user's agreement, `junc relink NAME FROM TO` restores it
+  (`junc relink zoom-mic mic:1 1`), `--leave` keeps it removed. A `ref`
+  starting with `cable/target/` or `mic/target/` means the user moved an
+  app's recording elsewhere themselves; JUNC leaves it there, and the
+  JUNC window's Restore puts it back.
+- **A call hears itself, or the browser stalls in a call**: an app records
+  from a Junction it also plays into. Look for `feedback: true` on an
+  Input and `recorded_by` on the Junction (junctions.md, "Feedback").
+- **An app ignores the microphone picked in it** (calls in a browser):
+  make the Junction its microphone with `junc mic-for add NAME APP`
+  (junctions.md).
 - **The config file has errors**: `junc status` and `junc doctor` show
   them with file, line and column; JUNC keeps using the last good config
   meanwhile. `junc config validate` checks the file.
