@@ -63,6 +63,8 @@ package_junc() {
     -t "$pkgdir/usr/share/dbus-1/services"
   install -Dm644 templates/*.toml -t "$pkgdir/usr/share/junc/templates"
   install -Dm644 skill/junc/*.md -t "$pkgdir/usr/share/junc/agent/skills/junc"
+  install -Dm644 packaging/man/junc.1 packaging/man/juncd.1 -t "$pkgdir/usr/share/man/man1"
+  install -Dm644 docs/manual.md -t "$pkgdir/usr/share/doc/junc"
   cp -r --no-preserve=ownership "$srcdir/locale" "$pkgdir/usr/share/locale"
   find "$pkgdir/usr/share/locale" -type d -exec chmod 755 {} + \
     -o -type f -exec chmod 644 {} +

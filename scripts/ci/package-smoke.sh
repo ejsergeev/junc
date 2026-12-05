@@ -51,5 +51,11 @@ if [[ ${1:-} == --repo ]]; then
   pacman-key --list-keys B130F9001007A7896B806280A1144334DB94F1F1 >/dev/null \
     || { echo "junc-keyring did not add JUNC's key"; exit 1; }
 fi
+# The manual pages and the user manual (V6); makepkg compresses the pages.
+for f in /usr/share/man/man1/junc.1.gz /usr/share/man/man1/juncd.1.gz /usr/share/doc/junc/manual.md; do
+  [[ -s $f ]] || { echo "missing $f"; exit 1; }
+done
+zcat /usr/share/man/man1/junc.1.gz | grep -q '^\.SS junc mic\\-for add' \
+  || { echo "junc.1 does not list every command"; exit 1; }
 id tester >/dev/null 2>&1 || useradd -m tester
 exec su tester -c 'dbus-run-session -- /src/scripts/ci/with-pipewire.sh scripts/ci/package-check.sh'
