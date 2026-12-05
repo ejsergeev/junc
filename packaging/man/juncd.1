@@ -1,0 +1,95 @@
+.\" SPDX-License-Identifier: GPL-3.0-or-later
+.\" Written by hand; keep in step with juncd's usage() in crates/juncd/src/main.rs.
+.TH JUNCD 1 "" "juncd" "JUNC"
+.SH NAME
+juncd \- the JUNC audio routing daemon
+.SH SYNOPSIS
+\fBjuncd\fR [\fB\-\-config\fR \fIFILE\fR] [\fB\-\-state\-dir\fR \fIDIR\fR] [\fB\-\-no\-dbus\fR] [\fB\-\-teardown\fR] [\fB\-\-version\fR]
+.SH DESCRIPTION
+\fBjuncd\fR keeps the PipeWire graph matching the Junctions in
+\fI~/.config/junc/junctions.toml\fR. It creates JUNC's virtual devices and
+the links between apps, devices and Junctions, re\-links an app or device
+within milliseconds when it comes back, and removes what the config no
+longer asks for. It changes only objects it tagged itself; when another
+tool removes one of its links it reports it and leaves it removed.
+.PP
+It runs as a systemd user service. You rarely start it by hand:
+\fBjunc service enable\fR starts it now and at every login, and D\-Bus
+activation starts it when a client such as \fBjunc\fR(1) or the desktop
+app asks for it. Clients talk to it on the session bus as
+\fBio.github.ejsergeev.Junc1\fR.
+.PP
+JUNC never processes audio itself: PipeWire's real\-time thread moves
+every sample, so a Junction adds no latency. The devices and links juncd
+creates outlive it, so a restart or an upgrade does not interrupt the
+sound. When its executable is replaced (a package upgrade), juncd waits
+for the package manager to finish and restarts itself in place.
+.PP
+Saving the config applies it. An invalid file is reported (\fBjunc
+status\fR, \fBjunc doctor\fR) and the last good config stays in use.
+.SH OPTIONS
+.TP
+\fB\-\-config\fR \fIFILE\fR
+Read the Junctions from \fIFILE\fR instead of
+\fI$XDG_CONFIG_HOME/junc/junctions.toml\fR.
+.TP
+\fB\-\-state\-dir\fR \fIDIR\fR
+Keep the daemon's state in \fIDIR\fR instead of
+\fI$XDG_STATE_HOME/junc\fR.
+.TP
+\fB\-\-no\-dbus\fR
+Do not take the bus name; route only from the config file (for tests and
+headless setups).
+.TP
+\fB\-\-teardown\fR
+Remove every JUNC device and link, give the previous default input and
+output back, and exit. The config file is not changed. \fBjunc teardown
+\-\-yes\fR does this and also stops and disables the service.
+.TP
+\fB\-\-version\fR
+Print the version and exit.
+.SH EXIT STATUS
+.TP
+\fB0\fR
+Stopped normally.
+.TP
+\fB2\fR
+Bad arguments.
+.TP
+\fB3\fR
+No usable config: the file is invalid and there is no last good one.
+.TP
+\fB4\fR
+Another juncd already owns the bus name.
+.PP
+systemd does not restart the service after 2, 3 or 4.
+.SH ENVIRONMENT
+.TP
+\fBXDG_CONFIG_HOME\fR, \fBXDG_STATE_HOME\fR
+Where the config and the state live (defaults \fI~/.config\fR and
+\fI~/.local/state\fR).
+.TP
+\fBPIPEWIRE_REMOTE\fR, \fBPIPEWIRE_RUNTIME_DIR\fR
+Which PipeWire instance to connect to, as for any PipeWire client.
+.SH FILES
+.TP
+\fI~/.config/junc/junctions.toml\fR
+The Junctions: the desired state.
+.TP
+\fI~/.local/state/junc/last\-good.toml\fR
+The last config that was valid, used while the file has errors.
+.TP
+\fI~/.local/state/junc/state.toml\fR
+Previous default devices to give back, notices, the last channel count of
+each Input. Not user intent.
+.TP
+\fI/usr/lib/systemd/user/juncd.service\fR
+The user service.
+.SH LOGS
+.nf
+journalctl \-\-user \-u juncd
+.fi
+.SH SEE ALSO
+\fBjunc\fR(1), \fBpipewire\fR(1), \fBwireplumber\fR(1)
+.PP
+The D\-Bus API: https://github.com/ejsergeev/junc/blob/main/docs/dbus.md

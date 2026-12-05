@@ -12,6 +12,7 @@
 #![forbid(unsafe_code)]
 
 mod i18n;
+mod man;
 mod skill;
 
 use std::path::PathBuf;
@@ -50,6 +51,32 @@ fn main() -> ExitCode {
                 }
             }
         }
+        "man" => {
+            let dir = man::dir(&repo_root());
+            let path = dir.join("junc.1");
+            match std::fs::create_dir_all(&dir).and_then(|()| std::fs::write(&path, man::junc())) {
+                Ok(()) => {
+                    println!("wrote {}", path.display());
+                    ExitCode::SUCCESS
+                }
+                Err(e) => {
+                    eprintln!("xtask man: {}: {e}", path.display());
+                    ExitCode::FAILURE
+                }
+            }
+        }
+        "man-check" => {
+            let stale = man::stale(&repo_root());
+            for p in &stale {
+                eprintln!("{p}");
+            }
+            if stale.is_empty() {
+                println!("man-check: ok");
+                ExitCode::SUCCESS
+            } else {
+                ExitCode::FAILURE
+            }
+        }
         "skill-check" => {
             let problems = skill::check(&repo_root());
             for p in &problems {
@@ -64,7 +91,7 @@ fn main() -> ExitCode {
         }
         "i18n" => i18n_task(),
         _ => {
-            eprintln!("usage: cargo xtask schema|skill-ref|skill-check|i18n");
+            eprintln!("usage: cargo xtask schema|skill-ref|skill-check|man|man-check|i18n");
             ExitCode::from(2)
         }
     }
