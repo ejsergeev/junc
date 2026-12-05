@@ -300,13 +300,27 @@ fn shared_of(
     }
 }
 
-/// The part of `Describe` that comes from the graph alone.
+/// The part of `Describe` that comes from the graph alone, with the apps
+/// recording from each of JUNC's nodes: an app that starts recording from a
+/// Junction moves no status, yet the feedback warning (V13) must show.
 fn graph_shown(graph: &Graph) -> String {
+    let recording: Vec<(&str, &str)> = graph
+        .nodes
+        .values()
+        .filter(|n| n.is_junc())
+        .flat_map(|j| {
+            graph
+                .recorders(&[j.id])
+                .into_iter()
+                .map(move |r| (j.name(), r.name()))
+        })
+        .collect();
     json(&(
         view::devices(graph),
         view::candidates(graph),
         &graph.defaults.source,
         &graph.defaults.sink,
+        recording,
     ))
 }
 
