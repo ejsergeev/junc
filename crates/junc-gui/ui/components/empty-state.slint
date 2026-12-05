@@ -47,6 +47,8 @@ export component JEmptyState inherits JDashedBox {
                 icon: Icons.plus;
                 shortcut: root.shortcut;
                 primary: true;
+                // A long language wraps the action, never cuts it.
+                wrap: true;
                 clicked => { root.activated(); }
             }
         }

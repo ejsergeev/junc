@@ -52,6 +52,10 @@ export component JButton inherits Rectangle {
     // The owner sets `checked` (a toggle whose state lives elsewhere): a
     // click only raises `clicked`.
     in property <bool> controlled;
+    // Short of room, the words wrap onto more lines and the button grows
+    // taller instead of eliding them (an empty state's action in a narrow
+    // column, in a long language).
+    in property <bool> wrap;
     out property <bool> has-focus: focus.has-focus;
     callback clicked();
 
@@ -65,7 +69,7 @@ export component JButton inherits Rectangle {
         && (root.tooltip != "" || root.shortcut != "");
     property <bool> tip-armed: touch.has-hover;
 
-    height: Tokens.size-control;
+    height: root.wrap ? max(Tokens.size-control, label.preferred-height + 2 * 6px * Tokens.scale) : Tokens.size-control;
     // Sized to its content, never past its parent: short of room it elides
     // its words. An icon-only button centres its icon in its square.
     property <bool> icon-only: root.text == "" && root.trailing-icon == "";
@@ -174,8 +178,10 @@ export component JButton inherits Rectangle {
             color: label.color;
         }
         label := JQuietText {
-            horizontal-stretch: root.spread ? 1 : 0;
-            overflow: elide;
+            horizontal-stretch: root.spread || root.wrap ? 1 : 0;
+            overflow: root.wrap ? clip : elide;
+            wrap: root.wrap ? word-wrap : no-wrap;
+            horizontal-alignment: root.wrap ? center : left;
             text: root.text;
             font-size: Tokens.type-body;
             vertical-alignment: center;
