@@ -344,6 +344,7 @@ pub enum Create {
         from_app: String,
         /// The app that listens: its binary, or the name it shows.
         to_app: String,
+        /// Name of the Cable (default: "FROM to TO").
         #[arg(long)]
         name: Option<String>,
     },

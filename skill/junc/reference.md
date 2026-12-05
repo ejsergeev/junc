@@ -199,7 +199,7 @@ Arguments:
 
 Options:
       --json         Print one JSON document instead of text
-      --name <NAME>  
+      --name <NAME>  Name of the Cable (default: "FROM to TO")
   -q, --quiet        Print nothing on success
       --no-color     Do not color the output
       --lang <CODE>  Language for messages (e.g. de, pt_BR)
