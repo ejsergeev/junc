@@ -39,9 +39,37 @@ moderate cut (the scale is cubic, like PulseAudio's: 70 % is about −9 dB).
 In the call app, pick "Zoom Mic" as the microphone. To have every app use
 it, ask the user first, then add `default = "input"` to the Junction.
 
-## Hear the mix yourself
+If the call runs in a browser (Zoom, Meet, Teams on the web), the picker
+inside the page is often ignored. Make the Junction the browser's
+microphone instead (ask first; use the browser's `binary`):
 
-Add a Listen output to any Junction: `default` follows the system output.
+```toml
+schema = 1
+
+[[junction]]
+id = "zoom-mic"
+name = "Zoom Mic"
+mic_for = [{ binary = "chromium" }]
+
+[[junction.input]]
+id = "mic"
+match = { device = "alsa_input.usb-Blue_Yeti-00.analog-stereo" }
+
+[[junction.input]]
+id = "spotify"
+match = { binary = "spotify" }
+volume = 70
+```
+
+Do not add the same browser as an Input of this Junction: the call would
+hear itself (junctions.md, "Feedback"). Music from a browser tab belongs
+in another browser, or in its own Junction.
+
+## A stream mix you also hear
+
+"Mix my mic, the game and Spotify for OBS, and let me hear it." OBS records
+from "Stream Mix"; the Listen output plays the same mix on the user's
+output (`default` follows the system output).
 
 ```toml
 schema = 1
@@ -51,34 +79,51 @@ id = "stream"
 name = "Stream Mix"
 
 [[junction.input]]
+id = "mic"
+match = { device = "alsa_input.usb-Blue_Yeti-00.analog-stereo" }
+
+[[junction.input]]
 id = "game"
 match = { binary = "steam" }
+
+[[junction.input]]
+id = "music"
+match = { binary = "spotify" }
+volume = 60
 
 [[junction.listen]]
 id = "headphones"
 target = "default"
 ```
 
+The Listen output plays the whole mix, the mic too. If the user does not
+want to hear their own voice, put the game and the music in a Junction of
+their own with the Listen output, and nest that Junction into "Stream Mix"
+next to the mic (see "A Junction inside another" below). In OBS, add an "Audio Input Capture" with "Stream Mix".
+
 ## One app straight into another (Cable)
 
-"Send Spotify into OBS." OBS's own input picker then shows the Cable, and
-OBS hears only the Cable, not the mic.
+"Send Firefox into OBS." OBS's own input picker then shows the Cable, and
+the OBS source pointed at it hears only Firefox, not the mic.
 
 ```toml
 schema = 1
 
 [[junction]]
-id = "spotify-to-obs"
-name = "Spotify to OBS"
+id = "firefox-to-obs"
+name = "Firefox to OBS"
 kind = "cable"
 
 [[junction.input]]
-id = "spotify"
-match = { binary = "spotify" }
+id = "firefox"
+match = { binary = "firefox" }
 
 [junction.cable]
 to = { binary = "obs" }
 ```
+
+Or in one command: `junc create cable firefox obs --name "Firefox to OBS"`. Firefox must be playing for
+the Cable to carry anything; the Input stays `waiting` until then.
 
 ## Separate tracks for recording
 
