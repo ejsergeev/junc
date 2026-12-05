@@ -702,9 +702,24 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
   GUI scenario `appMic` with goldens and a states test. The Default menu
   now stays inside narrow windows. Check on the owner laptop: Zoom in
   Chromium hears the Junction without moving the stream by hand.
-- [ ] **V13** [auto] Warn in the Input picker and on the card when an app
+- [x] **V13** [auto] Warn in the Input picker and on the card when an app
   captures from the Junction its Input feeds (a browser playing music and
   running Zoom fed the call back into itself and stalled, B30).
+  Done 2026-12-05: the view lists `recorded_by` (app capture streams linked
+  from the Junction now, not JUNC's meters) and an Input's `feedback` (its
+  app, by binary, is one of them); juncd signals `GraphChanged` when the
+  recorders change. `junc describe` prints a "! … feeds back" line and
+  "Recorded by:"; the card says "Feeds back" and its Options what to do;
+  the Add Input picker holds Enter on such an app (Shift+Enter adds it
+  anyway, ↑ chooses another), like a Bluetooth mic. Tests: view
+  `an_input_of_an_app_that_records_from_the_junction_feeds_back`, GUI
+  `an_app_that_records_from_the_junction_warns_of_feedback`, scenarios
+  `feedback` and `feedbackPicker` with goldens and AT-SPI trees, the bug
+  report golden. Scenarios now link streams to their `target.object` as
+  WirePlumber does. On the way: an empty state's action wraps instead of
+  eliding (39 languages cut "Add listen output" at 1256×750). Check on the
+  owner laptop: Chromium playing into the Junction it records from shows
+  the warning.
 
 ---
 
@@ -775,3 +790,4 @@ decisions log once the owner answers.
 | 2026-12-04 | V12: an app's microphone is held with the stream's `target.object` (as Cables and Exclusive), not WirePlumber's stream-restore state or a WirePlumber rule | owner |
 | 2026-12-04 | V12: the setting is a list on the Junction (`mic_for = [{ … }]`, next to `default`); an app is the microphone of one Junction | owner |
 | 2026-12-04 | V2: Han takes the UI language's CJK family through Slint's unstable fontique API (1A); every UI text is checked for fit in every language by a testable text element, nightly (2A) | owner |
+| 2026-12-05 | V13: an app that plays into a Junction and records from it is warned about, not refused (a test call may want both); only direct loops are followed, not through nested Junctions | developer |

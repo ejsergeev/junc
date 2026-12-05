@@ -234,6 +234,27 @@ comes from the CLI, `Apply` or a hand edit. As built (A14): depth 1–4
 converges in at most three reconcile rounds and is bit-exact through four
 levels on the isolated PipeWire.
 
+As built (V13): **an app that feeds back**. Validation catches loops of
+Junctions only; an app can close one too: a browser that plays music into a
+Junction (an Input) and records from it (a call in the same browser, or V12's
+`mic_for`) hears itself, and Chromium stalled in that loop (B30). JUNC warns
+and does not refuse, since the app's two streams may be wanted (a test call).
+The view lists `recorded_by` for each Junction: the app capture streams
+linked from its source or its sink's monitor now (`Graph::recorders`; JUNC's
+own streams, such as meters, and plumbing are left out). An Input's
+`feedback` is true when an app stream it matched names the same app as a
+recorder (`Node::app_identity`: `application.process.binary`, else the app
+name; a browser's playback "Chromium" and capture "Chromium input" share the
+binary). juncd counts the recorders in what it compares before
+`GraphChanged`, so the warning comes and goes with the stream although no
+status moves. Where it shows: `junc describe` (a "! … feeds back" line and
+"Recorded by:"), the card ("Feeds back" in Exclusive's place; its Options
+say what to do: turn the Input off or give the call its own Junction), and
+the Add Input picker, where such an app holds Enter like a Bluetooth mic
+(Shift+Enter adds it anyway, ↑ chooses another; scenarios `feedback`,
+`feedbackPicker`). Only direct loops: an app recording a Junction that
+reaches this one through nesting is not followed.
+
 ### 3.3 Graph model and identity matching
 
 `junc-pw` turns registry globals into `junc-core::graph` objects:
@@ -696,8 +717,10 @@ and `BugReport` (F19), `Defaults` and `PipeWire` properties, ObjectManager.
 ### 4.3 `Junction` interface (v1.0)
 
 Properties: `Id` s, `Name` s, `Enabled` b, `View` s (JSON: kind, volume, `mic_for` apps with their state,
-default, channels, node name, status, inputs with matchers, statuses and
-matched nodes, listens).
+default, channels, node name, status, inputs with matchers, statuses,
+matched nodes and `feedback`, listens, `recorded_by` apps recording from it
+now (V13)).
+
 
 Methods, each returning the new config revision `t`: `Rename(s)`,
 `SetEnabled(b)`, `SetVolume(u percent)`, `SetDefault(s none|input|output)`,
@@ -2299,6 +2322,7 @@ As built (A16), requirement → test (`crates/<crate>/tests/<file>`):
 | F10 | A device unplugged and plugged back 10 times, re-linked every time | `juncd/live.rs` `a_device_that_comes_and_goes_is_relinked_every_time` |
 | F16 | Default input set, restored, cleared; Listen follows the default output | `juncd/live.rs` `default_input_set_restored_and_cleared`, `listen_default_follows_the_system_output` |
 | F16 (V12) | An app recording the default mic records the Junction it is `mic_for` of, bit-exact, and gets its own mic back without it | `juncd/live.rs` `mic_for_gives_an_app_the_junction_as_its_microphone` |
+| F2 (V13) | An Input whose app also records from the Junction is flagged (`feedback`), the Junction lists its recorders (`recorded_by`, not JUNC's meters); the card, its Options and the picker warn, Shift+Enter adds anyway | `junc-ipc/view.rs` `an_input_of_an_app_that_records_from_the_junction_feeds_back`, `junc-gui/states.rs` `an_app_that_records_from_the_junction_warns_of_feedback` |
 | F17 | A JUNC link removed by another tool is reported, not recreated; foreign links untouched | `juncd/live.rs` `relinks_on_churn_and_does_not_fight_overrides` |
 | F22 | Hand edits applied live; a bad edit keeps the last good config | `juncd/live.rs` `hand_edits_apply_live_and_bad_edits_keep_the_last_good_config` |
 | F25 | A dry run changes no node, link or file; doctor sees a healthy session | `junc-cli/cli.rs` `live_dry_run_changes_nothing_and_doctor_is_happy` |
