@@ -1452,11 +1452,11 @@ msgstr "Берёт {0}"
 
 #: crates/junc-gui/ui/components/card.slint
 msgid "Feeds back: the app also records from this Junction"
-msgstr "Обратная связь: приложение ещё и записывает из этой Junction"
+msgstr "Петля: приложение ещё и записывает из этой Junction"
 
 #: crates/junc-gui/ui/components/card.slint
 msgid "Feeds back"
-msgstr "Обратная связь"
+msgstr "Петля"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction."

@@ -842,7 +842,7 @@ msgstr "{app} снова записывает из выбранного им м�
 #: crates/junc-cli/src/human.rs
 #, rust-format
 msgid "! {input} feeds back: the app also records from this Junction"
-msgstr "! {input} даёт обратную связь: приложение ещё и записывает из этой Junction"
+msgstr "! {input} — петля: приложение ещё и записывает из этой Junction"
 
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
