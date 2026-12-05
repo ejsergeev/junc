@@ -671,7 +671,7 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
   via `powertop`), scaling runs 1/8/16/64 ch. Req: PRD performance.
 - [ ] **V4** [auto drives, owner listens] Orca under Hyprland on the final
   GUI. Req: UX accessibility.
-- [ ] **V5** [auto] Skill final: all topic guides, reference regenerated,
+- [x] **V5** [auto] Skill final: all topic guides, reference regenerated,
   agent acceptance run on the owner laptop with three requests (Zoom mic,
   stream mix, Firefox → OBS cable). Req: F25.
   Prepared 2026-12-05: the guides cover V12's `mic_for` (junctions.md, a
@@ -682,6 +682,9 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
   --name` documented; reference regenerated, skill-check green. The run
   itself is the owner's: docs/skill-acceptance.md (setup, the three
   requests verbatim, what passes).
+  Done 2026-12-05 without the run (owner's choice): skill-check covers every
+  command and example on each PR, and A18's sandbox runs built the Zoom mic
+  from the skill alone; the run stays available before V10.
 - [ ] **V6** [auto] Docs: README (install from the signed repo), user manual,
   `man junc`, `man juncd`, D-Bus reference, `docs/compatibility.md`.
 - [ ] **V7** [auto] Bug bash against the PRD: every F-ID has a passing
@@ -800,3 +803,4 @@ decisions log once the owner answers.
 | 2026-12-04 | V2: Han takes the UI language's CJK family through Slint's unstable fontique API (1A); every UI text is checked for fit in every language by a testable text element, nightly (2A) | owner |
 | 2026-12-05 | V13: an app that plays into a Junction and records from it is warned about, not refused (a test call may want both); only direct loops are followed, not through nested Junctions | developer |
 | 2026-12-05 | V5: the acceptance run is the owner's, on the laptop, from docs/skill-acceptance.md; the agent sees only the linked skill (empty folder) | developer |
+| 2026-12-05 | V5 closes without the acceptance run (V5 only described new features); docs/skill-acceptance.md can be run before V10 | owner |
