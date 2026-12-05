@@ -113,6 +113,9 @@ pub struct Card {
     pub groups: Vec<ChannelGroup>,
     /// The Input takes its card in Pro Audio (F15).
     pub pro_audio: bool,
+    /// Its app also records from this Junction: what it plays comes back
+    /// to it (V13).
+    pub feedback: bool,
 }
 
 /// Channels `first`..=`last` of a card, shown open or as one row.
@@ -569,6 +572,7 @@ fn input_card(d: &Describe, j: &JunctionView, i: &InputView) -> Card {
         channels: channels(n, &gain_node_name(&j.id, &i.id)),
         groups: groups(usize::from(n)),
         pro_audio: i.matcher.profile.as_deref() == Some(junc_core::proaudio::PRO_AUDIO),
+        feedback: i.feedback,
     }
 }
 
@@ -595,6 +599,7 @@ fn listen_card(d: &Describe, j: &JunctionView, l: &ListenView) -> Card {
         ),
         groups: Vec::new(),
         pro_audio: false,
+        feedback: false,
     }
 }
 

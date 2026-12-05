@@ -1744,3 +1744,67 @@ fn the_default_menu_sets_an_apps_microphone() {
     settle();
     assert!(!view.get_defaults_open());
 }
+
+/// V13 (B30): Chromium records from the Junction it plays into. Its card
+/// says it feeds back and its Options say why; in the Add Input picker the
+/// row warns, Enter does not take it and Shift+Enter does.
+#[test]
+fn an_app_that_records_from_the_junction_warns_of_feedback() {
+    i_slint_backend_testing::init_no_event_loop();
+    let (w, _app, _mock) = open("feedback");
+    let view = w.global::<View>();
+    let card = view
+        .get_cards()
+        .iter()
+        .find(|c| c.column == 0 && c.id == "chromium")
+        .expect("Chromium card");
+    assert!(card.feedback);
+    let mic = view
+        .get_cards()
+        .iter()
+        .find(|c| c.column == 0 && c.id == "mic")
+        .expect("mic card");
+    assert!(!mic.feedback, "the USB mic does not record");
+    assert!(view.get_options_feedback(), "Options of the Chromium card");
+    // The card's own word is hidden from assistive tech (its description
+    // says it); the Options say what it does.
+    assert!(has(
+        &w,
+        "Chromium also records from this Junction: what it plays here comes back to it, \
+         and a call hears itself. Turn this Input off, or give the call its own Junction."
+    ));
+    drop((w, _app, _mock));
+
+    let (w, _app, mock) = open("feedbackPicker");
+    let view = w.global::<View>();
+    let inputs = |m: &Mock| m.config().expect("config").junction[0].input.len();
+    let before = inputs(&mock);
+    assert!(has(
+        &w,
+        "It also records from this Junction: what it plays would come back to it, \
+         and a call would hear itself."
+    ));
+    assert!(has(&w, "Add anyway"));
+    assert!(has(&w, "Choose another input"));
+    key(&w, "\n");
+    settle();
+    assert_eq!(inputs(&mock), before, "Enter does not add a warned app");
+    assert!(view.get_picker_open());
+    w.window().dispatch_event(WindowEvent::KeyPressed {
+        text: Key::Shift.into(),
+    });
+    key(&w, "\n");
+    w.window().dispatch_event(WindowEvent::KeyReleased {
+        text: Key::Shift.into(),
+    });
+    settle();
+    assert_eq!(inputs(&mock), before + 1, "Shift+Enter adds it anyway");
+    let added = mock.config().expect("config").junction[0]
+        .input
+        .last()
+        .expect("input")
+        .matcher
+        .binary
+        .clone();
+    assert_eq!(added.as_deref(), Some("chromium"));
+}

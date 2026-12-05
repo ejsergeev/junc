@@ -258,10 +258,12 @@ fn draft_view(d: &Draft) -> JunctionView {
                 custom_links: false,
                 suppressed: Vec::new(),
                 channels: 0,
+                feedback: false,
             })
             .collect(),
         listens: Vec::new(),
         mic_for: Vec::new(),
+        recorded_by: Vec::new(),
         cable_target: d.to.as_ref().map(|_| State::Active),
         cable_to: d.to.as_ref().map(|(m, _)| m.clone()),
     }
@@ -2227,7 +2229,7 @@ impl App {
 
     /// A row's alternative (Shift+Enter): all of a card's channels in Pro
     /// Audio (board 35), or a Bluetooth headset mic despite the call
-    /// profile (board 40).
+    /// profile (board 40), or an app despite its feedback (V13).
     fn pick_alt(&mut self, i: i32) {
         let (Some((entries, shown)), Some(m)) = (&self.picker, &self.main) else {
             return;
@@ -2241,7 +2243,9 @@ impl App {
         };
         let matcher = match (&e.offer, &e.pick) {
             (picker::Offer::ProAudio { matcher, .. }, _) => (**matcher).clone(),
-            (picker::Offer::Bluetooth { .. }, Pick::Input(m)) => m.clone(),
+            (picker::Offer::Bluetooth { .. } | picker::Offer::Feedback, Pick::Input(m)) => {
+                m.clone()
+            }
             _ => return,
         };
         self.actions.send(Command::Edit {
@@ -2902,6 +2906,7 @@ impl App {
         view.set_options_title(card.title.as_str().into());
         view.set_options_app(card.icon.is_app());
         view.set_options_exclusive(card.exclusive);
+        view.set_options_feedback(card.feedback);
         update(
             view.get_options_channels(),
             ui::option_channels(card),

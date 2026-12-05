@@ -309,6 +309,13 @@ pub fn picker(words: &Words<'_>, entries: &[Entry], shown: &[usize]) -> Vec<Pick
                     words.invoke_add_anyway(),
                     words.invoke_choose_another_mic(),
                 ),
+                Offer::Feedback => (
+                    words.invoke_records_from_here(),
+                    words.invoke_feedback_note(),
+                    true,
+                    words.invoke_add_anyway(),
+                    words.invoke_choose_another_input(),
+                ),
                 Offer::None => (
                     if e.cable {
                         words.invoke_cable()
@@ -683,6 +690,7 @@ fn card(column: i32, i: usize, c: &Card, r: &Rect, channels: Vec<ChannelItem>) -
         on: c.enabled,
         state: c.state.as_str().into(),
         exclusive: c.exclusive,
+        feedback: c.feedback,
         volume: i32::from(c.volume),
         x: px(r.x),
         y: px(r.y),

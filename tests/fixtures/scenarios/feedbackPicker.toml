@@ -1,0 +1,34 @@
+# GUI scenario: V13's feedback warning in the Add Input picker (B30). Zoom
+# in Chromium records from Virtual Mic for Zoom (mic_for); the cursor on
+# Chromium says taking it would feed the call back into itself: Add anyway
+# (Shift+Enter) or choose another input (↑).
+board = 40
+title = "Feedback warning in the picker"
+base = "default"
+picker = true
+cursor_on = "Chromium"
+config = """
+schema = 1
+
+[[junction]]
+id = "virtual-mic-for-zoom"
+name = "Virtual Mic for Zoom"
+mic_for = [{ binary = "chromium" }]
+
+[[junction.input]]
+id = "mic"
+match = { device = "alsa_input.usb-Generic_USB_Microphone-00.analog-stereo" }
+name = "USB Microphone"
+"""
+
+[[node]]
+name = "Chromium"
+class = "Stream/Output/Audio"
+app = "Chromium"
+binary = "chromium"
+
+[[node]]
+name = "Chromium input"
+class = "Stream/Input/Audio"
+app = "Chromium input"
+binary = "chromium"

@@ -859,6 +859,7 @@ fn settle(config: &Config, graph: Graph, state: &str) -> Describe {
             let _ = backend.apply(a);
         }
     }
+    follow_targets(&mut backend);
     let g = backend.graph();
     Describe {
         api_version: junc_ipc::API_VERSION,
@@ -879,6 +880,41 @@ fn settle(config: &Config, graph: Graph, state: &str) -> Describe {
         },
         candidates: view::candidates(g),
         devices: view::devices(g),
+    }
+}
+
+/// Links each stream to its `target.object` as WirePlumber would, once
+/// routing settled: a capture stream sent to a Junction (`mic_for`, a
+/// Cable) then records from it, so the Junction lists it (V13).
+fn follow_targets(backend: &mut MockBackend) {
+    use junc_core::graph::Direction;
+    let g = backend.graph();
+    let mut pairs = Vec::new();
+    for (&stream, target) in &g.targets {
+        let Some(t) = g.node_by_name(g.target_name(target)) else {
+            continue;
+        };
+        let (from, into) = match g.nodes.get(&stream).map(junc_core::graph::Node::kind) {
+            Some(junc_core::graph::NodeKind::AppCapture) => (t.id, stream),
+            Some(junc_core::graph::NodeKind::AppPlayback) => (stream, t.id),
+            _ => continue,
+        };
+        let outs: Vec<u32> = g.ports_of(from, Direction::Out).map(|p| p.id).collect();
+        let ins: Vec<u32> = g.ports_of(into, Direction::In).map(|p| p.id).collect();
+        let linked = |o: u32, i: u32| {
+            g.links
+                .values()
+                .any(|l| l.output_port == o && l.input_port == i)
+        };
+        pairs.extend(
+            outs.iter()
+                .zip(&ins)
+                .filter(|&(&o, &i)| !linked(o, i))
+                .map(|(&o, &i)| (o, i)),
+        );
+    }
+    for (o, i) in pairs {
+        backend.add_foreign_link(o, i);
     }
 }
 

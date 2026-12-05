@@ -72,6 +72,8 @@ export struct CardItem {
     // "ok", "offline", "not-running"
     state: string,
     exclusive: bool,
+    // Its app also records from this Junction (V13).
+    feedback: bool,
     volume: int,
     // Bus: the group's first channel and whether it is a pair.
     first: int,
@@ -319,6 +321,8 @@ component InputOptions inherits Rectangle {
     in property <string> title;
     in property <bool> app;
     in property <bool> exclusive;
+    // Its app also records from this Junction (V13): say what that does.
+    in property <bool> feedback;
     in property <[ChannelItem]> channels;
     // Per channel: index into bus-options (0: none).
     in property <[int]> feeds;
@@ -358,6 +362,23 @@ component InputOptions inherits Rectangle {
                 line-height-factor: Tokens.line-title;
                 overflow: elide;
                 accessible-role: none;
+            }
+            if root.feedback: HorizontalLayout {
+                spacing: 6px;
+                JIcon {
+                    y: 2px;
+                    d: Icons.alert;
+                    size: 12px * Tokens.scale;
+                    color: Tokens.status-warn;
+                }
+                JText {
+                    text: @tr("{0} also records from this Junction: what it plays here comes back to it, and a call hears itself. Turn this Input off, or give the call its own Junction.", root.title);
+                    color: Tokens.status-warn;
+                    font-size: Tokens.type-body-small;
+                    line-height-factor: Tokens.line-small;
+                    wrap: word-wrap;
+                    horizontal-stretch: 1;
+                }
             }
             if root.app: HorizontalLayout {
                 padding-top: 6px * Tokens.scale;
@@ -733,6 +754,7 @@ export component MainScreen inherits Rectangle {
     in property <string> options-title;
     in property <bool> options-app;
     in property <bool> options-exclusive;
+    in property <bool> options-feedback;
     in property <[ChannelItem]> options-channels;
     in property <[int]> options-feeds;
     in property <[string]> bus-options;
@@ -1084,6 +1106,7 @@ export component MainScreen inherits Rectangle {
                 on: c.on;
                 state: c.state;
                 exclusive: c.exclusive;
+                feedback: c.feedback;
                 volume: c.volume;
                 footer: c.column != 1;
                 switchable: c.column != 1;
@@ -1328,6 +1351,7 @@ export component MainScreen inherits Rectangle {
                 title: root.options-title;
                 app: root.options-app;
                 exclusive: root.options-exclusive;
+                feedback: root.options-feedback;
                 channels: root.options-channels;
                 feeds: root.options-feeds;
                 bus-options: root.bus-options;

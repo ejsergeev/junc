@@ -86,6 +86,11 @@ export global Words {
     public pure function bluetooth-note() -> string { @tr("Its mic switches the headset to the call profile (HFP): playback drops to call quality.") }
     public pure function add-anyway() -> string { @tr("Add anyway") }
     public pure function choose-another-mic() -> string { @tr("Choose another mic") }
+    // TRANSLATORS: an app in the Add Input picker that records from this
+    // Junction (a browser running a call): taking it feeds it back (V13).
+    public pure function records-from-here() -> string { @tr("Records from here") }
+    public pure function feedback-note() -> string { @tr("It also records from this Junction: what it plays would come back to it, and a call would hear itself.") }
+    public pure function choose-another-input() -> string { @tr("Choose another input") }
     // TRANSLATORS: the built-in templates (as onboarding names them) and
     // the picker's groups (design board 48).
     public pure function template-title(id: string) -> string {
@@ -397,6 +402,8 @@ export global View {
     in-out property <string> options-title;
     in-out property <bool> options-app;
     in-out property <bool> options-exclusive;
+    // The Input's app also records from this Junction (V13).
+    in-out property <bool> options-feedback;
     in-out property <[ChannelItem]> options-channels;
     in-out property <[int]> options-feeds;
     in-out property <[string]> bus-options;

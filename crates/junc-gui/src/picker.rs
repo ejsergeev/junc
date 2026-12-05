@@ -72,6 +72,9 @@ pub enum Offer {
     /// A Bluetooth headset mic that switches the headset to its call
     /// profile (F18, board 40); adding it needs Shift+Enter.
     Bluetooth { profile: String },
+    /// An app that records from this Junction: taking it would feed its
+    /// sound back to it (V13, B30); adding it needs Shift+Enter.
+    Feedback,
 }
 
 impl Entry {
@@ -150,6 +153,13 @@ pub fn entries(d: &Describe, junction: &str) -> Vec<Entry> {
         return Vec::new();
     };
     let added = |m: &Match| me.inputs.iter().any(|i| same(&i.matcher, m));
+    // The apps recording from this Junction, by binary (else app name), as
+    // juncd compares them.
+    let recording: BTreeSet<&str> = me
+        .recorded_by
+        .iter()
+        .map(|r| r.binary.as_deref().unwrap_or(&r.app))
+        .collect();
     let mut out: Vec<Entry> = Vec::new();
     let mut push = |group: Group, label: String, matcher: Match, cable: bool, offer: Offer| {
         if out
@@ -187,7 +197,17 @@ pub fn entries(d: &Describe, junction: &str) -> Vec<Entry> {
                     app: c.binary.is_none().then(|| c.app.clone()).flatten(),
                     ..Match::default()
                 };
-                push(Group::Apps, name, matcher, false, Offer::None);
+                let records = c
+                    .binary
+                    .as_deref()
+                    .or(c.app.as_deref())
+                    .is_some_and(|app| recording.contains(app));
+                let offer = if records {
+                    Offer::Feedback
+                } else {
+                    Offer::None
+                };
+                push(Group::Apps, name, matcher, false, offer);
             }
             "source" => {
                 let matcher = Match {

@@ -7,7 +7,8 @@
 // States: focus (hover fill and border, title in accent, an own focus
 // ring: validation fix), off (body at 45 %, title text.subtle), offline
 // (urgent marker + "Offline", "Waiting for device…"), not running ("Not
-// running", "Waiting for <app>…"), Exclusive (accent label).
+// running", "Waiting for <app>…"), Exclusive (accent label), feeds back
+// (V13: a warning mark and "Feeds back" in Exclusive's place).
 
 import { Tokens } from "../tokens.slint";
 import { ControlState } from "state.slint";
@@ -29,6 +30,9 @@ export component JCard inherits Rectangle {
     // The app a not-running card waits for.
     in property <string> app;
     in property <bool> exclusive;
+    // Its app also records from this Junction (V13): a warning status that
+    // takes Exclusive's place.
+    in property <bool> feedback;
     in property <bool> footer: true;
     // Bus cards: no switch, a tag ("stereo") in its place.
     in property <bool> switchable: true;
@@ -75,6 +79,7 @@ export component JCard inherits Rectangle {
     accessible-label: root.title;
     accessible-description: !root.on ? @tr("off")
         : root.state == "offline" ? @tr("Offline")
+        : root.feedback ? @tr("Feeds back: the app also records from this Junction")
         : root.state == "not-running" ? @tr("Not running") : "";
 
     // A click focuses the card, so Space toggles it next.
@@ -143,7 +148,26 @@ export component JCard inherits Rectangle {
                 // only the dot stays (the footer says why). Above, a
                 // status keeps its whole word and the title elides; the
                 // switch always stays inside the card.
-                if root.wide && root.exclusive && root.on && root.state == "ok": JText {
+                if root.feedback && root.on && root.state == "ok": HorizontalLayout {
+                    spacing: 4px;
+                    alignment: end;
+                    JIcon {
+                        y: (parent.height - self.height) / 2;
+                        d: Icons.alert;
+                        size: 12px * Tokens.scale;
+                        color: Tokens.status-warn;
+                    }
+                    if root.wide: JQuietText {
+                        min-width: self.preferred-width;
+                        text: @tr("Feeds back");
+                        color: Tokens.status-warn;
+                        font-size: Tokens.type-body-small;
+                        vertical-alignment: center;
+                        overflow: elide;
+                        accessible-role: none;
+                    }
+                }
+                if root.wide && root.exclusive && root.on && root.state == "ok" && !root.feedback: JText {
                     min-width: self.preferred-width;
                     text: @tr("Exclusive");
                     color: Tokens.accent;

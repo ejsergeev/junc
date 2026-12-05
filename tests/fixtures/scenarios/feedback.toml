@@ -1,0 +1,41 @@
+# GUI scenario: V13's feedback warning (B30). Zoom runs in Chromium, which
+# records from Virtual Mic for Zoom (V12's mic_for) and plays music into it
+# as an Input: the call hears itself. The Chromium card says "Feeds back";
+# its Options say what that does and what to do.
+board = 15
+title = "Feedback warning"
+base = "default"
+options = 0
+config = """
+schema = 1
+
+[[junction]]
+id = "virtual-mic-for-zoom"
+name = "Virtual Mic for Zoom"
+mic_for = [{ binary = "chromium" }]
+
+[[junction.input]]
+id = "chromium"
+match = { binary = "chromium" }
+
+[[junction.input]]
+id = "mic"
+match = { device = "alsa_input.usb-Generic_USB_Microphone-00.analog-stereo" }
+name = "USB Microphone"
+
+[[junction.listen]]
+id = "builtin"
+target = "default"
+"""
+
+[[node]]
+name = "Chromium"
+class = "Stream/Output/Audio"
+app = "Chromium"
+binary = "chromium"
+
+[[node]]
+name = "Chromium input"
+class = "Stream/Input/Audio"
+app = "Chromium input"
+binary = "chromium"
