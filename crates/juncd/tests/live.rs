@@ -819,13 +819,13 @@ fn play_and_record(
 }
 
 /// F2 (V7): an Input on what an output plays (`monitor`) carries
-/// everything played to that output into the Junction, bit-exact, also
-/// while other apps start and stop playing to that output.
+/// everything played to that output into the Junction, bit-exact to the
+/// end, also while other apps start and stop playing to that output.
 ///
-/// Known (V7): when the recorded app closes its stream, one quantum of its
-/// last ~50 ms is lost on the way through the Junction (not when recording
-/// the monitor directly, not through an app Input). The last three quanta
-/// are not compared.
+/// The player is a PulseAudio client, as most desktop apps are. A native
+/// PipeWire client that closes its stream loses one quantum of its last
+/// ~50 ms on any node linked to the monitor, JUNC's or not (PipeWire
+/// 1.6.12; docs/coverage.md, `bench/validation/monitor-quantum/repro.sh`).
 #[test]
 fn a_monitor_input_carries_what_an_output_plays() {
     if !enabled() {
@@ -876,7 +876,16 @@ fn a_monitor_input_carries_what_an_output_plays() {
     let rec_file = dir.join("mon-rec.raw");
     let recorder = pw_cat_to("-r", "mon-recorder", &rec_file, Some("junc.mon"));
     std::thread::sleep(Duration::from_millis(500));
-    let mut player = pw_cat_to("-p", "mon-player", &src_file, Some("fake.obs"));
+    let mut player = Kill(
+        Command::new("paplay")
+            .args(["--raw", "--format=s16le", "--rate=48000", "--channels=2"])
+            .args(["--device=fake.obs", "--client-name=mon-player"])
+            .arg(&src_file)
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()
+            .expect("paplay"),
+    );
     std::thread::sleep(Duration::from_millis(1000));
     for _ in 0..2 {
         let mut other = pw_cat_to("-p", "mon-other", &quiet_file, Some("fake.obs"));
@@ -899,30 +908,9 @@ fn a_monitor_input_carries_what_an_output_plays() {
     drop(recorder);
     let rec = read_s16(&rec_file);
 
-    let probe = RATE / 2 * 2;
-    let window = &src[probe..probe + 960 * 2];
-    let at = rec
-        .windows(window.len())
-        .step_by(2)
-        .position(|w| w == window)
-        .map(|f| f * 2)
-        .unwrap_or_else(|| panic!("source audio not found in {} recorded samples", rec.len()));
-    let same = src[probe..]
-        .iter()
-        .zip(&rec[at..])
-        .take_while(|(a, b)| a == b)
-        .count();
-    let want = src.len() - probe - 3 * 1024 * 2;
+    let n = bit_exact_frames(&src, &rec);
     eprintln!(
-        "monitor Input: {} frames bit-exact of {} compared, while another app started and stopped twice",
-        same / 2,
-        want / 2
-    );
-    assert!(
-        same >= want,
-        "only {} of {} frames are bit-exact",
-        same / 2,
-        want / 2
+        "monitor Input: {n} frames bit-exact to the end, while another app started and stopped twice"
     );
     drop(d);
     clean(&dir, &rx, &mut g);
