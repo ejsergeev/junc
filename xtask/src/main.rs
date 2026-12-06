@@ -6,11 +6,14 @@
 //! - `skill-ref`: regenerate `skill/junc/reference.md` from the CLI.
 //! - `skill-check`: check the agent skill (commands parse, config examples
 //!   validate, links resolve, reference is fresh).
+//! - `coverage-check`: every requirement in `docs/coverage.md` names
+//!   tests that exist.
 //! - `i18n extract|check|build [DIR]`: the message templates, catalog
 //!   checks and compiled catalogs (see `i18n.rs`).
 
 #![forbid(unsafe_code)]
 
+mod coverage;
 mod i18n;
 mod man;
 mod skill;
@@ -89,9 +92,23 @@ fn main() -> ExitCode {
                 ExitCode::FAILURE
             }
         }
+        "coverage-check" => {
+            let problems = coverage::check(&repo_root());
+            for p in &problems {
+                eprintln!("{p}");
+            }
+            if problems.is_empty() {
+                println!("coverage-check: ok");
+                ExitCode::SUCCESS
+            } else {
+                ExitCode::FAILURE
+            }
+        }
         "i18n" => i18n_task(),
         _ => {
-            eprintln!("usage: cargo xtask schema|skill-ref|skill-check|man|man-check|i18n");
+            eprintln!(
+                "usage: cargo xtask schema|skill-ref|skill-check|man|man-check|coverage-check|i18n"
+            );
             ExitCode::from(2)
         }
     }
