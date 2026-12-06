@@ -1,5 +1,6 @@
 name: Translation fix
 description: A wrong, clumsy or cut-off text in your language.
+labels: [i18n]
 body:
   - type: markdown
     attributes:
