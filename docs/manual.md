@@ -316,6 +316,14 @@ fix for anything wrong.
 - **A call hears itself**: see Feeds back above.
 - **Audio from a JACK app is missing**: replace `jack2` with
   `pipewire-jack` (`junc doctor` says so).
+- **A short click when another sound ends** (a notification, a terminal
+  bell): PipeWire skips one buffer when its buffer size shrinks back after
+  a sound that asked for a larger one, with or without JUNC
+  ([pipewire#5590](https://gitlab.freedesktop.org/pipewire/pipewire/-/work_items/5590)).
+  Until it is fixed, keeping the buffer size at its usual 1024 avoids it:
+  put `context.properties = { default.clock.max-quantum = 1024 }` in
+  `~/.config/pipewire/pipewire.conf.d/10-max-quantum.conf` and run
+  `systemctl --user restart pipewire`.
 
 Logs: `journalctl --user -u juncd`, or Settings → Open logs.
 

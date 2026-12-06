@@ -93,3 +93,9 @@ Seen on the owner's laptop, not caused by JUNC:
   appears.
 - Zoom in a browser records from the browser's own choice, not the
   microphone picked in Zoom; use Microphone for apps.
+- PipeWire skips one buffer (about 20 ms) of everything playing when the
+  graph's buffer size drops from 2048 to 1024, which happens when an app
+  that asked for a larger buffer stops (a notification, `pw-cat`).
+  [pipewire#5590](https://gitlab.freedesktop.org/pipewire/pipewire/-/work_items/5590);
+  workaround `default.clock.max-quantum = 1024` (user manual, "When
+  something is wrong"). JUNC's tests found it too (docs/coverage.md).
