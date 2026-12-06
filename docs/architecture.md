@@ -2382,12 +2382,12 @@ test name that does not exist. New: a monitor Input and a Junction as the
 default output, live; systemd restarting a crashed juncd
 (`scripts/ci/systemd-in-container.sh`, SIGABRT, `NRestarts`, routed
 again); the tray's "Capturing" row against `CaptureApps` and a tray
-toggle (`junc-gui/states.rs`). The monitor test found that a native
-PipeWire client closing its stream loses one quantum on any node linked
-to the monitor it played to, with or without JUNC (PipeWire 1.6.12,
-`bench/validation/monitor-quantum/repro.sh`); PulseAudio clients and
-capture streams lose nothing. It is a known issue in `docs/coverage.md`;
-the test plays through PulseAudio and is bit-exact to the end.
+toggle (`junc-gui/states.rs`). The monitor test found PipeWire skipping
+one quantum when the quantum drops from 2048 to 1024 (a `pw-cat` player
+asks for 4800 frames and leaves), with or without JUNC: pipewire#5590,
+`bench/validation/monitor-quantum/repro.sh`. It is a known issue in
+`docs/coverage.md`; the test plays through PulseAudio, which keeps the
+quantum at 1024, and is bit-exact to the end.
 junc-bench's CLI phase now says
 whether juncd is still running and what it logged when `junc` fails
 (one unexplained failure on CI, 2026-12-06).

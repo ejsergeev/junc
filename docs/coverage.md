@@ -50,16 +50,15 @@ and by hand on the owner's laptop (B27), not on a live PipeWire:
 
 ## Known issues found by these tests
 
-- **PipeWire: a native client that closes its stream loses one quantum on
-  a node linked to a monitor** (V7). A monitor Input is such a node: when
-  an app using PipeWire's own API (`pw-cat`, `pw-play`, some games) ends
-  its stream, about 20 ms of its last 50 ms do not reach the Junction.
-  Recording the monitor with a stream loses nothing; PulseAudio clients
-  (most desktop apps: browsers, Discord, players) lose nothing; other apps
-  starting and stopping meanwhile lose nothing. It happens without JUNC
-  too, with a plain null sink on PipeWire 1.6.12:
-  `scripts/ci/with-pipewire.sh bench/validation/monitor-quantum/repro.sh`.
-  Reported upstream:
-  [pipewire#5638](https://gitlab.freedesktop.org/pipewire/pipewire/-/work_items/5638).
-  `a_monitor_input_carries_what_an_output_plays` plays through
-  PulseAudio and checks bit-exact to the end.
+- **PipeWire skips one quantum when the quantum drops from 2048 to 1024**
+  (V7,
+  [pipewire#5590](https://gitlab.freedesktop.org/pipewire/pipewire/-/work_items/5590)).
+  `pw-cat` asks for 4800 frames, so the quantum is 2048 while it plays and
+  drops to 1024 when it leaves; at that moment 1024 frames are skipped,
+  also on a node behind a monitor such as a monitor Input. With the quantum
+  held at 1024 (`pw-cat --latency 1024`) nothing is lost. It happens
+  without JUNC: `scripts/ci/with-pipewire.sh
+  bench/validation/monitor-quantum/repro.sh`. Our own report
+  (pipewire#5638) was closed as its duplicate.
+  `a_monitor_input_carries_what_an_output_plays` plays through PulseAudio
+  (`paplay` keeps the quantum at 1024) and checks bit-exact to the end.
