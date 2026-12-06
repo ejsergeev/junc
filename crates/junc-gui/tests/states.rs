@@ -1808,3 +1808,58 @@ fn an_app_that_records_from_the_junction_warns_of_feedback() {
         .clone();
     assert_eq!(added.as_deref(), Some("chromium"));
 }
+
+/// F23 (V7): the tray's "Capturing" row names the apps juncd reports in
+/// `CaptureApps`, there is one check item per Junction, a click on one
+/// turns it off, and a session that captures nothing has no such row.
+#[test]
+fn the_tray_says_what_is_captured_and_toggles_junctions() {
+    use junc_gui::tray::{Entry, Event};
+    i_slint_backend_testing::init_no_event_loop();
+    let (w, app, mock) = open("default");
+    let capture = app.borrow().capture_apps();
+    assert!(!capture.is_empty(), "the default scenario captures Spotify");
+    let entries = app.borrow().tray_entries();
+    assert_eq!(
+        entries.first(),
+        Some(&Entry::Label(format!("Capturing: {}", capture.join(", "))))
+    );
+    let junctions: Vec<(String, bool)> = entries
+        .iter()
+        .filter_map(|e| match e {
+            Entry::Junction { id, on, .. } => Some((id.clone(), *on)),
+            _ => None,
+        })
+        .collect();
+    let config = mock.config().expect("config");
+    let want: Vec<(String, bool)> = config
+        .junction
+        .iter()
+        .map(|j| (j.id.clone(), j.enabled))
+        .collect();
+    let sorted = |mut v: Vec<(String, bool)>| {
+        v.sort();
+        v
+    };
+    assert_eq!(sorted(junctions.clone()), sorted(want));
+    let (id, on) = junctions.first().cloned().expect("a Junction");
+    assert!(on);
+    app.borrow_mut()
+        .tray_event(&Event::Toggle(id.clone(), false));
+    settle();
+    let enabled = |m: &Mock| {
+        let c = m.config().expect("config");
+        c.junction.iter().find(|j| j.id == id).map(|j| j.enabled)
+    };
+    assert_eq!(enabled(&mock), Some(false), "the tray turned {id} off");
+    drop((w, app, mock));
+
+    let (_w, app, _mock) = open("emptyNone");
+    assert!(
+        !app.borrow()
+            .tray_entries()
+            .iter()
+            .any(|e| matches!(e, Entry::Label(_))),
+        "nothing captured, no Capturing row"
+    );
+}

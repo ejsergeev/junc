@@ -1818,6 +1818,22 @@ impl App {
         out
     }
 
+    /// The apps juncd reports captured (`CaptureApps`), as the tray shows them.
+    pub fn capture_apps(&self) -> Vec<String> {
+        self.describe
+            .as_ref()
+            .map(|d| d.capture_apps.clone())
+            .unwrap_or_default()
+    }
+
+    /// The tray's menu as it would be served now, in the window's words.
+    pub fn tray_entries(&self) -> Vec<crate::tray::Entry> {
+        self.window
+            .upgrade()
+            .map(|w| self.tray_menu(&w.global::<Words>()))
+            .unwrap_or_default()
+    }
+
     /// A click in the tray's menu.
     pub fn tray_event(&mut self, e: &crate::tray::Event) {
         use crate::tray::Event;
