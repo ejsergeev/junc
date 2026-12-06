@@ -685,7 +685,7 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
   Done 2026-12-05 without the run (owner's choice): skill-check covers every
   command and example on each PR, and A18's sandbox runs built the Zoom mic
   from the skill alone; the run stays available before V10.
-- [ ] **V6** [auto] Docs: README (install from the signed repo), user manual,
+- [x] **V6** [auto] Docs: README (install from the signed repo), user manual,
   `man junc`, `man juncd`, D-Bus reference, `docs/compatibility.md`.
   Done 2026-12-05: README installs from the signed `junc-testing`
   repository (key fingerprint, Omarchy note; building from source second)
