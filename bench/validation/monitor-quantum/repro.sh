@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# V7: a native PipeWire client that closes its stream loses one quantum
-# on a node linked to the monitor of the sink it played to. No JUNC
-# involved: a plain null sink is linked to fake.obs's monitor and its own
-# monitor is recorded; the same audio recorded from fake.obs's monitor by
-# a stream arrives whole, and so does a PulseAudio client's (paplay).
+# V7: PipeWire skips one quantum when the quantum drops from 2048 to 1024
+# (pipewire#5590). pw-cat asks for 4800 frames, so the quantum is 2048
+# while it plays and drops back to 1024 when it leaves: a plain null sink
+# linked to fake.obs's monitor loses 1024 frames then. paplay keeps the
+# quantum at 1024 and loses nothing; so does pw-cat --latency 1024.
 #
 # usage: scripts/ci/with-pipewire.sh bench/validation/monitor-quantum/repro.sh
 # Needs python3. Prints, per player, the frames lost on the way.
@@ -46,7 +46,7 @@ else:
 PY
 }
 
-for player in pw-cat paplay; do
+for player in pw-cat pw-cat-1024 paplay; do
   pw-cat -r --target t.node "${F[@]}" -P '{ node.name=rec-node stream.capture.sink=true }' "$dir/node.raw" &
   a=$!
   pw-cat -r --target fake.obs "${F[@]}" -P '{ node.name=rec-monitor stream.capture.sink=true }' "$dir/monitor.raw" &
@@ -54,6 +54,7 @@ for player in pw-cat paplay; do
   sleep 0.5
   case $player in
     pw-cat) pw-cat -p --target fake.obs "${F[@]}" "$dir/src.raw" ;;
+    pw-cat-1024) pw-cat -p --target fake.obs "${F[@]}" --latency 1024 "$dir/src.raw" ;;
     paplay) paplay --raw --format=s16le --rate=48000 --channels=2 --device=fake.obs "$dir/src.raw" ;;
   esac
   sleep 0.5
