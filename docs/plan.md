@@ -702,8 +702,18 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
   known issues below JUNC) from the hardware matrix and the beta review.
 - [ ] **V7** [auto] Bug bash against the PRD: every F-ID has a passing
   automated test; P0 list empty.
-- [ ] **V8** [auto] Housekeeping: CODE_OF_CONDUCT.md, issue and PR
+- [x] **V8** [auto] Housekeeping: CODE_OF_CONDUCT.md, issue and PR
   templates, translation review rules.
+  Done 2026-12-06: CODE_OF_CONDUCT.md is Contributor Covenant 2.1, with
+  reports going privately through the repository's Security tab or
+  GitHub's "Report content" (no e-mail address; owner choice). Issue
+  forms: bug report (asks for `junc doctor --bug-report`), feature
+  request, translation fix; a PR template with the pre-push checklist.
+  CONTRIBUTING.md: real build and check commands instead of the A1
+  placeholder, "Translations" with the review rules
+  (`X-Junc-Machine-Drafted: no` only after a person read the whole
+  catalog), bug reports and the code of conduct. README's bug report
+  line now names `--bug-report`.
 - [ ] **V9** [owner] Listening test in Discord/OBS (no clicks, sounds right)
   and release sign-off; approve the stable promotion environment.
 - [ ] **V10** [auto] Tag `v1.0.0`, promote to `junc` (stable), release notes
@@ -818,3 +828,5 @@ decisions log once the owner answers.
 | 2026-12-05 | V5: the acceptance run is the owner's, on the laptop, from docs/skill-acceptance.md; the agent sees only the linked skill (empty folder) | developer |
 | 2026-12-05 | V5 closes without the acceptance run (V5 only described new features); docs/skill-acceptance.md can be run before V10 | owner |
 | 2026-12-05 | V6: `ApiVersion` 1.2 for V12/V13's additive view keys (`mic_for`, `recorded_by`, `feedback`) and the `mic/target` reference; `junc.1` generated from clap, `juncd.1` by hand | developer |
+| 2026-12-06 | V8: conduct reports go privately through the Security tab or GitHub's "Report content", no e-mail address in the repository | owner |
+| 2026-12-06 | V8: `X-Junc-Machine-Drafted: no` only once a person who speaks the language read the whole catalog; "Junction" stays untranslated | developer |

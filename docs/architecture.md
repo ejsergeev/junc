@@ -2067,6 +2067,16 @@ As built (V2), every script and the Han variants:
   `scripts/ci/nightly.sh`) runs it on x86_64 and keeps the report and the
   failing screens.
 
+As built (V8), reviewing translations: CONTRIBUTING.md's "Translations"
+says what `X-Junc-Machine-Drafted: no` means (a person who speaks the
+language read the whole catalog; a partial pass stays `yes`), sets it
+together with `Last-Translator`, one `i18n:` commit per language, keeps
+"Junction" untranslated and the other terms one per language, and asks a
+second reader for changes to a reviewed catalog. New English text lands
+untranslated and leaves the header alone. A "Translation fix" issue form
+(`.github/ISSUE_TEMPLATE/translation.yml`) takes reports from people who
+do not edit `.po` files. The check itself is unchanged (B11, V1).
+
 ---
 
 ## 9. Agent skill
