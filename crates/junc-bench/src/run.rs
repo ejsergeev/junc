@@ -501,14 +501,26 @@ pub fn run(o: &Opts) -> Result<Metrics, String> {
     let mut cli = Vec::new();
     for i in 0..o.cli_runs {
         let t = Instant::now();
-        let ok = Command::new(&junc)
+        let out = Command::new(&junc)
             .args([if i % 2 == 0 { "disable" } else { "enable" }, "b0"])
             .env("DBUS_SESSION_BUS_ADDRESS", &address)
             .stdout(Stdio::null())
-            .status()
-            .is_ok_and(|s| s.success());
-        if !ok {
-            return Err("junc enable/disable failed".into());
+            .stderr(Stdio::piped())
+            .output()
+            .map_err(|e| format!("junc: {e}"))?;
+        if !out.status.success() {
+            // Once on CI juncd seemed gone here (2026-12-06): say whether
+            // it is, and what it logged.
+            let alive = std::fs::metadata(format!("/proc/{pid}")).is_ok();
+            let juncd_log = std::fs::read_to_string(dir.join("juncd.log")).unwrap_or_default();
+            let tail: Vec<&str> = juncd_log.lines().rev().take(30).collect();
+            return Err(format!(
+                "junc enable/disable failed (call {i}, {}): {}\njuncd (pid {pid}) {}; its log ends:\n{}",
+                out.status,
+                String::from_utf8_lossy(&out.stderr).trim(),
+                if alive { "is running" } else { "is gone" },
+                tail.into_iter().rev().collect::<Vec<_>>().join("\n")
+            ));
         }
         cli.push(ms(t.elapsed()));
     }
