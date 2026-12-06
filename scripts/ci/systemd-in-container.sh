@@ -4,7 +4,8 @@
 # (packages come from scripts/ci/systemd-prepare.sh; no network here).
 # A user with 10 Junctions logs in (lingering, no GUI): juncd must start from
 # its user unit after PipeWire, restore every Junction in under a second, be
-# D-Bus activated when stopped, and follow `junc service`.
+# D-Bus activated when stopped, follow `junc service` and come back after
+# a crash.
 set -euo pipefail
 step() { printf '\n== %s\n' "$*"; }
 fail() { echo "FAIL: $*"; exit 1; }
@@ -87,6 +88,21 @@ as_user systemctl --user is-active juncd.service || fail "stopped by disable"
 as_user systemctl --user is-enabled juncd.service && fail "still enabled after disable"
 as_user systemctl --user stop juncd.service
 as_user junc --json service enable | jq -e '.data.enabled and .data.active == "active"' >/dev/null || fail "enable"
+
+step "crash"
+# F9 (V7): systemd starts a crashed juncd again (Restart=on-failure), and
+# the new one routes every Junction.
+restarts() { as_user systemctl --user show juncd.service -p NRestarts --value; }
+before=$(restarts)
+pid=$(as_user systemctl --user show juncd.service -p MainPID --value)
+(( pid > 0 )) || fail "no juncd main PID"
+kill -SEGV "$pid"
+crashed() { (( $(restarts) > before )); }
+wait_until 10 crashed || fail "systemd did not restart juncd after a crash"
+wait_until 10 as_user systemctl --user is-active juncd.service || fail "not active after the restart"
+[[ $(as_user systemctl --user show juncd.service -p MainPID --value) != "$pid" ]] || fail "same PID after a crash"
+wait_until 10 routed || fail "not routed after the restart"
+echo "crash: restarted by systemd ($(restarts) restarts), every Junction routed"
 
 step "log out and in again"
 restores() { journalctl -t juncd -o cat | grep -c 'graph complete after' || true; }
