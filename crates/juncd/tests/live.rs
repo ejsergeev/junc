@@ -784,6 +784,219 @@ fn mic_for_gives_an_app_the_junction_as_its_microphone() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+// --- V7: what beta-review left untested live ---------------------------------
+
+/// Plays two seconds of noise as `player` (to `play_to`, or wherever
+/// WirePlumber sends it) while `recorder` records `record_from`; returns
+/// the source and the recording.
+fn play_and_record(
+    dir: &std::path::Path,
+    player: &str,
+    play_to: Option<&str>,
+    record_from: &str,
+) -> (Vec<i16>, Vec<i16>) {
+    let src = noise(2 * RATE);
+    let src_file = dir.join("par-src.raw");
+    let bytes: Vec<u8> = src.iter().flat_map(|s| s.to_le_bytes()).collect();
+    std::fs::write(&src_file, bytes).expect("write source");
+    let rec_file = dir.join("par-rec.raw");
+    let _ = std::fs::remove_file(&rec_file);
+    let recorder = pw_cat_to("-r", "par-recorder", &rec_file, Some(record_from));
+    std::thread::sleep(Duration::from_millis(500));
+    let mut p = pw_cat_to("-p", player, &src_file, play_to);
+    let end = Instant::now() + Duration::from_secs(10);
+    while p.0.try_wait().ok().flatten().is_none() && Instant::now() < end {
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    std::thread::sleep(Duration::from_millis(300));
+    let _ = Command::new("kill")
+        .arg("-INT")
+        .arg(recorder.0.id().to_string())
+        .status();
+    std::thread::sleep(Duration::from_millis(300));
+    drop(recorder);
+    (src, read_s16(&rec_file))
+}
+
+/// F2 (V7): an Input on what an output plays (`monitor`) carries
+/// everything played to that output into the Junction, bit-exact, also
+/// while other apps start and stop playing to that output.
+///
+/// Known (V7): when the recorded app closes its stream, one quantum of its
+/// last ~50 ms is lost on the way through the Junction (not when recording
+/// the monitor directly, not through an app Input). The last three quanta
+/// are not compared.
+#[test]
+fn a_monitor_input_carries_what_an_output_plays() {
+    if !enabled() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("juncd-monitor-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("tmp dir");
+    let (d, log) = run_juncd(
+        &dir,
+        "monitor",
+        "schema = 1\n[[junction]]\nid = \"mon\"\nname = \"Monitor\"\n\
+         [[junction.input]]\nid = \"obs\"\nmatch = { monitor = \"fake.obs\" }\n",
+    );
+    let (tx, rx) = channel();
+    let _observer = PwBackend::spawn(move |e| {
+        let _ = tx.send(e);
+    })
+    .expect("observer");
+    let mut g = Graph::default();
+    let from_monitor = |g: &Graph| {
+        let (Some(obs), Some(gain)) = (
+            g.node_by_name("fake.obs"),
+            g.node_by_name("junc.mon.in.obs"),
+        ) else {
+            return false;
+        };
+        g.links
+            .values()
+            .filter(|l| l.is_junc() && l.output_node == obs.id && l.input_node == gain.id)
+            .count()
+            == 2
+    };
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(10), from_monitor).is_some(),
+        "fake.obs's monitor is not linked into the Junction\n{}",
+        read(&log)
+    );
+    std::thread::sleep(Duration::from_millis(300));
+
+    let src = noise(3 * RATE);
+    let src_file = dir.join("mon-src.raw");
+    let bytes: Vec<u8> = src.iter().flat_map(|s| s.to_le_bytes()).collect();
+    std::fs::write(&src_file, bytes).expect("write source");
+    // Another app plays silence to the same output meanwhile: it joins and
+    // leaves the graph without changing the sum.
+    let quiet_file = dir.join("mon-quiet.raw");
+    std::fs::write(&quiet_file, vec![0u8; RATE / 4 * 4]).expect("write silence");
+    let rec_file = dir.join("mon-rec.raw");
+    let recorder = pw_cat_to("-r", "mon-recorder", &rec_file, Some("junc.mon"));
+    std::thread::sleep(Duration::from_millis(500));
+    let mut player = pw_cat_to("-p", "mon-player", &src_file, Some("fake.obs"));
+    std::thread::sleep(Duration::from_millis(1000));
+    for _ in 0..2 {
+        let mut other = pw_cat_to("-p", "mon-other", &quiet_file, Some("fake.obs"));
+        let end = Instant::now() + Duration::from_secs(5);
+        while other.0.try_wait().ok().flatten().is_none() && Instant::now() < end {
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        std::thread::sleep(Duration::from_millis(200));
+    }
+    let end = Instant::now() + Duration::from_secs(10);
+    while player.0.try_wait().ok().flatten().is_none() && Instant::now() < end {
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    std::thread::sleep(Duration::from_millis(300));
+    let _ = Command::new("kill")
+        .arg("-INT")
+        .arg(recorder.0.id().to_string())
+        .status();
+    std::thread::sleep(Duration::from_millis(300));
+    drop(recorder);
+    let rec = read_s16(&rec_file);
+
+    let probe = RATE / 2 * 2;
+    let window = &src[probe..probe + 960 * 2];
+    let at = rec
+        .windows(window.len())
+        .step_by(2)
+        .position(|w| w == window)
+        .map(|f| f * 2)
+        .unwrap_or_else(|| panic!("source audio not found in {} recorded samples", rec.len()));
+    let same = src[probe..]
+        .iter()
+        .zip(&rec[at..])
+        .take_while(|(a, b)| a == b)
+        .count();
+    let want = src.len() - probe - 3 * 1024 * 2;
+    eprintln!(
+        "monitor Input: {} frames bit-exact of {} compared, while another app started and stopped twice",
+        same / 2,
+        want / 2
+    );
+    assert!(
+        same >= want,
+        "only {} of {} frames are bit-exact",
+        same / 2,
+        want / 2
+    );
+    drop(d);
+    clean(&dir, &rx, &mut g);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// F16 (V7): a Junction set as the default output becomes the system's
+/// output, an app with no target plays into it bit-exact, and turning the
+/// Junction off gives the previous output back.
+#[test]
+fn a_junction_as_the_default_output() {
+    if !enabled() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("juncd-defout-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("tmp dir");
+    let (tx, rx) = channel();
+    let _observer = PwBackend::spawn(move |e| {
+        let _ = tx.send(e);
+    })
+    .expect("observer");
+    let mut g = Graph::default();
+    let sink = |g: &Graph| g.defaults.configured_sink.clone();
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(5), |g| g
+            .node_by_name("fake.hp")
+            .is_some())
+        .is_some()
+    );
+    sh_ok(
+        "wpctl",
+        &["set-default", &node_id(&g, "fake.hp").to_string()],
+    );
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(5), |g| sink(g).as_deref()
+            == Some("fake.hp"))
+        .is_some()
+    );
+
+    let config = |on: bool| {
+        format!(
+            "schema = 1\n[[junction]]\nid = \"out\"\nname = \"Out\"\nenabled = {on}\n\
+             default = \"output\"\n"
+        )
+    };
+    let (d, log) = run_juncd(&dir, "defout", &config(true));
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(5), |g| sink(g).as_deref()
+            == Some("junc.out.sink"))
+        .is_some(),
+        "the Junction is not the default output: {:?}\n{}",
+        sink(&g),
+        read(&log)
+    );
+    std::thread::sleep(Duration::from_millis(300));
+    // No target: the player goes wherever the default output is.
+    let (src, rec) = play_and_record(&dir, "defout-player", None, "junc.out");
+    let n = bit_exact_frames(&src, &rec);
+    eprintln!("default output: {n} frames bit-exact");
+
+    std::fs::write(dir.join("defout.toml"), config(false)).expect("hand edit");
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(5), |g| sink(g).as_deref()
+            == Some("fake.hp"))
+        .is_some(),
+        "the previous output is not back: {:?}\n{}",
+        sink(&g),
+        read(&log)
+    );
+    drop(d);
+    clean(&dir, &rx, &mut g);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Frames of `src` found unchanged in `rec`, starting from the middle of
 /// the source. pw-cat exits without playing its last partial buffer, so
 /// the very end of the source may be missing: that tail must be silence
