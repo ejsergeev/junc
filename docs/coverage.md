@@ -50,9 +50,14 @@ and by hand on the owner's laptop (B27), not on a live PipeWire:
 
 ## Known issues found by these tests
 
-- **A monitor Input loses one quantum when the recorded app closes its
-  stream** (V7, `a_monitor_input_carries_what_an_output_plays`): about
-  20 ms of the last 50 ms of that app's sound. Recording the monitor
-  directly does not lose it, nor does an app Input; other apps starting
-  and stopping meanwhile lose nothing. Apps that keep their stream open
-  (players, browsers, calls) are not affected.
+- **PipeWire: a native client that closes its stream loses one quantum on
+  a node linked to a monitor** (V7). A monitor Input is such a node: when
+  an app using PipeWire's own API (`pw-cat`, `pw-play`, some games) ends
+  its stream, about 20 ms of its last 50 ms do not reach the Junction.
+  Recording the monitor with a stream loses nothing; PulseAudio clients
+  (most desktop apps: browsers, Discord, players) lose nothing; other apps
+  starting and stopping meanwhile lose nothing. It happens without JUNC
+  too, with a plain null sink on PipeWire 1.6.12:
+  `scripts/ci/with-pipewire.sh bench/validation/monitor-quantum/repro.sh`.
+  `a_monitor_input_carries_what_an_output_plays` plays through
+  PulseAudio and checks bit-exact to the end.
