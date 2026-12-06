@@ -59,5 +59,7 @@ and by hand on the owner's laptop (B27), not on a live PipeWire:
   starting and stopping meanwhile lose nothing. It happens without JUNC
   too, with a plain null sink on PipeWire 1.6.12:
   `scripts/ci/with-pipewire.sh bench/validation/monitor-quantum/repro.sh`.
+  Reported upstream:
+  [pipewire#5638](https://gitlab.freedesktop.org/pipewire/pipewire/-/work_items/5638).
   `a_monitor_input_carries_what_an_output_plays` plays through
   PulseAudio and checks bit-exact to the end.
