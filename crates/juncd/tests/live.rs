@@ -822,10 +822,11 @@ fn play_and_record(
 /// everything played to that output into the Junction, bit-exact to the
 /// end, also while other apps start and stop playing to that output.
 ///
-/// The player is a PulseAudio client, as most desktop apps are. A native
-/// PipeWire client that closes its stream loses one quantum of its last
-/// ~50 ms on any node linked to the monitor, JUNC's or not (PipeWire
-/// 1.6.12; docs/coverage.md, `bench/validation/monitor-quantum/repro.sh`).
+/// The player is a PulseAudio client, as most desktop apps are, and keeps
+/// the quantum at 1024. A player that raises it to 2048 (`pw-cat` asks for
+/// 4800 frames) loses 1024 frames when it leaves and the quantum drops
+/// back, JUNC or not: pipewire#5590 (docs/coverage.md,
+/// `bench/validation/monitor-quantum/repro.sh`).
 #[test]
 fn a_monitor_input_carries_what_an_output_plays() {
     if !enabled() {
