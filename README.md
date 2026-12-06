@@ -371,7 +371,8 @@ JACK, the clock and `juncd`, and prints a fix for anything wrong. More help is
 in [`skill/junc/troubleshooting.md`](skill/junc/troubleshooting.md). Notes on
 Bluetooth and Apple Silicon are in [`skill/junc/devices.md`](skill/junc/devices.md).
 
-When you report a bug, attach the output of `junc doctor --json`.
+When you report a bug, paste **Copy bug report…** from Settings, or the
+output of `junc doctor --bug-report`, into the issue form.
 
 ## Contributing
 
