@@ -2380,7 +2380,7 @@ the tests that prove it; `cargo xtask coverage-check` and the test
 `every_requirement_has_a_test` fail on a requirement without a row or a
 test name that does not exist. New: a monitor Input and a Junction as the
 default output, live; systemd restarting a crashed juncd
-(`scripts/ci/systemd-in-container.sh`, SIGSEGV, `NRestarts`, routed
+(`scripts/ci/systemd-in-container.sh`, SIGABRT, `NRestarts`, routed
 again); the tray's "Capturing" row against `CaptureApps` and a tray
 toggle (`junc-gui/states.rs`). The monitor test found that a native
 PipeWire client closing its stream loses one quantum on any node linked
