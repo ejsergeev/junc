@@ -632,7 +632,9 @@ Omarchy and packaging:
   Done 2026-12-01: everything above is in main; the owner moved both
   open proposals (an app's microphone, the feedback-loop warning) to v1
   (V12, V13).
-- [ ] **B28** [auto] Beta exit review; [owner] go/no-go; tag `v0.x.0-beta`.
+- [x] **B28** [auto] Beta exit review; [owner] go/no-go; tag `v0.x.0-beta`.
+  Done 2026-12-04: docs/beta-review.md, owner's go, tag `v0.1.0-beta`
+  (ticked 2026-12-06).
 
 ---
 
@@ -707,8 +709,11 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
   for what beta-review left open: a monitor Input and a Junction as the
   default output (live), systemd restarting a crashed juncd (systemd
   session in CI), the tray's "Capturing" row against `CaptureApps`.
-  No open issues on GitHub and no P0. Found: a monitor Input loses one
-  quantum when the recorded app closes its stream (known issue, not P0).
+  No open issues on GitHub and no P0. Found: a native PipeWire client
+  that closes its stream loses one quantum on a node linked to the
+  monitor it played to; reproduced without JUNC (PipeWire 1.6.12,
+  `bench/validation/monitor-quantum/repro.sh`), PulseAudio clients are
+  not affected (known issue).
   junc-bench now reports juncd's state and log when its CLI phase fails.
   Left as they are: Pro Audio and Bluetooth stay mock and hand checks (no
   hardware in CI); `states.rs` stays one long test.
@@ -841,4 +846,4 @@ decisions log once the owner answers.
 | 2026-12-06 | V8: conduct reports go privately through the Security tab or GitHub's "Report content", no e-mail address in the repository | owner |
 | 2026-12-06 | V8: `X-Junc-Machine-Drafted: no` only once a person who speaks the language read the whole catalog; "Junction" stays untranslated | developer |
 | 2026-12-06 | V7: coverage is a checked table (`docs/coverage.md`, `cargo xtask coverage-check`), not a list in the review | developer |
-| 2026-12-06 | V7: a monitor Input losing one quantum when the recorded app closes its stream is a known issue, not P0; the test leaves the last three quanta out | developer |
+| 2026-12-06 | V7: the owner asked to dig into the monitor Input's lost quantum: it is PipeWire's (a native client closing its stream, any null sink on the monitor, no JUNC needed); known issue, the test plays through PulseAudio and is bit-exact to the end | owner, developer |
