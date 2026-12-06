@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem or conduct report
+    url: https://github.com/ejsergeev/junc/security
+    about: Report privately ("Report a vulnerability"); only the maintainers see it.
+  - name: User manual
+    url: https://github.com/ejsergeev/junc/blob/main/docs/manual.md
+    about: How the app works, common setups and troubleshooting.

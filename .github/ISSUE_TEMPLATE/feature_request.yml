@@ -1,0 +1,20 @@
+name: Feature request
+description: Something JUNC should do that it does not do yet.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to do
+      description: The situation, in your own words. "I stream with OBS and want..." helps more than a proposed button.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How you do it today
+      description: A workaround, another tool, or "I can't".
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea, if you have one

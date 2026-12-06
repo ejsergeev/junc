@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in juncd, junc or junc-gui does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please check the
+        [user manual's troubleshooting](https://github.com/ejsergeev/junc/blob/main/docs/manual.md)
+        and [docs/compatibility.md](https://github.com/ejsergeev/junc/blob/main/docs/compatibility.md)
+        first: some problems are below JUNC (PipeWire, WirePlumber, the app).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did and what you heard or saw.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Create a Junction "Stream" with the mic and Firefox
+        2. Start OBS and pick "Stream" as its source
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Bug report
+      description: |
+        Paste the output of **Copy bug report…** in Settings, or of
+        `junc doctor --bug-report`. It holds versions, the routing graph, the
+        checks, your config and juncd's recent log, with user and host names,
+        home paths and hardware addresses replaced. Read it before pasting.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Distribution, desktop and hardware
+      placeholder: Arch Linux ARM, Omarchy (Hyprland), MacBook Air M1
