@@ -62,31 +62,107 @@ is usually two commits.
   the committer). Stacked branches catch up with `git merge`, not force-push.
 - Releases are tagged `vMAJOR.MINOR.PATCH` by the maintainer.
 
-## Building
+## Building and checking
 
-> Placeholder. Filled in when the workspace lands (plan task A1).
-
-Expected shape:
+Needs Rust 1.99+, `clang`, `pkgconf` and, for the catalog checks, `gettext`.
 
 ```sh
 # Arch Linux / Arch Linux ARM
-sudo pacman -S --needed rust pipewire wireplumber clang pkgconf
+sudo pacman -S --needed base-devel rust clang pkgconf gettext pipewire \
+  wireplumber wayland libxkbcommon fontconfig
 cargo build --workspace            # juncd, junc, junc-gui
-cargo test --workspace             # unit + mocked-graph tests (layer 1)
-scripts/ci/integration.sh          # headless PipeWire tests (layer 2)
-makepkg -si -p packaging/arch/PKGBUILD
 ```
+
+Before you open a pull request, run what CI runs on every commit:
+
+```sh
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo build -p juncd               # some tests start the real daemon
+cargo test --workspace --no-fail-fast
+cargo xtask i18n check             # catalogs against the templates
+cargo xtask man-check              # packaging/man/junc.1 matches the CLI
+cargo xtask skill-check            # skill/junc/reference.md matches the CLI
+```
+
+`scripts/ci/check.sh` is the full per-PR set (GUI scenarios, accessibility
+checks, dependency audit, release size budget); CI runs it in an Arch Linux
+container. Generated files are refreshed with `cargo xtask i18n extract`
+(translation templates), `cargo xtask man` (the `junc` man page) and
+`cargo xtask skill-ref` (the skill's CLI reference); commit them on their
+own.
+
+## Translations
+
+JUNC speaks 46 languages. English is the source; the other 45 catalogs were
+drafted by a machine, and nobody has read most of them yet. Corrections from
+people who speak the language are the most useful contribution there is.
+
+Where the text lives:
+
+- `po/gui/<lang>.po`: the desktop app and the tray;
+- `po/cli/<lang>.po`: `junc`, and the notices juncd shows;
+- `po/gui/junc-gui.pot`, `po/cli/junc.pot`: the English templates.
+  Never edit them by hand: `cargo xtask i18n extract` writes them.
+
+Every catalog's header says whether a person has reviewed it:
+
+```
+"X-Junc-Machine-Drafted: yes\n"
+```
+
+### Reviewing a catalog
+
+1. Read the whole catalog, not only the line you came for, preferably next to
+   the running app (Settings → Language) so you see each text in place.
+2. Fix what is wrong, clumsy or too long. Keep every placeholder (`{name}`,
+   `{0}`, `{n}`) exactly as in the English text; their order may change.
+   Plural entries need every form the header's `Plural-Forms` asks for.
+3. Keep the app's own words consistent. "Junction" stays "Junction" in
+   every language, like a name. Input, Listen, Cable, Bus and the like get
+   one term in your language, used everywhere: look at how the catalog
+   already says them before you choose. Everything else takes the
+   desktop's usual words.
+4. When you have read every entry, set the header to
+   `X-Junc-Machine-Drafted: no` and put yourself in `Last-Translator`.
+   `no` means a person who speaks the language has read the whole catalog;
+   a partial pass keeps `yes`.
+5. One commit per language, area `i18n`, for example
+   `i18n: review the German catalogs`, signed off as usual.
+
+Once a catalog says `no`, changes to it need a review by someone who speaks
+the language: the author of the change, if they do, says so in the pull
+request; otherwise the maintainer asks for a second reader before merging.
+A new English text lands in every catalog untranslated (an empty `msgstr`
+shows English), and a reviewed catalog stays `no`: the new entry is simply
+waiting for its translation.
+
+`cargo xtask i18n check` fails on a malformed catalog, a missing entry, a
+placeholder that differs from the English or a header without
+`X-Junc-Machine-Drafted`; it never fails on an untranslated entry. Do not run
+`msgmerge` over the catalogs: it reformats whole files. Add new entries in
+place, keeping the file's layout.
+
+You can also report a bad text without touching any file: use the
+"Translation fix" issue form.
 
 ## Reporting bugs
 
-Use "Copy bug report" in Settings or `junc doctor --json` and paste the result
-into the issue. It contains versions, the JUNC graph and recent logs, never
-audio and never personal data.
+Use **Copy bug report…** in Settings, or `junc doctor --bug-report`, and paste
+the result into the "Bug report" issue form. It holds versions, the routing
+graph, the checks, your config and juncd's recent log, with user and host
+names, home paths and hardware addresses replaced. Never audio. Read it
+before you paste it.
+
+Security problems: report them privately on the repository's
+[Security tab](https://github.com/ejsergeev/junc/security), not in an issue.
 
 ## Code of conduct
 
-Be kind and specific. Harassment of any kind is not tolerated. A full
-CODE_OF_CONDUCT.md is added before the first public release (plan task V9).
+Everyone taking part in JUNC follows the [code of conduct](CODE_OF_CONDUCT.md)
+(Contributor Covenant 2.1). Report a breach privately on the
+[Security tab](https://github.com/ejsergeev/junc/security) or with GitHub's
+"Report content".
 
 ## Developer Certificate of Origin
 
