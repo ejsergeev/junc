@@ -96,9 +96,16 @@ restarts() { as_user systemctl --user show juncd.service -p NRestarts --value; }
 before=$(restarts)
 pid=$(as_user systemctl --user show juncd.service -p MainPID --value)
 (( pid > 0 )) || fail "no juncd main PID"
-kill -SEGV "$pid"
+# SIGABRT, as an abort or a panic ends it. Not SIGSEGV: Rust's runtime
+# catches it to report stack overflows and lets a kill()-sent one pass.
+kill -ABRT "$pid"
 crashed() { (( $(restarts) > before )); }
-wait_until 10 crashed || fail "systemd did not restart juncd after a crash"
+crash_info() {
+  as_user systemctl --user status juncd.service --no-pager || true
+  as_user systemctl --user show juncd.service -p NRestarts -p MainPID -p Result -p ExecMainStatus || true
+  journalctl -t juncd --no-pager -n 20 -o cat || true
+}
+wait_until 10 crashed || { crash_info; fail "systemd did not restart juncd after a crash"; }
 wait_until 10 as_user systemctl --user is-active juncd.service || fail "not active after the restart"
 [[ $(as_user systemctl --user show juncd.service -p MainPID --value) != "$pid" ]] || fail "same PID after a crash"
 wait_until 10 routed || fail "not routed after the restart"
