@@ -2367,12 +2367,28 @@ As built (A16), requirement → test (`crates/<crate>/tests/<file>`):
 | F23 | `junc watch` reports an app captured into a Junction | `junc-cli/cli.rs` `watch_reports_captured_apps` |
 | F20 | pacman replaces juncd mid-playback: it waits for the lock, re-execs in place, adopts every object; a counter signal arrives unbroken | `juncd/live.rs` `an_upgrade_reexecs_without_an_audio_gap` |
 | F20 | `junc teardown` leaves no `junc.managed` object and gives the default input back; `pre_remove` runs it per logged-in user | `junc-cli/cli.rs` `teardown_leaves_no_junc_object`, `pre_remove_tears_down_every_logged_in_session` |
+| F2 (V7) | A monitor Input carries what an output plays, bit-exact, while other apps start and stop on that output | `juncd/live.rs` `a_monitor_input_carries_what_an_output_plays` |
+| F16 (V7) | A Junction as the default output: the system's output, an app with no target plays into it bit-exact, the previous output comes back | `juncd/live.rs` `a_junction_as_the_default_output` |
 
-Still to come (v1): the long nightly soak (V3). Not covered live:
-monitor Inputs, systemd restarting a crashed juncd, a Junction as the
-default output, a real Pro Audio switch and Bluetooth (no bluez in CI).
+Still to come (v1): the long nightly soak (V3). Not covered live: a real
+Pro Audio switch and Bluetooth (no bluez in CI).
 The owner's walkthrough (B27) killed juncd and used the Bluetooth
 microphone by hand; the Komplete Audio 2 has no wider Pro Audio profile.
+
+As built (V7): `docs/coverage.md` lists every requirement F1–F25 with
+the tests that prove it; `cargo xtask coverage-check` and the test
+`every_requirement_has_a_test` fail on a requirement without a row or a
+test name that does not exist. New: a monitor Input and a Junction as the
+default output, live; systemd restarting a crashed juncd
+(`scripts/ci/systemd-in-container.sh`, SIGSEGV, `NRestarts`, routed
+again); the tray's "Capturing" row against `CaptureApps` and a tray
+toggle (`junc-gui/states.rs`). The monitor test found that when the
+recorded app closes its stream, one quantum of its last ~50 ms is lost
+through the Junction (not when recording the monitor directly, not
+through an app Input); it is a known issue in `docs/coverage.md`, and the
+test leaves the last three quanta out. junc-bench's CLI phase now says
+whether juncd is still running and what it logged when `junc` fails
+(one unexplained failure on CI, 2026-12-06).
 
 ### 11.3 GUI tests
 

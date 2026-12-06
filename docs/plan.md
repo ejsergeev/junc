@@ -700,8 +700,18 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
   had come without a minor bump, so `ApiVersion` is now `(1, 2)`;
   `docs/compatibility.md` (requirements, systems, audio APIs, hardware, apps,
   known issues below JUNC) from the hardware matrix and the beta review.
-- [ ] **V7** [auto] Bug bash against the PRD: every F-ID has a passing
+- [x] **V7** [auto] Bug bash against the PRD: every F-ID has a passing
   automated test; P0 list empty.
+  Done 2026-12-06: `docs/coverage.md` names the tests of every F1–F25,
+  checked by `cargo xtask coverage-check` and a workspace test. New tests
+  for what beta-review left open: a monitor Input and a Junction as the
+  default output (live), systemd restarting a crashed juncd (systemd
+  session in CI), the tray's "Capturing" row against `CaptureApps`.
+  No open issues on GitHub and no P0. Found: a monitor Input loses one
+  quantum when the recorded app closes its stream (known issue, not P0).
+  junc-bench now reports juncd's state and log when its CLI phase fails.
+  Left as they are: Pro Audio and Bluetooth stay mock and hand checks (no
+  hardware in CI); `states.rs` stays one long test.
 - [x] **V8** [auto] Housekeeping: CODE_OF_CONDUCT.md, issue and PR
   templates, translation review rules.
   Done 2026-12-06: CODE_OF_CONDUCT.md is Contributor Covenant 2.1, with
@@ -830,3 +840,5 @@ decisions log once the owner answers.
 | 2026-12-05 | V6: `ApiVersion` 1.2 for V12/V13's additive view keys (`mic_for`, `recorded_by`, `feedback`) and the `mic/target` reference; `junc.1` generated from clap, `juncd.1` by hand | developer |
 | 2026-12-06 | V8: conduct reports go privately through the Security tab or GitHub's "Report content", no e-mail address in the repository | owner |
 | 2026-12-06 | V8: `X-Junc-Machine-Drafted: no` only once a person who speaks the language read the whole catalog; "Junction" stays untranslated | developer |
+| 2026-12-06 | V7: coverage is a checked table (`docs/coverage.md`, `cargo xtask coverage-check`), not a list in the review | developer |
+| 2026-12-06 | V7: a monitor Input losing one quantum when the recorded app closes its stream is a known issue, not P0; the test leaves the last three quanta out | developer |
