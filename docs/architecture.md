@@ -2590,6 +2590,55 @@ with or without accessibility) and Mesa's `agx-bo-cache` (2–3) used
 ~2 ms together, so a clock tick (10 ms) lands now and then (the gate in
 `hidden-check.sh` sees the same; owner decision in plan.md).
 
+As built (V3): the 24 h soak ran on the owner's M1 from 2026-12-06
+19:54 to 2026-12-07 19:54 with their own juncd (one active Junction,
+a microphone and an app as Inputs, used through the day). A sampler
+read juncd's `/proc` (PSS, threads, context switches), `pw-top -b`'s
+ERR per JUNC and device node and `junc --json list` once a minute,
+1417 samples without a gap.
+
+- Same process all day (no restart), 5 threads, PSS 4.5 MB flat
+  (3.9 MB at the start, 4.54 MB after the first two hours, 4.55 MB at
+  the end; dips to 2.5 MB were pages swapped out while the laptop ran
+  out of memory, see below).
+- Errors: none on any node in the last 22 h 43 min. All of them fell
+  between 20:16 and 21:11 on the first evening, while release builds
+  and then an out-of-memory kill (other programs, 16 GB used, 7 GB of
+  swap) loaded the laptop: the headphones' ERR rose 75 → 137, the
+  Junction's nodes 116 → 136 (sink), 63 → 70 (microphone Input), 3 → 8
+  (the Junction). pw-top shows a node's ERR only while it runs and
+  counts since the node was made (two days before), so the Junction's
+  counts before 20:16 have no start value.
+- Wakeups: 0.28 context switches/s (median minute) during the soak,
+  with the sampler's own `junc list` in each minute; without it, on
+  the owner's desktop, 8–9 a minute, all in `junc-pw` reacting to the
+  graph's events (no timer: the CI bench's 10 s idle stays at 0).
+  `powertop` was not run; the context switches are the same figure.
+
+`junc-bench scale` (under `scripts/ci/with-pipewire.sh`; nightly:
+`scripts/ci/scale.sh`, tracked, not gated) routes players of seeded
+noise (`pw-cat --latency 1024`, so the quantum stays 1024) into a fresh
+juncd per case and reads, over 10 s, the summed BUSY of JUNC's nodes
+in pw-top (median of 8 snapshots), the PipeWire process's CPU and
+juncd's PSS. Two runs on the owner's M1 (2026-12-06), JUNC's DSP time
+per 21.3 ms cycle:
+
+| Case | 1 | 8 | 16 | 64 |
+| --- | --- | --- | --- | --- |
+| Channels (one Input) | 4–5 µs | 32–36 µs | 66–74 µs | 239–316 µs |
+
+| Case | 1 | 5 | 10 | 20 |
+| --- | --- | --- | --- | --- |
+| Inputs (stereo) | 7–14 µs | 17–45 µs | 26–50 µs | 95–148 µs |
+
+| Case | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| Nesting (stereo) | 15–18 µs | 24–29 µs | 31–35 µs | 41–54 µs |
+
+Linear in each: about 4.6 µs per channel, 5–7 µs per Input, 10 µs per
+level; 64 channels take 1.5 % of the cycle. PipeWire used 0.1–1.6 % of
+a core, juncd's PSS stayed 3.3–5.8 MB (7.6 MB once).
+
 ### 11.5 CI vs owner laptop
 
 | CI (every PR / nightly) | Owner's Omarchy laptop (developer runs, owner assists) |

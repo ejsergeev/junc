@@ -669,8 +669,14 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
   45 languages and English are clean; en_XA (+40 %) leaves 16 lines at
   the narrowest windows, kept as a hint (`pseudo.txt`), not a failure.
   `.github/workflows/nightly.yml` runs it every night (§8, §11.3).
-- [ ] **V3** [auto] 24 h soak on the owner laptop (xruns, PSS flat, wakeups
+- [x] **V3** [auto] 24 h soak on the owner laptop (xruns, PSS flat, wakeups
   via `powertop`), scaling runs 1/8/16/64 ch. Req: PRD performance.
+  Done 2026-12-07: 24 h on the owner's juncd, same process, PSS flat at
+  4.5 MB, no errors on any node in the last 22 h 43 min (the first
+  evening's came while the laptop ran out of memory), wakeups from the
+  graph's events only; `junc-bench scale` linear in channels, Inputs
+  and nesting (64 ch: 1.5 % of a cycle), nightly from now on
+  (architecture §11.4, As built (V3)).
 - [ ] **V4** [auto drives, owner listens] Orca under Hyprland on the final
   GUI. Req: UX accessibility.
 - [x] **V5** [auto] Skill final: all topic guides, reference regenerated,
@@ -848,3 +854,4 @@ decisions log once the owner answers.
 | 2026-12-06 | V7: coverage is a checked table (`docs/coverage.md`, `cargo xtask coverage-check`), not a list in the review | developer |
 | 2026-12-06 | V7: the owner asked to dig into the monitor Input's lost quantum: it is PipeWire's (a native client closing its stream, any null sink on the monitor, no JUNC needed); known issue, the test plays through PulseAudio and is bit-exact to the end | owner, developer |
 | 2026-12-06 | V7: the lost quantum is pipewire#5590 (quantum drop 2048 → 1024), not monitors or native clients; #5638 closed as its duplicate (owner) | owner, developer |
+| 2026-12-07 | V3: the soak's errors all fell in the hour the laptop ran out of memory (builds, other programs); 22 h 43 min clean after it; V3 accepted (owner) | owner, developer |
