@@ -6,6 +6,7 @@
 //! ```text
 //! junc-bench run [--out FILE] [--quick]       # under scripts/ci/with-pipewire.sh
 //! junc-bench gui [--out FILE] [--secs N] [--hyprland WORKSPACE]   # scripts/gui/perf.sh
+//! junc-bench scale [--out FILE]               # under scripts/ci/with-pipewire.sh
 //! junc-bench compare RESULTS --baseline FILE --thresholds FILE [--inject metric=factor]…
 //! ```
 //!
@@ -17,6 +18,7 @@ mod gate;
 mod gui;
 mod latency;
 mod run;
+mod scale;
 mod trace;
 
 use gate::{Metrics, Thresholds};
@@ -33,6 +35,7 @@ struct Results {
 fn usage() -> ExitCode {
     eprintln!(
         "usage: junc-bench run [--out FILE] [--quick]\n       \
+         junc-bench scale [--out FILE]\n       \
          junc-bench compare RESULTS --baseline FILE --thresholds FILE [--inject metric=factor]…\n       \
          junc-bench relink APP [N]\n       \
          junc-bench relink-trace JUNCD [N]"
@@ -118,6 +121,28 @@ fn run_cmd(args: &[String]) -> Result<bool, String> {
         unit: PathBuf::from("packaging/systemd/juncd.service"),
     };
     write_results(run::run(&opts)?, out)?;
+    Ok(true)
+}
+
+/// `junc-bench scale`: cost by channels, Inputs and nesting (V3).
+fn scale_cmd(args: &[String]) -> Result<bool, String> {
+    let mut out = None;
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        match a.as_str() {
+            "--out" => out = it.next().cloned(),
+            other => return Err(format!("unknown argument '{other}'")),
+        }
+    }
+    let mut metrics = Metrics::new();
+    for c in scale::run()? {
+        let key = |m: &str| format!("scale_{}_{}_{m}", c.kind, c.n);
+        let tenth = |x: f64| (x * 10.0).round() / 10.0;
+        metrics.insert(key("busy_us"), tenth(c.busy_us));
+        metrics.insert(key("pipewire_cpu_pct"), tenth(c.pipewire_cpu));
+        metrics.insert(key("pss_kb"), c.pss_kb);
+    }
+    write_results(metrics, out)?;
     Ok(true)
 }
 
@@ -218,6 +243,7 @@ fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let result = match args.first().map(String::as_str) {
         Some("run") => run_cmd(&args[1..]),
+        Some("scale") => scale_cmd(&args[1..]),
         Some("gui") => gui_cmd(&args[1..]),
         Some("compare") => compare_cmd(&args[1..]),
         Some("relink") => relink_cmd(&args[1..]),

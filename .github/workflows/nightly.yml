@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Every GUI scenario in all 46 languages (plan V2): no text that does not
 # fit. Too long for every PR (about 25 min on four cores); once a day, and
-# by hand.
+# by hand. Also the scaling runs (plan V3), tracked, not gated.
 name: nightly
 
 on:
@@ -31,4 +31,21 @@ jobs:
         with:
           name: overflow
           path: .ci-cache/overflow-out
+          if-no-files-found: ignore
+  scale:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: .ci-cache
+          key: scale-x86_64-${{ hashFiles('Cargo.lock') }}
+          restore-keys: scale-x86_64-
+      - name: Cost by channels, Inputs and nesting
+        timeout-minutes: 60
+        run: docker run --rm -v "$PWD:/src" -w /src docker.io/library/archlinux:base-devel scripts/ci/scale.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scale
+          path: .ci-cache/scale-results.json
           if-no-files-found: ignore
