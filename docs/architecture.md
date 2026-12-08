@@ -1913,6 +1913,33 @@ headless; `docs/design/gallery/`) and in `junc-gui/tests/components.rs`:
 - Still open: Orca on Hyprland on the owner laptop (with the first screens,
   B16+), the upstream issues.
 
+As built (V4), Orca 51.2 on the final GUI: `scripts/gui/orca-walk.sh`
+walks a scenario in the private session without sound and prints, per
+key, what has the focus and what Orca said; the owner then listened to
+the same walk under Hyprland (2026-12-08: clear, pace fine). The walk
+found, and V4 fixed:
+
+- A sidebar switch lost the focus when turned: the sidebar's model was
+  replaced on every update, remaking its rows; it is updated in place.
+- Pickers and the command palette keep the focus in their search field,
+  so ↑ ↓ were silent: the field's description is the row under the
+  cursor ("Soundux, added"), and Orca speaks a description change of the
+  focused object.
+- Closing a popover left the focus on the window ("JUNC frame"): the
+  button that opened it takes it back (`Refocus` in button.slint, a key
+  per opener; Ctrl+, comes back to the gear); a Junction's menu gives it
+  to the row's switch.
+- Orca says nothing for a focused panel, so cards (Inputs, Bus groups,
+  Listen) are list items; a card's Options button says whose it is.
+- Settings opens on its Close button ("Close, Settings, Esc"); the
+  System check's focus scope reads the result. A named group around
+  Settings made Orca read the whole screen first.
+- Kept: a slider says its value twice ("50 50 percent"): Orca speaks
+  the value and then the percentage for every slider, GTK's too.
+
+Under Hyprland, `wtype` sends keys but not modifiers to the window
+(Shift+F10, Ctrl+, did nothing): those were checked in the silent walk.
+
 ---
 
 ## 8. Localization
@@ -2482,6 +2509,8 @@ other boards, languages and Weston come with the screens that show them.
   keyboard via `wtype` with a focus guard (`interaction_test_wayland.sh`,
   `orca_test_wayland.sh`); at least 3 s between key presses so phrases are
   not cut off; owner listens once per stage.
+  Since V4, `scripts/gui/orca-walk.sh SCENARIO "KEYS"` gives the same
+  speech in the private session, without sound, for any scenario (§7).
 
 ### 11.4 Performance gates (PRD targets)
 

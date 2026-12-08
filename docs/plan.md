@@ -677,8 +677,14 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
   graph's events only; `junc-bench scale` linear in channels, Inputs
   and nesting (64 ch: 1.5 % of a cycle), nightly from now on
   (architecture §11.4, As built (V3)).
-- [ ] **V4** [auto drives, owner listens] Orca under Hyprland on the final
+- [x] **V4** [auto drives, owner listens] Orca under Hyprland on the final
   GUI. Req: UX accessibility.
+  Done 2026-12-08: a silent walk (`scripts/gui/orca-walk.sh`) found the
+  focus lost after a sidebar switch, silent pickers and palette, Esc
+  leaving the focus on the window, silent cards; fixed (architecture §7,
+  As built (V4)). The owner listened to the main screen, palette, pickers
+  and Options under Hyprland: clear, pace fine. Shift+F10 and Ctrl+,
+  (wtype's modifiers do not reach the window) only in the silent walk.
 - [x] **V5** [auto] Skill final: all topic guides, reference regenerated,
   agent acceptance run on the owner laptop with three requests (Zoom mic,
   stream mix, Firefox → OBS cable). Req: F25.
@@ -855,3 +861,5 @@ decisions log once the owner answers.
 | 2026-12-06 | V7: the owner asked to dig into the monitor Input's lost quantum: it is PipeWire's (a native client closing its stream, any null sink on the monitor, no JUNC needed); known issue, the test plays through PulseAudio and is bit-exact to the end | owner, developer |
 | 2026-12-06 | V7: the lost quantum is pipewire#5590 (quantum drop 2048 → 1024), not monitors or native clients; #5638 closed as its duplicate (owner) | owner, developer |
 | 2026-12-07 | V3: the soak's errors all fell in the hour the laptop ran out of memory (builds, other programs); 22 h 43 min clean after it; V3 accepted (owner) | owner, developer |
+| 2026-12-08 | V4: the owner listened before the last two fixes (menu and Settings focus return) were heard; those checked by the silent walk only; V4 accepted (owner) | owner, developer |
+| 2026-12-08 | V4: "50 50 percent" on sliders stays (Orca's own slider phrase) | developer |
