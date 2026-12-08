@@ -13,7 +13,7 @@ application name='junc-gui' states=[]
     button name='Back' desc='Esc' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Create Junction' desc='Enter' states=[focusable,showing,visible] actions=click
     panel name='Choose' states=[enabled,sensitive,showing,visible]
-      entry name='Search running apps' states=[focusable,enabled,sensitive,editable,showing,visible]
+      entry name='Search running apps' desc='Discord' states=[focusable,enabled,sensitive,editable,showing,visible]
       label name='RUNNING APPS' states=[enabled,sensitive,showing,visible]
       list item name='Discord' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
       list item name='Firefox' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click

@@ -32,51 +32,51 @@ application name='junc-gui' states=[]
     unknown name='' states=[enabled,sensitive,showing,visible]
     unknown name='' states=[enabled,sensitive,showing,visible]
     unknown name='' states=[enabled,sensitive,showing,visible]
-    panel name='Spotify' states=[enabled,sensitive,showing,visible]
+    list item name='Spotify' states=[focusable,enabled,sensitive,showing,visible]
       label name='Exclusive' states=[enabled,sensitive,showing,visible]
       toggle button name='Spotify' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='1 (L)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
       label name='2 (R)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
-      toggle button name='Options' states=[focusable,enabled,sensitive,showing,visible] actions=click
+      toggle button name='Options' desc='Spotify' states=[focusable,enabled,sensitive,showing,visible] actions=click
       slider name='Spotify volume' states=[focusable,enabled,sensitive,showing,visible] value=70 [0..100] step=1
-    panel name='Soundux' states=[enabled,sensitive,showing,visible]
+    list item name='Soundux' states=[focusable,enabled,sensitive,showing,visible]
       toggle button name='Soundux' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='1 (L)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
       label name='2 (R)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
-      toggle button name='Options' states=[focusable,enabled,sensitive,showing,visible] actions=click
+      toggle button name='Options' desc='Soundux' states=[focusable,enabled,sensitive,showing,visible] actions=click
       slider name='Soundux volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..100] step=1
-    panel name='USB Microphone' states=[enabled,sensitive,showing,visible]
+    list item name='USB Microphone' states=[focusable,enabled,sensitive,showing,visible]
       toggle button name='USB Microphone' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='1 (L)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
       label name='2 (R)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
-      toggle button name='Options' states=[focusable,enabled,sensitive,showing,visible] actions=click
+      toggle button name='Options' desc='USB Microphone' states=[focusable,enabled,sensitive,showing,visible] actions=click
       slider name='USB Microphone volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..100] step=1
-    panel name='Ch 1–2' states=[enabled,sensitive,showing,visible]
+    list item name='Ch 1–2' states=[focusable,enabled,sensitive,showing,visible]
       label name='stereo' states=[enabled,sensitive,showing,visible]
       label name='Ch 1 (L)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
       label name='Ch 2 (R)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
-    panel name='Ch 3–4' states=[enabled,sensitive,showing,visible]
+    list item name='Ch 3–4' states=[focusable,enabled,sensitive,showing,visible]
       label name='stereo' states=[enabled,sensitive,showing,visible]
       label name='Ch 3 (L)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
       label name='Ch 4 (R)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
-    panel name='Built-in Audio Analog Stereo' states=[enabled,sensitive,showing,visible]
+    list item name='Built-in Audio Analog Stereo' states=[focusable,enabled,sensitive,showing,visible]
       toggle button name='Built-in Audio Analog Stereo' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='1 (L)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
       label name='2 (R)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
       slider name='Built-in Audio Analog Stereo volume' states=[focusable,enabled,sensitive,showing,visible] value=80 [0..100] step=1
-    panel name='HDMI Output' states=[enabled,sensitive,showing,visible]
+    list item name='HDMI Output' states=[focusable,enabled,sensitive,showing,visible]
       toggle button name='HDMI Output' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='1 (L)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
@@ -104,7 +104,7 @@ application name='junc-gui' states=[]
     button name='Delete' desc='Ctrl+Delete' states=[focusable,enabled,sensitive,showing,visible] actions=click
     toggle button name='Show Listen' states=[focusable,pressed,enabled,sensitive,showing,visible] actions=click
     panel name='Add input' states=[enabled,sensitive,showing,visible]
-      entry name='Search apps, inputs, system audio' states=[focusable,enabled,sensitive,editable,showing,visible]
+      entry name='Search apps, inputs, system audio' desc='JUNC Test 18in Analog Stereo, 2 of 18 channels' states=[focusable,enabled,sensitive,editable,showing,visible]
       label name='RUNNING APPS' states=[enabled,sensitive,showing,visible]
       list item name='Firefox' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Soundux' desc='added' states=[focusable,showing,visible] actions=click

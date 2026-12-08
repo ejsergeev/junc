@@ -32,7 +32,7 @@ application name='junc-gui' states=[]
       label name='Not listening' states=[enabled,sensitive,showing,visible]
       label name='Hear this Junction on an output.' states=[enabled,sensitive,showing,visible]
       button name='Add listen output' desc='Ctrl+M' states=[focusable,enabled,sensitive,showing,visible] actions=click
-    panel name='Ch 1–2' states=[enabled,sensitive,showing,visible]
+    list item name='Ch 1–2' states=[focusable,enabled,sensitive,showing,visible]
       label name='stereo' states=[enabled,sensitive,showing,visible]
       label name='Ch 1 (L)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]

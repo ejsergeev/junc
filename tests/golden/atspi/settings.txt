@@ -15,7 +15,7 @@ application name='junc-gui' states=[]
     button name='New' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Commands' desc='Ctrl+K' states=[focusable,enabled,sensitive,showing,visible] actions=click
     label name='Settings' states=[enabled,sensitive,showing,visible]
-    button name='Close' desc='Esc' states=[focusable,enabled,sensitive,showing,visible] actions=click
+    button name='Close' desc='Settings, Esc' states=[focusable,enabled,sensitive,showing,visible] actions=click
     label name='General' states=[enabled,sensitive,showing,visible]
     label name='Start at login' states=[enabled,sensitive,showing,visible]
     label name='Runs juncd as a systemd user service, so Junctions exist before you open the app.' states=[enabled,sensitive,showing,visible]

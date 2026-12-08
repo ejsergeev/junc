@@ -35,7 +35,7 @@ application name='junc-gui' states=[]
       button name='Choose app' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Delete' desc='Ctrl+Delete' states=[focusable,enabled,sensitive,showing,visible] actions=click
     panel name='App the Cable takes from' states=[enabled,sensitive,showing,visible]
-      entry name='Search apps' states=[focusable,enabled,sensitive,editable,showing,visible]
+      entry name='Search apps' desc='Discord' states=[focusable,enabled,sensitive,editable,showing,visible]
       label name='RUNNING APPS' states=[enabled,sensitive,showing,visible]
       list item name='Discord' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
       list item name='Firefox' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click

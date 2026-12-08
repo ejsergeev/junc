@@ -21,15 +21,15 @@ application name='junc-gui' states=[]
       label name='Not listening' states=[enabled,sensitive,showing,visible]
       label name='Hear this Junction on an output.' states=[enabled,sensitive,showing,visible]
       button name='Add listen output' desc='Ctrl+M' states=[focusable,enabled,sensitive,showing,visible] actions=click
-    panel name='USB Microphone' states=[enabled,sensitive,showing,visible]
+    list item name='USB Microphone' states=[focusable,enabled,sensitive,showing,visible]
       toggle button name='USB Microphone' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='1 (L)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
       label name='2 (R)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
-      toggle button name='Options' states=[focusable,enabled,sensitive,showing,visible] actions=click
+      toggle button name='Options' desc='USB Microphone' states=[focusable,enabled,sensitive,showing,visible] actions=click
       slider name='USB Microphone volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..100] step=1
-    panel name='Ch 1–2' states=[enabled,sensitive,showing,visible]
+    list item name='Ch 1–2' states=[focusable,enabled,sensitive,showing,visible]
       label name='stereo' states=[enabled,sensitive,showing,visible]
       label name='Ch 1 (L)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
@@ -44,7 +44,7 @@ application name='junc-gui' states=[]
     button name='Delete' desc='Ctrl+Delete' states=[focusable,enabled,sensitive,showing,visible] actions=click
     toggle button name='Show Listen' states=[focusable,pressed,enabled,sensitive,showing,visible] actions=click
     panel name='Add input' states=[enabled,sensitive,showing,visible]
-      entry name='Search apps, inputs, system audio' states=[focusable,enabled,sensitive,editable,showing,visible]
+      entry name='Search apps, inputs, system audio' desc='Chromium, Records from here' states=[focusable,enabled,sensitive,editable,showing,visible]
       label name='RUNNING APPS' states=[enabled,sensitive,showing,visible]
       list item name='Chromium' desc='Records from here' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
       label name='It also records from this Junction: what it plays would come back to it, and a call would hear itself.' states=[enabled,sensitive,showing,visible]

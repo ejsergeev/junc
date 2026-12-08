@@ -21,29 +21,29 @@ application name='junc-gui' states=[]
     unknown name='' states=[enabled,sensitive,showing,visible]
     unknown name='' states=[enabled,sensitive,showing,visible]
     unknown name='' states=[enabled,sensitive,showing,visible]
-    panel name='Chromium' desc='Feeds back: the app also records from this Junction' states=[enabled,sensitive,showing,visible]
+    list item name='Chromium' desc='Feeds back: the app also records from this Junction' states=[focusable,enabled,sensitive,showing,visible]
       toggle button name='Chromium' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='1 (L)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
       label name='2 (R)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
-      toggle button name='Options' states=[focusable,pressed,enabled,sensitive,showing,visible] actions=click
+      toggle button name='Options' desc='Chromium' states=[focusable,pressed,enabled,sensitive,showing,visible] actions=click
       slider name='Chromium volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..100] step=1
-    panel name='USB Microphone' states=[enabled,sensitive,showing,visible]
+    list item name='USB Microphone' states=[focusable,enabled,sensitive,showing,visible]
       toggle button name='USB Microphone' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='1 (L)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
       label name='2 (R)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
-      toggle button name='Options' states=[focusable,enabled,sensitive,showing,visible] actions=click
+      toggle button name='Options' desc='USB Microphone' states=[focusable,enabled,sensitive,showing,visible] actions=click
       slider name='USB Microphone volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..100] step=1
-    panel name='Ch 1–2' states=[enabled,sensitive,showing,visible]
+    list item name='Ch 1–2' states=[focusable,enabled,sensitive,showing,visible]
       label name='stereo' states=[enabled,sensitive,showing,visible]
       label name='Ch 1 (L)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
       label name='Ch 2 (R)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
-    panel name='Built-in Audio Analog Stereo' states=[enabled,sensitive,showing,visible]
+    list item name='Built-in Audio Analog Stereo' states=[focusable,enabled,sensitive,showing,visible]
       toggle button name='Built-in Audio Analog Stereo' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
       label name='1 (L)' states=[enabled,sensitive,showing,visible]
       unknown name='' states=[enabled,sensitive,showing,visible]
