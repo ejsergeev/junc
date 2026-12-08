@@ -23,6 +23,10 @@ export component DoctorScreen inherits Rectangle {
     callback copy(string);
     background: Tokens.surface-window;
     forward-focus: keys;
+    property <string> summary: root.checking ? @tr("Checking…")
+        : root.issues == 0 ? @tr("Everything checks out.")
+        : @tr("{n} issue found." | "{n} issues found." % root.issues)
+            + (root.resampled ? " " + @tr("Audio works, but this one costs quality and a little latency.") : "");
 
     // Around the screen's controls: their keys reach here when a click
     // focused one of them.
@@ -31,6 +35,10 @@ export component DoctorScreen inherits Rectangle {
         y: 0;
         width: root.width;
         height: root.height;
+        // What has the focus on opening: Orca says the screen and its
+        // result, not the window's name (V4).
+        accessible-role: AccessibleRole.text;
+        accessible-label: @tr("System check") + ". " + root.summary;
         key-pressed(e) => {
             if (e.text == "r" || e.text == "R") && !e.modifiers.control && !root.checking { root.again(); return accept; }
             if (e.text == "c" || e.text == "C") && e.modifiers.control && e.modifiers.shift { root.report(); return accept; }
@@ -57,10 +65,7 @@ export component DoctorScreen inherits Rectangle {
                 accessible-role: AccessibleRole.text;
             }
             JText {
-                text: root.checking ? @tr("Checking…")
-                    : root.issues == 0 ? @tr("Everything checks out.")
-                    : @tr("{n} issue found." | "{n} issues found." % root.issues)
-                        + (root.resampled ? " " + @tr("Audio works, but this one costs quality and a little latency.") : "");
+                text: root.summary;
                 color: Tokens.text-default;
                 font-size: Tokens.type-lede;
                 line-height-factor: Tokens.line-lede;

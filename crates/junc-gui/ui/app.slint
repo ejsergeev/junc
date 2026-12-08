@@ -25,7 +25,7 @@ import { JPicker } from "components/picker.slint";
 import { JMeter } from "components/meter.slint";
 import { JSwitch } from "components/switch.slint";
 import { JSlider } from "components/slider.slint";
-import { JButton, JIconButton } from "components/button.slint";
+import { JButton, JIconButton, Refocus } from "components/button.slint";
 import { JText, JQuietText } from "components/text.slint";
 export { TipLayer } from "components/tooltip.slint";
 export { Tokens, View, Words, JunctionItem, CheckItem, SlotItem, PickerItem, CardItem, PortItem, LinkItem, ChannelItem, MicItem, ImportItem }
@@ -44,6 +44,16 @@ component SidebarRow inherits Rectangle {
     callback volume(int);
     // Right-click (board 21).
     callback menu();
+    // Its menu closed: the row's switch takes the focus back, not the
+    // window (V4, Orca); `focused` says it did.
+    in property <bool> wants-focus;
+    callback focused();
+    changed wants-focus => {
+        if root.wants-focus {
+            switch.focus();
+            root.focused();
+        }
+    }
     // Design: padding 10 × 18, 6 between a 20 px name row, a 16 px
     // summary, the 4 px meter and a 20 px volume row.
     height: 98px * Tokens.scale;
@@ -85,7 +95,7 @@ component SidebarRow inherits Rectangle {
                 horizontal-stretch: 1;
                 accessible-role: none;
             }
-            JSwitch {
+            switch := JSwitch {
                 y: (parent.height - self.height) / 2;
                 label: root.item.name;
                 checked: root.item.enabled;
@@ -190,6 +200,8 @@ export component AppWindow inherits Window {
     // How far the sidebar's rows are scrolled.
     property <length> sidebar-y;
     // Board 21: the context menu of sidebar row `i`.
+    // The sidebar row whose switch takes the focus (its menu closed).
+    property <int> focus-row: -1;
     function open-menu(i: int) {
         View.menu-cursor = 0;
         View.menu-index = i;
@@ -201,6 +213,13 @@ export component AppWindow inherits Window {
     // A Junction row was the last thing clicked: Del deletes it (asking
     // first), as Ctrl+Delete does anywhere.
     property <bool> sidebar-active;
+    // A popover closed: back to the button that opened it, if one did
+    // (`Refocus`, V4), else to the window.
+    function back() {
+        // Straight to the opener: through the window first, Orca said
+        // "JUNC frame" before the button.
+        if Refocus.opener != "" { Refocus.tick += 1; } else { shortcuts.focus(); }
+    }
     shortcuts := FocusScope {
         changed has-focus => { if !self.has-focus { root.sidebar-active = false; } }
         x: 0;
@@ -235,16 +254,19 @@ export component AppWindow inherits Window {
                 return accept;
             }
             if e.text == Key.Delete && root.sidebar-active && View.selected != "" && !e.modifiers.control {
+                Refocus.opener = "";
                 View.confirming = true;
                 return accept;
             }
             // Board 21: the Menu key or Shift+F10 opens the selected row's menu.
             if (e.text == Key.Menu || (e.text == Key.F10 && e.modifiers.shift)) && View.selected != "" {
+                Refocus.opener = "";
                 root.open-menu(View.selected-row);
                 return accept;
             }
             // Board 26: F2 renames the selected Junction or Cable.
             if e.text == Key.F2 && View.selected != "" {
+                Refocus.opener = "";
                 View.renaming = true;
                 return accept;
             }
@@ -260,12 +282,14 @@ export component AppWindow inherits Window {
             }
             // Board 51: ? opens the palette as the full shortcut sheet.
             if e.text == "?" && !e.modifiers.control {
+                Refocus.opener = "";
                 View.open-palette(true);
                 return accept;
             }
             if !e.modifiers.control { return reject; }
             // Board 51: Ctrl+K, the command palette.
             if !e.modifiers.shift && (e.text == "k" || e.text == "K") {
+                Refocus.opener = "";
                 View.open-palette(false);
                 return accept;
             }
@@ -281,6 +305,7 @@ export component AppWindow inherits Window {
             }
             // Board 22: Ctrl+Delete asks before deleting the selected one.
             if e.text == Key.Delete && View.selected != "" {
+                Refocus.opener = "";
                 View.confirming = true;
                 return accept;
             }
@@ -293,10 +318,12 @@ export component AppWindow inherits Window {
                 return accept;
             }
             if !e.modifiers.shift && (e.text == "n" || e.text == "N") && View.selected != "" {
+                Refocus.opener = "";
                 View.open-picker();
                 return accept;
             }
             if !e.modifiers.shift && (e.text == "m" || e.text == "M") && View.selected != "" {
+                Refocus.opener = "";
                 View.open-listen-picker();
                 return accept;
             }
@@ -317,6 +344,8 @@ export component AppWindow inherits Window {
                 return accept;
             }
             if !e.modifiers.shift && e.text == "," {
+                // Esc comes back to the gear, not the window (V4).
+                Refocus.opener = "settings";
                 View.open-settings();
                 return accept;
             }
@@ -422,6 +451,7 @@ export component AppWindow inherits Window {
                             y: 14px * Tokens.scale;
                             icon: Icons.gear;
                             tooltip: @tr("Settings");
+                            refocus-key: "settings";
                             shortcut: "Ctrl+,";
                             // Pressed while Settings or the System check is shown.
                             controlled: true;
@@ -504,6 +534,8 @@ export component AppWindow inherits Window {
                         spacing: 4px * Tokens.scale;
                         for j[i] in View.junctions: SidebarRow {
                             item: j;
+                            wants-focus: root.focus-row == i;
+                            focused => { root.focus-row = -1; }
                             selected: j.selected && !View.settings-open && !View.doctor-open;
                             levels: View.levels;
                             // Focus first: a rename in progress saves for the
@@ -546,6 +578,7 @@ export component AppWindow inherits Window {
                         JButton {
                             y: (parent.height - self.height) / 2;
                             text: @tr("New");
+                            refocus-key: "new";
                             icon: Icons.plus;
                             trailing-icon: Icons.chevU;
                             // Pressed while its menu is open (design).
@@ -564,6 +597,7 @@ export component AppWindow inherits Window {
                             y: (parent.height - self.height) / 2;
                             icon: Icons.kbd;
                             tooltip: @tr("Commands");
+                            refocus-key: "commands";
                             shortcut: "Ctrl+K";
                             clicked => { View.open-palette(false); }
                         }
@@ -601,7 +635,7 @@ export component AppWindow inherits Window {
             language-picked(i) => { View.language-picked(i); }
             language-closed => { View.lang-open = false; }
             version: View.version;
-            init => { self.focus(); }
+            init => { self.focus-first(); }
             start-at-login-changed(v) => { View.start-at-login-changed(v); }
             follow-theme-changed(v) => { View.follow-theme-changed(v); }
             show-tray-changed(v) => { View.show-tray-changed(v); }
@@ -611,7 +645,7 @@ export component AppWindow inherits Window {
             open-logs => { View.open-logs(); }
             open-report => { View.open-report(); }
             open-doctor => { View.open-doctor(); }
-            close => { View.settings-open = false; shortcuts.focus(); }
+            close => { View.settings-open = false; root.back(); }
         }
         if !View.doctor-open && !View.settings-open && View.daemon-state == "waiting_for_pipewire": ServiceDown {
             checks: View.service-checks;
@@ -659,7 +693,7 @@ export component AppWindow inherits Window {
             rename(t) => { View.rename(t); shortcuts.focus(); }
             picker-search-edited(t) => { View.picker-search-edited(t); }
             picker-picked(i) => { View.picker-picked(i); }
-            picker-closed => { View.picker-closed(); shortcuts.focus(); }
+            picker-closed => { View.picker-closed(); root.back(); }
         }
         if !View.doctor-open && !View.settings-open && View.daemon-state != "waiting_for_pipewire" && View.selected != "" && !View.cable: MainScreen {
             overlay-left: root.sidebar-width;
@@ -674,7 +708,7 @@ export component AppWindow inherits Window {
             mic-on: View.mic-on;
             mic-toggled(k) => { View.mic-toggled(k); }
             defaults-open <=> View.defaults-open;
-            defaults-closed => { shortcuts.focus(); }
+            defaults-closed => { root.back(); }
             overridden: View.overridden;
             config-error: View.config-error;
             open-config => { View.open-config(); }
@@ -768,17 +802,17 @@ export component AppWindow inherits Window {
             options-feeds: View.options-feeds;
             bus-options: View.bus-options;
             options-toggled(i) => { View.options-toggled(i); }
-            options-closed => { View.options-closed(); shortcuts.focus(); }
+            options-closed => { View.options-closed(); root.back(); }
             options-exclusive-changed(v) => { View.options-exclusive-changed(v); }
             options-feed(ch, bus) => { View.options-feed(ch, bus); }
             options-remove => { View.options-remove(); shortcuts.focus(); }
             card-remove(col, i) => { View.card-remove(col, i); shortcuts.focus(); }
             add-bus(n) => { View.add-bus(n); shortcuts.focus(); }
-            add-bus-closed => { shortcuts.focus(); }
+            add-bus-closed => { root.back(); }
             picker-search-edited(t) => { View.picker-search-edited(t); }
             picker-picked(i) => { View.picker-picked(i); }
             picker-picked-alt(i) => { View.picker-picked-alt(i); }
-            picker-closed => { View.picker-closed(); shortcuts.focus(); }
+            picker-closed => { View.picker-closed(); root.back(); }
         }
         if !View.doctor-open && !View.settings-open && View.selected == "" && View.daemon-state != "down" && View.daemon-state != "waiting_for_pipewire": EmptyNone {
             new-junction => { View.new-junction(); }
@@ -819,16 +853,25 @@ export component AppWindow inherits Window {
             init => { self.open(); }
             activated(i) => {
                 let row = parent.item;
+                let at = View.menu-index;
                 View.menu-index = -1;
                 shortcuts.focus();
                 if i == 0 { View.select(row.id); View.renaming = true; }
                 if i == 1 { View.duplicate(row.id); }
-                if i == 2 { View.junction-toggled(row.id, !row.enabled); }
+                if i == 2 {
+                    View.junction-toggled(row.id, !row.enabled);
+                    root.focus-row = at;
+                }
                 if i == 3 { View.select(row.id); View.open-export(); }
                 if i == 4 { View.open-templates(true); }
                 if i == 5 { View.select(row.id); View.confirming = true; }
             }
-            closed => { View.menu-index = -1; shortcuts.focus(); }
+            closed => {
+                let i = View.menu-index;
+                View.menu-index = -1;
+                shortcuts.focus();
+                root.focus-row = i;
+            }
         }
     }
 
@@ -851,7 +894,7 @@ export component AppWindow inherits Window {
             clicked => {
                 View.tpl-open = false;
                 View.new-menu = false;
-                shortcuts.focus();
+                root.back();
             }
         }
         new-list := JMenu {
@@ -884,7 +927,7 @@ export component AppWindow inherits Window {
             }
             closed => {
                 View.new-menu = false;
-                shortcuts.focus();
+                root.back();
             }
         }
         // Beside the menu, its bottom on the menu's (design).
@@ -931,7 +974,7 @@ export component AppWindow inherits Window {
             toggled(i) => { View.import-toggled(i); }
             cable(i, on) => { View.import-cable(i, on); }
             import => { View.import-run(); shortcuts.focus(); }
-            cancelled => { View.import-open = false; shortcuts.focus(); }
+            cancelled => { View.import-open = false; root.back(); }
         }
     }
 
@@ -966,7 +1009,7 @@ export component AppWindow inherits Window {
             rows: View.export-rows;
             init => { self.open(); }
             export => { View.export-run(); shortcuts.focus(); }
-            cancelled => { View.export-open = false; shortcuts.focus(); }
+            cancelled => { View.export-open = false; root.back(); }
         }
     }
 
@@ -990,7 +1033,7 @@ export component AppWindow inherits Window {
             init => { self.open(); }
             search-edited(t) => { View.tpl-search-edited(t); }
             picked(i) => { View.tpl-picked(i); shortcuts.focus(); }
-            closed => { View.tpl-open = false; shortcuts.focus(); }
+            closed => { View.tpl-open = false; root.back(); }
         }
     }
 
@@ -999,7 +1042,7 @@ export component AppWindow inherits Window {
     // whole window. A click outside closes it.
     if View.palette-open: Rectangle {
         background: Tokens.surface-window.with-alpha(0.5);
-        TouchArea { clicked => { View.palette-closed(); shortcuts.focus(); } }
+        TouchArea { clicked => { View.palette-closed(); root.back(); } }
         JPicker {
             panel-width: root.width < 1100px ? 520px : 560px;
             room: parent.width - 2 * Tokens.space-panel-pad;
@@ -1017,7 +1060,7 @@ export component AppWindow inherits Window {
             init => { self.open(); }
             search-edited(t) => { View.palette-search-edited(t); }
             picked(i) => { View.palette-picked(i); shortcuts.focus(); }
-            closed => { View.palette-closed(); shortcuts.focus(); }
+            closed => { View.palette-closed(); root.back(); }
         }
     }
 

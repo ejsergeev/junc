@@ -3035,10 +3035,13 @@ impl App {
         }
         let rows = &self.sidebar.junctions;
         view.set_daemon_state(self.sidebar.daemon.as_str().into());
-        view.set_junctions(ModelRc::new(VecModel::from(ui::sidebar(
-            rows,
-            selected.as_deref(),
-        ))));
+        // In place: a new model remade every row, and the focus of a
+        // switch just turned went back to the window (V4, Orca).
+        update(
+            view.get_junctions(),
+            ui::sidebar(rows, selected.as_deref()),
+            |m| view.set_junctions(m),
+        );
         let row = rows
             .iter()
             .position(|r| Some(r.id.as_str()) == selected.as_deref());

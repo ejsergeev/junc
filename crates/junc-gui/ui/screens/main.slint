@@ -225,6 +225,7 @@ component ColumnHeading inherits Rectangle {
         y: 0;
         icon: Icons.plus;
         tooltip: root.add-tip;
+        refocus-key: "add/" + root.add-tip;
         shortcut: root.add-key;
         compact-tip: true;
         controlled: true;
@@ -918,6 +919,7 @@ export component MainScreen inherits Rectangle {
                     trailing-icon: Icons.chevD;
                     controlled: true;
                     checked: root.default-role != "none" || root.mic-on > 0;
+                    refocus-key: "defaults";
                     clicked => { root.defaults-open = true; }
                 }
                 JText {

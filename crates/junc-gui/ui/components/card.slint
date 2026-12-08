@@ -75,7 +75,9 @@ export component JCard inherits Rectangle {
     background: Tokens.surface-card;
     border-width: Tokens.border;
     border-color: focus.has-focus ? Tokens.accent : root.hover ? Tokens.control-hover-border : Tokens.line-divider;
-    accessible-role: groupbox;
+    // A list item, not a group: Orca says nothing for a focused panel
+    // (V4).
+    accessible-role: list-item;
     accessible-label: root.title;
     accessible-description: !root.on ? @tr("off")
         : root.state == "offline" ? @tr("Offline")
@@ -268,6 +270,8 @@ export component JCard inherits Rectangle {
                     checkable: true;
                     controlled: true;
                     checked: root.options-open;
+                    a11y-detail: root.title;
+                    refocus-key: "options/" + root.title;
                     clicked => { root.options-clicked(); }
                 }
                 if root.state == "ok": JSlider {

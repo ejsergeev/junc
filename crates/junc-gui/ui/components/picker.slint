@@ -126,6 +126,13 @@ export component JPicker inherits Rectangle {
                 single-line: true;
                 accessible-role: text-input;
                 accessible-label: root.placeholder;
+                // The focus stays here while ↑ ↓ move the cursor: the row
+                // under it is the description, which Orca speaks as it
+                // changes (V4).
+                accessible-description: root.cursor < root.items.length
+                    ? root.items[root.cursor].text + (root.items[root.cursor].added ? ", " + @tr("added")
+                        : root.items[root.cursor].detail != "" ? ", " + root.items[root.cursor].detail : "")
+                    : "";
                 accessible-placeholder-text: root.placeholder;
                 edited => {
                     root.cursor = 0;

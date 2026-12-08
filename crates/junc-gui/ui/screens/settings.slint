@@ -144,6 +144,10 @@ export component SettingsScreen inherits Rectangle {
     background: Tokens.surface-window;
     forward-focus: keys;
     in property <string> font-warmup;
+    // The focus on its first control, which names the screen: Orca says
+    // "Close button, Settings", not the window's name (V4). A named group
+    // around the screen made Orca read all of its text first.
+    public function focus-first() { close-button.focus(); }
 
     // The language picker took ~330 ms to first show while the system found
     // fonts for the languages' scripts. Once this screen is up, their
@@ -215,9 +219,10 @@ export component SettingsScreen inherits Rectangle {
                         horizontal-stretch: 1;
                         accessible-role: AccessibleRole.text;
                     }
-                    JButton {
+                    close-button := JButton {
                         y: (parent.height - self.height) / 2;
                         text: @tr("Close");
+                        a11y-detail: @tr("Settings");
                         shortcut: "Esc";
                         clicked => { root.close(); }
                     }

@@ -15,6 +15,14 @@ import { TipLayer } from "tooltip.slint";
 import { JIcon } from "icon.slint";
 import { JText, JQuietText } from "text.slint";
 
+// V4 (Orca): the button that opened a popover takes the focus back when
+// it closes, instead of the window. `opener` is the key of the last button
+// that opened one ("" after a keyboard shortcut); `tick` asks it to.
+export global Refocus {
+    in-out property <string> opener;
+    in-out property <int> tick;
+}
+
 export component JButton inherits Rectangle {
     forward-focus: focus;
     in property <string> text;
@@ -57,7 +65,17 @@ export component JButton inherits Rectangle {
     // column, in a long language).
     in property <bool> wrap;
     out property <bool> has-focus: focus.has-focus;
+    // Set on a button that opens a popover: it gets the focus back when the
+    // popover closes (`Refocus`).
+    in property <string> refocus-key;
+    // Said after the name, before the shortcut: which card an Options
+    // button belongs to.
+    in property <string> a11y-detail;
     callback clicked();
+    property <int> refocus-tick: Refocus.tick;
+    changed refocus-tick => {
+        if root.refocus-key != "" && Refocus.opener == root.refocus-key { focus.focus(); }
+    }
 
     property <bool> pressed: touch.pressed;
     property <bool> hover: touch.has-hover;
@@ -103,7 +121,8 @@ export component JButton inherits Rectangle {
 
     accessible-role: button;
     accessible-label: root.text != "" ? root.text : root.tooltip;
-    accessible-description: root.shortcut;
+    accessible-description: root.a11y-detail != "" && root.shortcut != "" ? root.a11y-detail + ", " + root.shortcut
+        : root.a11y-detail != "" ? root.a11y-detail : root.shortcut;
     accessible-enabled: root.enabled;
     accessible-checkable: root.checkable;
     accessible-checked: root.checked;
@@ -112,6 +131,7 @@ export component JButton inherits Rectangle {
     function activate() {
         if !root.enabled { return; }
         if root.checkable && !root.controlled { root.checked = !root.checked; }
+        if root.refocus-key != "" { Refocus.opener = root.refocus-key; }
         root.clicked();
     }
 

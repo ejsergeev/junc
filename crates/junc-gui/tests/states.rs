@@ -509,7 +509,7 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     assert_eq!(app.borrow().selected(), Some("virtual-mic-for-zoom"));
     let config = |m: &Mock| m.config().expect("config").junction[0].clone();
     let spotify = ElementHandle::find_by_accessible_label(&w, "Spotify")
-        .find(|e| e.accessible_role() == Some(AccessibleRole::Groupbox))
+        .find(|e| e.accessible_role() == Some(AccessibleRole::ListItem))
         .expect("the Spotify card");
     click(&w, &spotify);
     key(&w, Key::DownArrow);
@@ -1630,7 +1630,7 @@ fn open_options_hold_the_canvas_still() {
     assert!(view.get_options_open());
     let card = || {
         ElementHandle::find_by_accessible_label(&w, "Spotify")
-            .find(|e| e.accessible_role() == Some(AccessibleRole::Groupbox))
+            .find(|e| e.accessible_role() == Some(AccessibleRole::ListItem))
             .expect("card")
             .absolute_position()
             .y

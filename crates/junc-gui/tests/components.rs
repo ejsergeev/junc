@@ -102,14 +102,15 @@ fn cards_ports_and_channel_groups_describe_their_state() {
     junc_gui::ui::set_language("en");
     w.show().expect("show");
 
-    // Cards are labelled groups; a state other than "on and present" is
+    // Cards are labelled list items (Orca says nothing for a focused
+    // group, V4); a state other than "on and present" is
     // their description, and their switch is labelled by the card title.
     let mic = ElementHandle::find_by_accessible_label(&w, "USB Microphone")
-        .find(|e| e.accessible_role() == Some(i_slint_backend_testing::AccessibleRole::Groupbox))
+        .find(|e| e.accessible_role() == Some(i_slint_backend_testing::AccessibleRole::ListItem))
         .expect("card");
     assert_eq!(mic.accessible_description().as_deref(), Some("Offline"));
     let off = ElementHandle::find_by_accessible_label(&w, "Soundux")
-        .find(|e| e.accessible_role() == Some(i_slint_backend_testing::AccessibleRole::Groupbox))
+        .find(|e| e.accessible_role() == Some(i_slint_backend_testing::AccessibleRole::ListItem))
         .expect("card");
     assert_eq!(off.accessible_description().as_deref(), Some("off"));
     let switch = ElementHandle::find_by_accessible_label(&w, "Soundux")
@@ -143,8 +144,16 @@ fn cards_ports_and_channel_groups_describe_their_state() {
 
 /// A list row (picker, menu) with this label; cards may share the name.
 fn item(w: &GalleryWindow, label: &str) -> ElementHandle {
-    ElementHandle::find_by_accessible_label(w, label)
-        .find(|e| e.accessible_role() == Some(i_slint_backend_testing::AccessibleRole::ListItem))
+    let items: Vec<_> = ElementHandle::find_by_accessible_label(w, label)
+        .filter(|e| e.accessible_role() == Some(i_slint_backend_testing::AccessibleRole::ListItem))
+        .collect();
+    // A picker's row before a card of the same name (cards are list items
+    // too, V4): only rows can be selected.
+    items
+        .iter()
+        .find(|e| e.accessible_item_selectable() == Some(true))
+        .or(items.first())
+        .cloned()
         .unwrap_or_else(|| panic!("no list item {label:?}"))
 }
 

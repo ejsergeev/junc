@@ -69,10 +69,10 @@ fn the_main_screen_routes_from_keyboard_pointer_and_switches() {
     w.show().expect("show");
     settle();
 
-    // What a screen reader finds: cards as groups, ports as buttons that
+    // What a screen reader finds: cards as list items, ports as buttons that
     // say whether they are linked, meters hidden.
     let spotify = one(&w, "Spotify");
-    assert_eq!(spotify.accessible_role(), Some(AccessibleRole::Groupbox));
+    assert_eq!(spotify.accessible_role(), Some(AccessibleRole::ListItem));
     let port = one(&w, "Spotify channel 1");
     assert_eq!(port.accessible_role(), Some(AccessibleRole::Button));
     assert_eq!(port.accessible_description().as_deref(), Some("linked"));
