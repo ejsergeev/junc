@@ -6,7 +6,7 @@
 # noisy. Leaves .ci-cache/scale-results.json.
 set -euo pipefail
 for i in 1 2 3; do
-  pacman -Syu --noconfirm --needed base-devel git rust clang pkgconf pipewire dbus \
+  pacman -Syu --noconfirm --needed base-devel git rust clang pkgconf pipewire dbus pipewire-jack \
     wireplumber pipewire-pulse >/dev/null && break
   (( i == 3 )) && exit 1; sleep 20; pacman -Syy >/dev/null || true
 done
