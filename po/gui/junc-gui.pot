@@ -510,14 +510,6 @@ msgstr ""
 msgid "Delete Cable"
 msgstr ""
 
-#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
-msgid "Run checks"
-msgstr ""
-
-#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
-msgid "System check"
-msgstr ""
-
 #: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/service-down.slint
 msgid "Checking…"
 msgstr ""
@@ -534,6 +526,14 @@ msgstr[1] ""
 
 #: crates/junc-gui/ui/screens/doctor.slint
 msgid "Audio works, but this one costs quality and a little latency."
+msgstr ""
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/onboarding.slint crates/junc-gui/ui/screens/settings.slint crates/junc-gui/ui/view.slint
+msgid "System check"
+msgstr ""
+
+#: crates/junc-gui/ui/screens/doctor.slint crates/junc-gui/ui/screens/settings.slint
+msgid "Run checks"
 msgstr ""
 
 #: crates/junc-gui/ui/screens/doctor.slint
