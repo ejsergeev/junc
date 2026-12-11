@@ -863,3 +863,4 @@ decisions log once the owner answers.
 | 2026-12-07 | V3: the soak's errors all fell in the hour the laptop ran out of memory (builds, other programs); 22 h 43 min clean after it; V3 accepted (owner) | owner, developer |
 | 2026-12-08 | V4: the owner listened before the last two fixes (menu and Settings focus return) were heard; those checked by the silent walk only; V4 accepted (owner) | owner, developer |
 | 2026-12-08 | V4: "50 50 percent" on sliders stays (Orca's own slider phrase) | developer |
+| 2026-12-11 | `blocking` held at 1.6.2 in `Cargo.lock` (Slint maintainer's advice on slint-ui/slint#15234): 1.7.0 wakes an idle window's `blocking-1` at 2 Hz; back to the latest once smol-rs/blocking#84 is released | developer |

@@ -2618,6 +2618,11 @@ brings (20: ~2 Hz, as in an empty Slint 1.19.1 window without JUNC,
 with or without accessibility) and Mesa's `agx-bo-cache` (2–3) used
 ~2 ms together, so a clock tick (10 ms) lands now and then (the gate in
 `hidden-check.sh` sees the same; owner decision in plan.md).
+Reported as slint-ui/slint#15234: the 2 Hz wake is a regression in the
+`blocking` crate 1.7.0 (fixed by smol-rs/blocking#84, not released by
+2026-12-11). `Cargo.lock` holds `blocking` at 1.6.2 until a release has
+the fix: an idle window then wakes no thread in 10 s (21 switches of
+`blocking-1` with 1.7.0).
 
 As built (V3): the 24 h soak ran on the owner's M1 from 2026-12-06
 19:54 to 2026-12-07 19:54 with their own juncd (one active Junction,
