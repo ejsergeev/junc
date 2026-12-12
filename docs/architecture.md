@@ -170,6 +170,7 @@ Validated shape: server-side adapter nodes + links (report §4,
 | Junction sink `junc.<slug>.sink` | same factory, `media.class = Audio/Sink`, same channels | 1 | What apps can play into (F1, "Use as default output" F16). Its monitor ports are linked into the Junction source, so whatever is played into it reaches the Bus like any other Input. Always present, like a Loopback device (owner decision 2026-11-25). |
 | Input gain node `junc.<slug>.in.<input-id>` | `adapter`, null-audio-sink, `media.class = Audio/Duplex/Internal` (spike S2), `monitor.channel-volumes = true` | *I* | Per-Input volume and on/off (F7, F8) without touching the app's own volume. Not listed as a device (still visible in JACK patchbays, like filter-chain nodes). |
 | Listen gain node `junc.<slug>.listen.<n>` | same as above | *L* | Per-Listen volume and on/off. |
+| JACK port `junc.<slug>.jack` (+ `.jack.in`) | pipewire-pulse `module-loopback` (`pactl load-module`): playback `Stream/Output/Audio`, `node.physical = true`, `node.autoconnect = false`; capture `node.passive = true` from the Junction source | 1 with `jack_ports`, Junctions only | JACK apps (REAPER, Ardour) list it as a sound card's capture ports `JUNC <name>:output_*`. |
 | Links | link factory | as configured | app → input gain → Junction source; Junction sink monitor → Junction source; Junction source outputs → listen gain → output device. |
 
 Properties on every node and link JUNC creates:
@@ -1367,6 +1368,26 @@ the Bus (else the free ones from the first free one), shown as
 "playing" detail, since the graph keeps no node state. Components gained
 what the boards use: `JButton` `flat`, `JPicker` icons and search icon, a
 `down` state in `JCheckRow`, `JLogo`.
+
+As built (2026-12-12, owner: "делай A′ до v1", as Loopback): with
+`jack_ports = true` (Settings → Recording apps, `junc config jack-ports`)
+every Junction (not Cable) also has a JACK port. JACK apps list only
+ports marked physical, and PipeWire 1.6 copies `node.physical` to
+`port.physical` only on non-monitor ports (`impl-port.c`); a Junction's
+capture ports are its null sink's monitor, so marking the Junction does
+nothing. The port is a loopback reading the Junction and playing out of
+plain output ports marked physical, named `JUNC <name>` (the JACK client
+name is `node.description`; "Grabber" would clash with the Junction's own
+client). The server has no loopback factory, so pipewire-pulse hosts it
+(`JackPortSpec::pulse_args`, run by junc-pw without waiting; a name
+asked for and not seen is asked again after 5 s). Like the Junction's
+nodes it outlives juncd, so a DAW keeps its connections over juncd
+restarts. Destroying its playback node unloads the module, capture node
+and all (`DestroyNode`). `plan` keeps one per Junction, recreates it on a
+rename or channel change, and waits (`deferred`) while a non-JUNC link
+uses it; renewing the Junction source waits too while its port is used,
+and `is_busy` no longer counts links from JUNC's own nodes (the port's
+capture node). Describe carries `jack_ports` (API 1.4).
 
 As built (B18, Junction off): a Junction that is off (board 18) keeps its
 cards, dimmed to 45 % with their own switches as they were, and draws no

@@ -767,6 +767,14 @@ msgid "Delete “{name}” and its routing"
 msgstr "Eliminar “{name}” e o seu encaminhamento"
 
 #: crates/junc-ipc/src/plan.rs
+msgid "Show Junctions to JACK apps as inputs"
+msgstr "Mostrar as Junctions às apps JACK como entradas"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop showing Junctions to JACK apps"
+msgstr "Deixar de mostrar as Junctions às apps JACK"
+
+#: crates/junc-ipc/src/plan.rs
 msgid "No changes"
 msgstr "Sem alterações"
 
@@ -851,3 +859,11 @@ msgstr "Gravado por:"
 #, rust-format
 msgid "{app} on inputs {inputs}"
 msgstr "{app} nas entradas {inputs}"
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps see every Junction as an input."
+msgstr "As apps JACK veem cada Junction como uma entrada."
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps do not see Junctions."
+msgstr "As apps JACK não veem as Junctions."

@@ -762,6 +762,14 @@ msgid "Delete “{name}” and its routing"
 msgstr "Padam “{name}” dan penghalaannya"
 
 #: crates/junc-ipc/src/plan.rs
+msgid "Show Junctions to JACK apps as inputs"
+msgstr "Tunjukkan Junction kepada apl JACK sebagai input"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop showing Junctions to JACK apps"
+msgstr "Berhenti menunjukkan Junction kepada apl JACK"
+
+#: crates/junc-ipc/src/plan.rs
 msgid "No changes"
 msgstr "Tiada perubahan"
 
@@ -846,3 +854,11 @@ msgstr "Dirakam oleh:"
 #, rust-format
 msgid "{app} on inputs {inputs}"
 msgstr "{app} pada input {inputs}"
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps see every Junction as an input."
+msgstr "Apl JACK melihat setiap Junction sebagai input."
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps do not see Junctions."
+msgstr "Apl JACK tidak melihat Junction."

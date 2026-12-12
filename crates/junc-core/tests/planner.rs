@@ -608,6 +608,101 @@ mic_for = [{ app = "REAPER", inputs = [] }]
     }
 }
 
+const JACK: &str = r#"
+schema = 1
+jack_ports = true
+[[junction]]
+id = "grabber"
+name = "Grabber"
+[[junction]]
+id = "ff-discord"
+name = "Firefox → Discord"
+kind = "cable"
+[[junction.input]]
+id = "firefox"
+match = { binary = "firefox" }
+[junction.cable]
+to = { binary = "Discord" }
+"#;
+
+/// The JACK port of Junction `grabber`: its playback node.
+fn jack_port(b: &MockBackend) -> Option<(u32, String, bool)> {
+    b.graph().node_by_name("junc.grabber.jack").map(|n| {
+        (
+            n.id,
+            n.description().to_owned(),
+            n.props.flag("node.physical"),
+        )
+    })
+}
+
+/// Owner, 2026-12-12 ("as Loopback"): with `jack_ports`, each Junction
+/// (not a Cable) gets a loopback JACK apps take for a sound card; off,
+/// it goes, capture node and all. A rename waits while REAPER uses it.
+#[test]
+fn jack_ports_show_junctions_to_jack_apps() {
+    let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));
+    let on = cfg(JACK);
+    converge(&mut b, &on, &Held::new());
+    let (port, name, physical) = jack_port(&b).expect("Grabber's JACK port");
+    assert_eq!(name, "JUNC Grabber");
+    assert!(physical);
+    assert!(
+        b.graph().node_by_name("junc.ff_discord.jack").is_none(),
+        "a Cable has none"
+    );
+    // It reads the Junction, which is not busy for that (a rename of the
+    // idle Junction goes through).
+    let renamed = cfg(&JACK.replace("name = \"Grabber\"", "name = \"Grab\""));
+    let p = plan(&renamed, b.graph(), &Held::new());
+    assert!(p.deferred.is_empty(), "{:?}", p.deferred);
+    // REAPER takes the JACK port: now a rename of the port waits.
+    let reaper = add_reaper(&mut b);
+    let out = b
+        .graph()
+        .ports_of(port, Direction::Out)
+        .next()
+        .expect("port")
+        .id;
+    let inp = b
+        .graph()
+        .ports_of(reaper, Direction::In)
+        .nth(3)
+        .expect("in4")
+        .id;
+    let take = b.add_foreign_link(out, inp).expect("link");
+    // The Junction waits too: renewing it would drop the port, and REAPER
+    // never reconnects by itself.
+    let p = plan(&renamed, b.graph(), &Held::new());
+    assert_eq!(
+        p.deferred,
+        ["junc.grabber", "junc.grabber.jack"],
+        "{:?}",
+        p.actions
+    );
+    assert!(!p.actions.contains(&Action::DestroyNode { node: port }));
+    // REAPER lets go: both follow the name.
+    b.remove_link(take);
+    converge(&mut b, &renamed, &Held::new());
+    assert_eq!(jack_port(&b).map(|p| p.1).as_deref(), Some("JUNC Grab"));
+    assert_eq!(
+        b.graph()
+            .node_by_name("junc.grabber")
+            .map(|n| n.description().to_owned())
+            .as_deref(),
+        Some("Grab")
+    );
+    // Off: the port goes, its capture node with it.
+    converge(
+        &mut b,
+        &cfg(&JACK.replace("jack_ports = true\n", "")),
+        &Held::new(),
+    );
+    assert!(jack_port(&b).is_none());
+    assert!(b.graph().node_by_name("junc.grabber.jack.in").is_none());
+    assert!(b.graph().node_by_name("junc.grabber").is_some());
+}
+
 #[test]
 fn duplicate_junc_nodes_are_removed() {
     let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));

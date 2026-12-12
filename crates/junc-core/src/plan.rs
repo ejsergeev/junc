@@ -14,7 +14,7 @@
 //! Safety (F17): only objects tagged `junc.managed` are ever changed or
 //! destroyed, and links of the GUI meters (`junc.role = meter`) are left alone.
 
-use crate::backend::{Action, LinkSpec, NodeSpec, Role};
+use crate::backend::{Action, JackPortSpec, LinkSpec, NodeSpec, Role};
 use crate::graph::{Direction, Graph, Node};
 use crate::matcher::{Use, junction_node_name, resolve, resolve_output};
 use crate::model::{Config, Junction, Kind, Match};
@@ -126,7 +126,9 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
     let mut ours: Vec<&Node> = graph
         .nodes
         .values()
-        .filter(|n| n.is_junc() && n.props.get("junc.role") != Some("meter"))
+        .filter(|n| {
+            n.is_junc() && !matches!(n.props.get("junc.role"), Some("meter") | Some("jack-port"))
+        })
         .collect();
     ours.sort_by_key(|n| (n.props.number("object.serial").unwrap_or(u32::MAX), n.id));
     for n in ours {
@@ -162,7 +164,13 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
                 if n.description() != spec.description
                     || n.props.get("node.link-group") != Some(spec.link_group().as_str())
                 {
-                    if is_busy(n.id, graph) {
+                    // Renewing the source drops its JACK port too, and a
+                    // JACK app never reconnects by itself.
+                    let jack_busy = spec.role == Role::Junction
+                        && graph
+                            .node_by_name(&jack_port_name(&spec.junction))
+                            .is_some_and(|p| p.is_junc() && is_busy(p.id, graph));
+                    if is_busy(n.id, graph) || jack_busy {
                         out.deferred.push(spec.name.clone());
                     } else {
                         destroy_nodes.push(Action::DestroyNode { node: n.id });
@@ -185,6 +193,14 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
         }
     }
     destroy_nodes.extend(duplicates);
+    jack_ports(
+        config,
+        graph,
+        &ready,
+        &mut destroy_nodes,
+        &mut create_nodes,
+        &mut out.deferred,
+    );
 
     // --- links ------------------------------------------------------------
     let mut want_links: BTreeMap<(u32, u32), LinkSpec> = BTreeMap::new();
@@ -241,6 +257,94 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
         .extend(want_links.into_values().map(Action::CreateLink));
     out.actions.extend(set_targets);
     out
+}
+
+/// `node.name` of Junction `id`'s JACK port.
+pub fn jack_port_name(junction: &str) -> String {
+    format!("{}.jack", junction_node_name(junction))
+}
+
+/// The JACK port of every Junction (not Cable) whose source is there,
+/// with `jack_ports` on; none with it off. A port is known by its playback
+/// node; destroying that unloads its loopback, capture node and all. A
+/// rename (its JACK client name) waits while a JACK app uses it, as a
+/// Junction's does.
+fn jack_ports(
+    config: &Config,
+    graph: &Graph,
+    ready: &BTreeMap<String, u32>,
+    destroy: &mut Vec<Action>,
+    create: &mut Vec<Action>,
+    deferred: &mut Vec<String>,
+) {
+    let mut existing: BTreeMap<&str, &Node> = BTreeMap::new();
+    let mut ports: Vec<&Node> = graph
+        .nodes
+        .values()
+        .filter(|n| {
+            n.is_junc()
+                && n.props.get("junc.role") == Some(Role::JackPort.as_str())
+                && n.media_class() == "Stream/Output/Audio"
+        })
+        .collect();
+    ports.sort_by_key(|n| (n.props.number("object.serial").unwrap_or(u32::MAX), n.id));
+    for n in ports {
+        if existing.contains_key(n.name()) {
+            destroy.push(Action::DestroyNode { node: n.id });
+        } else {
+            existing.insert(n.name(), n);
+        }
+    }
+    let wanted: Vec<JackPortSpec> = if config.jack_ports {
+        config
+            .junction
+            .iter()
+            .filter(|j| j.kind == Kind::Junction)
+            .filter(|j| ready.contains_key(&junction_node_name(&j.id)))
+            .map(|j| JackPortSpec {
+                name: jack_port_name(&j.id),
+                source: junction_node_name(&j.id),
+                description: format!("JUNC {}", j.name),
+                channels: j.bus.channels,
+                junction: j.id.clone(),
+            })
+            .collect()
+    } else {
+        Vec::new()
+    };
+    // Its ports, not `audio.channels`: pipewire-pulse may leave that out.
+    let outputs = |node: u32| {
+        graph
+            .ports
+            .values()
+            .filter(|p| p.node == node && p.direction == Direction::Out)
+            .count()
+    };
+    for spec in &wanted {
+        match existing.remove(spec.name.as_str()) {
+            // Its ports come a moment after the node: none yet is no change.
+            Some(n)
+                if matches!(outputs(n.id), 0) || outputs(n.id) == usize::from(spec.channels) =>
+            {
+                if n.description() != spec.description {
+                    if is_busy(n.id, graph) {
+                        deferred.push(spec.name.clone());
+                    } else {
+                        destroy.push(Action::DestroyNode { node: n.id });
+                        create.push(Action::CreateJackPort(spec.clone()));
+                    }
+                }
+            }
+            Some(n) => {
+                destroy.push(Action::DestroyNode { node: n.id });
+                create.push(Action::CreateJackPort(spec.clone()));
+            }
+            None => create.push(Action::CreateJackPort(spec.clone())),
+        }
+    }
+    for n in existing.values() {
+        destroy.push(Action::DestroyNode { node: n.id });
+    }
 }
 
 /// A stream JUNC sends to one of its own nodes with `target.object`.
@@ -368,11 +472,15 @@ fn jack_pairs(app: &Match, graph: &Graph, node: u32, bus: u8) -> Vec<[u8; 2]> {
         .collect()
 }
 
+/// Another program links to `node`: an app, a JACK app, a tool. The links
+/// of JUNC's own nodes (a JACK port reading the Junction) do not count.
 fn is_busy(node: u32, graph: &Graph) -> bool {
-    graph
-        .links
-        .values()
-        .any(|l| !l.is_junc() && (l.output_node == node || l.input_node == node))
+    let ours = |id: u32| graph.nodes.get(&id).is_some_and(Node::is_junc);
+    graph.links.values().any(|l| {
+        !l.is_junc()
+            && ((l.output_node == node && !ours(l.input_node))
+                || (l.input_node == node && !ours(l.output_node)))
+    })
 }
 
 fn channel_count(n: &Node) -> Option<u8> {

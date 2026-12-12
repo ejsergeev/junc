@@ -587,6 +587,8 @@ pub fn install(
         let c = call.clone();
         view.on_follow_theme_changed(move |on| c(&|a| a.follow_theme(on)));
         let c = call.clone();
+        view.on_jack_ports_changed(move |on| c(&|a| a.jack_ports(on)));
+        let c = call.clone();
         view.on_show_listen_changed(move |on| c(&|a| a.keep_flag("show_listen", on)));
         let c = call.clone();
         view.on_show_tray_changed(move |on| c(&|a| a.show_tray(on)));
@@ -1932,6 +1934,14 @@ impl App {
 
     /// Board 25: follow the Omarchy theme or use the built-in one; kept
     /// in the GUI's state file.
+    /// Junctions shown to JACK apps as inputs, or not: juncd's config.
+    pub fn jack_ports(&mut self, on: bool) {
+        if let Some(w) = self.window.upgrade() {
+            w.global::<View>().set_jack_ports(on);
+        }
+        self.actions.send(Command::JackPorts(on));
+    }
+
     fn follow_theme(&mut self, on: bool) {
         if let Some(file) = &self.state_file
             && let Err(e) = onboarding::set_flag(file, "follow_theme", on)
@@ -3047,6 +3057,10 @@ impl App {
         }
         let view = w.global::<View>();
         view.set_language_name(crate::language::native_name(&ui::language()).into());
+        view.set_jack_ports_known(self.describe.is_some());
+        if let Some(d) = &self.describe {
+            view.set_jack_ports(d.jack_ports);
+        }
         let selected = self.selected.clone();
         self.main = self
             .describe

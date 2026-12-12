@@ -762,6 +762,14 @@ msgid "Delete “{name}” and its routing"
 msgstr "Xóa “{name}” và định tuyến của nó"
 
 #: crates/junc-ipc/src/plan.rs
+msgid "Show Junctions to JACK apps as inputs"
+msgstr "Hiện Junction cho ứng dụng JACK dưới dạng đầu vào"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop showing Junctions to JACK apps"
+msgstr "Ngừng hiện Junction cho ứng dụng JACK"
+
+#: crates/junc-ipc/src/plan.rs
 msgid "No changes"
 msgstr "Không có thay đổi"
 
@@ -846,3 +854,11 @@ msgstr "Đang ghi âm:"
 #, rust-format
 msgid "{app} on inputs {inputs}"
 msgstr "{app} ở đầu vào {inputs}"
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps see every Junction as an input."
+msgstr "Ứng dụng JACK thấy mọi Junction là một đầu vào."
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps do not see Junctions."
+msgstr "Ứng dụng JACK không thấy Junction."

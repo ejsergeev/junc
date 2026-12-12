@@ -325,6 +325,9 @@ pub struct Describe {
     /// Sound cards and their profiles (API 1.1).
     #[serde(default)]
     pub devices: Vec<DeviceView>,
+    /// Junctions show to JACK apps as inputs (`jack_ports`, API 1.4).
+    #[serde(default)]
+    pub jack_ports: bool,
 }
 
 /// A sound card (PipeWire device) and what it offers.
@@ -669,5 +672,6 @@ pub fn describe(
         }),
         candidates: graph.map(candidates).unwrap_or_default(),
         devices: graph.map(devices).unwrap_or_default(),
+        jack_ports: config.jack_ports,
     }
 }

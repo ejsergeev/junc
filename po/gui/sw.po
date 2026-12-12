@@ -1091,6 +1091,18 @@ msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
 msgstr "Hubadilisha rangi kwa omarchy-theme-set. Imezimwa: tumia mandhari inayokuja na JUNC."
 
 #: crates/junc-gui/ui/screens/settings.slint
+msgid "Recording apps"
+msgstr "Programu za kurekodi"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show Junctions to JACK apps"
+msgstr "Onyesha Junction kwa programu za JACK"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "REAPER and Ardour list each Junction as a sound card input, after your cards. Restart them after turning this on."
+msgstr "REAPER na Ardour huonyesha kila Junction kama ingizo la kadi ya sauti, baada ya kadi zako. Ziwashe upya baada ya kuwasha hili."
+
+#: crates/junc-gui/ui/screens/settings.slint
 msgid "About"
 msgstr "Kuhusu"
 

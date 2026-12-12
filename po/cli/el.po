@@ -767,6 +767,14 @@ msgid "Delete “{name}” and its routing"
 msgstr "Διαγραφή «{name}» και της δρομολόγησής του"
 
 #: crates/junc-ipc/src/plan.rs
+msgid "Show Junctions to JACK apps as inputs"
+msgstr "Εμφάνιση των Junctions στις εφαρμογές JACK ως εισόδων"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop showing Junctions to JACK apps"
+msgstr "Διακοπή εμφάνισης των Junctions στις εφαρμογές JACK"
+
+#: crates/junc-ipc/src/plan.rs
 msgid "No changes"
 msgstr "Καμία αλλαγή"
 
@@ -851,3 +859,11 @@ msgstr "Ηχογραφείται από:"
 #, rust-format
 msgid "{app} on inputs {inputs}"
 msgstr "{app} στις εισόδους {inputs}"
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps see every Junction as an input."
+msgstr "Οι εφαρμογές JACK βλέπουν κάθε Junction ως είσοδο."
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps do not see Junctions."
+msgstr "Οι εφαρμογές JACK δεν βλέπουν τα Junctions."

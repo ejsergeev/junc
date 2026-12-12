@@ -335,6 +335,10 @@ export global View {
     in-out property <bool> service-known;
     in-out property <bool> start-at-login;
     in-out property <bool> follow-theme: true;
+    // Junctions shown to JACK apps (REAPER) as inputs (`jack_ports`);
+    // known once juncd described itself.
+    in-out property <bool> jack-ports;
+    in property <bool> jack-ports-known;
     // Board 31: the language follows Omarchy, or the one picked; its own
     // name; the picker.
     in-out property <bool> follow-language: true;
@@ -507,6 +511,7 @@ export global View {
     callback open-settings();
     callback start-at-login-changed(bool);
     callback follow-theme-changed(bool);
+    callback jack-ports-changed(bool);
     // Show Listen / Hide Listen, kept for the next start.
     callback show-listen-changed(bool);
     callback show-tray-changed(bool);

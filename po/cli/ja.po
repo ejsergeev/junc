@@ -886,6 +886,14 @@ msgid "Delete “{name}” and its routing"
 msgstr "「{name}」とそのルーティングを削除"
 
 #: crates/junc-ipc/src/plan.rs
+msgid "Show Junctions to JACK apps as inputs"
+msgstr "JACK アプリにジャンクションを入力として表示"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop showing Junctions to JACK apps"
+msgstr "JACK アプリへのジャンクションの表示をやめる"
+
+#: crates/junc-ipc/src/plan.rs
 msgid "No changes"
 msgstr "変更なし"
 
@@ -970,3 +978,11 @@ msgstr "録音中のアプリ:"
 #, rust-format
 msgid "{app} on inputs {inputs}"
 msgstr "{app}（入力 {inputs}）"
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps see every Junction as an input."
+msgstr "JACK アプリにはすべてのジャンクションが入力として見えます。"
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps do not see Junctions."
+msgstr "JACK アプリにはジャンクションが見えません。"

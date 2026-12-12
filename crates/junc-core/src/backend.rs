@@ -19,6 +19,9 @@ pub enum Role {
     ListenGain,
     /// A link.
     Link,
+    /// A Junction's JACK port (`jack_ports`): a loopback whose output
+    /// JACK apps take for a sound card's capture port.
+    JackPort,
 }
 
 impl Role {
@@ -30,6 +33,7 @@ impl Role {
             Self::InputGain => "input-gain",
             Self::ListenGain => "listen-gain",
             Self::Link => "link",
+            Self::JackPort => "jack-port",
         }
     }
 }
@@ -106,6 +110,124 @@ pub fn channel_positions(n: u8) -> Vec<String> {
         1 => vec!["MONO".into()],
         2 => vec!["FL".into(), "FR".into()],
         n => (0..n).map(|i| format!("AUX{i}")).collect(),
+    }
+}
+
+/// A Junction's JACK port (`jack_ports`, owner 2026-12-12, "as Loopback").
+///
+/// JACK apps such as REAPER connect only ports marked physical, and
+/// PipeWire marks a node's ports physical (`node.physical`) only when they
+/// are not monitor ports; a Junction's capture ports are its null sink's
+/// monitor. So a loopback reads the Junction and plays it out of plain
+/// output ports marked physical: JACK lists them after the cards (they
+/// carry no `priority.session`) as `JUNC <name>:output_FL`.
+///
+/// PipeWire has no loopback factory, so pipewire-pulse hosts it
+/// (`module-loopback`): it outlives juncd's restarts and upgrades, as the
+/// Junction's own nodes do, and JACK apps keep their connections. Its
+/// playback node carries `pulse.module.id`; destroying it unloads the
+/// module and its capture node with it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct JackPortSpec {
+    /// `node.name` of the playback node JACK apps see (`junc.<id>.jack`).
+    pub name: String,
+    /// `node.name` of the Junction source it reads.
+    pub source: String,
+    /// `node.description`: the JACK client name (`JUNC <name>`).
+    pub description: String,
+    /// Channel count, the Bus's.
+    pub channels: u8,
+    /// Junction id (`junc.junction`).
+    pub junction: String,
+}
+
+impl JackPortSpec {
+    /// `node.name` of the capture node reading the Junction.
+    pub fn capture_name(&self) -> String {
+        format!("{}.in", self.name)
+    }
+
+    /// Tags shared by both nodes.
+    fn tags(&self) -> Vec<(&'static str, String)> {
+        vec![
+            ("junc.managed", "true".to_owned()),
+            ("junc.schema", "1".to_owned()),
+            ("junc.junction", self.junction.clone()),
+            ("junc.role", Role::JackPort.as_str().to_owned()),
+            ("junc.ref", "jack".to_owned()),
+        ]
+    }
+
+    /// The playback node's properties.
+    pub fn playback_props(&self) -> Props {
+        let mut p = vec![
+            ("node.name", self.name.clone()),
+            ("node.description", self.description.clone()),
+            // Plain output ports, marked physical: what JACK apps connect.
+            ("node.physical", "true".to_owned()),
+            // Never to the speakers: only JACK apps take it.
+            ("node.autoconnect", "false".to_owned()),
+            ("node.dont-reconnect", "true".to_owned()),
+        ];
+        p.extend(self.tags());
+        p.into_iter().collect()
+    }
+
+    /// The capture node's properties.
+    pub fn capture_props(&self) -> Props {
+        let mut p = vec![
+            ("node.name", self.capture_name()),
+            ("node.description", self.description.clone()),
+            // It never keeps the Junction running by itself.
+            ("node.passive", "true".to_owned()),
+            ("node.dont-reconnect", "true".to_owned()),
+        ];
+        p.extend(self.tags());
+        p.into_iter().collect()
+    }
+
+    /// `pactl load-module` arguments.
+    pub fn pulse_args(&self) -> Vec<String> {
+        let proplist = |p: &Props| {
+            let items: Vec<String> = p
+                .iter()
+                .map(|(k, v)| format!("{k}=\"{}\"", v.replace(['"', '\\'], "")))
+                .collect();
+            items.join(" ")
+        };
+        let map: Vec<String> = channel_positions(self.channels)
+            .iter()
+            .map(|p| pulse_position(p))
+            .collect();
+        vec![
+            "load-module".to_owned(),
+            "module-loopback".to_owned(),
+            format!("source={}", self.source),
+            "source_dont_move=true".to_owned(),
+            "sink_dont_move=true".to_owned(),
+            format!("channels={}", self.channels),
+            format!("channel_map={}", map.join(",")),
+            format!(
+                "source_output_properties='{}'",
+                proplist(&self.capture_props())
+            ),
+            format!(
+                "sink_input_properties='{}'",
+                proplist(&self.playback_props())
+            ),
+        ]
+    }
+}
+
+/// PulseAudio's name of a PipeWire channel position.
+fn pulse_position(p: &str) -> String {
+    match p {
+        "MONO" => "mono".to_owned(),
+        "FL" => "front-left".to_owned(),
+        "FR" => "front-right".to_owned(),
+        aux => aux
+            .strip_prefix("AUX")
+            .map_or_else(|| aux.to_lowercase(), |n| format!("aux{n}")),
     }
 }
 
@@ -225,6 +347,9 @@ pub enum Action {
         /// Profile name, for logs and plans.
         profile: String,
     },
+    /// Create a Junction's JACK port (`jack_ports`); [`Action::DestroyNode`]
+    /// on its playback node removes it.
+    CreateJackPort(JackPortSpec),
 }
 
 impl fmt::Display for Action {
@@ -256,6 +381,11 @@ impl fmt::Display for Action {
             Self::SetDeviceProfile {
                 device, profile, ..
             } => write!(f, "switch device {device} to the {profile} profile"),
+            Self::CreateJackPort(p) => write!(
+                f,
+                "create JACK port {} for {} ({} ch)",
+                p.description, p.source, p.channels
+            ),
         }
     }
 }
@@ -422,7 +552,59 @@ impl Backend for MockBackend {
                         "refusing to destroy foreign node {node}"
                     )));
                 }
+                // A JACK port's module goes as a whole, both its nodes.
+                let module = n.props.get("pulse.module.id").map(str::to_owned);
                 self.remove_node(*node);
+                if let Some(m) = module {
+                    let with: Vec<u32> = self
+                        .graph
+                        .nodes
+                        .values()
+                        .filter(|o| o.props.get("pulse.module.id") == Some(m.as_str()))
+                        .map(|o| o.id)
+                        .collect();
+                    for o in with {
+                        self.remove_node(o);
+                    }
+                }
+            }
+            Action::CreateJackPort(spec) => {
+                let module = self.id().to_string();
+                let mut play = spec.playback_props();
+                play.set("media.class", "Stream/Output/Audio");
+                play.set("pulse.module.id", module.clone());
+                let mut cap = spec.capture_props();
+                cap.set("media.class", "Stream/Input/Audio");
+                cap.set("pulse.module.id", module.clone());
+                self.add_node(play, spec.channels);
+                let cap = self.add_node(cap, spec.channels);
+                // pipewire-pulse links the capture node to the Junction
+                // (links not tagged ours).
+                let source = self
+                    .graph
+                    .nodes
+                    .values()
+                    .find(|n| n.name() == spec.source)
+                    .map(|n| n.id);
+                if let Some(source) = source {
+                    let ports = |node: u32, dir: Direction| -> Vec<u32> {
+                        let mut v: Vec<&Port> = self
+                            .graph
+                            .ports
+                            .values()
+                            .filter(|p| p.node == node && p.direction == dir)
+                            .collect();
+                        v.sort_by_key(|p| p.index);
+                        v.into_iter().map(|p| p.id).collect()
+                    };
+                    let pairs: Vec<(u32, u32)> = ports(source, Direction::Out)
+                        .into_iter()
+                        .zip(ports(cap, Direction::In))
+                        .collect();
+                    for (o, i) in pairs {
+                        self.add_foreign_link(o, i);
+                    }
+                }
             }
             Action::CreateLink(spec) => {
                 for (port, dir) in [

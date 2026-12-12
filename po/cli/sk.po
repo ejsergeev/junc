@@ -772,6 +772,14 @@ msgid "Delete “{name}” and its routing"
 msgstr "Odstrániť „{name}“ a jeho smerovanie"
 
 #: crates/junc-ipc/src/plan.rs
+msgid "Show Junctions to JACK apps as inputs"
+msgstr "Zobrazovať Junctions aplikáciám JACK ako vstupy"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop showing Junctions to JACK apps"
+msgstr "Prestať zobrazovať Junctions aplikáciám JACK"
+
+#: crates/junc-ipc/src/plan.rs
 msgid "No changes"
 msgstr "Žiadne zmeny"
 
@@ -856,3 +864,11 @@ msgstr "Nahráva:"
 #, rust-format
 msgid "{app} on inputs {inputs}"
 msgstr "{app} na vstupoch {inputs}"
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps see every Junction as an input."
+msgstr "Aplikácie JACK vidia každú Junction ako vstup."
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps do not see Junctions."
+msgstr "Aplikácie JACK nevidia Junctions."

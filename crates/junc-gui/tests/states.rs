@@ -803,6 +803,16 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     assert!(!view.get_start_at_login());
     view.invoke_follow_theme_changed(false);
     assert!(!view.get_follow_theme());
+    // Junctions shown to JACK apps: juncd's config, off by default.
+    assert!(view.get_jack_ports_known());
+    assert!(!view.get_jack_ports());
+    let jack = ElementHandle::find_by_accessible_label(&w, "Show Junctions to JACK apps")
+        .find(|e| e.accessible_role() == Some(AccessibleRole::Switch))
+        .expect("the JACK switch");
+    jack.invoke_accessible_default_action();
+    settle();
+    assert!(mock.config().expect("config").jack_ports);
+    assert!(view.get_jack_ports());
     // Show icon in tray: off leaves no tray, so closing would quit.
     assert!(view.get_show_tray());
     view.invoke_show_tray_changed(false);

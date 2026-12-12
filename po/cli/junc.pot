@@ -489,6 +489,14 @@ msgid "{app} on inputs {inputs}"
 msgstr ""
 
 #: crates/junc-cli/src/main.rs
+msgid "JACK apps see every Junction as an input."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps do not see Junctions."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
 #, rust-format
 msgid "'{t}' is not a volume."
 msgstr ""
@@ -988,6 +996,14 @@ msgstr ""
 #: crates/junc-ipc/src/plan.rs
 #, rust-format
 msgid "Delete “{name}” and its routing"
+msgstr ""
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Show Junctions to JACK apps as inputs"
+msgstr ""
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop showing Junctions to JACK apps"
 msgstr ""
 
 #: crates/junc-ipc/src/plan.rs

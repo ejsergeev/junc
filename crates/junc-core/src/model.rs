@@ -33,6 +33,11 @@ pub fn gain(percent: u16) -> f32 {
 pub struct Config {
     /// Config schema version. This build reads 0 (migrated) and 1.
     pub schema: u32,
+    /// Show every Junction to JACK apps (REAPER, Ardour) as a hardware
+    /// input: a `JUNC <name>` capture port they list and connect like a
+    /// sound card's. Needs pipewire-pulse. Off by default.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub jack_ports: bool,
     /// Junctions and Cables, in the order the sidebar shows them.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub junction: Vec<Junction>,
@@ -68,6 +73,7 @@ impl Default for Config {
     fn default() -> Self {
         Self {
             schema: SCHEMA_VERSION,
+            jack_ports: false,
             junction: Vec::new(),
         }
     }

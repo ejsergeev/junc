@@ -59,6 +59,9 @@ pub enum Command {
     /// Board 24: import these setups, each as a Cable or not
     /// (`junc import ID… --as …`).
     Import(Vec<(String, bool)>),
+    /// Junctions shown to JACK apps as inputs, or not (`jack_ports`,
+    /// `GetConfig` → `Apply`).
+    JackPorts(bool),
 }
 
 /// Where the window sends requests: juncd, or a scenario's mock.
@@ -351,6 +354,29 @@ async fn run(conn: &zbus::Connection, command: &Command) -> Result<(), String> {
                 if !edits::apply(&mut config, id, edit) {
                     return Err(format!("{id} changed meanwhile"));
                 }
+                let (next, _) = store
+                    .update(None, config)
+                    .map_err(|d| format!("{} diagnostics", d.len()))?;
+                match daemon.apply(&next, revision).await {
+                    Ok(_) => return Ok(()),
+                    Err(e) if error_body(&e).code == CONFLICT => {}
+                    Err(e) => return Err(text(e)),
+                }
+            }
+            return Err("the config kept changing".to_owned());
+        }
+        Command::JackPorts(on) => {
+            let daemon = DaemonProxy::builder(conn)
+                .cache_properties(zbus::proxy::CacheProperties::No)
+                .build()
+                .await
+                .map_err(text)?;
+            for _ in 0..3 {
+                let (current, revision) = daemon.get_config().await.map_err(text)?;
+                let mut store = Store::open(&current, "junctions.toml")
+                    .map_err(|d| format!("{} diagnostics", d.len()))?;
+                let mut config = store.config().clone();
+                config.jack_ports = *on;
                 let (next, _) = store
                     .update(None, config)
                     .map_err(|d| format!("{} diagnostics", d.len()))?;

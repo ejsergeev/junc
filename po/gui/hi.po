@@ -1091,6 +1091,18 @@ msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
 msgstr "omarchy-theme-set से रंग बदलता है। बंद: JUNC की अपनी थीम।"
 
 #: crates/junc-gui/ui/screens/settings.slint
+msgid "Recording apps"
+msgstr "रिकॉर्डिंग ऐप्स"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show Junctions to JACK apps"
+msgstr "JACK ऐप्स को Junctions दिखाएँ"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "REAPER and Ardour list each Junction as a sound card input, after your cards. Restart them after turning this on."
+msgstr "REAPER और Ardour हर Junction को आपके कार्ड के बाद साउंड कार्ड इनपुट के रूप में दिखाते हैं। इसे चालू करने के बाद उन्हें फिर से शुरू करें।"
+
+#: crates/junc-gui/ui/screens/settings.slint
 msgid "About"
 msgstr "परिचय"
 

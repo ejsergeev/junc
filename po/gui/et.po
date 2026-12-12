@@ -1091,6 +1091,18 @@ msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
 msgstr "Värvib ümber omarchy-theme-set abil. Väljas: JUNCi oma teema."
 
 #: crates/junc-gui/ui/screens/settings.slint
+msgid "Recording apps"
+msgstr "Salvestusrakendused"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show Junctions to JACK apps"
+msgstr "Näita Junctioneid JACK-rakendustele"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "REAPER and Ardour list each Junction as a sound card input, after your cards. Restart them after turning this on."
+msgstr "REAPER ja Ardour näitavad iga Junctionit helikaardi sisendina pärast sinu kaarte. Taaskäivita need pärast selle sisselülitamist."
+
+#: crates/junc-gui/ui/screens/settings.slint
 msgid "About"
 msgstr "Teave"
 

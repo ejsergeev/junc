@@ -762,6 +762,14 @@ msgid "Delete “{name}” and its routing"
 msgstr "“{name}” 및 라우팅 삭제"
 
 #: crates/junc-ipc/src/plan.rs
+msgid "Show Junctions to JACK apps as inputs"
+msgstr "JACK 앱에 Junction을 입력으로 표시"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop showing Junctions to JACK apps"
+msgstr "JACK 앱에 Junction 표시 중지"
+
+#: crates/junc-ipc/src/plan.rs
 msgid "No changes"
 msgstr "변경 사항 없음"
 
@@ -846,3 +854,11 @@ msgstr "녹음 중인 앱:"
 #, rust-format
 msgid "{app} on inputs {inputs}"
 msgstr "{app}(입력 {inputs})"
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps see every Junction as an input."
+msgstr "JACK 앱에서 모든 Junction이 입력으로 보입니다."
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps do not see Junctions."
+msgstr "JACK 앱에서 Junction이 보이지 않습니다."

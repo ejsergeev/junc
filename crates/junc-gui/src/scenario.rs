@@ -852,6 +852,7 @@ impl Mock {
             Command::Edit { junction, edit } => {
                 edits::apply(c, junction, edit);
             }
+            Command::JackPorts(on) => c.jack_ports = *on,
             Command::Create { name } => {
                 // As juncd's CreateJunction: an id from the name, unique.
                 let base = junc_core::config::slugify(name);
@@ -924,6 +925,7 @@ fn settle(config: &Config, graph: Graph, state: &str) -> Describe {
         },
         candidates: view::candidates(g),
         devices: view::devices(g),
+        jack_ports: config.jack_ports,
     }
 }
 

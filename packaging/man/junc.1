@@ -607,6 +607,17 @@ Check a config file without applying it (default: the one in use)
 .fi
 .PP
 Open the config in $VISUAL or $EDITOR, then check it
+.SS junc config jack\-ports
+.nf
+\fBjunc config jack\-ports [OPTIONS] [STATE]\fR
+.fi
+.PP
+Show every Junction to JACK apps (REAPER, Ardour) as a sound card input (\fBon\fR), or not (\fBoff\fR); without a state, print it. Needs pipewire\-pulse
+.RS
+.TP
+\fISTATE\fR
+
+.RE
 .SS junc apply
 .nf
 \fBjunc apply [OPTIONS] <FILE>\fR

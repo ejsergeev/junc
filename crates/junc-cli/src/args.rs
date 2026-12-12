@@ -287,6 +287,13 @@ pub enum ConfigCmd {
     Validate { file: Option<PathBuf> },
     /// Open the config in $VISUAL or $EDITOR, then check it.
     Edit,
+    /// Show every Junction to JACK apps (REAPER, Ardour) as a sound card
+    /// input (`on`), or not (`off`); without a state, print it. Needs
+    /// pipewire-pulse.
+    JackPorts {
+        #[arg(value_parser = ["on", "off"])]
+        state: Option<String>,
+    },
 }
 
 #[derive(Debug, Subcommand)]

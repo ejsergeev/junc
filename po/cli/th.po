@@ -762,6 +762,14 @@ msgid "Delete “{name}” and its routing"
 msgstr "ลบ “{name}” และการกำหนดเส้นทางของมัน"
 
 #: crates/junc-ipc/src/plan.rs
+msgid "Show Junctions to JACK apps as inputs"
+msgstr "แสดง Junction ให้แอป JACK เป็นอินพุต"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop showing Junctions to JACK apps"
+msgstr "หยุดแสดง Junction ให้แอป JACK"
+
+#: crates/junc-ipc/src/plan.rs
 msgid "No changes"
 msgstr "ไม่มีการเปลี่ยนแปลง"
 
@@ -846,3 +854,11 @@ msgstr "บันทึกโดย:"
 #, rust-format
 msgid "{app} on inputs {inputs}"
 msgstr "{app} ที่อินพุต {inputs}"
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps see every Junction as an input."
+msgstr "แอป JACK เห็นทุก Junction เป็นอินพุต"
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps do not see Junctions."
+msgstr "แอป JACK ไม่เห็น Junction"

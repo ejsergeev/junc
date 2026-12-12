@@ -59,6 +59,30 @@ struct Done {
     text: String,
 }
 
+/// `junc config jack-ports [on|off]`: Junctions shown to JACK apps.
+fn jack_ports(state: Option<&str>) -> Result<Done> {
+    let c = Client::connect()?;
+    let (on, rev) = match state {
+        None => {
+            let (config, rev) = c.config()?;
+            (config.jack_ports, rev)
+        }
+        Some(s) => {
+            let on = s == "on";
+            c.edit(|cfg| {
+                cfg.jack_ports = on;
+                Ok(on)
+            })?
+        }
+    };
+    let text = if on {
+        trf("JACK apps see every Junction as an input.", &[])
+    } else {
+        trf("JACK apps do not see Junctions.", &[])
+    };
+    Ok(done(rev, json!({ "jack_ports": on }), text))
+}
+
 fn done(revision: u64, data: Value, text: String) -> Done {
     Done {
         revision: Some(revision),
@@ -304,6 +328,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
                 }
                 validate(&path)
             }
+            ConfigCmd::JackPorts { state } => jack_ports(state.as_deref()),
         };
     }
     let c = Client::connect()?;

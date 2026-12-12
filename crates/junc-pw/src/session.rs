@@ -68,6 +68,10 @@ struct State {
     /// Round trip issued right after binding the metadata: its properties
     /// all arrive before it completes.
     md_sync: Option<pw::spa::utils::result::AsyncSeq>,
+    /// JACK ports asked of pipewire-pulse, by playback node name, and
+    /// when: one not seen yet is not asked again for a while (its nodes
+    /// appear only once pactl and pipewire-pulse are done).
+    jack_requested: HashMap<String, std::time::Instant>,
     outcome: Outcome,
 }
 
@@ -130,6 +134,7 @@ fn serve(
         awaiting_info: std::collections::HashSet::new(),
         default_md: None,
         md_sync: None,
+        jack_requested: HashMap::new(),
         outcome: Outcome::Running,
     }));
 
@@ -704,6 +709,21 @@ fn apply(
             let pod = profile_pod(*index)?;
             proxy.set_param(pw::spa::param::ParamType::Profile, 0, pod_ref(&pod)?);
         }
+        Action::CreateJackPort(spec) => {
+            let mut s = st.borrow_mut();
+            let seen = s.graph.nodes.values().any(|n| n.name() == spec.name);
+            let now = std::time::Instant::now();
+            if !seen
+                && s.jack_requested
+                    .get(&spec.name)
+                    .is_some_and(|t| now.duration_since(*t) < JACK_PORT_WAIT)
+            {
+                return Ok(());
+            }
+            s.jack_requested.insert(spec.name.clone(), now);
+            drop(s);
+            load_jack_port(spec)?;
+        }
         Action::SetTarget { node, target, .. } => {
             let s = st.borrow();
             let Some((_, md)) = &s.default_md else {
@@ -732,6 +752,35 @@ fn apply(
             }
         }
     }
+    Ok(())
+}
+
+/// How long a JACK port asked of pipewire-pulse may take to appear before
+/// it is asked again.
+const JACK_PORT_WAIT: std::time::Duration = std::time::Duration::from_secs(5);
+
+/// Asks pipewire-pulse for a Junction's JACK port (`pactl load-module
+/// module-loopback`), without waiting: the PipeWire loop keeps running,
+/// and the port's nodes arrive in a later snapshot. A failure is logged.
+fn load_jack_port(spec: &junc_core::backend::JackPortSpec) -> Result<(), String> {
+    let child = std::process::Command::new("pactl")
+        .args(spec.pulse_args())
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .map_err(|e| format!("cannot run pactl for the JACK port (install libpulse): {e}"))?;
+    let name = spec.name.clone();
+    std::thread::spawn(move || {
+        if let Ok(out) = child.wait_with_output()
+            && !out.status.success()
+        {
+            eprintln!(
+                "junc-pw: pipewire-pulse refused JACK port {name}: {}",
+                String::from_utf8_lossy(&out.stderr).trim()
+            );
+        }
+    });
     Ok(())
 }
 

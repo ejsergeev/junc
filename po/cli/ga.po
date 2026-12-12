@@ -782,6 +782,14 @@ msgid "Delete “{name}” and its routing"
 msgstr "Scrios “{name}” agus a ródú"
 
 #: crates/junc-ipc/src/plan.rs
+msgid "Show Junctions to JACK apps as inputs"
+msgstr "Taispeáin Junctions d'aipeanna JACK mar ionchuir"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop showing Junctions to JACK apps"
+msgstr "Stop Junctions a thaispeáint d'aipeanna JACK"
+
+#: crates/junc-ipc/src/plan.rs
 msgid "No changes"
 msgstr "Gan athruithe"
 
@@ -866,3 +874,11 @@ msgstr "Á thaifeadadh ag:"
 #, rust-format
 msgid "{app} on inputs {inputs}"
 msgstr "{app} ar ionchuir {inputs}"
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps see every Junction as an input."
+msgstr "Feiceann aipeanna JACK gach Junction mar ionchur."
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps do not see Junctions."
+msgstr "Ní fheiceann aipeanna JACK Junctions."

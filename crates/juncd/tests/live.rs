@@ -828,6 +828,106 @@ fn a_jack_app_hears_a_junction_on_the_inputs_it_names() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+fn jack_ports_config(on: bool) -> String {
+    format!(
+        "schema = 1\n{}[[junction]]\nid = \"grabber\"\nname = \"Grabber\"\n",
+        if on { "jack_ports = true\n" } else { "" }
+    )
+}
+
+/// JACK's physical capture ports (`jack_lsp -p`), as REAPER finds them.
+fn jack_physical_outputs() -> Vec<String> {
+    let out = Command::new("pw-jack")
+        .args(["jack_lsp", "-p"])
+        .output()
+        .expect("pw-jack jack_lsp");
+    let text = String::from_utf8_lossy(&out.stdout).into_owned();
+    let lines: Vec<&str> = text.lines().collect();
+    lines
+        .chunks(2)
+        .filter(|c| {
+            c.get(1)
+                .is_some_and(|f| f.contains("output") && f.contains("physical"))
+        })
+        .map(|c| c[0].trim().to_owned())
+        .collect()
+}
+
+/// Owner, 2026-12-12 ("as Loopback"): with `jack_ports` a Junction shows
+/// to JACK apps as a sound card's capture ports, which REAPER connects by
+/// itself; a juncd restart keeps the same port (pipewire-pulse holds it);
+/// off, it goes.
+#[test]
+fn jack_ports_show_a_junction_to_jack_apps_as_hardware() {
+    if !enabled() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("juncd-jackports-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("tmp dir");
+    let (d, log) = run_juncd(&dir, "jp", &jack_ports_config(true));
+    let (tx, rx) = channel();
+    let _observer = PwBackend::spawn(move |e| {
+        let _ = tx.send(e);
+    })
+    .expect("observer");
+    let mut g = Graph::default();
+    let port = |g: &Graph| {
+        g.node_by_name("junc.grabber.jack")
+            .filter(|n| n.is_junc() && n.props.flag("node.physical"))
+            .map(|n| n.id)
+    };
+    let first = wait_for(&rx, &mut g, Duration::from_secs(10), |g| port(g).is_some())
+        .and_then(|_| port(&g));
+    assert!(first.is_some(), "no JACK port for Grabber\n{}", read(&log));
+    // Its ports come a moment after the node.
+    let want = ["JUNC Grabber:output_FL", "JUNC Grabber:output_FR"];
+    let mut ports = Vec::new();
+    for _ in 0..50 {
+        ports = jack_physical_outputs();
+        if want.iter().all(|w| ports.iter().any(|p| p == w)) {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
+    assert!(
+        want.iter().all(|w| ports.iter().any(|p| p == w)),
+        "JACK does not list it as hardware: {ports:?}\n{}\n{:?}",
+        read(&log),
+        Command::new("pw-jack").args(["jack_lsp", "-p"]).output()
+    );
+    // A juncd restart keeps it, and makes no second one.
+    drop(d);
+    let (d, log) = run_juncd(&dir, "jp", &jack_ports_config(true));
+    // Its rounds settle: the latest graph after three quiet seconds.
+    let _ = wait_for(&rx, &mut g, Duration::from_secs(3), |_| false);
+    let copies = g
+        .nodes
+        .values()
+        .filter(|n| n.name() == "junc.grabber.jack")
+        .count();
+    assert_eq!(copies, 1, "{}", read(&log));
+    assert_eq!(port(&g), first, "the same port, kept\n{}", read(&log));
+    // Off: it goes.
+    std::fs::write(dir.join("jp.toml"), jack_ports_config(false)).expect("hand edit");
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(10), |g| g
+            .node_by_name("junc.grabber.jack")
+            .is_none()
+            && g.node_by_name("junc.grabber.jack.in").is_none())
+        .is_some(),
+        "the JACK port stayed\n{}",
+        read(&log)
+    );
+    assert!(
+        jack_physical_outputs()
+            .iter()
+            .all(|p| !p.starts_with("JUNC "))
+    );
+    drop(d);
+    clean(&dir, &rx, &mut g);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// V12 (B30): an app that records from the default microphone, as Zoom in
 /// Chromium does whatever it picked, records the Junction instead, bit-exact;
 /// without `mic_for` it gets its own microphone back.

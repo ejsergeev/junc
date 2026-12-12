@@ -925,10 +925,11 @@ Find, check or edit the config file
 Usage: junc config [OPTIONS] <COMMAND>
 
 Commands:
-  path      Print where the config file is
-  validate  Check a config file without applying it (default: the one in use)
-  edit      Open the config in $VISUAL or $EDITOR, then check it
-  help      Print this message or the help of the given subcommand(s)
+  path        Print where the config file is
+  validate    Check a config file without applying it (default: the one in use)
+  edit        Open the config in $VISUAL or $EDITOR, then check it
+  jack-ports  Show every Junction to JACK apps (REAPER, Ardour) as a sound card input (`on`), or not (`off`); without a state, print it. Needs pipewire-pulse
+  help        Print this message or the help of the given subcommand(s)
 
 Options:
       --json         Print one JSON document instead of text
@@ -977,6 +978,24 @@ Options:
 Open the config in $VISUAL or $EDITOR, then check it
 
 Usage: junc config edit [OPTIONS]
+
+Options:
+      --json         Print one JSON document instead of text
+  -q, --quiet        Print nothing on success
+      --no-color     Do not color the output
+      --lang <CODE>  Language for messages (e.g. de, pt_BR)
+  -h, --help         Print help
+```
+
+### `junc config jack-ports`
+
+```text
+Show every Junction to JACK apps (REAPER, Ardour) as a sound card input (`on`), or not (`off`); without a state, print it. Needs pipewire-pulse
+
+Usage: junc config jack-ports [OPTIONS] [STATE]
+
+Arguments:
+  [STATE]  [possible values: on, off]
 
 Options:
       --json         Print one JSON document instead of text

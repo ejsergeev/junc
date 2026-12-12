@@ -767,6 +767,14 @@ msgid "Delete “{name}” and its routing"
 msgstr "Eyða „{name}“ og beiningu þess"
 
 #: crates/junc-ipc/src/plan.rs
+msgid "Show Junctions to JACK apps as inputs"
+msgstr "Sýna JACK-forritum Junctions sem inntök"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop showing Junctions to JACK apps"
+msgstr "Hætta að sýna JACK-forritum Junctions"
+
+#: crates/junc-ipc/src/plan.rs
 msgid "No changes"
 msgstr "Engar breytingar"
 
@@ -851,3 +859,11 @@ msgstr "Tekið upp af:"
 #, rust-format
 msgid "{app} on inputs {inputs}"
 msgstr "{app} á inntökum {inputs}"
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps see every Junction as an input."
+msgstr "JACK-forrit sjá hverja Junction sem inntak."
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps do not see Junctions."
+msgstr "JACK-forrit sjá ekki Junctions."

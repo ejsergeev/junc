@@ -6,6 +6,7 @@ edits it. The full JSON Schema: `junc schema`.
 
 ```toml
 schema = 1
+jack_ports = true            # optional: JACK apps (REAPER) list every Junction as a card input
 
 [[junction]]
 id = "zoom-mic"              # stable id: lowercase letters, digits, "-"
@@ -75,7 +76,12 @@ browser sharing a tab's sound keeps that stream as it is.
 
 Ask the user before adding an app: it changes what the app records.
 
-A JACK app (a DAW such as REAPER or Ardour on pipewire-jack) is not moved
+A JACK app (a DAW such as REAPER or Ardour on pipewire-jack) lists only
+sound cards. The simple way: `junc config jack-ports on` (top-level
+`jack_ports = true`) shows every Junction to JACK apps as a card's input,
+`JUNC <name>`, after the real cards; the user restarts the DAW and picks
+it on a track. Needs pipewire-pulse. To pin a Junction to given inputs
+instead: a JACK app is not moved
 by WirePlumber and has no `binary`: name it as it shows (`REAPER`), and
 JUNC links the Junction into its input ports itself. `inputs` picks which
 (numbers from 1; Bus channels 1, 2… go to them in order); without it, its

@@ -52,7 +52,7 @@ check() {
 package_junc() {
   pkgdesc='Audio routing for PipeWire: Junctions and Cables (daemon and CLI)'
   depends=(gcc-libs glibc libpipewire pipewire wireplumber)
-  optdepends=('pipewire-pulse: route PulseAudio apps'
+  optdepends=('pipewire-pulse: route PulseAudio apps; show Junctions to JACK apps'
               'pipewire-jack: route JACK apps')
   install=junc.install
 

@@ -115,6 +115,9 @@ export component SettingsScreen inherits Rectangle {
     in property <bool> service-known;
     in property <bool> start-at-login;
     in property <bool> follow-theme;
+    // Junctions shown to JACK apps as inputs (owner, 2026-12-12).
+    in property <bool> jack-ports;
+    in property <bool> jack-ports-known;
     // Show icon in tray (owner, 2026-12-01).
     in property <bool> show-tray: true;
     in property <string> language;
@@ -123,6 +126,7 @@ export component SettingsScreen inherits Rectangle {
     in property <bool> can-import;
     callback start-at-login-changed(bool);
     callback follow-theme-changed(bool);
+    callback jack-ports-changed(bool);
     callback show-tray-changed(bool);
     // Board 31: the language.
     in property <bool> follow-language: true;
@@ -304,6 +308,21 @@ export component SettingsScreen inherits Rectangle {
                                 label: @tr("Follow Omarchy theme");
                                 checked: root.follow-theme;
                                 toggled(v) => { root.follow-theme-changed(v); }
+                            }
+                        }
+                    }
+                    Section {
+                        title: @tr("Recording apps");
+                        Row {
+                            first: true;
+                            title: @tr("Show Junctions to JACK apps");
+                            detail: @tr("REAPER and Ardour list each Junction as a sound card input, after your cards. Restart them after turning this on.");
+                            JSwitch {
+                                y: (parent.height - self.height) / 2;
+                                label: @tr("Show Junctions to JACK apps");
+                                enabled: root.jack-ports-known;
+                                checked: root.jack-ports;
+                                toggled(v) => { root.jack-ports-changed(v); }
                             }
                         }
                     }

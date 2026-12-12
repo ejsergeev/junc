@@ -112,6 +112,13 @@ fn action(a: &Action, graph: Option<&Graph>) -> ActionView {
             junction: n.junction.clone(),
             role: n.role.as_str().to_owned(),
         },
+        Action::CreateJackPort(p) => ActionView::CreateNode {
+            node: p.name.clone(),
+            media_class: "Stream/Output/Audio".to_owned(),
+            channels: p.channels,
+            junction: p.junction.clone(),
+            role: junc_core::backend::Role::JackPort.as_str().to_owned(),
+        },
         Action::DestroyNode { node } => ActionView::DestroyNode {
             node: node_name(graph, *node),
             junction: graph
@@ -408,6 +415,13 @@ pub fn summary(old: &Config, new: &Config, graph: Option<&Graph>) -> Vec<String>
         .filter(|o| new.junction.iter().all(|j| j.id != o.id))
     {
         out.push(trf("Delete “{name}” and its routing", &[("name", &o.name)]));
+    }
+    if old.jack_ports != new.jack_ports {
+        out.push(if new.jack_ports {
+            trf("Show Junctions to JACK apps as inputs", &[])
+        } else {
+            trf("Stop showing Junctions to JACK apps", &[])
+        });
     }
     for j in &new.junction {
         match old.junction.iter().find(|o| o.id == j.id) {

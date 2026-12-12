@@ -252,6 +252,7 @@ fn strip_placeholders(name: &str) -> String {
 fn check(p: &Preset) -> Vec<Finding> {
     let cfg = Config {
         schema: SCHEMA_VERSION,
+        jack_ports: false,
         junction: vec![p.junction.clone()],
     };
     let mut out: Vec<Finding> = config::validate(&cfg, Flavor::Preset)

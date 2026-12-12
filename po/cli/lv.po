@@ -772,6 +772,14 @@ msgid "Delete “{name}” and its routing"
 msgstr "Dzēst “{name}” un tā maršrutēšanu"
 
 #: crates/junc-ipc/src/plan.rs
+msgid "Show Junctions to JACK apps as inputs"
+msgstr "Rādīt Junctions JACK lietotnēm kā ievades"
+
+#: crates/junc-ipc/src/plan.rs
+msgid "Stop showing Junctions to JACK apps"
+msgstr "Pārtraukt rādīt Junctions JACK lietotnēm"
+
+#: crates/junc-ipc/src/plan.rs
 msgid "No changes"
 msgstr "Nav izmaiņu"
 
@@ -856,3 +864,11 @@ msgstr "Ieraksta:"
 #, rust-format
 msgid "{app} on inputs {inputs}"
 msgstr "{app} ieejās {inputs}"
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps see every Junction as an input."
+msgstr "JACK lietotnes redz katru Junction kā ievadi."
+
+#: crates/junc-cli/src/main.rs
+msgid "JACK apps do not see Junctions."
+msgstr "JACK lietotnes neredz Junctions."

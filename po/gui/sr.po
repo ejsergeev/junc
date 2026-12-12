@@ -1096,6 +1096,18 @@ msgid "Retints with omarchy-theme-set. Off: use the theme JUNC ships with."
 msgstr "Мења боје помоћу omarchy-theme-set. Искључено: тема која долази уз JUNC."
 
 #: crates/junc-gui/ui/screens/settings.slint
+msgid "Recording apps"
+msgstr "Апликације за снимање"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "Show Junctions to JACK apps"
+msgstr "Прикажи Junction-е JACK апликацијама"
+
+#: crates/junc-gui/ui/screens/settings.slint
+msgid "REAPER and Ardour list each Junction as a sound card input, after your cards. Restart them after turning this on."
+msgstr "REAPER и Ardour приказују сваки Junction као улаз звучне картице, после ваших картица. Поново их покрените након укључивања."
+
+#: crates/junc-gui/ui/screens/settings.slint
 msgid "About"
 msgstr "О програму"
 
