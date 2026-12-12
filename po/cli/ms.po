@@ -364,6 +364,10 @@ msgid "Menu row"
 msgstr "Baris menu"
 
 #: crates/junc-cli/src/human.rs
+msgid "Icon in Omarchy's icon sets"
+msgstr "Ikon dalam set ikon Omarchy"
+
+#: crates/junc-cli/src/human.rs
 msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
 msgstr "Petua: ikat {key} kepada junc-gui dalam ~/.config/hypr/bindings.lua untuk membuka JUNC dari mana-mana."
 
@@ -556,8 +560,8 @@ msgid "no Omarchy settings at {dir}"
 msgstr "tiada tetapan Omarchy di {dir}"
 
 #: crates/junc-cli/src/omarchy.rs
-msgid "Audio routing · JUNC"
-msgstr "Penghalaan audio · JUNC"
+msgid "Audio routing"
+msgstr "Penghalaan audio"
 
 #: crates/junc-cli/src/omarchy.rs
 msgid "cannot find where to add the menu row in {path}"

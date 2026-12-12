@@ -364,6 +364,10 @@ msgid "Menu row"
 msgstr "메뉴 항목"
 
 #: crates/junc-cli/src/human.rs
+msgid "Icon in Omarchy's icon sets"
+msgstr "Omarchy 아이콘 세트의 아이콘"
+
+#: crates/junc-cli/src/human.rs
 msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
 msgstr "팁: ~/.config/hypr/bindings.lua에서 {key}를 junc-gui에 바인딩하면 어디서든 JUNC를 열 수 있습니다."
 
@@ -556,8 +560,8 @@ msgid "no Omarchy settings at {dir}"
 msgstr "{dir}에 Omarchy 설정이 없음"
 
 #: crates/junc-cli/src/omarchy.rs
-msgid "Audio routing · JUNC"
-msgstr "오디오 라우팅 · JUNC"
+msgid "Audio routing"
+msgstr "오디오 라우팅"
 
 #: crates/junc-cli/src/omarchy.rs
 msgid "cannot find where to add the menu row in {path}"

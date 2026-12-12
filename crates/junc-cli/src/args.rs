@@ -233,12 +233,12 @@ pub enum Cmd {
     /// Make the JUNC skill visible to your coding agents, or not.
     #[command(subcommand)]
     Skill(SkillCmd),
-    /// Put JUNC into the Omarchy menu, or take it out.
+    /// Put JUNC into the Omarchy menu and icon sets, or take it out.
     #[command(subcommand)]
     Omarchy(OmarchyCmd),
     /// Remove everything JUNC put in the audio system: stop and disable
     /// juncd, remove its devices and links, give the defaults back, unlink
-    /// the skill, take JUNC out of the Omarchy menu. Your config
+    /// the skill, take JUNC out of the Omarchy menu and icon sets. Your config
     /// stays for a reinstall.
     Teardown {
         /// Do it without asking.
@@ -259,10 +259,11 @@ pub enum SkillCmd {
 
 #[derive(Debug, Subcommand)]
 pub enum OmarchyCmd {
-    /// Add an "Audio routing · JUNC" row under Setup in the Omarchy menu.
-    /// Binds no key: Super+Shift+J is free.
+    /// Add a "JUNC" row (audio routing) under Setup in the Omarchy menu,
+    /// and JUNC's icon to Omarchy's icon sets. Binds no key: Super+Shift+J
+    /// is free.
     Install,
-    /// Remove JUNC's menu row (your own rows stay).
+    /// Remove JUNC's menu row and icons (your own rows and icons stay).
     Uninstall,
     /// Show whether the menu row is there.
     Status,

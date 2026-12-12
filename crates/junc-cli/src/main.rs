@@ -219,11 +219,13 @@ fn offline(cmd: &Cmd) -> Option<Result<Done>> {
                     .map(PathBuf::from)
                     .unwrap_or_default();
                 let config = omarchy::omarchy_config(&home);
-                match sub {
+                let st = match sub {
                     OmarchyCmd::Install => omarchy::install(&config),
                     OmarchyCmd::Uninstall => omarchy::uninstall(&config),
-                    OmarchyCmd::Status => Ok(omarchy::status(&config)),
-                }
+                    OmarchyCmd::Status => return Ok(omarchy::status(&config)),
+                }?;
+                omarchy::redraw_icons(&home);
+                Ok(st)
             };
             match run() {
                 Ok(st) => {
@@ -1051,10 +1053,11 @@ fn teardown(yes: bool, json_mode: bool) -> Result<Done> {
         .and_then(|dir| skill::unlink(&home, &dir))
         .map(|e| json!(e))
         .unwrap_or(Value::Null);
-    // 4. The Omarchy menu row (best effort too).
+    // 4. The Omarchy menu row and icons (best effort too).
     let omarchy = omarchy::uninstall(&omarchy::omarchy_config(&home))
         .map(|e| json!(e))
         .unwrap_or(Value::Null);
+    omarchy::redraw_icons(&home);
     Ok(Done {
         revision: None,
         data: json!({

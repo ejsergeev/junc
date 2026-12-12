@@ -411,7 +411,18 @@ pub fn omarchy(st: &crate::omarchy::Status) -> String {
     } else {
         tr("not installed")
     };
-    let mut out = table(&[vec![tr("Menu row").into_owned(), menu.into_owned()]]);
+    let icons = if st.icons {
+        tr("on")
+    } else {
+        tr("not installed")
+    };
+    let mut out = table(&[
+        vec![tr("Menu row").into_owned(), menu.into_owned()],
+        vec![
+            tr("Icon in Omarchy's icon sets").into_owned(),
+            icons.into_owned(),
+        ],
+    ]);
     if st.menu {
         out.push('\n');
         out.push_str(&trf(

@@ -408,6 +408,10 @@ msgid "Menu row"
 msgstr "Menüeintrag"
 
 #: crates/junc-cli/src/human.rs
+msgid "Icon in Omarchy's icon sets"
+msgstr "Symbol in Omarchys Symbolsätzen"
+
+#: crates/junc-cli/src/human.rs
 #, rust-format
 msgid "Tip: bind {key} to junc-gui in ~/.config/hypr/bindings.lua to open JUNC from anywhere."
 msgstr "Tipp: Belege {key} in ~/.config/hypr/bindings.lua mit junc-gui, um JUNC von überall zu öffnen."
@@ -640,8 +644,8 @@ msgid "no Omarchy settings at {dir}"
 msgstr "keine Omarchy-Einstellungen unter {dir}"
 
 #: crates/junc-cli/src/omarchy.rs
-msgid "Audio routing · JUNC"
-msgstr "Audio-Routing · JUNC"
+msgid "Audio routing"
+msgstr "Audio-Routing"
 
 #: crates/junc-cli/src/omarchy.rs
 #, rust-format

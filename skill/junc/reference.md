@@ -100,8 +100,8 @@ Commands:
   doctor     Check PipeWire, WirePlumber, pipewire-pulse, JACK, the clock, sample rates, the Asahi speakers and juncd
   service    Start juncd at login, or not (`systemctl --user` on juncd.service); `disable` leaves a running juncd running
   skill      Make the JUNC skill visible to your coding agents, or not
-  omarchy    Put JUNC into the Omarchy menu, or take it out
-  teardown   Remove everything JUNC put in the audio system: stop and disable juncd, remove its devices and links, give the defaults back, unlink the skill, take JUNC out of the Omarchy menu. Your config stays for a reinstall
+  omarchy    Put JUNC into the Omarchy menu and icon sets, or take it out
+  teardown   Remove everything JUNC put in the audio system: stop and disable juncd, remove its devices and links, give the defaults back, unlink the skill, take JUNC out of the Omarchy menu and icon sets. Your config stays for a reinstall
   help       Print this message or the help of the given subcommand(s)
 
 Options:
@@ -1155,13 +1155,13 @@ Options:
 ### `junc omarchy`
 
 ```text
-Put JUNC into the Omarchy menu, or take it out
+Put JUNC into the Omarchy menu and icon sets, or take it out
 
 Usage: junc omarchy [OPTIONS] <COMMAND>
 
 Commands:
-  install    Add an "Audio routing · JUNC" row under Setup in the Omarchy menu. Binds no key: Super+Shift+J is free
-  uninstall  Remove JUNC's menu row (your own rows stay)
+  install    Add a "JUNC" row (audio routing) under Setup in the Omarchy menu, and JUNC's icon to Omarchy's icon sets. Binds no key: Super+Shift+J is free
+  uninstall  Remove JUNC's menu row and icons (your own rows and icons stay)
   status     Show whether the menu row is there
   help       Print this message or the help of the given subcommand(s)
 
@@ -1176,7 +1176,7 @@ Options:
 ### `junc omarchy install`
 
 ```text
-Add an "Audio routing · JUNC" row under Setup in the Omarchy menu. Binds no key: Super+Shift+J is free
+Add a "JUNC" row (audio routing) under Setup in the Omarchy menu, and JUNC's icon to Omarchy's icon sets. Binds no key: Super+Shift+J is free
 
 Usage: junc omarchy install [OPTIONS]
 
@@ -1191,7 +1191,7 @@ Options:
 ### `junc omarchy uninstall`
 
 ```text
-Remove JUNC's menu row (your own rows stay)
+Remove JUNC's menu row and icons (your own rows and icons stay)
 
 Usage: junc omarchy uninstall [OPTIONS]
 
@@ -1221,7 +1221,7 @@ Options:
 ### `junc teardown`
 
 ```text
-Remove everything JUNC put in the audio system: stop and disable juncd, remove its devices and links, give the defaults back, unlink the skill, take JUNC out of the Omarchy menu. Your config stays for a reinstall
+Remove everything JUNC put in the audio system: stop and disable juncd, remove its devices and links, give the defaults back, unlink the skill, take JUNC out of the Omarchy menu and icon sets. Your config stays for a reinstall
 
 Usage: junc teardown [OPTIONS]
 

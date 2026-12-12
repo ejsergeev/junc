@@ -104,9 +104,10 @@ immediately; there is no dry run for them.
 
 ## Omarchy
 
-`junc omarchy install` adds an "Audio routing · JUNC" row under Setup in
-the Omarchy menu; `junc omarchy uninstall` takes it out again and
-`junc omarchy status` shows whether it is there. It changes the user's
+`junc omarchy install` adds a "JUNC" row (Audio routing) under Setup in
+the Omarchy menu and JUNC's icon to Omarchy's icon sets (drawn in the
+theme's colours, as Omarchy's own apps); `junc omarchy uninstall` takes
+both out again and `junc omarchy status` shows whether they are there. It changes the user's
 desktop: ask first. JUNC binds no key; if the user wants one, suggest Super+Shift+J
 for `junc-gui` (free in Omarchy's defaults) and let them add it.
 
