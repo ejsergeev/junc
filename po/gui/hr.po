@@ -1072,18 +1072,6 @@ msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits 
 msgstr "Zatvaranjem prozora JUNC ostaje u traci obavijesti. Isključeno: zatvaranjem prozora JUNC se zatvara."
 
 #: crates/junc-gui/ui/screens/settings.slint
-msgid "Default sample rate"
-msgstr "Zadana frekvencija uzorkovanja"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Used for new Junctions and Cables."
-msgstr "Za nove Junctione i kabele."
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Follow PipeWire"
-msgstr "Prati PipeWire"
-
-#: crates/junc-gui/ui/screens/settings.slint
 msgid "Current language: {0}"
 msgstr "Trenutačni jezik: {0}"
 

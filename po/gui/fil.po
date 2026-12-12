@@ -1067,18 +1067,6 @@ msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits 
 msgstr "Kapag isinara ang window, nananatili ang JUNC sa tray. Off: kapag isinara ang window, hihinto ang JUNC."
 
 #: crates/junc-gui/ui/screens/settings.slint
-msgid "Default sample rate"
-msgstr "Default na sample rate"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Used for new Junctions and Cables."
-msgstr "Ginagamit para sa mga bagong Junction at Kable."
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Follow PipeWire"
-msgstr "Sundan ang PipeWire"
-
-#: crates/junc-gui/ui/screens/settings.slint
 msgid "Current language: {0}"
 msgstr "Kasalukuyang wika: {0}"
 

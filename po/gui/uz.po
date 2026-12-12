@@ -1067,18 +1067,6 @@ msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits 
 msgstr "Oyna yopilganda JUNC trayda qoladi. Oʻchiq: oyna yopilsa, JUNC toʻxtaydi."
 
 #: crates/junc-gui/ui/screens/settings.slint
-msgid "Default sample rate"
-msgstr "Standart diskretlash chastotasi"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Used for new Junctions and Cables."
-msgstr "Yangi Junction va kabellar uchun."
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Follow PipeWire"
-msgstr "PipeWire boʻyicha"
-
-#: crates/junc-gui/ui/screens/settings.slint
 msgid "Current language: {0}"
 msgstr "Joriy til: {0}"
 

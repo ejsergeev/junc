@@ -1067,18 +1067,6 @@ msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits 
 msgstr "Tancar la finestra deixa JUNC a la safata. Desactivat: tancar la finestra surt de JUNC."
 
 #: crates/junc-gui/ui/screens/settings.slint
-msgid "Default sample rate"
-msgstr "Freqüència de mostreig predeterminada"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Used for new Junctions and Cables."
-msgstr "S'usa per a noves Junctions i Cables."
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Follow PipeWire"
-msgstr "Segueix PipeWire"
-
-#: crates/junc-gui/ui/screens/settings.slint
 msgid "Current language: {0}"
 msgstr "Idioma actual: {0}"
 

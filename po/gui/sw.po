@@ -1067,18 +1067,6 @@ msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits 
 msgstr "Kufunga dirisha kunaacha JUNC kwenye trei. Imezimwa: kufunga dirisha kunafunga JUNC."
 
 #: crates/junc-gui/ui/screens/settings.slint
-msgid "Default sample rate"
-msgstr "Kiwango chaguomsingi cha sampuli"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Used for new Junctions and Cables."
-msgstr "Hutumika kwa Junction na Kebo mpya."
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Follow PipeWire"
-msgstr "Fuata PipeWire"
-
-#: crates/junc-gui/ui/screens/settings.slint
 msgid "Current language: {0}"
 msgstr "Lugha ya sasa: {0}"
 

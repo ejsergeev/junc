@@ -1062,18 +1062,6 @@ msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits 
 msgstr "Đóng cửa sổ thì JUNC vẫn ở khay hệ thống. Tắt: đóng cửa sổ sẽ thoát JUNC."
 
 #: crates/junc-gui/ui/screens/settings.slint
-msgid "Default sample rate"
-msgstr "Tần số lấy mẫu mặc định"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Used for new Junctions and Cables."
-msgstr "Dùng cho Junction và Cáp mới."
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Follow PipeWire"
-msgstr "Theo PipeWire"
-
-#: crates/junc-gui/ui/screens/settings.slint
 msgid "Current language: {0}"
 msgstr "Ngôn ngữ hiện tại: {0}"
 

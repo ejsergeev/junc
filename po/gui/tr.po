@@ -1067,18 +1067,6 @@ msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits 
 msgstr "Pencereyi kapatınca JUNC sistem tepsisinde kalır. Kapalı: pencereyi kapatmak JUNC’tan çıkar."
 
 #: crates/junc-gui/ui/screens/settings.slint
-msgid "Default sample rate"
-msgstr "Varsayılan örnekleme hızı"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Used for new Junctions and Cables."
-msgstr "Yeni Junction'lar ve kablolar için kullanılır."
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Follow PipeWire"
-msgstr "PipeWire'ı izle"
-
-#: crates/junc-gui/ui/screens/settings.slint
 msgid "Current language: {0}"
 msgstr "Geçerli dil: {0}"
 

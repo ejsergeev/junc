@@ -2,7 +2,8 @@
 // Settings (design board 25): General, Appearance and About in the main
 // area; Ctrl+, or the sidebar's gear opens it, Esc or Close leaves it.
 // Rows that later stages build (the language picker, B20; the bug report
-// and the checks, B22; a default sample rate) show greyed.
+// and the checks, B22) show greyed. A default sample rate is not in v1:
+// it was a greyed row (owner, 2026-12-12).
 
 import { Tokens } from "../tokens.slint";
 import { JIcon, Icons } from "../components/icon.slint";
@@ -253,12 +254,6 @@ export component SettingsScreen inherits Rectangle {
                                 checked: root.show-tray;
                                 toggled(v) => { root.show-tray-changed(v); }
                             }
-                        }
-                        Row {
-                            later: true;
-                            title: @tr("Default sample rate");
-                            detail: @tr("Used for new Junctions and Cables.");
-                            Fixed { y: (parent.height - self.height) / 2; text: @tr("Follow PipeWire"); }
                         }
                         Row {
                             title: @tr("Follow Omarchy (Setup > Language)");

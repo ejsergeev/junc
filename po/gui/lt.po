@@ -1072,18 +1072,6 @@ msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits 
 msgstr "Uždarius langą, JUNC lieka dėkle. Išjungta: uždarius langą, JUNC išjungiamas."
 
 #: crates/junc-gui/ui/screens/settings.slint
-msgid "Default sample rate"
-msgstr "Numatytasis diskretizavimo dažnis"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Used for new Junctions and Cables."
-msgstr "Naudojamas naujoms Junction ir kabeliams."
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Follow PipeWire"
-msgstr "Sekti PipeWire"
-
-#: crates/junc-gui/ui/screens/settings.slint
 msgid "Current language: {0}"
 msgstr "Dabartinė kalba: {0}"
 

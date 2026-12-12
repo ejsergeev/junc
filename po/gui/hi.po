@@ -1067,18 +1067,6 @@ msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits 
 msgstr "विंडो बंद करने पर JUNC ट्रे में रहता है। बंद: विंडो बंद करने पर JUNC बंद हो जाता है।"
 
 #: crates/junc-gui/ui/screens/settings.slint
-msgid "Default sample rate"
-msgstr "डिफ़ॉल्ट सैंपल रेट"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Used for new Junctions and Cables."
-msgstr "नए Junctions और केबल के लिए।"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Follow PipeWire"
-msgstr "PipeWire के अनुसार"
-
-#: crates/junc-gui/ui/screens/settings.slint
 msgid "Current language: {0}"
 msgstr "वर्तमान भाषा: {0}"
 

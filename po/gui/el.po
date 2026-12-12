@@ -1067,18 +1067,6 @@ msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits 
 msgstr "Το κλείσιμο του παραθύρου αφήνει το JUNC στην περιοχή ειδοποιήσεων. Ανενεργό: το κλείσιμο του παραθύρου τερματίζει το JUNC."
 
 #: crates/junc-gui/ui/screens/settings.slint
-msgid "Default sample rate"
-msgstr "Προεπιλεγμένος ρυθμός δειγματοληψίας"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Used for new Junctions and Cables."
-msgstr "Για νέα Junctions και καλώδια."
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Follow PipeWire"
-msgstr "Όπως το PipeWire"
-
-#: crates/junc-gui/ui/screens/settings.slint
 msgid "Current language: {0}"
 msgstr "Τρέχουσα γλώσσα: {0}"
 

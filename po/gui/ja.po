@@ -1060,18 +1060,6 @@ msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits 
 msgstr "ウィンドウを閉じても JUNC はトレイに残ります。オフ: ウィンドウを閉じると JUNC を終了します。"
 
 #: crates/junc-gui/ui/screens/settings.slint
-msgid "Default sample rate"
-msgstr "既定のサンプルレート"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Used for new Junctions and Cables."
-msgstr "新しいジャンクションとケーブルに使われます。"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Follow PipeWire"
-msgstr "PipeWire に従う"
-
-#: crates/junc-gui/ui/screens/settings.slint
 msgid "Current language: {0}"
 msgstr "現在の言語: {0}"
 

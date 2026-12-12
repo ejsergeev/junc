@@ -1072,18 +1072,6 @@ msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits 
 msgstr "La închiderea ferestrei, JUNC rămâne în zona de notificare. Oprit: închiderea ferestrei închide JUNC."
 
 #: crates/junc-gui/ui/screens/settings.slint
-msgid "Default sample rate"
-msgstr "Rată de eșantionare implicită"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Used for new Junctions and Cables."
-msgstr "Pentru Junction-uri și cabluri noi."
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Follow PipeWire"
-msgstr "Ca PipeWire"
-
-#: crates/junc-gui/ui/screens/settings.slint
 msgid "Current language: {0}"
 msgstr "Limba actuală: {0}"
 

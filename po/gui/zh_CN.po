@@ -1062,18 +1062,6 @@ msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits 
 msgstr "关闭窗口后 JUNC 留在托盘中。关闭：关闭窗口即退出 JUNC。"
 
 #: crates/junc-gui/ui/screens/settings.slint
-msgid "Default sample rate"
-msgstr "默认采样率"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Used for new Junctions and Cables."
-msgstr "用于新的 Junction 和线缆。"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Follow PipeWire"
-msgstr "跟随 PipeWire"
-
-#: crates/junc-gui/ui/screens/settings.slint
 msgid "Current language: {0}"
 msgstr "当前语言：{0}"
 

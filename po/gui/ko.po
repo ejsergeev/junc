@@ -1062,18 +1062,6 @@ msgid "Closing the window keeps JUNC in the tray. Off: closing the window quits 
 msgstr "창을 닫아도 JUNC가 트레이에 남습니다. 꺼짐: 창을 닫으면 JUNC가 종료됩니다."
 
 #: crates/junc-gui/ui/screens/settings.slint
-msgid "Default sample rate"
-msgstr "기본 샘플레이트"
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Used for new Junctions and Cables."
-msgstr "새 Junction과 케이블에 사용됩니다."
-
-#: crates/junc-gui/ui/screens/settings.slint
-msgid "Follow PipeWire"
-msgstr "PipeWire 따르기"
-
-#: crates/junc-gui/ui/screens/settings.slint
 msgid "Current language: {0}"
 msgstr "현재 언어: {0}"
 
