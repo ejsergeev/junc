@@ -119,3 +119,6 @@ application name='junc-gui' states=[]
       list item name='Monitor of HDMI Output' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       label name='JUNCTIONS' states=[enabled,sensitive,showing,visible]
       list item name='Firefox → OBS' desc='Cable' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      label name='INSTALLED APPS' states=[enabled,sensitive,showing,visible]
+      list item name='Google Chrome' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='mpv Media Player' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click

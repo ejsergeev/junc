@@ -1309,6 +1309,10 @@ msgid "Running apps"
 msgstr "இயங்கும் ஆப்ஸ்"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Installed apps"
+msgstr "நிறுவப்பட்ட ஆப்ஸ்"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Output devices"
 msgstr "வெளியீட்டுச் சாதனங்கள்"
 

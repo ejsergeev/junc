@@ -8,8 +8,8 @@
 //! A real name is kept: a Python script calling itself "Radio" must not
 //! become "Python 3 (IDLE)" because `python3` has a launcher entry.
 
+use junc_core::launcher::Index;
 use std::collections::HashMap;
-use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
 /// Launcher entries' names by executable and by entry file name, both
@@ -59,103 +59,26 @@ fn alsa_wrapped(app: &str) -> Option<&str> {
 }
 
 fn entries() -> &'static HashMap<String, String> {
-    ENTRIES.get_or_init(|| scan(&data_dirs()))
+    ENTRIES.get_or_init(|| names(&Index::system()))
 }
 
-/// `$XDG_DATA_HOME` first, then `$XDG_DATA_DIRS`, as launchers read them.
-fn data_dirs() -> Vec<PathBuf> {
-    let home = std::env::var_os("XDG_DATA_HOME")
-        .map(PathBuf::from)
-        .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/share")));
-    let system = std::env::var("XDG_DATA_DIRS")
-        .ok()
-        .filter(|s| !s.is_empty())
-        .unwrap_or_else(|| "/usr/local/share:/usr/share".to_owned());
-    home.into_iter()
-        .chain(system.split(':').map(PathBuf::from))
-        .collect()
-}
-
-/// The launcher entries under `dirs`' `applications`; an earlier directory
-/// wins, as it does for launchers.
-fn scan(dirs: &[PathBuf]) -> HashMap<String, String> {
+/// Launcher entries' names by executable and by entry file name, both
+/// lower-case; an earlier entry wins, as it does for launchers.
+fn names(index: &Index) -> HashMap<String, String> {
     let mut out = HashMap::new();
-    for dir in dirs {
-        let Ok(read) = std::fs::read_dir(dir.join("applications")) else {
-            continue;
-        };
-        let mut files: Vec<PathBuf> = read
-            .flatten()
-            .map(|e| e.path())
-            .filter(|p| p.extension().is_some_and(|x| x == "desktop"))
-            .collect();
-        files.sort();
-        for f in files {
-            let Ok(text) = std::fs::read_to_string(&f) else {
-                continue;
-            };
-            let Some((name, exec)) = parse(&text) else {
-                continue;
-            };
-            let stem = f
-                .file_stem()
-                .map(|s| s.to_string_lossy().to_lowercase())
-                .unwrap_or_default();
-            for key in [Some(stem), exec.map(|e| e.to_lowercase())]
-                .into_iter()
-                .flatten()
-                .filter(|k| !k.is_empty())
-            {
-                out.entry(key).or_insert_with(|| name.clone());
-            }
+    for a in index.apps() {
+        for key in [
+            Some(a.id.to_lowercase()),
+            a.exec.as_ref().map(|e| e.to_lowercase()),
+        ]
+        .into_iter()
+        .flatten()
+        .filter(|k| !k.is_empty())
+        {
+            out.entry(key).or_insert_with(|| a.name.clone());
         }
     }
     out
-}
-
-/// The entry's `Name` and the executable its `Exec` runs, from its
-/// `[Desktop Entry]` group; `None` for hidden entries and those without a
-/// name.
-fn parse(text: &str) -> Option<(String, Option<String>)> {
-    let mut in_entry = false;
-    let (mut name, mut exec, mut hidden) = (None, None, false);
-    for line in text.lines() {
-        let line = line.trim();
-        if line.starts_with('[') {
-            in_entry = line == "[Desktop Entry]";
-            continue;
-        }
-        if !in_entry {
-            continue;
-        }
-        let Some((k, v)) = line.split_once('=') else {
-            continue;
-        };
-        match k.trim() {
-            "Name" => name = Some(v.trim().to_owned()),
-            "Exec" => exec = executable(v),
-            "Hidden" => hidden = v.trim() == "true",
-            _ => {}
-        }
-    }
-    if hidden {
-        return None;
-    }
-    Some((name.filter(|n| !n.is_empty())?, exec))
-}
-
-/// The program `Exec` runs: its first word without a path, past `env` and
-/// its `VAR=value` words.
-fn executable(exec: &str) -> Option<String> {
-    let mut words = exec.split_whitespace();
-    let mut first = words.next()?;
-    if Path::new(first).file_name().is_some_and(|f| f == "env") {
-        first = words.find(|w| !w.contains('=') && !w.starts_with('-'))?;
-    }
-    let first = first.trim_matches('"');
-    Path::new(first)
-        .file_name()
-        .map(|f| f.to_string_lossy().into_owned())
 }
 
 #[cfg(test)]
@@ -182,7 +105,7 @@ mod tests {
             "[Desktop Entry]\nName=Gone\nExec=gone\nHidden=true\n",
         )
         .expect("write");
-        let e = scan(std::slice::from_ref(&dir));
+        let e = names(&Index::scan(std::slice::from_ref(&dir)));
         std::fs::remove_dir_all(&dir).expect("clean up");
         assert_eq!(e.get("cliamp").map(String::as_str), Some("cliamp"));
         assert_eq!(e.get("tool-bin").map(String::as_str), Some("Example Tool"));

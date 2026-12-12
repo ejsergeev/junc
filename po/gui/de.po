@@ -1307,6 +1307,10 @@ msgid "Running apps"
 msgstr "Laufende Apps"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Installed apps"
+msgstr "Installierte Apps"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Output devices"
 msgstr "Ausgabegeräte"
 

@@ -1303,6 +1303,10 @@ msgid "Running apps"
 msgstr "執行中的 App"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Installed apps"
+msgstr "已安裝的 App"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Output devices"
 msgstr "輸出裝置"
 

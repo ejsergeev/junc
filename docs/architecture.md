@@ -267,7 +267,7 @@ Inputs and Listen targets are stored by *identity*, never by node ID (F2):
 
 | Kind | Match keys, in priority order | Notes |
 | --- | --- | --- |
-| App stream | `application.process.binary`, `application.name`, `media.role` (optional), `node.name` (optional regex) | All given keys must match. A match can bind several streams (e.g. a browser with two tabs); all are linked. |
+| App stream | `application.process.binary`, `application.name`, `media.role` (optional), `node.name` (optional regex) | All given keys must match. A match can bind several streams (e.g. a browser with two tabs); all are linked. A `binary` also finds the stream by the name it shows, and by any name of the same app launcher entry (below). |
 | Hardware input/output | `node.name` (stable, e.g. `alsa_input.usb-Focusrite_…`), fallback `device.serial` + `audio.position`, fallback `node.description` | `default` = follow the system default sink/source. |
 | Sink monitor | sink `node.name` + `monitor = true` | "System audio" (F2). |
 | Junction | Junction `id` | Nesting. |
@@ -1317,7 +1317,26 @@ picked again; the search filters by name; Enter, a click, Ctrl+N and the
 `GetConfig` → `Apply` (`Edit::AddInput`, id from the name as `junc input
 add` makes it). Words Rust needs in the UI language (group captions,
 "Monitor of …", the New Junction name) come from the `Words` global's
-functions, so Rust stays without catalogs. Not built: the picker's
+functions, so Rust stays without catalogs.
+
+As built (2026-12-12, owner: "as Loopback does"): after the other
+Junctions the picker lists **Installed apps**, the app launcher's
+entries (`junc_core::launcher`: `.desktop` files in the XDG data dirs,
+`NoDisplay` and JUNC's own left out) that are not among the running
+apps, so an app can be picked before it plays; the Cable pickers offer
+them too. Such an Input is `binary = <the entry's program>`
+(`google-chrome-stable`), and the app's stream may carry another binary
+and its own name (`chrome`, "Google Chrome"), so the matcher takes a
+stream whose binary, name, ALSA-wrapped program or Flatpak
+`pipewire.access.portal.app_id` is any name of the same entry: file
+name, program, `Name`, `StartupWMClass` (`Index::same_app`). juncd reads
+the entries at start and again, at most every 30 s, when a match names
+one it does not know (an app installed meanwhile); a known name never
+costs a read. The GUI reads them on a thread off the start path; a
+scenario gives its own (`launcher = [[id, Name, program]]`), per thread,
+so tests never see the machine's. A running app's row says "added" when
+an Input names it by its launcher entry. Apps without an entry
+(command-line players) are still offered only while they play. Not built: the picker's
 "playing" detail, since the graph keeps no node state. Components gained
 what the boards use: `JButton` `flat`, `JPicker` icons and search icon, a
 `down` state in `JCheckRow`, `JLogo`.

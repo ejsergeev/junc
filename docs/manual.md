@@ -105,7 +105,11 @@ meter and its volume. **New** at the bottom makes another one.
 The selected Junction fills the rest of the window, in three columns:
 
 - **Inputs**, with **+** (Add input, Ctrl+N). The picker lists running
-  apps, hardware inputs and system audio; type to search. Each Input card
+  apps, hardware inputs, system audio and other Junctions, then
+  **Installed apps**: the apps in your app launcher that are not playing
+  now. An Input on one of them takes the app as soon as it plays. Apps
+  without a launcher entry (command-line players) appear only while they
+  play. Type to search. Each Input card
   has a switch (off keeps it but routes nothing), a meter per channel and
   a volume slider. **Options** holds:
   - **Exclusive** (apps only): the app is no longer heard on your speakers
@@ -317,6 +321,12 @@ fix for anything wrong.
 - **A call hears itself**: see Feeds back above.
 - **Audio from a JACK app is missing**: replace `jack2` with
   `pipewire-jack` (`junc doctor` says so).
+- **A DAW under JACK (REAPER, Ardour) does not offer a Junction**: such a
+  DAW connects its inputs only to sound cards. Give it more input
+  channels than your card has, then link the Junction to the free ones,
+  e.g. `pw-link junc.grabber:capture_FL REAPER:in5` and `…capture_FR
+  REAPER:in6` (the Junction's node name is at the top right of its page
+  in the window). The links last until the DAW restarts.
 - **A short click when another sound ends** (a notification, a terminal
   bell): PipeWire skips one buffer when its buffer size shrinks back after
   a sound that asked for a larger one, with or without JUNC

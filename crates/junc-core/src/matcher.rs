@@ -106,10 +106,28 @@ fn app_matches(m: &Match, n: &Node) -> bool {
     // 2026-12-01): some streams carry no binary (PipeWire's ALSA plugin,
     // pw-cat) or another one than people type (paplay runs as pacat), and
     // the CLI, Cables and template slots name apps by binary.
+    // An app picked from the launcher before it played is named by its
+    // entry's program (`google-chrome-stable`), which its stream may not
+    // carry (binary `chrome`, name "Google Chrome"): any name of the same
+    // launcher entry finds it (owner, 2026-12-12).
+    let launched = |want: &str| {
+        let index = crate::launcher::knowing(want);
+        let wrapped = n.app_name().and_then(alsa_wrapped);
+        [
+            p.get("application.process.binary"),
+            n.app_name(),
+            wrapped,
+            p.get("pipewire.access.portal.app_id"),
+        ]
+        .into_iter()
+        .flatten()
+        .any(|name| index.same_app(want, name))
+    };
     let binary_ok = m.binary.as_ref().is_none_or(|want| {
         p.get("application.process.binary")
             .is_some_and(|b| b == want || b.rsplit('/').next() == Some(want.as_str()))
             || named(want)
+            || launched(want)
     });
     let app_ok = m.app.as_ref().is_none_or(|w| named(w));
     binary_ok && app_ok && eq_ci(&m.role, "media.role") && eq_ci(&m.node, "node.name")

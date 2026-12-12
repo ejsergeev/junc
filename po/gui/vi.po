@@ -1303,6 +1303,10 @@ msgid "Running apps"
 msgstr "Ứng dụng đang chạy"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Installed apps"
+msgstr "Ứng dụng đã cài đặt"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Output devices"
 msgstr "Thiết bị đầu ra"
 

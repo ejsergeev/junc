@@ -1321,6 +1321,10 @@ msgid "Running apps"
 msgstr "Zagnane aplikacije"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Installed apps"
+msgstr "Nameščene aplikacije"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Output devices"
 msgstr "Izhodne naprave"
 

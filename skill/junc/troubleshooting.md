@@ -43,6 +43,15 @@ for problems a `fix`: show it to the user and run it only if they agree
 - **An app ignores the microphone picked in it** (calls in a browser):
   make the Junction its microphone with `junc mic-for add NAME APP`
   (junctions.md).
+- **An app the user wants is not in `candidates`**: it is not playing.
+  An Input can still name it before it plays: use the program its app
+  launcher entry runs as `binary` (`google-chrome-stable` for Chrome);
+  juncd takes the app's stream by any name of that entry once it plays.
+- **A DAW under JACK (REAPER, Ardour) does not offer a Junction**: such a
+  DAW connects its inputs only to sound cards. Suggest giving it more
+  input channels and linking the Junction to free ones by hand
+  (`pw-link junc.NAME:capture_FL REAPER:in5`); the links last until the
+  DAW restarts. JUNC does not hold them.
 - **The config file has errors**: `junc status` and `junc doctor` show
   them with file, line and column; JUNC keeps using the last good config
   meanwhile. `junc config validate` checks the file.

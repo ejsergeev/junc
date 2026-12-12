@@ -244,6 +244,9 @@ fn run_juncd(dir: &std::path::Path, tag: &str, config: &str) -> (Kill, std::path
         .arg(&cfg)
         .arg("--state-dir")
         .arg(dir)
+        // The launcher's apps are the test's own, never the machine's.
+        .env("XDG_DATA_HOME", dir.join("data"))
+        .env("XDG_DATA_DIRS", dir.join("no-data"))
         .stderr(std::fs::File::create(&log).expect("log"))
         .spawn()
         .expect("juncd");
@@ -679,6 +682,62 @@ fn cable_delivers_one_app_to_another_bit_exact() {
     eprintln!("cable: {n} frames bit-exact");
     // Leave the graph as found: later tests time re-links on it.
     drop(_d);
+    clean(&dir, &rx, &mut g);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// An app picked from the launcher before it played (owner, 2026-12-12):
+/// the Input names its entry's program, the stream only its name; juncd
+/// takes it when it plays.
+#[test]
+fn an_input_on_a_launcher_app_takes_it_when_it_plays() {
+    if !enabled() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("juncd-launcher-{}", std::process::id()));
+    let apps = dir.join("data/applications");
+    std::fs::create_dir_all(&apps).expect("tmp dir");
+    std::fs::write(
+        apps.join("junc-launched.desktop"),
+        "[Desktop Entry]\nType=Application\nName=JuncLaunchPlayer\nExec=/opt/junc-launch-player %U\n",
+    )
+    .expect("entry");
+    let (d, log) = run_juncd(
+        &dir,
+        "launcher",
+        "schema = 1\n[[junction]]\nid = \"grab\"\nname = \"Grab\"\n\
+         [[junction.input]]\nid = \"player\"\nmatch = { binary = \"junc-launch-player\" }\n",
+    );
+    let (tx, rx) = channel();
+    let _observer = PwBackend::spawn(move |e| {
+        let _ = tx.send(e);
+    })
+    .expect("observer");
+    let mut g = Graph::default();
+    let src_file = dir.join("src.raw");
+    let bytes: Vec<u8> = noise(2 * RATE)
+        .iter()
+        .flat_map(|s| s.to_le_bytes())
+        .collect();
+    std::fs::write(&src_file, bytes).expect("write source");
+    let _player = pw_cat("-p", "JuncLaunchPlayer", &src_file);
+    let routed = |g: &Graph| {
+        g.node_by_name("JuncLaunchPlayer").is_some_and(|p| {
+            g.links.values().any(|l| {
+                l.output_node == p.id
+                    && g.nodes
+                        .get(&l.input_node)
+                        .is_some_and(|n| n.name() == "junc.grab.in.player")
+            })
+        })
+    };
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(10), routed).is_some(),
+        "the launcher app's stream is not taken\n{}",
+        read(&log)
+    );
+    drop(_player);
+    drop(d);
     clean(&dir, &rx, &mut g);
     let _ = std::fs::remove_dir_all(&dir);
 }

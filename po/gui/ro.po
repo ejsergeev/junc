@@ -1315,6 +1315,10 @@ msgid "Running apps"
 msgstr "Aplicații care rulează"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Installed apps"
+msgstr "Aplicații instalate"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Output devices"
 msgstr "Dispozitive de ieșire"
 

@@ -1309,6 +1309,10 @@ msgid "Running apps"
 msgstr "চলমান অ্যাপ"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Installed apps"
+msgstr "ইনস্টল করা অ্যাপ"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Output devices"
 msgstr "আউটপুট ডিভাইস"
 

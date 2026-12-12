@@ -277,6 +277,7 @@ pub fn picker(words: &Words<'_>, entries: &[Entry], shown: &[usize]) -> Vec<Pick
                     Group::Hardware => words.invoke_hardware_inputs(),
                     Group::System => words.invoke_system_audio(),
                     Group::Junctions => words.invoke_junctions(),
+                    Group::Installed => words.invoke_installed_apps(),
                     Group::Outputs => words.invoke_output_devices(),
                 }
                 .to_uppercase()

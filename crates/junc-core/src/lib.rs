@@ -13,6 +13,7 @@ pub mod defaults;
 pub mod diag;
 pub mod graph;
 pub mod import;
+pub mod launcher;
 pub mod matcher;
 pub mod migrate;
 pub mod model;

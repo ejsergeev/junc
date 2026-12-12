@@ -1397,6 +1397,10 @@ msgid "current"
 msgstr ""
 
 #: crates/junc-gui/ui/view.slint
+msgid "Installed apps"
+msgstr ""
+
+#: crates/junc-gui/ui/view.slint
 msgid "Monitor of {0}"
 msgstr ""
 

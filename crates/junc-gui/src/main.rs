@@ -21,6 +21,12 @@ fn main() -> Result<(), slint::PlatformError> {
         return scenario(&name, &args);
     }
     junc_gui::perf::init();
+    // The launcher's apps, for Add Input's apps that are not playing; read
+    // off the start path.
+    std::thread::Builder::new()
+        .name("junc-launcher".into())
+        .spawn(junc_core::launcher::use_system)
+        .ok();
     // One window per session: another junc-gui shows that one and ends.
     // Without a session bus this one runs alone.
     let _instance = match instance::claim(None, || {

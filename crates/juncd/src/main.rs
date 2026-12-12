@@ -729,6 +729,11 @@ fn main() -> ExitCode {
     if teardown {
         use_dbus = false;
     }
+    // An Input on an app picked from the launcher before it played finds
+    // its stream by any name of the app's launcher entry.
+    if !teardown {
+        junc_core::launcher::use_system();
+    }
     let store = if teardown {
         Store::empty(&config_path.display().to_string())
     } else {

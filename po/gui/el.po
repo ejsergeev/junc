@@ -1309,6 +1309,10 @@ msgid "Running apps"
 msgstr "Εφαρμογές σε εκτέλεση"
 
 #: crates/junc-gui/ui/view.slint
+msgid "Installed apps"
+msgstr "Εγκατεστημένες εφαρμογές"
+
+#: crates/junc-gui/ui/view.slint
 msgid "Output devices"
 msgstr "Συσκευές εξόδου"
 
