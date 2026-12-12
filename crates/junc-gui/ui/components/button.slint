@@ -145,8 +145,6 @@ export component JButton inherits Rectangle {
         tip-timer.fired = false;
         if !root.tip-armed { root.quiet-tip = false; }
     }
-    property <bool> focused: focus.has-focus;
-    changed focused => { if !root.focused { root.by-pointer = false; } }
 
     touch := TouchArea {
         enabled: root.enabled;
@@ -163,6 +161,18 @@ export component JButton inherits Rectangle {
         // made the first click only focus the control.
         focus-on-click: false;
         enabled: root.enabled;
+        // Another window taking the keyboard (the browser Source code
+        // opened) is not the user leaving the button: back in JUNC, a
+        // button pressed with the pointer shows no tip (owner, 2026-12-12).
+        focus-lost(reason) => {
+            if reason != FocusReason.window-activation {
+                root.by-pointer = false;
+            }
+        }
+        // Tabbing in shows the tip again after a scroll hid it.
+        focus-gained(reason) => {
+            if reason == FocusReason.tab-navigation { root.quiet-tip = false; }
+        }
         key-pressed(e) => {
             if root.needs-ctrl {
                 if e.text == "\n" && e.modifiers.control {
@@ -231,7 +241,24 @@ export component JButton inherits Rectangle {
         size: root.icon-size;
         color: label.color;
     }
-    // The tip is drawn by the window's TipOverlay, above everything.
+    // The tip is drawn by the window's TipOverlay, above everything, where
+    // the button was when it showed: once the button moves (a scroll), the
+    // tip goes until the pointer or the focus comes back (owner,
+    // 2026-12-12). Followed only while a tip shows.
+    property <length> tip-at-x: root.tip-on ? root.absolute-position.x : 0;
+    property <length> tip-at-y: root.tip-on ? root.absolute-position.y : 0;
+    changed tip-at-x => { root.moved(); }
+    changed tip-at-y => { root.moved(); }
+    // Where the button was when its tip showed; -1: no tip. `changed`
+    // runs late and in no set order, so the position is compared with
+    // this, set with the tip, never with the tip layer's.
+    property <length> shown-x: -1px;
+    property <length> shown-y: -1px;
+    function moved() {
+        if root.tip-on && root.shown-x >= 0 && (root.shown-x != root.tip-at-x || root.shown-y != root.tip-at-y) {
+            root.quiet-tip = true;
+        }
+    }
     property <bool> tip-on: root.show-tip;
     changed tip-on => {
         if root.tip-on {
@@ -240,12 +267,18 @@ export component JButton inherits Rectangle {
             TipLayer.compact = root.compact-tip;
             TipLayer.anchor-x = root.absolute-position.x;
             TipLayer.anchor-y = root.absolute-position.y;
+            root.shown-x = root.absolute-position.x;
+            root.shown-y = root.absolute-position.y;
             TipLayer.anchor-width = root.width;
             TipLayer.anchor-height = root.height;
             TipLayer.align-end = root.icon-only;
             TipLayer.shown = true;
-        } else if TipLayer.text == (root.tooltip != "" ? root.tooltip : root.text) {
-            TipLayer.shown = false;
+        } else {
+            root.shown-x = -1px;
+            root.shown-y = -1px;
+            if TipLayer.text == (root.tooltip != "" ? root.tooltip : root.text) {
+                TipLayer.shown = false;
+            }
         }
     }
 }

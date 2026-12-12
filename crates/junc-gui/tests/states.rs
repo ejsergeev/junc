@@ -1863,3 +1863,80 @@ fn the_tray_says_what_is_captured_and_toggles_junctions() {
         "nothing captured, no Capturing row"
     );
 }
+
+/// Source code opens the browser: back in JUNC the clicked button shows
+/// no tip, and a tip goes once a scroll moves its button (owner,
+/// 2026-12-12: both stayed on screen).
+#[test]
+fn a_tip_neither_comes_back_after_another_window_nor_stays_through_a_scroll() {
+    i_slint_backend_testing::init_no_event_loop();
+    let (w, _app, mock) = open("settings");
+    // Short enough that Settings scrolls; scrolled down to About, where
+    // Source code is (off screen, the testing backend does not find it).
+    w.window().set_size(LogicalSize::new(1440.0, 520.0));
+    settle();
+    w.window().dispatch_event(WindowEvent::PointerScrolled {
+        position: LogicalPosition::new(800.0, 300.0),
+        delta_x: 0.0,
+        delta_y: -2000.0,
+    });
+    mock_elapsed_time(std::time::Duration::from_millis(400));
+    let tip = w.global::<TipLayer>();
+    let source = || {
+        ElementHandle::find_by_accessible_label(&w, "Source code")
+            .next()
+            .expect("source code button")
+    };
+    let centre = |e: &ElementHandle| {
+        let (p, sz) = (e.absolute_position(), e.size());
+        LogicalPosition::new(p.x + sz.width / 2.0, p.y + sz.height / 2.0)
+    };
+    let at = centre(&source());
+    w.window()
+        .dispatch_event(WindowEvent::PointerMoved { position: at });
+    mock_elapsed_time(std::time::Duration::from_millis(800));
+    assert!(tip.get_shown(), "the pointer resting on it shows the tip");
+    for e in [
+        WindowEvent::PointerPressed {
+            position: at,
+            button: PointerEventButton::Left,
+        },
+        WindowEvent::PointerReleased {
+            position: at,
+            button: PointerEventButton::Left,
+        },
+    ] {
+        w.window().dispatch_event(e);
+    }
+    mock_elapsed_time(std::time::Duration::from_millis(50));
+    assert!(mock.opened().is_some(), "the click opened the source");
+    assert!(!tip.get_shown(), "a click hides the tip");
+    // The browser takes the keyboard and the pointer; then JUNC is back.
+    w.window()
+        .dispatch_event(WindowEvent::WindowActiveChanged(false));
+    w.window().dispatch_event(WindowEvent::PointerExited);
+    mock_elapsed_time(std::time::Duration::from_millis(50));
+    w.window()
+        .dispatch_event(WindowEvent::WindowActiveChanged(true));
+    mock_elapsed_time(std::time::Duration::from_millis(800));
+    assert!(!tip.get_shown(), "no tip for the button clicked before");
+
+    // Hover again: the tip; a scroll moves the button and takes the tip.
+    let before = source().absolute_position().y;
+    let at = centre(&source());
+    w.window()
+        .dispatch_event(WindowEvent::PointerMoved { position: at });
+    mock_elapsed_time(std::time::Duration::from_millis(800));
+    assert!(tip.get_shown());
+    w.window().dispatch_event(WindowEvent::PointerScrolled {
+        position: at,
+        delta_x: 0.0,
+        delta_y: 60.0,
+    });
+    mock_elapsed_time(std::time::Duration::from_millis(400));
+    assert!(
+        (source().absolute_position().y - before).abs() > 1.0,
+        "the scroll moved the button"
+    );
+    assert!(!tip.get_shown(), "the tip goes with the scroll");
+}
