@@ -8,6 +8,12 @@
 //! Omarchy, or a test run with its own state directory) the file is left as
 //! it is, and the packaged Tokyo Night icon stays the fallback. A file there
 //! that JUNC did not write is left alone.
+//!
+//! Omarchy 4.6 draws app icons itself, from an icon set in the theme's
+//! colours (`icons.revision` beside the theme marks it). There the GUI
+//! draws nothing: `junc omarchy install` gives Omarchy JUNC's templates,
+//! and the icon the GUI drew before goes, so Omarchy can link its own (it
+//! keeps an icon it did not draw as the user's).
 
 use crate::theme::Tokens;
 use std::path::{Path, PathBuf};
@@ -57,6 +63,19 @@ pub fn write_to(file: &Path, t: &Tokens) -> std::io::Result<bool> {
     Ok(true)
 }
 
+/// Whether the Omarchy whose theme is `dir` draws app icons itself.
+pub fn omarchy_draws_icons(dir: &Path) -> bool {
+    dir.parent()
+        .is_some_and(|current| current.join("icons.revision").is_file())
+}
+
+/// Removes the icon JUNC wrote to `file`; a user's icon stays. Returns
+/// whether it removed one.
+pub fn remove_from(file: &Path) -> bool {
+    std::fs::read_to_string(file).is_ok_and(|t| t.contains(MARK))
+        && std::fs::remove_file(file).is_ok()
+}
+
 /// Updates the user's icon for the Omarchy theme in `dir` off the UI
 /// thread. Without a readable theme there nothing is written; failures are
 /// ignored (the packaged icon remains).
@@ -68,7 +87,16 @@ pub fn update(dir: Option<&Path>) {
     let _ = std::thread::Builder::new()
         .name("junc-icon".into())
         .spawn(move || {
-            if let Ok(t) = crate::theme::load(&dir) {
+            if omarchy_draws_icons(&dir) {
+                // Once: Omarchy links its own drawing where JUNC's was.
+                if remove_from(&file) {
+                    let _ = std::process::Command::new("omarchy-theme-set-icons")
+                        .stdin(std::process::Stdio::null())
+                        .stdout(std::process::Stdio::null())
+                        .stderr(std::process::Stdio::null())
+                        .status();
+                }
+            } else if let Ok(t) = crate::theme::load(&dir) {
                 let _ = write_to(&file, &t);
             }
         });
@@ -109,6 +137,22 @@ mod tests {
             "a user's icon stays"
         );
         assert_eq!(std::fs::read_to_string(&file).expect("icon file"), "<svg/>");
+        assert!(!remove_from(&file), "a user's icon stays");
+        assert!(file.exists());
+        std::fs::remove_file(&file).expect("icon file");
+        assert!(write_to(&file, &dark).expect("icon file"));
+        assert!(remove_from(&file) && !file.exists());
         std::fs::remove_dir_all(&dir).expect("icon file");
+    }
+
+    #[test]
+    fn omarchy_with_icon_sets_draws_the_icon_itself() {
+        let dir = std::env::temp_dir().join(format!("junc-icon-omarchy-{}", std::process::id()));
+        let theme = dir.join("current/theme");
+        std::fs::create_dir_all(&theme).expect("theme");
+        assert!(!omarchy_draws_icons(&theme), "Omarchy before 4.6");
+        std::fs::write(dir.join("current/icons.revision"), "1\t1\n").expect("revision");
+        assert!(omarchy_draws_icons(&theme));
+        std::fs::remove_dir_all(&dir).expect("theme");
     }
 }
