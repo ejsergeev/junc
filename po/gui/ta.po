@@ -494,10 +494,6 @@ msgstr "கேபிள் எடுக்கும் ஆப்"
 msgid "Search apps"
 msgstr "ஆப்ஸைத் தேடு"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "இயங்கும் அல்லது இந்த அமர்வில் இயங்கிய ஆப்ஸ் மட்டும்."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "“{0}”-ஐ நீக்கவா?"
@@ -1463,3 +1459,7 @@ msgstr "உள்ளீடுகள் {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "உள்ளீடு {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "ஆப்பைத் தேர்ந்தெடு…"

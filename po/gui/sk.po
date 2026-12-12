@@ -495,10 +495,6 @@ msgstr "Aplikácia, z ktorej kábel berie"
 msgid "Search apps"
 msgstr "Hľadať aplikácie"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "Len aplikácie, ktoré hrajú alebo v tejto relácii hrali."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "Odstrániť „{0}“?"
@@ -1473,3 +1469,7 @@ msgstr "Vstupy {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Vstup {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "Vybrať aplikáciu…"

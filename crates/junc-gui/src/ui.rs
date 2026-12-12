@@ -6,7 +6,7 @@
 use crate::layout::{Layout, Point, Rect, channel_centre, row_centre};
 use crate::main_view::{self, Card, CardState, End, Icon, Main};
 use crate::meter_service::Slot;
-use crate::picker::{Entry, Group, Offer};
+use crate::picker::{Entry, Group, Offer, Pick};
 use crate::state::Row;
 use crate::theme::{self, Color};
 use slint::{ModelRc, SharedString, VecModel};
@@ -217,6 +217,8 @@ pub mod paths {
     pub const TRACKS: &str = "M4 8h16 M4 16h16 M8 5v6 M15 13v6";
     pub const WAVE: &str = "M3 12h4l3-7 4 14 3-7h4";
     pub const HEAD: &str = "M4 15v-3a8 8 0 0 1 16 0v3 M4 14h4v7H4z M16 14h4v7h-4z";
+    pub const FOLDER: &str =
+        "M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z";
 }
 
 /// The icon path of a card, sidebar or picker icon.
@@ -233,6 +235,7 @@ pub fn glyph(icon: Icon) -> &'static str {
         Icon::Junction => paths::COMBINE,
         Icon::Cable => paths::THRU,
         Icon::Speaker => paths::SPEAKER,
+        Icon::Folder => paths::FOLDER,
     }
 }
 
@@ -261,18 +264,32 @@ pub fn checks(rows: &[crate::checks::Row]) -> Vec<CheckItem> {
 }
 
 /// The picker rows `shown` (indexes into `entries`) in the UI language:
-/// each group's caption on its first row, monitors as "Monitor of …".
-pub fn picker(words: &Words<'_>, entries: &[Entry], shown: &[usize]) -> Vec<PickerItem> {
+/// each group's caption on its first row, monitors as "Monitor of …";
+/// `browsing` ("Select application…"), one caption over the apps.
+pub fn picker(
+    words: &Words<'_>,
+    entries: &[Entry],
+    shown: &[usize],
+    browsing: bool,
+) -> Vec<PickerItem> {
     let mut last = None;
     shown
         .iter()
         .filter_map(|&i| entries.get(i))
         .map(|e| {
-            let group = if last == Some(e.group) {
-                String::new()
+            let group = if browsing {
+                if last.is_none() {
+                    last = Some(e.group);
+                    words.invoke_installed_apps()
+                } else {
+                    SharedString::new()
+                }
+            } else if last == Some(e.group) {
+                SharedString::new()
             } else {
                 last = Some(e.group);
                 match e.group {
+                    Group::Browse => SharedString::new(),
                     Group::Apps => words.invoke_running_apps(),
                     Group::Hardware => words.invoke_hardware_inputs(),
                     Group::System => words.invoke_system_audio(),
@@ -280,9 +297,10 @@ pub fn picker(words: &Words<'_>, entries: &[Entry], shown: &[usize]) -> Vec<Pick
                     Group::Installed => words.invoke_installed_apps(),
                     Group::Outputs => words.invoke_output_devices(),
                 }
-                .to_uppercase()
             };
-            let text = if e.group == Group::System {
+            let text = if e.pick == Pick::Browse {
+                words.invoke_select_application()
+            } else if e.group == Group::System {
                 words.invoke_monitor_of(e.label.as_str().into())
             } else if e.group == Group::Outputs && e.label.is_empty() {
                 words.invoke_default_output()
@@ -330,7 +348,7 @@ pub fn picker(words: &Words<'_>, entries: &[Entry], shown: &[usize]) -> Vec<Pick
                 ),
             };
             PickerItem {
-                group: group.into(),
+                group,
                 text,
                 detail,
                 added: e.added,

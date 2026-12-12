@@ -494,10 +494,6 @@ msgstr "Εφαρμογή από την οποία παίρνει το καλώδ
 msgid "Search apps"
 msgstr "Αναζήτηση εφαρμογών"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "Μόνο εφαρμογές που παίζουν ή έπαιξαν σε αυτή τη συνεδρία."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "Διαγραφή «{0}»;"
@@ -1463,3 +1459,7 @@ msgstr "Είσοδοι {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Είσοδος {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "Επιλογή εφαρμογής…"

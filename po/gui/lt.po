@@ -495,10 +495,6 @@ msgstr "Programa, iš kurios kabelis ima garsą"
 msgid "Search apps"
 msgstr "Ieškoti programų"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "Tik programos, kurios groja arba grojo šiame seanse."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "Ištrinti „{0}“?"
@@ -1473,3 +1469,7 @@ msgstr "Įvestys {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Įvestis {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "Pasirinkti programą…"

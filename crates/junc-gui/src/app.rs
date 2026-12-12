@@ -715,7 +715,7 @@ pub fn install(
     }
     {
         let c = call.clone();
-        view.on_picker_closed(move || c(&App::close_picker));
+        view.on_picker_closed(move || c(&App::picker_closed));
     }
     {
         let c = call.clone();
@@ -987,8 +987,6 @@ impl App {
                     } else {
                         words.invoke_built_in()
                     }
-                    .to_uppercase()
-                    .into()
                 };
                 ui::PickerItem {
                     group: caption,
@@ -1126,10 +1124,7 @@ impl App {
                 .enumerate()
                 .map(|(k, (value, label, icon))| ui::PickerItem {
                     group: if k == 0 {
-                        words
-                            .invoke_slot_group(slot.kind.as_str().into())
-                            .to_uppercase()
-                            .into()
+                        words.invoke_slot_group(slot.kind.as_str().into())
                     } else {
                         SharedString::new()
                     },
@@ -1711,11 +1706,11 @@ impl App {
             .map(|(i, r)| {
                 let first_other = !r.current && (i == 0 || self.languages[i - 1].current);
                 ui::PickerItem {
-                    // Captions are upper case, as the other pickers'.
+                    // Captions as written, as the other pickers'.
                     group: if r.current {
-                        words.invoke_current_language().to_uppercase().into()
+                        words.invoke_current_language()
                     } else if first_other {
-                        words.invoke_all_languages().to_uppercase().into()
+                        words.invoke_all_languages()
                     } else {
                         SharedString::new()
                     },
@@ -1984,7 +1979,7 @@ impl App {
         match pick {
             Pick::CableFrom(m) => d.from = Some((m.clone(), label.to_owned())),
             Pick::CableTo(m) => d.to = Some((m.clone(), label.to_owned())),
-            Pick::Input(_) | Pick::Listen(_) => return,
+            Pick::Input(_) | Pick::Listen(_) | Pick::Browse => return,
         }
         self.close_picker();
         if let Some(Draft {
@@ -2165,6 +2160,7 @@ impl App {
             let view = w.global::<View>();
             view.set_picker_search("".into());
             view.set_picker_cursor(0);
+            view.set_picker_browsing(false);
             view.set_picker_listen(picking == Picking::Listen);
             view.set_picker_cable(match picking {
                 Picking::CableFrom => 1,
@@ -2191,13 +2187,26 @@ impl App {
             Picking::CableFrom => picker::cable_apps(d, id, false),
             Picking::CableTo => picker::cable_apps(d, id, true),
         };
-        let shown = picker::filter(&entries, view.get_picker_search().as_str());
-        let items = ui::picker(&w.global::<Words>(), &entries, &shown);
+        let browsing = view.get_picker_browsing();
+        let shown = picker::filter(&entries, view.get_picker_search().as_str(), browsing);
+        let items = ui::picker(&w.global::<Words>(), &entries, &shown, browsing);
         view.set_picker_items(ModelRc::new(VecModel::from(items)));
         self.picker = Some((entries, shown));
     }
 
     fn search(&mut self, _text: &str) {
+        self.load_picker();
+    }
+
+    /// Shows the launcher's apps ("Select application…") or, `on` false,
+    /// the picker's groups again.
+    pub fn browse(&mut self, on: bool) {
+        if let Some(w) = self.window.upgrade() {
+            let view = w.global::<View>();
+            view.set_picker_browsing(on);
+            view.set_picker_search("".into());
+            view.set_picker_cursor(0);
+        }
         self.load_picker();
     }
 
@@ -2215,6 +2224,10 @@ impl App {
         if e.added {
             return;
         }
+        if e.pick == Pick::Browse {
+            self.browse(true);
+            return;
+        }
         if m.id == DRAFT {
             let (pick, label) = (e.pick.clone(), e.label.clone());
             self.pick_for_draft(&pick, &label);
@@ -2227,6 +2240,7 @@ impl App {
             },
             Pick::CableFrom(matcher) => Edit::CableFrom(Box::new(matcher.clone())),
             Pick::CableTo(matcher) => Edit::CableTo(Box::new(matcher.clone())),
+            Pick::Browse => return,
             Pick::Listen(target) => Edit::AddListen {
                 target: target.clone(),
                 label: if e.label.is_empty() {
@@ -2328,7 +2342,6 @@ impl App {
                             words.invoke_palette_label("keyboard".into()).to_string()
                         }
                     }
-                    .to_uppercase()
                 };
                 ui::PickerItem {
                     group: group.into(),
@@ -2415,6 +2428,19 @@ impl App {
         self.palette = None;
         if let Some(w) = self.window.upgrade() {
             w.global::<View>().set_palette_open(false);
+        }
+    }
+
+    /// Esc or ←: back from the launcher's apps, else closes the picker.
+    fn picker_closed(&mut self) {
+        let browsing = self
+            .window
+            .upgrade()
+            .is_some_and(|w| w.global::<View>().get_picker_browsing());
+        if browsing && self.picker.is_some() {
+            self.browse(false);
+        } else {
+            self.close_picker();
         }
     }
 

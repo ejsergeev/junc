@@ -497,10 +497,6 @@ msgstr "Aip óna dtógann an cábla"
 msgid "Search apps"
 msgstr "Cuardaigh aipeanna"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "Aipeanna atá ag seinm nó a sheinn sa seisiún seo amháin."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "Scrios “{0}”?"
@@ -1493,3 +1489,7 @@ msgstr "Ionchuir {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Ionchur {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "Roghnaigh aip…"

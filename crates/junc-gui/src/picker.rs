@@ -13,20 +13,24 @@ use junc_core::model::Match;
 use junc_ipc::view::{Candidate, Describe};
 use std::collections::BTreeSet;
 
-/// The picker's groups, in the board's order.
+/// The picker's groups, in Loopback's order (owner, 2026-12-12): the way
+/// to every app, running apps, then what the system plays, the devices
+/// and the virtual ones.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Group {
-    /// Running apps.
+    /// "Select application…": opens the launcher's apps.
+    Browse,
+    /// Running apps: playing ones, and the launcher's that run silent.
     Apps,
-    /// Hardware inputs.
-    Hardware,
     /// System audio: what an output plays.
     System,
+    /// Hardware inputs.
+    Hardware,
     /// Other Junctions and Cables.
     Junctions,
-    /// The launcher's apps that are not playing now: an Input on one takes
-    /// it when it plays (owner, 2026-12-12, as Loopback offers every
-    /// installed app).
+    /// The launcher's apps that do not run now: an Input on one takes it
+    /// when it plays (owner, 2026-12-12, as Loopback offers every
+    /// installed app). Shown behind "Select application…" and in a search.
     Installed,
     /// Output devices (Add Listen output).
     Outputs,
@@ -43,6 +47,8 @@ pub enum Pick {
     CableFrom(Match),
     /// A Cable's app to deliver to.
     CableTo(Match),
+    /// Shows the launcher's apps instead ("Select application…").
+    Browse,
 }
 
 /// One row.
@@ -60,6 +66,8 @@ pub struct Entry {
     pub pick: Pick,
     /// What the row says when the cursor is on it (boards 35, 40).
     pub offer: Offer,
+    /// A launcher app's row: listed behind "Select application…".
+    pub launcher: bool,
 }
 
 /// More about a hardware input, shown under its row.
@@ -87,7 +95,7 @@ impl Entry {
     pub fn matcher(&self) -> Option<&Match> {
         match &self.pick {
             Pick::Input(m) => Some(m),
-            Pick::Listen(_) | Pick::CableFrom(_) | Pick::CableTo(_) => None,
+            Pick::Listen(_) | Pick::CableFrom(_) | Pick::CableTo(_) | Pick::Browse => None,
         }
     }
 }
@@ -106,8 +114,8 @@ fn same(a: &Match, b: &Match, index: &Index) -> bool {
 
 /// The launcher's apps not among `shown` (names of the apps listed
 /// already), by name: what an Input or Cable can take before it plays.
-fn installed(index: &Index, shown: &[&str]) -> Vec<(String, Match)> {
-    let mut out: Vec<(String, Match)> = index
+fn installed(index: &Index, shown: &[&str]) -> Vec<(String, Match, String)> {
+    let mut out: Vec<(String, Match, String)> = index
         .apps()
         .iter()
         .filter(|a| !a.no_display && a.id != "junc")
@@ -123,10 +131,11 @@ fn installed(index: &Index, shown: &[&str]) -> Vec<(String, Match)> {
                     binary: Some(a.key().to_owned()),
                     ..Match::default()
                 },
+                a.id.clone(),
             )
         })
         .collect();
-    out.sort_by_key(|(n, _)| n.to_lowercase());
+    out.sort_by_key(|(n, _, _)| n.to_lowercase());
     out.dedup_by(|a, b| a.0.eq_ignore_ascii_case(&b.0));
     out
 }
@@ -197,13 +206,20 @@ fn index() -> std::sync::Arc<Index> {
 }
 
 /// The rows for Junction `junction`, grouped and sorted by name; the
-/// launcher's apps from the index in use.
+/// launcher's apps from the index in use, running or not as now.
 pub fn entries(d: &Describe, junction: &str) -> Vec<Entry> {
-    entries_in(d, junction, &index())
+    let index = index();
+    entries_in(d, junction, &index, &crate::running::current(&index))
 }
 
-/// [`entries`] with the launcher's apps from `index`.
-pub fn entries_in(d: &Describe, junction: &str, index: &Index) -> Vec<Entry> {
+/// [`entries`] with the launcher's apps from `index`, those `running` (by
+/// id) among the running apps.
+pub fn entries_in(
+    d: &Describe,
+    junction: &str,
+    index: &Index,
+    running: &BTreeSet<String>,
+) -> Vec<Entry> {
     let Some(me) = d.junctions.iter().find(|j| j.id == junction) else {
         return Vec::new();
     };
@@ -251,7 +267,8 @@ pub fn entries_in(d: &Describe, junction: &str, index: &Index) -> Vec<Entry> {
                     matcher: Match,
                     cable: bool,
                     offer: Offer,
-                    shown: Option<&str>| {
+                    shown: Option<&str>,
+                    launcher: bool| {
         if out
             .iter()
             .any(|e| e.group == group && e.matcher().is_some_and(|m| same(m, &matcher, index)))
@@ -270,6 +287,7 @@ pub fn entries_in(d: &Describe, junction: &str, index: &Index) -> Vec<Entry> {
             added: added(&matcher, shown),
             pick: Pick::Input(matcher),
             offer,
+            launcher,
         });
     };
     for c in &d.candidates {
@@ -297,7 +315,19 @@ pub fn entries_in(d: &Describe, junction: &str, index: &Index) -> Vec<Entry> {
                 } else {
                     Offer::None
                 };
-                push(Group::Apps, name, matcher, false, offer, c.app.as_deref());
+                let launcher = [c.binary.as_deref(), c.app.as_deref(), Some(name.as_str())]
+                    .into_iter()
+                    .flatten()
+                    .any(|n| index.find(n).next().is_some());
+                push(
+                    Group::Apps,
+                    name,
+                    matcher,
+                    false,
+                    offer,
+                    c.app.as_deref(),
+                    launcher,
+                );
             }
             "source" => {
                 let matcher = Match {
@@ -317,6 +347,7 @@ pub fn entries_in(d: &Describe, junction: &str, index: &Index) -> Vec<Entry> {
                     false,
                     offer,
                     None,
+                    false,
                 );
             }
             "sink" => {
@@ -331,13 +362,19 @@ pub fn entries_in(d: &Describe, junction: &str, index: &Index) -> Vec<Entry> {
                     false,
                     Offer::None,
                     None,
+                    false,
                 );
             }
             _ => {}
         }
     }
-    for (name, matcher) in installed(index, &playing) {
-        push(Group::Installed, name, matcher, false, Offer::None, None);
+    for (name, matcher, id) in installed(index, &playing) {
+        let group = if running.contains(&id) {
+            Group::Apps
+        } else {
+            Group::Installed
+        };
+        push(group, name, matcher, false, Offer::None, None, true);
     }
     let loops = fed_by(d, junction);
     for j in &d.junctions {
@@ -355,10 +392,29 @@ pub fn entries_in(d: &Describe, junction: &str, index: &Index) -> Vec<Entry> {
             j.kind == junc_core::model::Kind::Cable,
             Offer::None,
             None,
+            false,
         );
     }
+    browse_row(&mut out);
     out.sort_by_key(|a| (a.group, a.label.to_lowercase()));
     out
+}
+
+/// "Select application…" first when there are launcher apps to show (the
+/// window words it).
+fn browse_row(out: &mut Vec<Entry>) {
+    if out.iter().any(|e| e.launcher) {
+        out.push(Entry {
+            group: Group::Browse,
+            label: String::new(),
+            icon: Icon::Folder,
+            cable: false,
+            added: false,
+            pick: Pick::Browse,
+            offer: Offer::None,
+            launcher: false,
+        });
+    }
 }
 
 /// The outputs Junction `junction` can be heard on: the default output
@@ -383,6 +439,7 @@ pub fn outputs(d: &Describe, junction: &str) -> Vec<Entry> {
         added: me.listens.iter().any(|l| l.target == "default"),
         pick: Pick::Listen("default".into()),
         offer: Offer::None,
+        launcher: false,
     }];
     let mut devices: Vec<Entry> = d
         .candidates
@@ -404,6 +461,7 @@ pub fn outputs(d: &Describe, junction: &str) -> Vec<Entry> {
             added: goes_to(&c.node),
             pick: Pick::Listen(c.node.clone()),
             offer: Offer::None,
+            launcher: false,
         })
         .collect();
     devices.sort_by_key(|e| e.label.to_lowercase());
@@ -415,11 +473,19 @@ pub fn outputs(d: &Describe, junction: &str) -> Vec<Entry> {
 /// apps) or deliver to (`to` true: recording apps), by name; the one it
 /// has now is added.
 pub fn cable_apps(d: &Describe, junction: &str, to: bool) -> Vec<Entry> {
-    cable_apps_in(d, junction, to, &index())
+    let index = index();
+    cable_apps_in(d, junction, to, &index, &crate::running::current(&index))
 }
 
-/// [`cable_apps`] with the launcher's apps from `index`.
-pub fn cable_apps_in(d: &Describe, junction: &str, to: bool, index: &Index) -> Vec<Entry> {
+/// [`cable_apps`] with the launcher's apps from `index`, those `running`
+/// (by id) among the running apps.
+pub fn cable_apps_in(
+    d: &Describe,
+    junction: &str,
+    to: bool,
+    index: &Index,
+    running: &BTreeSet<String>,
+) -> Vec<Entry> {
     let Some(me) = d.junctions.iter().find(|j| j.id == junction) else {
         return Vec::new();
     };
@@ -453,6 +519,10 @@ pub fn cable_apps_in(d: &Describe, junction: &str, to: bool, index: &Index) -> V
         if out.iter().any(taken) {
             continue;
         }
+        let launcher = [c.binary.as_deref(), Some(name.as_str())]
+            .into_iter()
+            .flatten()
+            .any(|n| index.find(n).next().is_some());
         out.push(Entry {
             group: Group::Apps,
             label: name,
@@ -465,9 +535,9 @@ pub fn cable_apps_in(d: &Describe, junction: &str, to: bool, index: &Index) -> V
                 Pick::CableFrom(matcher)
             },
             offer: Offer::None,
+            launcher,
         });
     }
-    out.sort_by_key(|e| e.label.to_lowercase());
     let listed: Vec<String> = out
         .iter()
         .flat_map(|e| {
@@ -480,9 +550,13 @@ pub fn cable_apps_in(d: &Describe, junction: &str, to: bool, index: &Index) -> V
         .flatten()
         .collect();
     let listed: Vec<&str> = listed.iter().map(String::as_str).collect();
-    for (name, matcher) in installed(index, &listed) {
+    for (name, matcher, id) in installed(index, &listed) {
         out.push(Entry {
-            group: Group::Installed,
+            group: if running.contains(&id) {
+                Group::Apps
+            } else {
+                Group::Installed
+            },
             label: name,
             icon: match_icon(&matcher),
             cable: false,
@@ -493,23 +567,40 @@ pub fn cable_apps_in(d: &Describe, junction: &str, to: bool, index: &Index) -> V
                 Pick::CableFrom(matcher)
             },
             offer: Offer::None,
+            launcher: true,
         });
     }
+    browse_row(&mut out);
+    out.sort_by_key(|e| (e.group, e.label.to_lowercase()));
     out
 }
 
-/// The rows whose name contains `query` (any case), as indexes. The
-/// default output (no label) shows only without a query.
-pub fn filter(entries: &[Entry], query: &str) -> Vec<usize> {
+/// The rows shown, as indexes: with `browsing` ("Select application…")
+/// the launcher's apps by name; else every group but the launcher's apps
+/// that do not run, which a search finds too. A search keeps the rows
+/// whose name contains `query` (any case); the rows without a label (the
+/// default output, "Select application…") show only without one.
+pub fn filter(entries: &[Entry], query: &str, browsing: bool) -> Vec<usize> {
     let q = query.trim().to_lowercase();
-    entries
+    let mut out: Vec<usize> = entries
         .iter()
         .enumerate()
+        .filter(|(_, e)| {
+            if browsing {
+                e.launcher
+            } else {
+                e.group != Group::Installed || !q.is_empty()
+            }
+        })
         .filter(|(_, e)| {
             q.is_empty() || (!e.label.is_empty() && e.label.to_lowercase().contains(&q))
         })
         .map(|(i, _)| i)
-        .collect()
+        .collect();
+    if browsing {
+        out.sort_by_key(|&i| entries[i].label.to_lowercase());
+    }
+    out
 }
 
 #[cfg(test)]
@@ -573,8 +664,8 @@ mod tests {
             [
                 (Group::Apps, "Discord", false),
                 (Group::Apps, "Spotify", true),
-                (Group::Hardware, "USB Microphone", true),
                 (Group::System, "HDMI Output", false),
+                (Group::Hardware, "USB Microphone", true),
                 (Group::Junctions, "Firefox → OBS", false),
             ],
             "one row per app; recording apps and Junction nodes are not sources here"
@@ -617,7 +708,9 @@ mod tests {
             hidden,
         ]);
         let mut d = describe();
-        let e = entries_in(&d, "virtual-mic-for-zoom", &index);
+        let none = BTreeSet::new();
+        let e = entries_in(&d, "virtual-mic-for-zoom", &index, &none);
+        assert_eq!(e[0].pick, Pick::Browse, "Select application… first");
         let installed: Vec<(&str, Option<&str>, bool)> = e
             .iter()
             .filter(|e| e.group == Group::Installed)
@@ -653,16 +746,76 @@ mod tests {
             bluetooth: None,
             inputs: Vec::new(),
         });
-        let e = entries_in(&d, "virtual-mic-for-zoom", &index);
+        let e = entries_in(&d, "virtual-mic-for-zoom", &index, &none);
         let chrome: Vec<&Entry> = e.iter().filter(|e| e.label == "Google Chrome").collect();
         assert_eq!(chrome.len(), 1, "once, as the running app");
         assert!(chrome[0].group == Group::Apps && chrome[0].added);
         // The Cable pickers offer them too.
-        let to = cable_apps_in(&d, "firefox-to-obs", true, &index);
+        let to = cable_apps_in(&d, "firefox-to-obs", true, &index, &none);
         assert!(
             to.iter()
                 .any(|e| e.group == Group::Installed && e.label == "mpv Media Player")
         );
+        assert_eq!(to[0].pick, Pick::Browse);
+    }
+
+    #[test]
+    fn a_running_app_is_a_running_app_though_silent_and_the_rest_wait_behind_browse() {
+        use junc_core::launcher::App;
+        let app = |id: &str, name: &str, exec: &str| App {
+            id: id.into(),
+            name: name.into(),
+            exec: Some(exec.into()),
+            wm_class: None,
+            no_display: false,
+        };
+        let index = Index::new(vec![
+            app("google-chrome", "Google Chrome", "google-chrome-stable"),
+            app("spotify", "Spotify", "spotify"),
+            app("mpv", "mpv Media Player", "mpv"),
+        ]);
+        let d = describe();
+        let running = BTreeSet::from(["mpv".to_owned()]);
+        let e = entries_in(&d, "virtual-mic-for-zoom", &index, &running);
+        let apps: Vec<&str> = e
+            .iter()
+            .filter(|e| e.group == Group::Apps)
+            .map(|e| e.label.as_str())
+            .collect();
+        assert_eq!(apps, ["Discord", "mpv Media Player", "Spotify"]);
+        // The groups: Chrome waits behind "Select application…".
+        let shown: Vec<&str> = filter(&e, "", false)
+            .into_iter()
+            .map(|i| e[i].label.as_str())
+            .collect();
+        assert!(!shown.contains(&"Google Chrome"));
+        assert_eq!(e[filter(&e, "", false)[0]].pick, Pick::Browse);
+        // A search finds it, and drops the Browse row.
+        let hits: Vec<&str> = filter(&e, "chrome", false)
+            .into_iter()
+            .map(|i| e[i].label.as_str())
+            .collect();
+        assert_eq!(hits, ["Google Chrome"]);
+        // Behind it: every launcher app by name, the playing Spotify too;
+        // no devices, no Discord (no launcher entry).
+        let apps: Vec<&str> = filter(&e, "", true)
+            .into_iter()
+            .map(|i| e[i].label.as_str())
+            .collect();
+        assert_eq!(apps, ["Google Chrome", "mpv Media Player", "Spotify"]);
+        let hits: Vec<&str> = filter(&e, "MPV", true)
+            .into_iter()
+            .map(|i| e[i].label.as_str())
+            .collect();
+        assert_eq!(hits, ["mpv Media Player"]);
+        // No launcher apps, no Browse row.
+        let bare = entries_in(
+            &d,
+            "virtual-mic-for-zoom",
+            &Index::new(Vec::new()),
+            &running,
+        );
+        assert!(bare.iter().all(|e| e.pick != Pick::Browse));
     }
 
     #[test]
@@ -711,14 +864,14 @@ mod tests {
     #[test]
     fn the_search_matches_names_in_any_case() {
         let e = entries(&describe(), "virtual-mic-for-zoom");
-        let hits = filter(&e, "SPOT");
+        let hits = filter(&e, "SPOT", false);
         assert!(!hits.is_empty());
         assert!(
             hits.iter()
                 .all(|&i| e[i].label.to_lowercase().contains("spot"))
         );
-        assert_eq!(filter(&e, "  ").len(), e.len());
-        assert!(filter(&e, "no such thing").is_empty());
+        assert_eq!(filter(&e, "  ", false).len(), e.len());
+        assert!(filter(&e, "no such thing", false).is_empty());
     }
 
     #[test]
@@ -754,8 +907,12 @@ mod tests {
         );
         assert_eq!(e[2].pick, Pick::Listen("alsa_output.hdmi-stereo".into()));
         assert!(e.iter().all(|e| e.matcher().is_none()));
-        assert_eq!(filter(&e, "hdmi"), [2], "the search skips the default row");
-        assert_eq!(filter(&e, "").len(), 3);
+        assert_eq!(
+            filter(&e, "hdmi", false),
+            [2],
+            "the search skips the default row"
+        );
+        assert_eq!(filter(&e, "", false).len(), 3);
         assert!(outputs(&d, "gone").is_empty());
     }
 

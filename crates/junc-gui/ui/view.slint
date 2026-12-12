@@ -163,6 +163,9 @@ export global Words {
     public pure function hardware-inputs() -> string { @tr("Hardware inputs") }
     public pure function system-audio() -> string { @tr("System audio") }
     public pure function junctions() -> string { @tr("Junctions") }
+    // TRANSLATORS: the picker's first row: opens every installed app, as
+    // Loopback's "Select Application…".
+    public pure function select-application() -> string { @tr("Select application…") }
     // TRANSLATORS: system audio in the picker: what an output plays.
     public pure function monitor-of(output: string) -> string { @tr("Monitor of {0}", output) }
     public pure function cable() -> string { @tr("Cable") }
@@ -366,6 +369,9 @@ export global View {
     in-out property <bool> picker-listen;
     // It picks a Cable's app: 1 the one it takes from, 2 the one it feeds.
     in-out property <int> picker-cable;
+    // The picker shows the launcher's apps ("Select application…"); ← or
+    // Esc goes back to its groups.
+    in-out property <bool> picker-browsing;
     // Board 27: the selected Cable is a draft the window holds.
     in-out property <bool> cable-draft;
     // The Add Bus channels popover (board 16).

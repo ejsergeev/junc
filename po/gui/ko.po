@@ -493,10 +493,6 @@ msgstr "케이블이 소리를 가져오는 앱"
 msgid "Search apps"
 msgstr "앱 검색"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "지금 재생 중이거나 이번 세션에서 재생한 앱만 표시됩니다."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "“{0}”을(를) 삭제할까요?"
@@ -1453,3 +1449,7 @@ msgstr "입력 {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "입력 {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "앱 선택…"

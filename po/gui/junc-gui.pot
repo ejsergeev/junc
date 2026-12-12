@@ -490,12 +490,8 @@ msgstr ""
 msgid "App the Cable takes from"
 msgstr ""
 
-#: crates/junc-gui/ui/screens/cable.slint
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Search apps"
-msgstr ""
-
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
 msgstr ""
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
@@ -1406,6 +1402,10 @@ msgstr ""
 
 #: crates/junc-gui/ui/view.slint
 msgid "Installed apps"
+msgstr ""
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
 msgstr ""
 
 #: crates/junc-gui/ui/view.slint

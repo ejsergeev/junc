@@ -494,10 +494,6 @@ msgstr "App waaruit de Kabel neemt"
 msgid "Search apps"
 msgstr "Apps zoeken"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "Alleen apps die afspelen of deze sessie hebben afgespeeld."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "“{0}” verwijderen?"
@@ -1463,3 +1459,7 @@ msgstr "Ingangen {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Ingang {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "App kiezen…"

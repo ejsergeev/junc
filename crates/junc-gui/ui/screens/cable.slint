@@ -146,6 +146,8 @@ export component CableScreen inherits Rectangle {
     in property <bool> picker-open;
     // 1: the app it takes from; 2: the app it feeds.
     in property <int> picker-cable;
+    // The picker shows the launcher's apps ("Select application…").
+    in property <bool> picker-browsing;
     in property <[PickerItem]> picker-items;
     in-out property <string> picker-search;
     in-out property <int> picker-cursor;
@@ -459,7 +461,8 @@ export component CableScreen inherits Rectangle {
             height: self.preferred-height;
             title: root.picker-cable == 2 ? @tr("App that hears the Cable") : @tr("App the Cable takes from");
             placeholder: @tr("Search apps");
-            note: @tr("Only apps that are playing or have played this session.");
+            // ← with an empty search goes back from the apps, as Esc does.
+            flyout: root.picker-browsing;
             search-icon: Icons.search;
             // Its rows scroll rather than run past the window.
             max-list-height: max(112px * Tokens.scale, root.height - self.y - 170px * Tokens.scale);

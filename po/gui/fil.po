@@ -494,10 +494,6 @@ msgstr "App na pinagkukunan ng Kable"
 msgid "Search apps"
 msgstr "Maghanap ng app"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "Mga app lang na tumutugtog o tumugtog sa session na ito."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "Burahin ang “{0}”?"
@@ -1463,3 +1459,7 @@ msgstr "Mga input {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Input {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "Pumili ng app…"

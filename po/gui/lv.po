@@ -495,10 +495,6 @@ msgstr "Lietotne, no kuras kabelis ņem skaņu"
 msgid "Search apps"
 msgstr "Meklēt lietotnes"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "Tikai lietotnes, kas atskaņo vai šajā sesijā ir atskaņojušas."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "Dzēst “{0}”?"
@@ -1473,3 +1469,7 @@ msgstr "Ieejas {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Ieeja {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "Izvēlēties lietotni…"

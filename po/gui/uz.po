@@ -494,10 +494,6 @@ msgstr "Kabel oladigan ilova"
 msgid "Search apps"
 msgstr "Ilovalarni qidirish"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "Faqat hozir ijro etayotgan yoki shu seansda ijro etgan ilovalar."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "“{0}” oʻchirib tashlansinmi?"
@@ -1463,3 +1459,7 @@ msgstr "Kirishlar {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Kirish {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "Ilovani tanlash…"

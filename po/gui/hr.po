@@ -495,10 +495,6 @@ msgstr "Aplikacija iz koje kabel uzima"
 msgid "Search apps"
 msgstr "Pretraži aplikacije"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "Samo aplikacije koje sviraju ili su svirale u ovoj sesiji."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "Izbrisati „{0}”?"
@@ -1473,3 +1469,7 @@ msgstr "Ulazi {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Ulaz {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "Odaberi aplikaciju…"

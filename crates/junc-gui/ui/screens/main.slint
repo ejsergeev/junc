@@ -733,6 +733,8 @@ export component MainScreen inherits Rectangle {
     in property <bool> picker-open;
     // It adds Listen outputs (board 17).
     in property <bool> picker-listen;
+    // The picker shows the launcher's apps ("Select application…").
+    in property <bool> picker-browsing;
     in property <[PickerItem]> picker-items;
     in-out property <string> picker-search;
     in-out property <int> picker-cursor;
@@ -1498,7 +1500,10 @@ export component MainScreen inherits Rectangle {
                 : root.heading-top + 46px * Tokens.scale, root.height - 300px * Tokens.scale);
             height: self.preferred-height;
             title: root.picker-listen ? @tr("Add listen output") : @tr("Add input");
-            placeholder: root.picker-listen ? @tr("Search output devices") : @tr("Search apps, inputs, system audio");
+            placeholder: root.picker-listen ? @tr("Search output devices")
+                : root.picker-browsing ? @tr("Search apps") : @tr("Search apps, inputs, system audio");
+            // ← with an empty search goes back from the apps, as Esc does.
+            flyout: root.picker-browsing;
             note: root.picker-listen ? @tr("Plug in headphones or a USB device to see it here.") : "";
             search-icon: Icons.search;
             // Its rows scroll rather than run past the window.

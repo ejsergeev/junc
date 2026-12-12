@@ -493,10 +493,6 @@ msgstr "連接線的來源 App"
 msgid "Search apps"
 msgstr "搜尋 App"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "僅顯示正在播放或本次工作階段中播放過的 App。"
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "刪除「{0}」？"
@@ -1453,3 +1449,7 @@ msgstr "輸入 {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "輸入 {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "選擇 App…"

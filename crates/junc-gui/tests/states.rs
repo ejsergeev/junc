@@ -1654,6 +1654,75 @@ fn open_options_hold_the_canvas_still() {
     assert!(card() < before - 1.0, "the wheel scrolls once they close");
 }
 
+/// Owner, 2026-12-12: the Add Input picker as Loopback's menu. "Select
+/// application…" first, then the running apps (Telegram runs silent),
+/// system audio, hardware inputs, Junctions; Chrome, not running, waits
+/// behind the first row. Esc there goes back to the groups, Esc again
+/// closes; picking Chrome there adds an Input by its launcher program.
+#[test]
+fn the_picker_goes_as_loopbacks_menu() {
+    i_slint_backend_testing::init_no_event_loop();
+    let (w, _app, mock) = open("picker");
+    let view = w.global::<View>();
+    let rows = |view: &View| -> Vec<(String, String)> {
+        let items = view.get_picker_items();
+        (0..items.row_count())
+            .filter_map(|i| items.row_data(i))
+            .map(|i| (i.group.to_string(), i.text.to_string()))
+            .collect()
+    };
+    let main = rows(&view);
+    assert_eq!(main[0], (String::new(), "Select application…".to_owned()));
+    let groups: Vec<&str> = main
+        .iter()
+        .filter(|r| !r.0.is_empty())
+        .map(|r| r.0.as_str())
+        .collect();
+    assert_eq!(
+        groups,
+        [
+            "Running apps",
+            "System audio",
+            "Hardware inputs",
+            "Junctions"
+        ]
+    );
+    assert!(main.iter().any(|r| r.1 == "Telegram"), "running, silent");
+    assert!(!main.iter().any(|r| r.1 == "Google Chrome"), "not running");
+
+    view.invoke_picker_picked(0);
+    settle();
+    assert!(view.get_picker_open() && view.get_picker_browsing());
+    let apps: Vec<String> = rows(&view).into_iter().map(|r| r.1).collect();
+    assert_eq!(
+        apps,
+        ["Discord", "Google Chrome", "mpv Media Player", "Telegram"]
+    );
+    assert_eq!(rows(&view)[0].0, "Installed apps");
+    key(&w, Key::Escape);
+    settle();
+    assert!(view.get_picker_open() && !view.get_picker_browsing());
+    assert_eq!(rows(&view), main);
+    key(&w, Key::Escape);
+    settle();
+    assert!(!view.get_picker_open());
+
+    view.invoke_open_picker();
+    settle();
+    view.invoke_picker_picked(0);
+    settle();
+    view.invoke_picker_picked(1);
+    settle();
+    mock.flush();
+    assert!(!view.get_picker_open());
+    let inputs = &mock.config().expect("config").junction[0].input;
+    assert!(
+        inputs
+            .iter()
+            .any(|i| i.matcher.binary.as_deref() == Some("google-chrome-stable"))
+    );
+}
+
 #[test]
 fn an_open_picker_shows_a_device_plugged_in_meanwhile() {
     i_slint_backend_testing::init_no_event_loop();

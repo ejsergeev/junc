@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Picker (Spec): a popover on surface.window with an accent popover border,
 // padding 14, width 320; a search field in the focus state; group captions
-// in type.caption; 28px rows. The cursor row has the hover fill and border
-// and accent text; added items are disabled with "added". ↑ ↓ move, Enter
+// in type.caption as written, not upper case, with a line between groups
+// (owner, 2026-12-12); 28px rows. The cursor row has the hover fill and
+// border and accent text; added items are disabled with "added". ↑ ↓ move, Enter
 // adds, Esc closes. The owner filters the rows as the search text changes.
 // A11y fixes from the validation: the root is exposed as a labelled group
 // (Slint has no dialog role; the best available), the search field is
@@ -75,6 +76,11 @@ export component JPicker inherits Rectangle {
     accessible-label: root.title;
 
     public function open() { field.focus(); }
+    // Another page of rows (a flyout's) starts at its top.
+    changed flyout => {
+        root.cursor = 0;
+        list.viewport-y = 0;
+    }
     function step(d: int) {
         root.cursor = clamp(root.cursor + d, 0, max(0, root.items.length - 1));
     }
@@ -185,6 +191,17 @@ export component JPicker inherits Rectangle {
                     }
                 }
             }
+            // A line between groups, as Loopback's menu (owner, 2026-12-12).
+            if item.group != "" && i > 0: Rectangle {
+                height: 9px * Tokens.scale;
+                Rectangle {
+                    x: Tokens.space-row-pad-x;
+                    y: parent.height - self.height;
+                    width: parent.width - 2 * Tokens.space-row-pad-x;
+                    height: Tokens.border;
+                    background: Tokens.line-divider;
+                }
+            }
             // Captions in line with the rows' text (design: 10 px in).
             if item.group != "": HorizontalLayout {
                 padding-left: Tokens.space-row-pad-x;
@@ -192,7 +209,7 @@ export component JPicker inherits Rectangle {
                     text: item.group;
                     font-size: Tokens.type-caption;
                     color: Tokens.text-subtle;
-                    height: (i == 0 ? 18px : 30px) * Tokens.scale;
+                    height: (i == 0 ? 18px : 24px) * Tokens.scale;
                     vertical-alignment: center;
                 }
             }

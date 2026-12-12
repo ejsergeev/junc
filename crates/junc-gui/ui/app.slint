@@ -676,6 +676,7 @@ export component AppWindow inherits Window {
             peaks: View.peaks;
             picker-open: View.picker-open;
             picker-cable: View.picker-cable;
+            picker-browsing: View.picker-browsing;
             picker-items: View.picker-items;
             picker-search <=> View.picker-search;
             picker-cursor <=> View.picker-cursor;
@@ -693,7 +694,7 @@ export component AppWindow inherits Window {
             rename(t) => { View.rename(t); shortcuts.focus(); }
             picker-search-edited(t) => { View.picker-search-edited(t); }
             picker-picked(i) => { View.picker-picked(i); }
-            picker-closed => { View.picker-closed(); root.back(); }
+            picker-closed => { View.picker-closed(); if !View.picker-open { root.back(); } }
         }
         if !View.doctor-open && !View.settings-open && View.daemon-state != "waiting_for_pipewire" && View.selected != "" && !View.cable: MainScreen {
             overlay-left: root.sidebar-width;
@@ -787,6 +788,7 @@ export component AppWindow inherits Window {
             open-picker => { View.open-picker(); }
             open-listen-picker => { View.open-listen-picker(); }
             picker-listen: View.picker-listen;
+            picker-browsing: View.picker-browsing;
             adding-bus <=> View.adding-bus;
             options-open: View.options-open;
             options-index: View.options-index;
@@ -812,7 +814,7 @@ export component AppWindow inherits Window {
             picker-search-edited(t) => { View.picker-search-edited(t); }
             picker-picked(i) => { View.picker-picked(i); }
             picker-picked-alt(i) => { View.picker-picked-alt(i); }
-            picker-closed => { View.picker-closed(); root.back(); }
+            picker-closed => { View.picker-closed(); if !View.picker-open { root.back(); } }
         }
         if !View.doctor-open && !View.settings-open && View.selected == "" && View.daemon-state != "down" && View.daemon-state != "waiting_for_pipewire": EmptyNone {
             new-junction => { View.new-junction(); }

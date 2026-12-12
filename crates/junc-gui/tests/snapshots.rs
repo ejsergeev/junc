@@ -35,6 +35,7 @@ const SCENARIOS: &[&str] = &[
     "offline",
     "wireHover",
     "picker",
+    "pickerApps",
     "onboardCheck",
     "onboardTemplates",
     "emptyNone",

@@ -494,10 +494,6 @@ msgstr "Kablonun sesi aldığı uygulama"
 msgid "Search apps"
 msgstr "Uygulama ara"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "Yalnızca bu oturumda çalan veya çalmış uygulamalar."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "“{0}” silinsin mi?"
@@ -1463,3 +1459,7 @@ msgstr "Girişler {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Giriş {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "Uygulama seç…"

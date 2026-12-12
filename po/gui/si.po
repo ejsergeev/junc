@@ -494,10 +494,6 @@ msgstr "කේබලය ගන්නා යෙදුම"
 msgid "Search apps"
 msgstr "යෙදුම් සොයන්න"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "වාදනය වන හෝ මෙම සැසියේ වාදනය වූ යෙදුම් පමණි."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "“{0}” මකන්නද?"
@@ -1463,3 +1459,7 @@ msgstr "ආදාන {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "ආදානය {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "යෙදුම තෝරන්න…"

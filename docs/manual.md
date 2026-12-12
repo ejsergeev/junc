@@ -104,12 +104,14 @@ meter and its volume. **New** at the bottom makes another one.
 
 The selected Junction fills the rest of the window, in three columns:
 
-- **Inputs**, with **+** (Add input, Ctrl+N). The picker lists running
-  apps, hardware inputs, system audio and other Junctions, then
-  **Installed apps**: the apps in your app launcher that are not playing
-  now. An Input on one of them takes the app as soon as it plays. Apps
-  without a launcher entry (command-line players) appear only while they
-  play. Type to search. Each Input card
+- **Inputs**, with **+** (Add input, Ctrl+N). The picker starts with
+  **Select application…**, which lists every app in your app launcher;
+  ← or Esc goes back. Then come **Running apps** (apps that play, and
+  apps from your launcher that run but are silent), **System audio**,
+  **Hardware inputs** and the other **Junctions**. An Input on an app
+  takes it as soon as it plays. Apps without a launcher entry
+  (command-line players) appear only while they play. Type to search all
+  of them at once. Each Input card
   has a switch (off keeps it but routes nothing), a meter per channel and
   a volume slider. **Options** holds:
   - **Exclusive** (apps only): the app is no longer heard on your speakers

@@ -493,10 +493,6 @@ msgstr "Ứng dụng mà Cáp lấy âm thanh"
 msgid "Search apps"
 msgstr "Tìm ứng dụng"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "Chỉ các ứng dụng đang phát hoặc đã phát trong phiên này."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "Xóa “{0}”?"
@@ -1453,3 +1449,7 @@ msgstr "Đầu vào {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Đầu vào {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "Chọn ứng dụng…"

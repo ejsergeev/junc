@@ -494,10 +494,6 @@ msgstr "Приложение, от което взема кабелът"
 msgid "Search apps"
 msgstr "Търсене на приложения"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "Само приложения, които свирят или са свирили в тази сесия."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "Изтриване на „{0}“?"
@@ -1463,3 +1459,7 @@ msgstr "Входове {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Вход {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "Избор на приложение…"

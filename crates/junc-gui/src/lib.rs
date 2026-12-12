@@ -26,6 +26,7 @@ pub mod onboarding;
 pub mod palette;
 pub mod perf;
 pub mod picker;
+pub mod running;
 #[cfg(feature = "scenarios")]
 pub mod scenario;
 #[cfg(feature = "scenarios")]

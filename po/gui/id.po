@@ -493,10 +493,6 @@ msgstr "Aplikasi sumber Kabel"
 msgid "Search apps"
 msgstr "Cari aplikasi"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "Hanya aplikasi yang sedang atau pernah memutar di sesi ini."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "Hapus “{0}”?"
@@ -1453,3 +1449,7 @@ msgstr "Masukan {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Masukan {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "Pilih aplikasi…"

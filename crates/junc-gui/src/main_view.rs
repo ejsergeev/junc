@@ -37,6 +37,8 @@ pub enum Icon {
     Speaker,
     /// A screen's output (HDMI, DisplayPort).
     Screen,
+    /// "Select application…": the launcher's apps.
+    Folder,
 }
 
 impl Icon {
@@ -54,6 +56,7 @@ impl Icon {
             Self::Cable => "cable",
             Self::Speaker => "speaker",
             Self::Screen => "screen",
+            Self::Folder => "folder",
         }
     }
 

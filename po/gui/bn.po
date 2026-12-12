@@ -494,10 +494,6 @@ msgstr "যে অ্যাপ থেকে কেবল নেয়"
 msgid "Search apps"
 msgstr "অ্যাপ খুঁজুন"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "শুধু যে অ্যাপগুলো বাজছে বা এই সেশনে বেজেছে।"
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "“{0}” মুছবেন?"
@@ -1463,3 +1459,7 @@ msgstr "ইনপুট {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "ইনপুট {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "অ্যাপ বেছে নিন…"

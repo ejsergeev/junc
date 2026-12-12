@@ -494,10 +494,6 @@ msgstr "Programu ambayo Kebo inachukua kutoka kwayo"
 msgid "Search apps"
 msgstr "Tafuta programu"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "Programu zinazocheza au zilizocheza katika kipindi hiki pekee."
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "Futa “{0}”?"
@@ -1463,3 +1459,7 @@ msgstr "Maingizo {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Ingizo {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "Chagua programu…"

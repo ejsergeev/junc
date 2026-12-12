@@ -493,10 +493,6 @@ msgstr "แอปที่เคเบิลดึงเสียงมา"
 msgid "Search apps"
 msgstr "ค้นหาแอป"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "เฉพาะแอปที่กำลังเล่นหรือเคยเล่นในเซสชันนี้"
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "ลบ “{0}” ใช่ไหม"
@@ -1453,3 +1449,7 @@ msgstr "อินพุต {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "อินพุต {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "เลือกแอป…"

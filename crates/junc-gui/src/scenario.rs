@@ -59,6 +59,9 @@ struct Fixture {
     /// program]`.
     #[serde(default)]
     launcher: Vec<[String; 3]>,
+    /// Ids of the launcher's apps that run, playing or not.
+    #[serde(default)]
+    running: Vec<String>,
     /// `node.name` of the default output.
     #[serde(default)]
     default_output: Option<String>,
@@ -80,6 +83,9 @@ struct Fixture {
     /// The Add Input picker open on the selected Junction.
     #[serde(default)]
     picker: bool,
+    /// The picker showing the launcher's apps ("Select application…").
+    #[serde(default)]
+    browse: bool,
     /// The Add Listen output picker open on it.
     #[serde(default)]
     listen_picker: bool,
@@ -280,8 +286,11 @@ pub struct Scenario {
     pub select: Option<String>,
     pub onboarding: Option<Step>,
     pub picker: bool,
+    pub browse: bool,
     /// The app launcher's entries.
     pub launcher: Vec<junc_core::launcher::App>,
+    /// Ids of the launcher's apps that run.
+    pub running: Vec<String>,
     pub listen_picker: bool,
     pub add_bus: bool,
     pub rename: bool,
@@ -354,6 +363,7 @@ fn read(dir: &std::path::Path, name: &str, depth: u8) -> Result<Fixture, String>
         // The base's nodes, then this one's.
         f.node = b.node.into_iter().chain(f.node).collect();
         f.launcher = b.launcher.into_iter().chain(f.launcher).collect();
+        f.running = b.running.into_iter().chain(f.running).collect();
     }
     Ok(f)
 }
@@ -476,6 +486,7 @@ pub fn load(name: &str) -> Result<Scenario, String> {
         select: f.select,
         onboarding,
         picker: f.picker,
+        browse: f.browse,
         launcher: f
             .launcher
             .iter()
@@ -487,6 +498,7 @@ pub fn load(name: &str) -> Result<Scenario, String> {
                 no_display: false,
             })
             .collect(),
+        running: f.running.clone(),
         listen_picker: f.listen_picker,
         add_bus: f.add_bus,
         rename: f.rename,
@@ -988,6 +1000,7 @@ pub fn open(
     // Names from the scenario, never from the machine's launcher entries.
     crate::app_name::use_entries(std::collections::HashMap::new());
     crate::picker::use_launcher(junc_core::launcher::Index::new(s.launcher.clone()));
+    crate::running::use_running(s.running.iter().cloned().collect());
     let mock = Mock::new(s);
     let app = crate::app::install(window, Rc::new(mock.clone()), meters, levels);
     mock.attach(&app);
@@ -1021,6 +1034,9 @@ pub fn open(
     }
     if s.picker {
         app.borrow_mut().open_picker();
+        if s.browse {
+            app.borrow_mut().browse(true);
+        }
     }
     if let Some(text) = &s.cursor_on {
         let view = window.global::<crate::ui::View>();

@@ -493,10 +493,6 @@ msgstr "线缆的来源应用"
 msgid "Search apps"
 msgstr "搜索应用"
 
-#: crates/junc-gui/ui/screens/cable.slint
-msgid "Only apps that are playing or have played this session."
-msgstr "仅显示正在播放或本次会话中播放过的应用。"
-
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Delete “{0}”?"
 msgstr "删除“{0}”？"
@@ -1453,3 +1449,7 @@ msgstr "输入 {0}"
 #: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "输入 {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Select application…"
+msgstr "选择应用…"

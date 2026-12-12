@@ -1319,12 +1319,23 @@ add` makes it). Words Rust needs in the UI language (group captions,
 "Monitor of …", the New Junction name) come from the `Words` global's
 functions, so Rust stays without catalogs.
 
-As built (2026-12-12, owner: "as Loopback does"): after the other
-Junctions the picker lists **Installed apps**, the app launcher's
-entries (`junc_core::launcher`: `.desktop` files in the XDG data dirs,
-`NoDisplay` and JUNC's own left out) that are not among the running
-apps, so an app can be picked before it plays; the Cable pickers offer
-them too. Such an Input is `binary = <the entry's program>`
+As built (2026-12-12, owner: "as Loopback does"): the picker offers the
+app launcher's entries (`junc_core::launcher`: `.desktop` files in the
+XDG data dirs, `NoDisplay` and JUNC's own left out) that are not among
+the playing apps, so an app can be picked before it plays; the Cable
+pickers offer them too. Its groups then followed Loopback's menu (owner,
+2026-12-12): "Select application…" first, which turns the list into
+every launcher app by name (← or Esc back); running apps; system audio;
+hardware inputs; Junctions; captions as written with a line between
+groups, in every picker. Running apps are the playing ones and the
+launcher's entries that run silent (`running.rs`): an entry runs when a
+process the user owns has an executable named as the entry, or lies in
+the directory the entry's program resolves to through `PATH`
+(`/opt/google/chrome/chrome` for `google-chrome-stable`), never a
+directory many programs share (`/usr/bin`, `/usr/lib`). A Flatpak runs
+by name only (its executable path is inside its sandbox). The launcher
+apps that do not run show behind "Select application…" and in a
+search. Such an Input is `binary = <the entry's program>`
 (`google-chrome-stable`), and the app's stream may carry another binary
 and its own name (`chrome`, "Google Chrome"), so the matcher takes a
 stream whose binary, name, ALSA-wrapped program or Flatpak
@@ -1725,6 +1736,7 @@ server fed by the fixture; screenshot and AT-SPI tests use it (§11).
 | 5 | USB Microphone offline | `offline` | Unplug a hardware Input (link → Waiting) |
 | 6 | Link hover | `wireHover` | Pointer over a link |
 | 7 | Add Input picker | `picker` | "+" on Inputs or Ctrl+N |
+| 7 | Add Input picker: every app | `pickerApps` | "Select application…" in it |
 | 8 | Onboarding · system check | `onboardCheck` | First launch with a missing dependency |
 | 9 | Onboarding · templates | `onboardTemplates` | Checks pass → Continue |
 | 10 | Empty · no Junctions | `emptyNone` | Onboarding done, config empty |
