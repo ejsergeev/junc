@@ -1577,6 +1577,40 @@ fn the_empty_screen_buttons_work_and_a_click_shows_no_tip() {
     drop((w, app, _mock));
 }
 
+/// Owner, 2026-12-12: "+" on Inputs clicked, then Esc, left "Add input"
+/// on screen. The focus comes back to "+", without its tip; opened from
+/// the keyboard, the focus brings the tip back as before (V4).
+#[test]
+fn esc_from_a_picker_the_pointer_opened_shows_no_tip() {
+    i_slint_backend_testing::init_no_event_loop();
+    let (w, _app, _mock) = open("default");
+    let view = w.global::<View>();
+    let tip = w.global::<TipLayer>();
+    let plus = || {
+        ElementHandle::find_by_accessible_label(&w, "Add input")
+            .find(|e| e.accessible_role() == Some(AccessibleRole::Button))
+            .expect("+ on Inputs")
+    };
+    click(&w, &plus());
+    settle();
+    assert!(view.get_picker_open());
+    // The pointer goes to the picker, off the button.
+    w.window().dispatch_event(WindowEvent::PointerMoved {
+        position: LogicalPosition::new(5.0, 800.0),
+    });
+    key(&w, Key::Escape);
+    settle();
+    assert!(!view.get_picker_open());
+    assert!(!tip.get_shown(), "no tip after a click");
+
+    plus().invoke_accessible_default_action();
+    settle();
+    assert!(view.get_picker_open());
+    key(&w, Key::Escape);
+    settle();
+    assert!(tip.get_shown(), "the keyboard's focus shows the tip");
+}
+
 #[test]
 fn del_enter_deletes_down_the_sidebar() {
     i_slint_backend_testing::init_no_event_loop();

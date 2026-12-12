@@ -74,7 +74,13 @@ export component JButton inherits Rectangle {
     callback clicked();
     property <int> refocus-tick: Refocus.tick;
     changed refocus-tick => {
-        if root.refocus-key != "" && Refocus.opener == root.refocus-key { focus.focus(); }
+        if root.refocus-key != "" && Refocus.opener == root.refocus-key {
+            // Back from a popover the pointer opened: still no tip (owner,
+            // 2026-12-12: "+", then Esc, left "Add input" on screen).
+            root.by-pointer = root.opened-by-pointer;
+            root.quiet-tip = root.opened-by-pointer;
+            focus.focus();
+        }
     }
 
     property <bool> pressed: touch.pressed;
@@ -82,6 +88,9 @@ export component JButton inherits Rectangle {
     // Keyboard focus shows the tip at once, the pointer after the delay; a
     // click shows none until the pointer leaves (owner, 2026-12-01).
     property <bool> by-pointer;
+    // The last activation was a click (a popover it opened gives the focus
+    // back without a tip).
+    property <bool> opened-by-pointer;
     property <bool> quiet-tip;
     property <bool> show-tip: ((focus.has-focus && !root.by-pointer) || tip-timer.fired) && !root.quiet-tip
         && (root.tooltip != "" || root.shortcut != "");
@@ -126,7 +135,10 @@ export component JButton inherits Rectangle {
     accessible-enabled: root.enabled;
     accessible-checkable: root.checkable;
     accessible-checked: root.checked;
-    accessible-action-default => { root.activate(); }
+    accessible-action-default => {
+        root.opened-by-pointer = false;
+        root.activate();
+    }
 
     function activate() {
         if !root.enabled { return; }
@@ -151,6 +163,7 @@ export component JButton inherits Rectangle {
         mouse-cursor: pointer;
         clicked => {
             root.by-pointer = true;
+            root.opened-by-pointer = true;
             root.quiet-tip = true;
             focus.focus();
             root.activate();
@@ -176,6 +189,7 @@ export component JButton inherits Rectangle {
         key-pressed(e) => {
             if root.needs-ctrl {
                 if e.text == "\n" && e.modifiers.control {
+                    root.opened-by-pointer = false;
                     root.activate();
                     return accept;
                 }
@@ -183,6 +197,7 @@ export component JButton inherits Rectangle {
             }
             // Ctrl+Enter belongs to the dialog's destructive button.
             if e.text == " " || (e.text == "\n" && !e.modifiers.control) {
+                root.opened-by-pointer = false;
                 root.activate();
                 return accept;
             }
