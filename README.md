@@ -104,7 +104,7 @@ the others follow at once.
   whichever workspace it is on. Routing never depends on the app: `juncd`
   keeps it running.
 - **At home on Omarchy.** It follows the Omarchy theme and language live.
-  `junc omarchy install` adds a JUNC row under Setup in the Omarchy menu
+  `junc omarchy install` adds a Junc row under Setup in the Omarchy menu
   and gives Omarchy JUNC's icon for its icon sets, so the launcher shows it
   in the set's style and the theme's colours.
 - **46 languages.** English plus 45 machine-drafted translations, picked by

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! `junc omarchy install|uninstall|status` (F21, architecture §10.4): put
-//! JUNC into this user's Omarchy menu. It adds a "JUNC" row (Audio
+//! JUNC into this user's Omarchy menu. It adds a "Junc" row (Audio
 //! routing) under Setup to the user's menu extensions, marked so `uninstall`
 //! removes it again; nothing of the user's own is touched. It never binds
 //! a key: it suggests Super+Shift+J instead.
@@ -98,7 +98,7 @@ fn io(what: &Path, e: &std::io::Error) -> ErrorBody {
 }
 
 /// The menu row, one JSONC member with a trailing comma (Omarchy's JSONC
-/// takes trailing commas), between the markers. Named JUNC, as Omarchy
+/// takes trailing commas), between the markers. Named Junc, as Omarchy
 /// names an app's row after the app (a longer label is cut off at the
 /// menu's width); what it does is its description, which a search shows
 /// and finds, as do the aliases. The icon is a mixer's faders
@@ -111,7 +111,7 @@ fn menu_block(description: &str) -> String {
     }
     let row = serde_json::json!({
         "icon": "\u{f1543}",
-        "label": "JUNC",
+        "label": "Junc",
         "description": description,
         "aliases": aliases,
         "when": "command -v junc-gui",
@@ -220,11 +220,12 @@ fn uninstall_icons(config: &Path) -> Result<()> {
 }
 
 /// Has Omarchy redraw its app icons, when this user's Omarchy draws them
-/// (`~/.local/state/omarchy/current/icons.revision`, Omarchy 4.6). The icon
-/// the GUI once drew itself in their place goes first, or Omarchy would
-/// keep it as the user's own. Failures are ignored: the icon then changes
-/// with the next theme.
-pub fn redraw_icons(home: &Path) {
+/// (`~/.local/state/omarchy/current/icons.revision`, Omarchy 4.6). After
+/// `install` (`installed`), the icon the GUI drew itself goes first, or
+/// Omarchy would keep it as the user's own; after `uninstall` it stays,
+/// and the GUI goes on drawing it. Failures are ignored: the icon then
+/// changes with the next theme.
+pub fn redraw_icons(home: &Path, installed: bool) {
     let state = home.join(".local/state/omarchy/current");
     if !state.join("icons.revision").is_file() {
         return;
@@ -233,7 +234,7 @@ pub fn redraw_icons(home: &Path) {
         .filter(|v| !v.is_empty())
         .map_or_else(|| home.join(".local/share"), PathBuf::from);
     let gui_icon = data.join("icons/hicolor/scalable/apps/junc.svg");
-    if std::fs::read_to_string(&gui_icon).is_ok_and(|t| t.contains(GUI_ICON_MARK)) {
+    if installed && std::fs::read_to_string(&gui_icon).is_ok_and(|t| t.contains(GUI_ICON_MARK)) {
         let _ = std::fs::remove_file(&gui_icon);
     }
     let _ = std::process::Command::new("omarchy-theme-set-icons")
@@ -329,7 +330,7 @@ mod tests {
             .join("\n");
         let v: serde_json::Value = serde_json::from_str(&json).expect("json");
         assert_eq!(v["setup.junc"]["action"], "uwsm-app -- junc-gui");
-        assert_eq!(v["setup.junc"]["label"], "JUNC");
+        assert_eq!(v["setup.junc"]["label"], "Junc");
         assert_eq!(v["setup.junc"]["description"], "Audio routing");
         assert_eq!(
             v["setup.junc"]["aliases"],

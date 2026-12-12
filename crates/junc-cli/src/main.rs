@@ -219,12 +219,13 @@ fn offline(cmd: &Cmd) -> Option<Result<Done>> {
                     .map(PathBuf::from)
                     .unwrap_or_default();
                 let config = omarchy::omarchy_config(&home);
+                let installed = matches!(sub, OmarchyCmd::Install);
                 let st = match sub {
                     OmarchyCmd::Install => omarchy::install(&config),
                     OmarchyCmd::Uninstall => omarchy::uninstall(&config),
                     OmarchyCmd::Status => return Ok(omarchy::status(&config)),
                 }?;
-                omarchy::redraw_icons(&home);
+                omarchy::redraw_icons(&home, installed);
                 Ok(st)
             };
             match run() {
@@ -1057,7 +1058,7 @@ fn teardown(yes: bool, json_mode: bool) -> Result<Done> {
     let omarchy = omarchy::uninstall(&omarchy::omarchy_config(&home))
         .map(|e| json!(e))
         .unwrap_or(Value::Null);
-    omarchy::redraw_icons(&home);
+    omarchy::redraw_icons(&home, false);
     Ok(Done {
         revision: None,
         data: json!({

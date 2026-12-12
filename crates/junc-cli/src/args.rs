@@ -259,7 +259,7 @@ pub enum SkillCmd {
 
 #[derive(Debug, Subcommand)]
 pub enum OmarchyCmd {
-    /// Add a "JUNC" row (audio routing) under Setup in the Omarchy menu,
+    /// Add a "Junc" row (audio routing) under Setup in the Omarchy menu,
     /// and JUNC's icon to Omarchy's icon sets. Binds no key: Super+Shift+J
     /// is free.
     Install,

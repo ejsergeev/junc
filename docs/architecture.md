@@ -1726,7 +1726,7 @@ server fed by the fixture; screenshot and AT-SPI tests use it (§11).
 | 41 | Bug report | `bugReport` | Settings › Diagnostics › Copy bug report… |
 | 42 | Doctor issue | `doctorIssue` | Settings › Run checks finds an issue |
 | 43 | Updated | `updated` | Daemon version changed since last GUI start |
-| 45 | Omarchy menu | `omarchyMenu` | Omarchy menu › Setup › "JUNC" (Audio routing; menu JSON test) |
+| 45 | Omarchy menu | `omarchyMenu` | Omarchy menu › Setup › "Junc" (Audio routing; menu JSON test) |
 | 46 | Export preset | `exportPreset` | Ctrl+E |
 | 47 | Config error | `configError` | Invalid hand edit → error banner |
 | 48 | New menu | `newMenu` | "+ New" › From template… |
@@ -2239,9 +2239,13 @@ both sets are `packaging/omarchy/icons/{papercraft,arcade}/junc.svg.tpl`
 (the board 50 mark: the frame as the set's body and edge, the ports and
 the Link in the main colour). `junc omarchy install` copies them, marked,
 into the user's sets and has Omarchy redraw (`uninstall` takes only the
-marked ones away); where Omarchy draws icons (`icons.revision` beside
-the theme) the GUI draws none and removes the one it drew before, which
-Omarchy would otherwise keep as the user's. The upstream PR (V11) puts
+marked ones away). Where Omarchy draws icons (`icons.revision` beside
+the theme) and its set (`icons.name`) is `original` or has JUNC's
+template, the GUI draws none and removes the one it drew before, which
+Omarchy would otherwise keep as the user's; a set without the template
+draws nothing for JUNC, so there the GUI goes on drawing its own (the
+owner saw the packaged icon in every theme before `junc omarchy
+install`). The upstream PR (V11) puts
 the templates into Omarchy's own sets. The GUI sets its
 Wayland app_id / X11 class to `junc`, matching `junc.desktop`. Completions
 are not built yet (man pages came in V6, below). CI's `package` job (both architectures)
@@ -2340,7 +2344,7 @@ As built (B25, 2026-12-01):
 | Piece | v1 (JUNC ships) | Upstream later (owner opens PRs) |
 | --- | --- | --- |
 | Launcher entry | `junc.desktop` (Omarchy's app launcher reads XDG data dirs) | — |
-| Menu entry "JUNC" (Audio routing) under Setup | `junc omarchy install` adds a marked entry to `~/.config/omarchy/extensions/omarchy-menu.jsonc` (only with consent, idempotent, removable) | PR to omacom/omarchy: entry in `default/omarchy/omarchy-menu.jsonc` with `when: command -v junc-gui` + `menu.json` catalog key |
+| Menu entry "Junc" (Audio routing) under Setup | `junc omarchy install` adds a marked entry to `~/.config/omarchy/extensions/omarchy-menu.jsonc` (only with consent, idempotent, removable) | PR to omacom/omarchy: entry in `default/omarchy/omarchy-menu.jsonc` with `when: command -v junc-gui` + `menu.json` catalog key |
 | Keybinding | Suggest Super+Shift+J (free in Omarchy's defaults) in onboarding and skill; never written automatically | — |
 | Theme + language live | §7.7, §8 | — |
 | App icon in the icon set's style and the theme's colours (Omarchy 4.6) | `junc omarchy install` adds `junc.svg.tpl` to the user's papercraft and arcade sets (marked, removable) | PR to omacom/omarchy: `icons/papercraft/junc.svg.tpl`, `icons/arcade/junc.svg.tpl` |
@@ -2357,7 +2361,8 @@ on the owner's desktop with Omarchy 4.5.0: `omarchy menu summon
 setup.junc` ran the row, which brought JUNC forward. Revised 2026-12-12
 (owner: the row looked like Git): Omarchy 4.6's menu is 300 units wide and
 cut "Audio routing · JUNC" off, and the row had nf-md-source_branch, a git
-branch. The row is now "JUNC" (Omarchy names an app's row after the app)
+branch. The row is now "Junc" (Omarchy names an app's row after the app,
+capitalised as its other rows, owner)
 with the faders of a mixer (nf-md-tune_vertical_variant); "Audio routing"
 is its description, shown and found by a search, with the aliases audio
 and routing. Setup has no Audio row in 4.6.

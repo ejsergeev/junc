@@ -744,7 +744,10 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
 - [ ] **V9** [owner] Listening test in Discord/OBS (no clicks, sounds right)
   and release sign-off; approve the stable promotion environment.
 - [ ] **V10** [auto] Tag `v1.0.0`, promote to `junc` (stable), release notes
-  incl. D-Bus API and config schema versions.
+  incl. D-Bus API and config schema versions. The notes say: if you ran
+  `junc omarchy install` before, run it again (the menu row is now Junc
+  with a mixer icon, and JUNC's icon joins Omarchy's icon sets); nothing
+  updates it by itself (owner, 2026-12-12).
 - [ ] **V11** [auto prepares, owner opens] Upstream PRs after stable:
   omacom/omarchy-pkgs (`pkgbuilds/junc`), omacom/omarchy (menu entry +
   `menu.json` key, skill pointer in `system.md`, `junc.svg.tpl` in the
@@ -866,4 +869,4 @@ decisions log once the owner answers.
 | 2026-12-08 | V4: "50 50 percent" on sliders stays (Orca's own slider phrase) | developer |
 | 2026-12-11 | `blocking` held at 1.6.2 in `Cargo.lock` (Slint maintainer's advice on slint-ui/slint#15234): 1.7.0 wakes an idle window's `blocking-1` at 2 Hz; back to the latest once smol-rs/blocking#84 is released | developer |
 | 2026-12-12 | Settings' greyed "Default sample rate" row goes for v1: juncd has no default rate and nothing set it; Junctions follow PipeWire's rate unless their config sets `rate` | owner |
-| 2026-12-12 | JUNC's icon follows Omarchy 4.6's icon sets instead of being redrawn by the GUI: templates for papercraft and arcade, added by `junc omarchy install`; the GUI stops drawing where Omarchy draws icons; templates go upstream in V11 | owner |
+| 2026-12-12 | JUNC's icon follows Omarchy 4.6's icon sets instead of being redrawn by the GUI: templates for papercraft and arcade, added by `junc omarchy install`; the GUI stops drawing where Omarchy's set draws JUNC (or is original) and draws on otherwise; templates go upstream in V11 | owner |

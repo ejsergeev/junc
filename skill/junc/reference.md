@@ -1160,7 +1160,7 @@ Put JUNC into the Omarchy menu and icon sets, or take it out
 Usage: junc omarchy [OPTIONS] <COMMAND>
 
 Commands:
-  install    Add a "JUNC" row (audio routing) under Setup in the Omarchy menu, and JUNC's icon to Omarchy's icon sets. Binds no key: Super+Shift+J is free
+  install    Add a "Junc" row (audio routing) under Setup in the Omarchy menu, and JUNC's icon to Omarchy's icon sets. Binds no key: Super+Shift+J is free
   uninstall  Remove JUNC's menu row and icons (your own rows and icons stay)
   status     Show whether the menu row is there
   help       Print this message or the help of the given subcommand(s)
@@ -1176,7 +1176,7 @@ Options:
 ### `junc omarchy install`
 
 ```text
-Add a "JUNC" row (audio routing) under Setup in the Omarchy menu, and JUNC's icon to Omarchy's icon sets. Binds no key: Super+Shift+J is free
+Add a "Junc" row (audio routing) under Setup in the Omarchy menu, and JUNC's icon to Omarchy's icon sets. Binds no key: Super+Shift+J is free
 
 Usage: junc omarchy install [OPTIONS]
 

@@ -9,11 +9,15 @@
 //! it is, and the packaged Tokyo Night icon stays the fallback. A file there
 //! that JUNC did not write is left alone.
 //!
-//! Omarchy 4.6 draws app icons itself, from an icon set in the theme's
-//! colours (`icons.revision` beside the theme marks it). There the GUI
-//! draws nothing: `junc omarchy install` gives Omarchy JUNC's templates,
-//! and the icon the GUI drew before goes, so Omarchy can link its own (it
-//! keeps an icon it did not draw as the user's).
+//! Omarchy 4.6 draws app icons itself, from the icon set chosen
+//! (`icons.name` beside the theme; `icons.revision` marks an Omarchy that
+//! draws them), in the theme's colours. Where that set has JUNC's
+//! template (`junc omarchy install` adds it to the user's sets) or is
+//! `original` (every app's own icon), the GUI draws nothing and removes
+//! the icon it drew, which Omarchy would keep as the user's. A set
+//! without JUNC's template draws nothing for JUNC, so there the GUI
+//! still draws it (owner, 2026-12-12: the packaged icon showed in every
+//! theme).
 
 use crate::theme::Tokens;
 use std::path::{Path, PathBuf};
@@ -63,10 +67,45 @@ pub fn write_to(file: &Path, t: &Tokens) -> std::io::Result<bool> {
     Ok(true)
 }
 
-/// Whether the Omarchy whose theme is `dir` draws app icons itself.
-pub fn omarchy_draws_icons(dir: &Path) -> bool {
-    dir.parent()
-        .is_some_and(|current| current.join("icons.revision").is_file())
+/// Whether the Omarchy whose theme is `dir` decides JUNC's launcher icon
+/// itself: it draws app icons and its icon set is `original` or has
+/// JUNC's template, in the user's sets (`config`, the Omarchy settings
+/// folder) or in Omarchy's own (`builtin`).
+pub fn omarchy_owns_icon(dir: &Path, config: &Path, builtin: &Path) -> bool {
+    let Some(current) = dir.parent() else {
+        return false;
+    };
+    if !current.join("icons.revision").is_file() {
+        return false;
+    }
+    let set = std::fs::read_to_string(current.join("icons.name"))
+        .ok()
+        .map(|s| s.trim().to_owned())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| "papercraft".to_owned());
+    if set == "original" {
+        return true;
+    }
+    [config.join("icons"), builtin.join("icons")]
+        .iter()
+        .any(|root| {
+            ["junc.svg.tpl", "junc.svg"]
+                .iter()
+                .any(|f| root.join(&set).join(f).is_file())
+        })
+}
+
+/// The Omarchy settings folder and Omarchy's own folder.
+fn omarchy_dirs() -> Option<(PathBuf, PathBuf)> {
+    let home = std::env::var_os("HOME").map(PathBuf::from)?;
+    let config = std::env::var_os("XDG_CONFIG_HOME")
+        .filter(|v| !v.is_empty())
+        .map_or_else(|| home.join(".config"), PathBuf::from)
+        .join("omarchy");
+    let builtin = std::env::var_os("OMARCHY_PATH")
+        .filter(|v| !v.is_empty())
+        .map_or_else(|| PathBuf::from("/usr/share/omarchy"), PathBuf::from);
+    Some((config, builtin))
 }
 
 /// Removes the icon JUNC wrote to `file`; a user's icon stays. Returns
@@ -87,7 +126,9 @@ pub fn update(dir: Option<&Path>) {
     let _ = std::thread::Builder::new()
         .name("junc-icon".into())
         .spawn(move || {
-            if omarchy_draws_icons(&dir) {
+            let owns = omarchy_dirs()
+                .is_some_and(|(config, builtin)| omarchy_owns_icon(&dir, &config, &builtin));
+            if owns {
                 // Once: Omarchy links its own drawing where JUNC's was.
                 if remove_from(&file) {
                     let _ = std::process::Command::new("omarchy-theme-set-icons")
@@ -146,13 +187,27 @@ mod tests {
     }
 
     #[test]
-    fn omarchy_with_icon_sets_draws_the_icon_itself() {
+    fn omarchy_owns_the_icon_only_with_a_template_or_the_original_set() {
         let dir = std::env::temp_dir().join(format!("junc-icon-omarchy-{}", std::process::id()));
         let theme = dir.join("current/theme");
+        let (config, builtin) = (dir.join("config"), dir.join("builtin"));
         std::fs::create_dir_all(&theme).expect("theme");
-        assert!(!omarchy_draws_icons(&theme), "Omarchy before 4.6");
+        let owns = || omarchy_owns_icon(&theme, &config, &builtin);
+        assert!(!owns(), "Omarchy before 4.6");
         std::fs::write(dir.join("current/icons.revision"), "1\t1\n").expect("revision");
-        assert!(omarchy_draws_icons(&theme));
+        assert!(!owns(), "papercraft (the default) without JUNC's template");
+        let tpl = config.join("icons/papercraft/junc.svg.tpl");
+        std::fs::create_dir_all(tpl.parent().expect("set")).expect("set");
+        std::fs::write(&tpl, "<svg/>").expect("template");
+        assert!(owns(), "the user's set has it");
+        std::fs::write(dir.join("current/icons.name"), "arcade\n").expect("set");
+        assert!(!owns(), "arcade has none");
+        let up = builtin.join("icons/arcade/junc.svg.tpl");
+        std::fs::create_dir_all(up.parent().expect("set")).expect("set");
+        std::fs::write(&up, "<svg/>").expect("template");
+        assert!(owns(), "Omarchy's own set has it (upstream)");
+        std::fs::write(dir.join("current/icons.name"), "original\n").expect("set");
+        assert!(owns(), "original: every app's own icon");
         std::fs::remove_dir_all(&dir).expect("theme");
     }
 }
