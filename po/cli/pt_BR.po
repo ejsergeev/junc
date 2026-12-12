@@ -846,3 +846,8 @@ msgstr "! {input} gera retorno: o app também grava desta Junction"
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Gravado por:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} nas entradas {inputs}"

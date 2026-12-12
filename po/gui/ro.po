@@ -1465,3 +1465,11 @@ msgstr "Înregistrează și din acest Junction: ce redă s-ar întoarce la el, i
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Alege altă intrare"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Intrări {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Intrarea {0}"

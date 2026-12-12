@@ -851,3 +851,8 @@ msgstr "! {input} tworzy sprzężenie: aplikacja nagrywa też z tej Junction"
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Nagrywa:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} na wejściach {inputs}"

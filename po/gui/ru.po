@@ -1465,3 +1465,11 @@ msgstr "Оно ещё и записывает из этой Junction: то, чт
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Выбрать другой вход"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Входы {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Вход {0}"

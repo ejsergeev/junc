@@ -846,3 +846,8 @@ msgstr "! {input} ප්‍රතිපෝෂණය ඇති කරයි: ය�
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "පටිගත කරන්නේ:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app}, ආදාන {inputs}"

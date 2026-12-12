@@ -851,3 +851,8 @@ msgstr "! {input} face reacție: aplicația înregistrează și din acest Juncti
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Înregistrat de:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} pe intrările {inputs}"

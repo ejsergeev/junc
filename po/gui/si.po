@@ -1455,3 +1455,11 @@ msgstr "එය මෙම Junction එකෙන්ද පටිගත කරය�
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "වෙනත් ආදානයක් තෝරන්න"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "ආදාන {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "ආදානය {0}"

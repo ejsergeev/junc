@@ -1455,3 +1455,11 @@ msgstr "Se tallentaa myös tästä Junctionista: mitä se soittaa, palaisi sille
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Valitse toinen tulo"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Tulot {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Tulo {0}"

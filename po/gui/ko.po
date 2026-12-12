@@ -1445,3 +1445,11 @@ msgstr "이 앱은 이 Junction에서도 녹음합니다. 재생한 소리가 �
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "다른 입력 선택"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "입력 {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "입력 {0}"

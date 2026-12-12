@@ -1465,3 +1465,11 @@ msgstr "Ji taip pat įrašo iš šios Junction: tai, ką groja, grįžtų jai pa
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Pasirinkti kitą įvestį"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Įvestys {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Įvestis {0}"

@@ -1465,3 +1465,11 @@ msgstr "Такође снима са овог Junction-а: оно што пуш�
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Изаберите други улаз"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Улази {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Улаз {0}"

@@ -846,3 +846,8 @@ msgstr "! {input} visszacsatol: az alkalmazás erről a Junctionről is felvesz"
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Felveszi:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app}, bemenetek: {inputs}"

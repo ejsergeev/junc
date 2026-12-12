@@ -970,3 +970,8 @@ msgstr "! {input} koppelt zurück: die App nimmt auch von dieser Junction auf"
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Aufgenommen von:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} auf Eingängen {inputs}"

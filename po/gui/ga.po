@@ -1485,3 +1485,11 @@ msgstr "Taifeadann sé ón Junction seo freisin: d'fhillfeadh an méid a sheinne
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Roghnaigh ionchur eile"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Ionchuir {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Ionchur {0}"

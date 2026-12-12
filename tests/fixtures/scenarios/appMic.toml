@@ -1,7 +1,8 @@
 # GUI scenario: board 37's Default menu with V12's "Microphone for apps":
 # Zoom in Chromium records from Virtual Mic for Zoom whatever microphone it
 # picked (checked, recording); Discord records from Music (checking it here
-# moves it); OBS records from its Cable.
+# moves it); OBS records from its Cable; REAPER under JACK, its inputs 1–4
+# on the sound card, would hear the Junction on inputs 5–6.
 board = 37
 title = "Microphone for apps"
 base = "default"
@@ -76,3 +77,9 @@ name = "discord-capture"
 class = "Stream/Input/Audio"
 app = "Discord"
 binary = "Discord"
+
+[[node]]
+name = "REAPER"
+jack = "REAPER"
+channels = 6
+used = 4

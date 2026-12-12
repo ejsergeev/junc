@@ -483,6 +483,11 @@ msgstr ""
 msgid "suggested: {kind}"
 msgstr ""
 
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr ""
+
 #: crates/junc-cli/src/main.rs
 #, rust-format
 msgid "'{t}' is not a volume."

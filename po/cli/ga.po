@@ -861,3 +861,8 @@ msgstr "! Cruthaíonn {input} aiseolas: taifeadann an aip ón Junction seo freis
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Á thaifeadadh ag:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} ar ionchuir {inputs}"

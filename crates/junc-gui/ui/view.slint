@@ -137,6 +137,12 @@ export global Words {
     // TRANSLATORS: beside an app in the Default menu; {0} is the Junction
     // it records from now (checking it here moves it).
     public pure function mic-elsewhere(junction: string) -> string { @tr("Uses {0}", junction) }
+    // TRANSLATORS: beside a JACK app (a DAW such as REAPER) in the Default
+    // menu and on a Cable; {0} is the numbers of its inputs that hear the
+    // Junction, e.g. "5–6" or "5, 7": the inputs to pick on a track there.
+    public pure function jack-inputs(numbers: string) -> string { @tr("Inputs {0}", numbers) }
+    // TRANSLATORS: as "Inputs {0}" for one input; {0} is its number.
+    public pure function jack-input(number: string) -> string { @tr("Input {0}", number) }
     // TRANSLATORS: board 38's toast; {0} is the device now the default.
     public pure function default-input-restored(device: string) -> string { @tr("Default input restored to {0}", device) }
     public pure function default-output-restored(device: string) -> string { @tr("Default output restored to {0}", device) }

@@ -198,12 +198,13 @@ Arguments:
   <TO_APP>    The app that listens: its binary, or the name it shows
 
 Options:
-      --json         Print one JSON document instead of text
-      --name <NAME>  Name of the Cable (default: "FROM to TO")
-  -q, --quiet        Print nothing on success
-      --no-color     Do not color the output
-      --lang <CODE>  Language for messages (e.g. de, pt_BR)
-  -h, --help         Print help
+      --json          Print one JSON document instead of text
+      --name <NAME>   Name of the Cable (default: "FROM to TO")
+      --inputs <N,N>  For a JACK app (a DAW such as REAPER): its inputs that hear the Cable, e.g. `5,6` (default: its first ones)
+  -q, --quiet         Print nothing on success
+      --no-color      Do not color the output
+      --lang <CODE>   Language for messages (e.g. de, pt_BR)
+  -h, --help          Print help
 ```
 
 ### `junc rename`
@@ -530,14 +531,15 @@ Usage: junc mic-for add [OPTIONS] <NAME> <APP>
 
 Arguments:
   <NAME>  Junction id or name (any case)
-  <APP>   The app's executable (`binary` in `junc describe`), e.g. chromium
+  <APP>   The app's executable (`binary` in `junc describe`), e.g. chromium; for a JACK app, the name it shows, e.g. REAPER
 
 Options:
-      --json         Print one JSON document instead of text
-  -q, --quiet        Print nothing on success
-      --no-color     Do not color the output
-      --lang <CODE>  Language for messages (e.g. de, pt_BR)
-  -h, --help         Print help
+      --inputs <N,N>  For a JACK app (a DAW such as REAPER): its inputs that hear the Junction, e.g. `5,6` (default: its first ones). Pick them on a track there
+      --json          Print one JSON document instead of text
+  -q, --quiet         Print nothing on success
+      --no-color      Do not color the output
+      --lang <CODE>   Language for messages (e.g. de, pt_BR)
+  -h, --help          Print help
 ```
 
 ### `junc mic-for remove`

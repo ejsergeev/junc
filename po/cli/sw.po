@@ -846,3 +846,8 @@ msgstr "! {input} husababisha mwangwi: programu pia hurekodi kutoka Junction hii
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Inarekodiwa na:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} kwenye maingizo {inputs}"

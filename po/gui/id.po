@@ -1445,3 +1445,11 @@ msgstr "Aplikasi ini juga merekam dari Junction ini: apa yang diputarnya akan ke
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Pilih masukan lain"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Masukan {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Masukan {0}"

@@ -846,3 +846,8 @@ msgstr "! {input} va in retroazione: l'app registra anche da questa Junction"
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Registrato da:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} sugli ingressi {inputs}"

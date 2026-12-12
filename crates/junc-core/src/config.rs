@@ -358,6 +358,13 @@ pub fn validate(config: &Config, flavor: Flavor) -> Vec<Finding> {
             }
             check_volume(input.volume, ip("volume"), &mut push);
             check_match(&input.matcher, ip("match"), flavor, &mut push);
+            if input.matcher.inputs.is_some() {
+                push(
+                    ip("match"),
+                    Diagnostic::error(codes::INVALID_VALUE, "an Input's match has `inputs`")
+                        .with_hint("`inputs` picks a JACK app's inputs in `mic_for` or `cable.to`; an Input uses `links`."),
+                );
+            }
             if input.exclusive
                 && matches!(
                     input.matcher.kinds().as_slice(),
@@ -550,6 +557,23 @@ fn check_match(
         push(path.clone(), Diagnostic::error(codes::MATCH_KIND, msg).with_hint(
             "Use app keys (app, binary, role, node), or device, or monitor, or junction — exactly one kind.",
         ));
+    }
+    if let Some(inputs) = &m.inputs {
+        if kinds != [MatchKind::App] {
+            push(
+                path.clone(),
+                Diagnostic::error(codes::MATCH_KIND, "inputs names a JACK app's inputs")
+                    .with_hint("Use `inputs` with app keys only, in `mic_for` or `cable.to`."),
+            );
+        }
+        let mut seen = HashSet::new();
+        if inputs.is_empty() || inputs.iter().any(|&n| n == 0 || n > 64 || !seen.insert(n)) {
+            push(
+                path.clone(),
+                Diagnostic::error(codes::RANGE, format!("inputs is {inputs:?}"))
+                    .with_hint("List input numbers 1–64, each once, e.g. `inputs = [5, 6]`."),
+            );
+        }
     }
     if kinds.contains(&MatchKind::Slot) && flavor == Flavor::Config {
         push(

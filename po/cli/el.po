@@ -846,3 +846,8 @@ msgstr "! Το {input} κάνει ανάδραση: η εφαρμογή ηχογ
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Ηχογραφείται από:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} στις εισόδους {inputs}"

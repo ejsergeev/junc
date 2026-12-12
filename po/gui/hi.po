@@ -1455,3 +1455,11 @@ msgstr "यह इस Junction से भी रिकॉर्ड करता 
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "दूसरा इनपुट चुनें"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "इनपुट {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "इनपुट {0}"

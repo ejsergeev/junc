@@ -1475,3 +1475,11 @@ msgstr "Snema tudi s tega Junctiona: kar predvaja, bi se mu vračalo, in klic bi
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Izberi drug vhod"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Vhodi {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Vhod {0}"

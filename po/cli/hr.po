@@ -851,3 +851,8 @@ msgstr "! {input} stvara povratnu vezu: aplikacija također snima s ovog Junctio
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Snima:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} na ulazima {inputs}"

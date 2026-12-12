@@ -846,3 +846,8 @@ msgstr "! {input} kiertää takaisin: sovellus tallentaa myös tästä Junctioni
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Tallentajat:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} tuloissa {inputs}"

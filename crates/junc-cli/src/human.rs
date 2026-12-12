@@ -209,6 +209,7 @@ pub fn junction(j: &JunctionView) -> String {
             .or(to.node.as_ref())
             .cloned()
             .unwrap_or_default();
+        let shown = on_inputs(shown, to);
         let st = j.cable_target.map_or_else(String::new, state);
         let _ = writeln!(
             out,
@@ -229,6 +230,7 @@ pub fn junction(j: &JunctionView) -> String {
                     .or(m.matcher.binary.as_ref())
                     .cloned()
                     .unwrap_or_default();
+                let shown = on_inputs(shown, &m.matcher);
                 vec![format!("    {shown}"), state(m.status)]
             })
             .collect();
@@ -477,4 +479,18 @@ pub fn importable(i: &junc_core::import::Importable) -> String {
     }
     parts.push(trf("suggested: {kind}", &[("kind", &i.suggested)]));
     parts.join(" · ")
+}
+
+/// "REAPER on inputs 5, 6" for a JACK app given its inputs; else the name.
+fn on_inputs(shown: String, m: &junc_core::model::Match) -> String {
+    match &m.inputs {
+        Some(inputs) => {
+            let list: Vec<String> = inputs.iter().map(u8::to_string).collect();
+            trf(
+                "{app} on inputs {inputs}",
+                &[("app", &shown), ("inputs", &list.join(", "))],
+            )
+        }
+        None => shown,
+    }
 }

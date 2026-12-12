@@ -754,6 +754,80 @@ id = "player"
 match = { app = "junc-player" }
 "#;
 
+const JACK_MIC: &str = r#"schema = 1
+[[junction]]
+id = "grabber"
+name = "Grabber"
+mic_for = [{ app = "jack_delay", inputs = [1] }]
+"#;
+
+fn jack_delay() -> Kill {
+    Kill(
+        Command::new("pw-jack")
+            .arg("jack_iodelay")
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()
+            .expect("pw-jack jack_iodelay"),
+    )
+}
+
+/// Owner, 2026-12-12: a JACK app (REAPER) lists only the ports it links
+/// itself; JUNC links the Junction into the inputs `mic_for` names, and
+/// again when the app restarts. WirePlumber is not asked to move it.
+#[test]
+fn a_jack_app_hears_a_junction_on_the_inputs_it_names() {
+    if !enabled() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("juncd-jack-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("tmp dir");
+    let (_d, log) = run_juncd(&dir, "jack", JACK_MIC);
+    let (tx, rx) = channel();
+    let _observer = PwBackend::spawn(move |e| {
+        let _ = tx.send(e);
+    })
+    .expect("observer");
+    let mut g = Graph::default();
+    let linked = |g: &Graph| {
+        let (Some(src), Some(app)) = (g.node_by_name("junc.grabber"), g.node_by_name("jack_delay"))
+        else {
+            return false;
+        };
+        let into: Vec<_> = g
+            .links
+            .values()
+            .filter(|l| l.input_node == app.id)
+            .collect();
+        into.len() == 1
+            && into[0].output_node == src.id
+            && into[0].is_junc()
+            && g.ports
+                .get(&into[0].output_port)
+                .is_some_and(|p| p.index == 0)
+            && !g.targets.contains_key(&app.id)
+    };
+    for round in ["start", "restart"] {
+        let app = jack_delay();
+        assert!(
+            wait_for(&rx, &mut g, Duration::from_secs(10), linked).is_some(),
+            "{round}: the JACK app's input is not linked from the Junction\n{}",
+            read(&log)
+        );
+        drop(app);
+        assert!(
+            wait_for(&rx, &mut g, Duration::from_secs(5), |g| g
+                .node_by_name("jack_delay")
+                .is_none())
+            .is_some(),
+            "{round}: jack_delay did not quit"
+        );
+    }
+    drop(_d);
+    clean(&dir, &rx, &mut g);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// V12 (B30): an app that records from the default microphone, as Zoom in
 /// Chromium does whatever it picked, records the Junction instead, bit-exact;
 /// without `mic_for` it gets its own microphone back.

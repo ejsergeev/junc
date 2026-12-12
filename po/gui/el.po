@@ -1455,3 +1455,11 @@ msgstr "Ηχογραφεί επίσης από αυτό το Junction: ό,τι �
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Επιλογή άλλης εισόδου"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Είσοδοι {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Είσοδος {0}"

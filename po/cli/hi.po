@@ -846,3 +846,8 @@ msgstr "! {input} फ़ीडबैक बनाता है: ऐप इस Ju
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "रिकॉर्ड कर रहे हैं:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app}, इनपुट {inputs} पर"

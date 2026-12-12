@@ -1455,3 +1455,11 @@ msgstr "Também grava desta Junction: o que reproduz voltaria para si, e uma cha
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Escolher outra entrada"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Entradas {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Entrada {0}"

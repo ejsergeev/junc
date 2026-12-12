@@ -295,9 +295,15 @@ pub fn input_exclusive(config: &mut Config, index: usize, id: &str, on: bool) ->
     Ok(())
 }
 
-/// Makes Junction `index` the microphone of app `binary`; returns the
-/// index of the Junction that had the app before, if another had it.
-pub fn mic_for_add(config: &mut Config, index: usize, binary: &str) -> Result<Option<usize>> {
+/// Makes Junction `index` the microphone of app `binary` (for a JACK
+/// app, on its `inputs`); returns the index of the Junction that had the
+/// app before, if another had it.
+pub fn mic_for_add(
+    config: &mut Config,
+    index: usize,
+    binary: &str,
+    inputs: Option<Vec<u8>>,
+) -> Result<Option<usize>> {
     if config.junction[index].kind == Kind::Cable {
         return Err(usage(
             trf(
@@ -307,7 +313,13 @@ pub fn mic_for_add(config: &mut Config, index: usize, binary: &str) -> Result<Op
             "Make a Junction the microphone of an app instead.",
         ));
     }
-    Ok(config.set_mic_for(index, app(binary)))
+    Ok(config.set_mic_for(
+        index,
+        Match {
+            inputs,
+            ..app(binary)
+        },
+    ))
 }
 
 /// The app records from its own microphone choice again.

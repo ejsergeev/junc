@@ -92,6 +92,9 @@ The app that listens: its binary, or the name it shows
 .TP
 \fB\-\-name\fR \fINAME\fR
 Name of the Cable (default: "FROM to TO")
+.TP
+\fB\-\-inputs\fR \fIN,N\fR
+For a JACK app (a DAW such as REAPER): its inputs that hear the Cable, e.g. \fB5,6\fR (default: its first ones)
 .RE
 .SS junc rename
 .nf
@@ -331,7 +334,10 @@ The app records from this Junction (moved from another Junction if one had it)
 Junction id or name (any case)
 .TP
 \fIAPP\fR
-The app's executable (\fBbinary\fR in \fBjunc describe\fR), e.g. chromium
+The app's executable (\fBbinary\fR in \fBjunc describe\fR), e.g. chromium; for a JACK app, the name it shows, e.g. REAPER
+.TP
+\fB\-\-inputs\fR \fIN,N\fR
+For a JACK app (a DAW such as REAPER): its inputs that hear the Junction, e.g. \fB5,6\fR (default: its first ones). Pick them on a track there
 .RE
 .SS junc mic\-for remove
 .nf

@@ -1455,3 +1455,11 @@ msgstr "Den tar også opp fra denne Junctionen: det den spiller, ville komme til
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Velg en annen inngang"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Innganger {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Inngang {0}"

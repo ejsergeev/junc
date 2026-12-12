@@ -10,7 +10,7 @@
 use crate::main_view::{Icon, match_icon};
 use junc_core::launcher::{self, Index};
 use junc_core::model::Match;
-use junc_ipc::view::Describe;
+use junc_ipc::view::{Candidate, Describe};
 use std::collections::BTreeSet;
 
 /// The picker's groups, in the board's order.
@@ -429,14 +429,21 @@ pub fn cable_apps_in(d: &Describe, junction: &str, to: bool, index: &Index) -> V
         me.inputs.first().map(|i| &i.matcher)
     };
     let kind = if to { "app_capture" } else { "app_playback" };
+    // A JACK app (a DAW) hears a Cable on its inputs, which JUNC links.
+    let jack = |c: &Candidate| to && !c.inputs.is_empty();
     let mut out: Vec<Entry> = Vec::new();
-    for c in d.candidates.iter().filter(|c| c.kind == kind) {
+    for c in d.candidates.iter().filter(|c| c.kind == kind || jack(c)) {
         let Some(name) = c.app.clone().or_else(|| c.binary.clone()) else {
             continue;
         };
         let matcher = Match {
             binary: c.binary.clone(),
             app: c.binary.is_none().then(|| name.clone()),
+            inputs: if jack(c) {
+                crate::main_view::free_inputs(c, me.channels)
+            } else {
+                None
+            },
             ..Match::default()
         };
         let taken = |e: &Entry| match &e.pick {
@@ -525,6 +532,7 @@ mod tests {
             app: app.map(str::to_owned),
             binary: app.map(str::to_lowercase),
             bluetooth: None,
+            inputs: Vec::new(),
         };
         d.candidates = vec![
             c("spotify", "app_playback", Some("Spotify")),
@@ -643,6 +651,7 @@ mod tests {
             app: Some("Google Chrome".into()),
             binary: Some("chrome".into()),
             bluetooth: None,
+            inputs: Vec::new(),
         });
         let e = entries_in(&d, "virtual-mic-for-zoom", &index);
         let chrome: Vec<&Entry> = e.iter().filter(|e| e.label == "Google Chrome").collect();
@@ -669,6 +678,7 @@ mod tests {
             app: Some("PipeWire ALSA [cliamp]".into()),
             binary: None,
             bluetooth: None,
+            inputs: Vec::new(),
         }];
         let e = entries(&d, "virtual-mic-for-zoom");
         let row = e.iter().find(|e| e.group == Group::Apps).expect("cliamp");
@@ -721,6 +731,7 @@ mod tests {
             app: None,
             binary: None,
             bluetooth: None,
+            inputs: Vec::new(),
         });
         d.candidates[5].node = "alsa_output.hdmi-stereo".into();
         d.defaults.output = Some("alsa_output.builtin".into());

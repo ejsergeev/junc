@@ -846,3 +846,8 @@ msgstr "! {input} създава обратна връзка: приложени
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Записва се от:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} на входове {inputs}"

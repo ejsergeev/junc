@@ -841,3 +841,8 @@ msgstr "! {input} menghasilkan suap balik: apl juga merakam daripada Junction in
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Dirakam oleh:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} pada input {inputs}"

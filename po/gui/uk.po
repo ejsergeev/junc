@@ -1465,3 +1465,11 @@ msgstr "Він ще й записує з цієї Junction: те, що він в
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Вибрати інший вхід"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Входи {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Вхід {0}"

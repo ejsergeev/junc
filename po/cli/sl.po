@@ -856,3 +856,8 @@ msgstr "! {input} povzroča povratno zanko: aplikacija snema tudi s tega Junctio
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Snema:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} na vhodih {inputs}"

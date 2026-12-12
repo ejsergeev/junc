@@ -677,6 +677,8 @@ pub struct CableTo {
     pub name: String,
     /// The app is running and hears the Cable.
     pub running: bool,
+    /// A JACK app: the inputs that hear the Cable.
+    pub inputs: Vec<u8>,
     pub volume: u16,
     /// The app's kind.
     pub icon: Icon,
@@ -698,22 +700,31 @@ pub fn cable_to(d: &Describe, id: &str) -> Option<CableTo> {
         return None;
     }
     // A draft Cable (board 27) may have no app yet: no name.
+    let live = |to: &Match| {
+        d.candidates
+            .iter()
+            .filter(|c| c.kind == "app_capture" || !c.inputs.is_empty())
+            .find(|c| same_app(to, c))
+    };
     let name = j
         .cable_to
         .as_ref()
         .and_then(|to| {
-            d.candidates
-                .iter()
-                .filter(|c| c.kind == "app_capture")
-                .find(|c| to.binary.is_some() && c.binary == to.binary)
+            live(to)
                 .and_then(|c| crate::app_name::display(c.app.as_deref(), c.binary.as_deref()))
                 .or_else(|| to.app.clone())
                 .or_else(|| to.binary.as_deref().map(app_word))
         })
         .unwrap_or_default();
+    let inputs = j
+        .cable_to
+        .as_ref()
+        .map(|to| named_inputs(to, live(to), j.channels))
+        .unwrap_or_default();
     let icon = j.cable_to.as_ref().map_or(Icon::App, match_icon);
     Some(CableTo {
         name,
+        inputs,
         running: j.cable_target == Some(State::Active),
         volume: j.volume,
         icon,
@@ -734,13 +745,76 @@ pub struct MicApp {
     pub recording: bool,
     /// The other Junction it records from, by name.
     pub elsewhere: Option<String>,
+    /// A JACK app: the inputs that hear the Junction.
+    pub inputs: Vec<u8>,
 }
 
 fn same_app(m: &Match, c: &junc_ipc::view::Candidate) -> bool {
+    // A JACK app has no binary: `junc mic-for add reaper` finds it by name.
+    let named = |w: &str| c.app.as_ref().is_some_and(|a| a.eq_ignore_ascii_case(w));
     match (&m.binary, &m.app) {
-        (Some(b), _) => c.binary.as_ref() == Some(b),
-        (None, Some(a)) => c.app.as_ref() == Some(a),
+        (Some(b), _) => c.binary.as_ref() == Some(b) || (c.binary.is_none() && named(b)),
+        (None, Some(a)) => named(a),
         _ => false,
+    }
+}
+
+/// The inputs of JACK app `c` a `width`-channel Junction takes when
+/// picked: the first `width` in a row that nothing else links into (the
+/// app links its first ones to the sound card itself); short of that, the
+/// free ones from the first free one, up to `width`; with none free, its
+/// first ones. `None` for an app that is not a JACK app.
+pub fn free_inputs(c: &junc_ipc::view::Candidate, width: u8) -> Option<Vec<u8>> {
+    if c.inputs.is_empty() {
+        return None;
+    }
+    let width = usize::from(width.max(1)).min(c.inputs.len());
+    let numbers = |i: &[junc_ipc::view::JackInput]| i.iter().map(|i| i.number).collect();
+    if let Some(run) = c.inputs.windows(width).find(|w| w.iter().all(|i| !i.used)) {
+        return Some(numbers(run));
+    }
+    let free: Vec<u8> = c
+        .inputs
+        .iter()
+        .skip_while(|i| i.used)
+        .take_while(|i| !i.used)
+        .take(width)
+        .map(|i| i.number)
+        .collect();
+    Some(if free.is_empty() {
+        numbers(&c.inputs[..width])
+    } else {
+        free
+    })
+}
+
+/// The inputs a JACK app's `mic_for` entry or Cable target names, or by
+/// default its first ones as juncd links them. Empty for other apps.
+pub fn named_inputs(m: &Match, c: Option<&junc_ipc::view::Candidate>, width: u8) -> Vec<u8> {
+    match (&m.inputs, c) {
+        (Some(i), _) => i.clone(),
+        (None, Some(c)) if !c.inputs.is_empty() => c
+            .inputs
+            .iter()
+            .take(usize::from(width.max(1)))
+            .map(|i| i.number)
+            .collect(),
+        _ => Vec::new(),
+    }
+}
+
+/// "5–6", "5, 7" or "5": input numbers as the window shows them.
+pub fn inputs_text(inputs: &[u8]) -> String {
+    let run = inputs.windows(2).all(|w| w[1] == w[0] + 1);
+    match inputs {
+        [] => String::new(),
+        [one] => one.to_string(),
+        [first, .., last] if run => format!("{first}–{last}"),
+        _ => inputs
+            .iter()
+            .map(u8::to_string)
+            .collect::<Vec<_>>()
+            .join(", "),
     }
 }
 
@@ -757,8 +831,12 @@ pub fn mic_apps(d: &Describe, id: &str) -> Vec<MicApp> {
     let recording: Vec<&junc_ipc::view::Candidate> = d
         .candidates
         .iter()
-        .filter(|c| c.kind == "app_capture" && c.binary.as_deref() != Some("junc-gui"))
+        .filter(|c| {
+            (c.kind == "app_capture" || !c.inputs.is_empty())
+                && c.binary.as_deref() != Some("junc-gui")
+        })
         .collect();
+    let width = j.channels;
     let name_of = |m: &Match| {
         recording
             .iter()
@@ -771,26 +849,38 @@ pub fn mic_apps(d: &Describe, id: &str) -> Vec<MicApp> {
     let owner = |m: &Match| {
         d.junctions
             .iter()
-            .find(|o| o.id != j.id && o.mic_for.iter().any(|v| &v.matcher == m))
+            .find(|o| o.id != j.id && o.mic_for.iter().any(|v| v.matcher.same_app(m)))
             .map(|o| o.name.clone())
     };
     let mut out: Vec<MicApp> = j
         .mic_for
         .iter()
-        .map(|m| MicApp {
-            matcher: m.matcher.clone(),
-            name: name_of(&m.matcher),
-            on: true,
-            recording: recording.iter().any(|c| same_app(&m.matcher, c)),
-            elsewhere: None,
+        .map(|m| {
+            let live = recording.iter().find(|c| same_app(&m.matcher, c));
+            MicApp {
+                matcher: m.matcher.clone(),
+                name: name_of(&m.matcher),
+                on: true,
+                recording: live.is_some(),
+                elsewhere: None,
+                inputs: named_inputs(&m.matcher, live.copied(), width),
+            }
         })
         .collect();
     let mut others: Vec<MicApp> = Vec::new();
     for c in &recording {
-        let Some(binary) = &c.binary else { continue };
-        let m = Match {
-            binary: Some(binary.clone()),
-            ..Match::default()
+        // A JACK app has no binary: it is named by its client name.
+        let m = match (&c.binary, &c.app) {
+            (Some(binary), _) => Match {
+                binary: Some(binary.clone()),
+                ..Match::default()
+            },
+            (None, Some(app)) if !c.inputs.is_empty() => Match {
+                app: Some(app.clone()),
+                inputs: free_inputs(c, width),
+                ..Match::default()
+            },
+            _ => continue,
         };
         if out.iter().chain(&others).any(|a| same_app(&a.matcher, c)) {
             continue;
@@ -798,6 +888,7 @@ pub fn mic_apps(d: &Describe, id: &str) -> Vec<MicApp> {
         others.push(MicApp {
             name: name_of(&m),
             elsewhere: owner(&m),
+            inputs: m.inputs.clone().unwrap_or_default(),
             matcher: m,
             on: false,
             recording: true,
@@ -1040,6 +1131,74 @@ mod tests {
         };
         let m = main(&d, "virtual-mic-for-zoom").expect("junction");
         assert_eq!(m.inputs[0].title, "cliamp");
+    }
+
+    fn reaper(used: &[u8]) -> junc_ipc::view::Candidate {
+        junc_ipc::view::Candidate {
+            node: "REAPER".into(),
+            description: "REAPER".into(),
+            kind: "app_playback".into(),
+            app: Some("REAPER".into()),
+            binary: None,
+            bluetooth: None,
+            inputs: (1..=6)
+                .map(|number| junc_ipc::view::JackInput {
+                    number,
+                    name: format!("in{number}"),
+                    used: used.contains(&number),
+                })
+                .collect(),
+        }
+    }
+
+    #[test]
+    fn a_jack_app_is_offered_on_its_first_free_inputs() {
+        // Owner, 2026-12-12: REAPER takes the card on in1–in4 itself.
+        let mut d = golden();
+        d.candidates.push(reaper(&[1, 2, 3, 4]));
+        let id = "virtual-mic-for-zoom";
+        let width = d.junctions.iter().find(|j| j.id == id).expect("j").channels;
+        let apps = mic_apps(&d, id);
+        let r = apps.iter().find(|a| a.name == "REAPER").expect("REAPER");
+        // Two free inputs: a wider Junction folds onto them (F4).
+        let want: Vec<u8> = (5..=6).take(usize::from(width)).collect();
+        assert!(!r.on);
+        assert_eq!(r.inputs, want);
+        assert_eq!(r.matcher.app.as_deref(), Some("REAPER"));
+        assert_eq!(r.matcher.inputs.as_ref(), Some(&want));
+
+        // Once picked, the entry keeps the inputs it names.
+        let j = d.junctions.iter_mut().find(|j| j.id == id).expect("j");
+        j.mic_for.push(junc_ipc::view::MicForView {
+            matcher: Match {
+                app: Some("REAPER".into()),
+                inputs: Some(vec![6]),
+                ..Match::default()
+            },
+            status: State::Active,
+            matched: vec!["REAPER".into()],
+        });
+        let apps = mic_apps(&d, id);
+        let r: Vec<_> = apps.iter().filter(|a| a.name == "REAPER").collect();
+        assert_eq!(r.len(), 1, "listed once");
+        assert!(r[0].on && r[0].recording);
+        assert_eq!(r[0].inputs, [6]);
+    }
+
+    #[test]
+    fn inputs_read_as_a_run_or_a_list() {
+        assert_eq!(inputs_text(&[5, 6]), "5–6");
+        assert_eq!(inputs_text(&[3, 4, 5]), "3–5");
+        assert_eq!(inputs_text(&[5, 7]), "5, 7");
+        assert_eq!(inputs_text(&[5]), "5");
+        // Every input taken: the first ones, as juncd links by default.
+        assert_eq!(
+            free_inputs(&reaper(&[1, 2, 3, 4, 5, 6]), 2),
+            Some(vec![1, 2])
+        );
+        assert_eq!(free_inputs(&reaper(&[1, 3]), 2), Some(vec![4, 5]));
+        assert_eq!(free_inputs(&reaper(&[1, 2, 3, 4]), 4), Some(vec![5, 6]));
+        assert_eq!(free_inputs(&reaper(&[]), 8), Some((1..=6).collect()));
     }
 
     #[test]

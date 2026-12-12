@@ -435,6 +435,179 @@ to = { binary = "Discord" }
     );
 }
 
+/// REAPER on pipewire-jack with six inputs and six outputs: no media class,
+/// only the JACK client's keys (owner, 2026-12-12).
+fn add_reaper(b: &mut MockBackend) -> u32 {
+    let props: Props = [
+        ("node.name", "REAPER"),
+        ("client.api", "jack"),
+        ("client.name", "REAPER"),
+        ("media.type", "Audio"),
+        ("media.category", "Duplex"),
+    ]
+    .into_iter()
+    .collect();
+    b.add_node(props, 6)
+}
+
+fn grabber(mic: &str) -> Config {
+    cfg(&format!(
+        r#"
+schema = 1
+[[junction]]
+id = "grabber"
+name = "Grabber"
+mic_for = [{mic}]
+"#
+    ))
+}
+
+#[test]
+fn a_jack_app_hears_its_junction_on_the_inputs_it_names() {
+    let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));
+    let reaper = add_reaper(&mut b);
+    // REAPER takes the sound card on its first inputs itself.
+    let card = b
+        .graph()
+        .nodes
+        .values()
+        .find(|n| n.kind() == junc_core::graph::NodeKind::Source && !n.is_junc())
+        .map(|n| n.id)
+        .expect("a source");
+    let (o, i) = (
+        b.graph()
+            .channel_port(card, Direction::Out, 1)
+            .expect("out")
+            .id,
+        b.graph()
+            .channel_port(reaper, Direction::In, 1)
+            .expect("in")
+            .id,
+    );
+    b.add_foreign_link(o, i);
+    let c = grabber(r#"{ app = "REAPER", inputs = [5, 6] }"#);
+    converge(&mut b, &c, &Held::new());
+    let into_reaper: Vec<_> = junc_links(&b)
+        .into_iter()
+        .filter(|l| l.2 == "REAPER")
+        .collect();
+    assert_eq!(
+        into_reaper,
+        [
+            ("junc.grabber".into(), 1, "REAPER".into(), 5),
+            ("junc.grabber".into(), 2, "REAPER".into(), 6),
+        ]
+    );
+    // WirePlumber does not move a JACK app: no target for it.
+    assert_eq!(b.graph().targets.get(&reaper), None);
+    let st = plan(&c, b.graph(), &Held::new()).status;
+    let mic = st
+        .iter()
+        .find(|s| s.entity == Entity::MicFor(0))
+        .expect("mic_for status");
+    assert_eq!(
+        (mic.status, mic.nodes.as_slice()),
+        (Status::Active, &[reaper][..])
+    );
+    // The card's own link stays.
+    assert!(b.graph().links.values().any(|l| l.input_port == i));
+
+    // REAPER restarts: its new node is linked again.
+    b.remove_node(reaper);
+    assert!(junc_links(&b).iter().all(|l| l.2 != "REAPER"));
+    add_reaper(&mut b);
+    converge(&mut b, &c, &Held::new());
+    assert_eq!(junc_links(&b).iter().filter(|l| l.2 == "REAPER").count(), 2);
+}
+
+#[test]
+fn a_jack_app_without_inputs_named_hears_its_first_ones() {
+    let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));
+    add_reaper(&mut b);
+    converge(&mut b, &grabber(r#"{ app = "REAPER" }"#), &Held::new());
+    let ins: Vec<u32> = junc_links(&b)
+        .into_iter()
+        .filter(|l| l.2 == "REAPER")
+        .map(|l| l.3)
+        .collect();
+    assert_eq!(ins, [1, 2]);
+}
+
+#[test]
+fn a_cable_delivers_to_a_jack_app_by_links() {
+    let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));
+    let reaper = add_reaper(&mut b);
+    let c = cfg(r#"
+schema = 1
+[[junction]]
+id = "ff-reaper"
+name = "Firefox → REAPER"
+kind = "cable"
+[[junction.input]]
+id = "firefox"
+match = { binary = "firefox" }
+[junction.cable]
+to = { app = "REAPER", inputs = [3, 4] }
+"#);
+    converge(&mut b, &c, &Held::new());
+    let ins: Vec<_> = junc_links(&b)
+        .into_iter()
+        .filter(|l| l.2 == "REAPER")
+        .map(|l| (l.0, l.1, l.3))
+        .collect();
+    assert_eq!(
+        ins,
+        [
+            ("junc.ff_reaper".into(), 1, 3),
+            ("junc.ff_reaper".into(), 2, 4)
+        ]
+    );
+    assert_eq!(b.graph().targets.get(&reaper), None);
+}
+
+#[test]
+fn inputs_belong_to_a_jack_target_only() {
+    for (toml, what) in [
+        (
+            r#"
+schema = 1
+[[junction]]
+id = "a"
+name = "A"
+[[junction.input]]
+id = "x"
+match = { binary = "firefox", inputs = [1] }
+"#,
+            "an Input",
+        ),
+        (
+            r#"
+schema = 1
+[[junction]]
+id = "a"
+name = "A"
+mic_for = [{ app = "REAPER", inputs = [0, 2] }]
+"#,
+            "input 0",
+        ),
+        (
+            r#"
+schema = 1
+[[junction]]
+id = "a"
+name = "A"
+mic_for = [{ app = "REAPER", inputs = [] }]
+"#,
+            "no inputs",
+        ),
+    ] {
+        assert!(
+            config::load(toml, "t.toml").is_err(),
+            "{what} must be refused"
+        );
+    }
+}
+
 #[test]
 fn duplicate_junc_nodes_are_removed() {
     let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));

@@ -354,6 +354,21 @@
             "null"
           ]
         },
+        "inputs": {
+          "description": "A JACK app's input ports, by number from 1, that hear Bus channels\n1, 2… (`mic_for` and `cable.to` only). A JACK app such as a DAW is\nnot moved by WirePlumber: JUNC links the Junction to these inputs\nitself. Omitted: its inputs from the first one.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0
+          },
+          "maxItems": 64,
+          "minItems": 1
+        },
         "junction": {
           "description": "Another Junction, by id (nesting).",
           "type": [

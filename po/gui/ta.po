@@ -1455,3 +1455,11 @@ msgstr "இது இந்த Junction-இலிருந்தும் பத
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "வேறு உள்ளீட்டைத் தேர்வுசெய்"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "உள்ளீடுகள் {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "உள்ளீடு {0}"

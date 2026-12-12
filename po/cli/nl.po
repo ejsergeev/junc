@@ -846,3 +846,8 @@ msgstr "! {input} koppelt terug: de app neemt ook op van deze Junction"
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Opgenomen door:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} op ingangen {inputs}"

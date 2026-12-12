@@ -846,3 +846,8 @@ msgstr "! {input} fa retroalimentació: l'aplicació també enregistra d'aquesta
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Enregistrat per:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} a les entrades {inputs}"

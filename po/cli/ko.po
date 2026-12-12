@@ -841,3 +841,8 @@ msgstr "! {input}에서 피드백 발생: 앱이 이 Junction에서도 녹음합
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "녹음 중인 앱:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app}(입력 {inputs})"

@@ -1445,3 +1445,11 @@ msgstr "แอปนี้บันทึกจาก Junction นี้ด้�
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "เลือกอินพุตอื่น"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "อินพุต {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "อินพุต {0}"

@@ -39,9 +39,12 @@ pub struct Config {
 }
 
 impl Config {
-    /// Index of the Junction that is the microphone of `app` (`mic_for`).
+    /// Index of the Junction that is the microphone of `app` (`mic_for`),
+    /// whichever JACK inputs it names.
     pub fn mic_of(&self, app: &Match) -> Option<usize> {
-        self.junction.iter().position(|j| j.mic_for.contains(app))
+        self.junction
+            .iter()
+            .position(|j| j.mic_for.iter().any(|m| m.same_app(app)))
     }
 
     /// Makes Junction `index` the microphone of `app`, taking the app from
@@ -50,11 +53,12 @@ impl Config {
     pub fn set_mic_for(&mut self, index: usize, app: Match) -> Option<usize> {
         let prev = self.mic_of(&app).filter(|&p| p != index);
         if let Some(p) = prev {
-            self.junction[p].mic_for.retain(|m| m != &app);
+            self.junction[p].mic_for.retain(|m| !m.same_app(&app));
         }
         let j = &mut self.junction[index];
-        if !j.mic_for.contains(&app) {
-            j.mic_for.push(app);
+        match j.mic_for.iter_mut().find(|m| m.same_app(&app)) {
+            Some(m) => *m = app,
+            None => j.mic_for.push(app),
         }
         prev
     }
@@ -280,6 +284,13 @@ pub struct Match {
     /// Device profile to apply when the device appears, e.g. `"pro-audio"` (F15).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub profile: Option<String>,
+    /// A JACK app's input ports, by number from 1, that hear Bus channels
+    /// 1, 2… (`mic_for` and `cable.to` only). A JACK app such as a DAW is
+    /// not moved by WirePlumber: JUNC links the Junction to these inputs
+    /// itself. Omitted: its inputs from the first one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(length(min = 1, max = 64))]
+    pub inputs: Option<Vec<u8>>,
 }
 
 /// Which kind of thing a [`Match`] identifies.
@@ -311,6 +322,17 @@ impl MatchKind {
 }
 
 impl Match {
+    /// The same thing, whichever JACK inputs each names.
+    pub fn same_app(&self, other: &Self) -> bool {
+        Self {
+            inputs: None,
+            ..self.clone()
+        } == Self {
+            inputs: None,
+            ..other.clone()
+        }
+    }
+
     /// The kinds of keys present (valid matches have exactly one).
     pub fn kinds(&self) -> Vec<MatchKind> {
         let mut k = Vec::new();

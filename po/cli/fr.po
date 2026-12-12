@@ -846,3 +846,8 @@ msgstr "! {input} boucle : l'app enregistre aussi depuis cette Junction"
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Enregistré par :"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} sur les entrées {inputs}"

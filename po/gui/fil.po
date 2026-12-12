@@ -1455,3 +1455,11 @@ msgstr "Nagre-record din ito mula sa Junction na ito: babalik dito ang pinapatug
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Pumili ng ibang input"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Mga input {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Input {0}"

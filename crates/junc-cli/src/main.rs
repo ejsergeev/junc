@@ -413,9 +413,17 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             from_app,
             to_app,
             name,
+            inputs,
         }) => {
-            let (id, rev) =
-                c.edit(|cfg| Ok(edit::create_cable(cfg, &from_app, &to_app, name.as_deref())))?;
+            let (id, rev) = c.edit(|cfg| {
+                let id = edit::create_cable(cfg, &from_app, &to_app, name.as_deref());
+                if !inputs.is_empty()
+                    && let Some(cable) = cfg.junction.last_mut().and_then(|j| j.cable.as_mut())
+                {
+                    cable.to.inputs = Some(inputs.clone());
+                }
+                Ok(id)
+            })?;
             let text = trf(
                 "Created a Cable from {from} to {to} ({id}).",
                 &[("from", &from_app), ("to", &to_app), ("id", &id)],
@@ -512,11 +520,12 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
         }
         Cmd::Volume { name, args, listen } => volume(&c, &name, &args, listen.as_deref()),
         Cmd::Input(cmd) => input(&c, cmd),
-        Cmd::MicFor(MicForCmd::Add { name, app }) => {
+        Cmd::MicFor(MicForCmd::Add { name, app, inputs }) => {
             let mut shown = String::new();
+            let inputs = (!inputs.is_empty()).then_some(inputs);
             let ((id, from), rev) = c.edit(|cfg| {
                 let i = named(cfg, &name, &mut shown)?;
-                let prev = edit::mic_for_add(cfg, i, &app)?;
+                let prev = edit::mic_for_add(cfg, i, &app, inputs.clone())?;
                 Ok((
                     cfg.junction[i].id.clone(),
                     prev.map(|p| (cfg.junction[p].id.clone(), cfg.junction[p].name.clone())),
@@ -535,7 +544,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             }
             Ok(done(
                 rev,
-                json!({ "id": id, "app": { "binary": app }, "moved_from": from.map(|(id, _)| id) }),
+                json!({ "id": id, "app": { "binary": app, "inputs": inputs }, "moved_from": from.map(|(id, _)| id) }),
                 text,
             ))
         }

@@ -851,3 +851,8 @@ msgstr "! {input} — петля: приложение ещё и записыв�
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Записывают:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} на входах {inputs}"

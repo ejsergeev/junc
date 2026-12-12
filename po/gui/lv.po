@@ -1465,3 +1465,11 @@ msgstr "Tā ieraksta arī no šīs Junction: tas, ko tā atskaņo, atgrieztos pi
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Izvēlēties citu ieeju"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Ieejas {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Ieeja {0}"

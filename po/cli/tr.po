@@ -846,3 +846,8 @@ msgstr "! {input} geri besleme yapıyor: uygulama bu Junction'dan da kayıt alı
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Kaydedenler:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app}, girişler {inputs}"

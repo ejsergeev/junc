@@ -215,7 +215,9 @@ struct CheckFixture {
 #[serde(deny_unknown_fields)]
 struct NodeFixture {
     name: String,
-    /// `media.class`, e.g. `Stream/Output/Audio`, `Audio/Source`.
+    /// `media.class`, e.g. `Stream/Output/Audio`, `Audio/Source`; none
+    /// for a JACK app.
+    #[serde(default)]
     class: String,
     #[serde(default = "two")]
     channels: u8,
@@ -226,6 +228,12 @@ struct NodeFixture {
     app: Option<String>,
     #[serde(default)]
     binary: Option<String>,
+    /// A JACK app (a DAW on pipewire-jack) by its client name.
+    #[serde(default)]
+    jack: Option<String>,
+    /// Its first inputs the app links to the first sound card itself.
+    #[serde(default)]
+    used: u8,
 }
 
 fn two() -> u8 {
@@ -234,10 +242,15 @@ fn two() -> u8 {
 
 impl NodeFixture {
     fn props(&self) -> Props {
-        let mut p: Vec<(&str, String)> = vec![
-            ("node.name", self.name.clone()),
-            ("media.class", self.class.clone()),
-        ];
+        let mut p: Vec<(&str, String)> = vec![("node.name", self.name.clone())];
+        if !self.class.is_empty() {
+            p.push(("media.class", self.class.clone()));
+        }
+        if let Some(j) = &self.jack {
+            p.push(("client.api", "jack".into()));
+            p.push(("client.name", j.clone()));
+            p.push(("media.type", "Audio".into()));
+        }
         if let Some(d) = &self.description {
             p.push(("node.description", d.clone()));
         }
@@ -362,7 +375,8 @@ pub fn load(name: &str) -> Result<Scenario, String> {
     if !f.node.is_empty() {
         let mut b = MockBackend::new(graph);
         for n in &f.node {
-            b.add_node(n.props(), n.channels);
+            let id = b.add_node(n.props(), n.channels);
+            used_inputs(&mut b, id, n.used);
         }
         graph = b.graph().clone();
     }
@@ -898,6 +912,32 @@ fn settle(config: &Config, graph: Graph, state: &str) -> Describe {
         },
         candidates: view::candidates(g),
         devices: view::devices(g),
+    }
+}
+
+/// Links the first sound card into the first `used` inputs of node `app`,
+/// as a JACK app links its inputs to the card itself.
+fn used_inputs(backend: &mut MockBackend, app: u32, used: u8) {
+    use junc_core::graph::{Direction, NodeKind};
+    let g = backend.graph();
+    let Some(card) = g
+        .nodes
+        .values()
+        .find(|n| n.kind() == NodeKind::Source && !n.is_junc())
+    else {
+        return;
+    };
+    let outs: Vec<u32> = g.ports_of(card.id, Direction::Out).map(|p| p.id).collect();
+    let ins: Vec<u32> = g
+        .ports_of(app, Direction::In)
+        .take(usize::from(used))
+        .map(|p| p.id)
+        .collect();
+    if outs.is_empty() {
+        return;
+    }
+    for (k, i) in ins.into_iter().enumerate() {
+        backend.add_foreign_link(outs[k % outs.len()], i);
     }
 }
 

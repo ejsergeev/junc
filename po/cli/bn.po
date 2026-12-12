@@ -846,3 +846,8 @@ msgstr "! {input} ফিডব্যাক তৈরি করে: অ্যা�
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "যারা রেকর্ড করছে:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app}, ইনপুট {inputs}"

@@ -1465,3 +1465,11 @@ msgstr "Nagrywa też z tej Junction: to, co odtwarza, wracałoby do niej, a rozm
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Wybierz inne wejście"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Wejścia {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Wejście {0}"

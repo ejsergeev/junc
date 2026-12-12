@@ -61,7 +61,7 @@ In paths, characters of the id outside `[A-Za-z0-9]` become `_xx` (hex):
 | `ResolveLink` | `(s junction, s ref, s action) → t` | After a `link_overridden` notice: `restore` puts the link back, `leave` keeps it removed (also after restarts). |
 | `GraphChanged` | signal `(t)` | Statuses changed; re-read what you show. |
 | `Notice` | signal `(s kind, s json)` | See below. |
-| `ApiVersion` | property `(uu)` | `(1, 2)`. 1.1 added `ScanImportable`, `devices` to `Describe`, `bluetooth` on headset mics and cards, the `set_device_profile` plan action and the `profile_changed` notice. 1.2 added `mic_for`, `recorded_by` and `feedback` to the views and the `mic/target/…` reference of `link_overridden`. |
+| `ApiVersion` | property `(uu)` | `(1, 3)`. 1.1 added `ScanImportable`, `devices` to `Describe`, `bluetooth` on headset mics and cards, the `set_device_profile` plan action and the `profile_changed` notice. 1.2 added `mic_for`, `recorded_by` and `feedback` to the views and the `mic/target/…` reference of `link_overridden`. 1.3 added `inputs` to a JACK app's candidate (its input ports: `number`, `name`, `used`) and the `mic/<n>/<a>-><b>` and `cable/<a>-><b>` references of links into a JACK app. |
 | `DaemonVersion` | property `s` | Package version. |
 | `State` | property `s` | `starting`, `connected`, `waiting_for_pipewire`. |
 | `Revision` | property `t` | Config revision. |

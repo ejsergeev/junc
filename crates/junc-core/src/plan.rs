@@ -17,7 +17,7 @@
 use crate::backend::{Action, LinkSpec, NodeSpec, Role};
 use crate::graph::{Direction, Graph, Node};
 use crate::matcher::{Use, junction_node_name, resolve, resolve_output};
-use crate::model::{Config, Junction, Kind};
+use crate::model::{Config, Junction, Kind, Match};
 use std::collections::{BTreeMap, HashSet};
 
 /// Links the daemon must not (re)create right now, e.g. a link another tool
@@ -284,7 +284,9 @@ pub fn stream_targets(config: &Config, graph: &Graph) -> Vec<StreamTarget> {
         {
             let name = junction_node_name(&j.id);
             for s in resolve(&cable.to, Use::CableTarget, graph) {
-                want(s, &name, j, "cable");
+                if !is_jack(graph, s) {
+                    want(s, &name, j, "cable");
+                }
             }
         }
         let name = junction_node_name(&j.id);
@@ -292,7 +294,9 @@ pub fn stream_targets(config: &Config, graph: &Graph) -> Vec<StreamTarget> {
         if j.kind == Kind::Junction && graph.node_by_name(&name).is_some_and(Node::is_junc) {
             for app in &j.mic_for {
                 for s in resolve(app, Use::MicFor, graph) {
-                    want(s, &name, j, "mic");
+                    if !is_jack(graph, s) {
+                        want(s, &name, j, "mic");
+                    }
                 }
             }
         }
@@ -340,6 +344,30 @@ pub fn stream_target_serial(reference: &str) -> Option<&str> {
 
 /// An app (or another tool) uses the node: any link touching it that JUNC
 /// did not make.
+/// A JACK app: WirePlumber does not move it, so JUNC links its inputs
+/// itself instead of setting its `target.object`.
+fn is_jack(graph: &Graph, node: u32) -> bool {
+    graph.nodes.get(&node).is_some_and(Node::is_jack_client)
+}
+
+/// `[bus channel, input]` links from a Junction's source into JACK app
+/// `node`: Bus channels to the inputs `app.inputs` names (its inputs from
+/// the first one if it names none), mapped as an Input's default (F4).
+/// None for any other node.
+fn jack_pairs(app: &Match, graph: &Graph, node: u32, bus: u8) -> Vec<[u8; 2]> {
+    if !is_jack(graph, node) {
+        return Vec::new();
+    }
+    let inputs: Vec<u8> = app.inputs.clone().unwrap_or_else(|| {
+        let n = graph.ports_of(node, Direction::In).count().min(64);
+        (1..=u8::try_from(n).unwrap_or(64)).collect()
+    });
+    default_map(usize::from(bus), inputs.len())
+        .into_iter()
+        .filter_map(|[from, k]| Some([from, *inputs.get(usize::from(k) - 1)?]))
+        .collect()
+}
+
 fn is_busy(node: u32, graph: &Graph) -> bool {
     graph
         .links
@@ -575,7 +603,12 @@ fn junction_links(
         // WirePlumber links the target app to the Cable once its stream's
         // `target.object` names the Cable (spike S11, `stream_targets`);
         // JUNC links of its own would mix with WirePlumber's default
-        // routing instead.
+        // routing instead. A JACK app is the exception: JUNC links it.
+        for &t in &targets {
+            for [from, to] in jack_pairs(&cable.to, graph, t, bus) {
+                add(source, from, t, to, format!("cable/{from}->{to}"));
+            }
+        }
         let s = match (j.enabled, targets.is_empty()) {
             (false, _) => Status::Disabled,
             (true, true) => Status::Waiting,
@@ -593,6 +626,11 @@ fn junction_links(
             } else {
                 Vec::new()
             };
+            for &t in &streams {
+                for [from, to] in jack_pairs(app, graph, t, bus) {
+                    add(source, from, t, to, format!("mic/{n}/{from}->{to}"));
+                }
+            }
             let s = match (j.enabled, streams.is_empty()) {
                 (false, _) => Status::Disabled,
                 (true, true) => Status::Waiting,

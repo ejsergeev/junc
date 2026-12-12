@@ -2619,7 +2619,11 @@ impl App {
         view.set_cable_from(from.map_or_else(String::new, |c| c.title.clone()).into());
         view.set_cable_from_running(from.is_some_and(|c| c.state == main_view::CardState::Ok));
         view.set_cable_exclusive(from.is_some_and(|c| c.exclusive));
-        view.set_cable_to(to.name.as_str().into());
+        view.set_cable_to(if to.inputs.is_empty() {
+            to.name.as_str().into()
+        } else {
+            format!("{} · {}", to.name, jack_inputs_word(&words, &to.inputs)).into()
+        });
         view.set_cable_to_running(to.running);
         view.set_cable_to_icon(ui::glyph(to.icon).into());
         view.set_cable_volume(i32::from(to.volume));
@@ -3088,6 +3092,10 @@ impl App {
                         on: a.on,
                         note: match (&a.elsewhere, a.recording) {
                             (Some(o), _) => words.invoke_mic_elsewhere(o.as_str().into()),
+                            // A JACK app: which of its inputs to pick in it.
+                            (None, _) if !a.inputs.is_empty() => {
+                                jack_inputs_word(&words, &a.inputs)
+                            }
                             (None, true) => words.invoke_mic_recording(),
                             (None, false) => SharedString::new(),
                         },
@@ -3509,6 +3517,16 @@ fn neighbour<'a>(before: &[String], gone: Option<&str>, now: &[&'a str]) -> Opti
         .iter()
         .find_map(still)
         .or_else(|| before[..at].iter().rev().find_map(still))
+}
+
+/// "Inputs 5–6" or "Input 5": the JACK app's inputs that hear a Junction.
+fn jack_inputs_word(words: &Words<'_>, inputs: &[u8]) -> SharedString {
+    let text = main_view::inputs_text(inputs);
+    if inputs.len() == 1 {
+        words.invoke_jack_input(text.into())
+    } else {
+        words.invoke_jack_inputs(text.into())
+    }
 }
 
 #[cfg(test)]

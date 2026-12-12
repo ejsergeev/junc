@@ -4,7 +4,7 @@
 //! identities (app name, binary, device `node.name`…), never node ids, so the
 //! same entry keeps working across app restarts, re-plugs and reboots.
 
-use crate::graph::{Graph, Node, NodeKind};
+use crate::graph::{Direction, Graph, Node, NodeKind};
 use crate::model::Match;
 
 /// What the matched nodes will be used for; decides which node kinds count.
@@ -13,7 +13,8 @@ pub enum Use {
     /// An Input feeding a Bus: app playback streams, sources, sink monitors,
     /// other Junctions.
     Input,
-    /// The app a Cable delivers to: app capture streams.
+    /// The app a Cable delivers to: app capture streams, and JACK apps
+    /// with inputs.
     CableTarget,
     /// An app a Junction is the microphone of (`mic_for`): app capture
     /// streams that record a microphone, not an output's monitor (a
@@ -45,8 +46,15 @@ pub fn resolve(m: &Match, usage: Use, graph: &Graph) -> Vec<u32> {
         };
         let monitor =
             |n: &Node| n.props.flag("stream.capture.sink") || n.props.flag("stream.monitor");
+        // A JACK app (a DAW) records through its own input ports, which
+        // JUNC links itself (owner, 2026-12-12).
+        let jack_in = |n: &Node| {
+            usage != Use::Input
+                && n.is_jack_client()
+                && graph.ports_of(n.id, Direction::In).next().is_some()
+        };
         return pick(&|n| {
-            n.kind() == want
+            (n.kind() == want || jack_in(n))
                 && n.is_app_stream()
                 && app_matches(m, n)
                 && !(usage == Use::MicFor && monitor(n))

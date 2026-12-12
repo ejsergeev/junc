@@ -846,3 +846,8 @@ msgstr "! {input} gir tilbakekobling: appen tar også opp fra denne Junctionen"
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Tas opp av:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} på innganger {inputs}"

@@ -846,3 +846,8 @@ msgstr "! {input} ger rundgång: appen spelar också in från den här Junction"
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Spelas in av:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} på ingångar {inputs}"

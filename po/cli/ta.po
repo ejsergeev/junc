@@ -846,3 +846,8 @@ msgstr "! {input} பின்னூட்டத்தை உருவாக்�
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "பதிவுசெய்பவை:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app}, உள்ளீடுகள் {inputs}"

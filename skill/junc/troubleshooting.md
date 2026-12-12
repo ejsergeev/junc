@@ -48,10 +48,13 @@ for problems a `fix`: show it to the user and run it only if they agree
   launcher entry runs as `binary` (`google-chrome-stable` for Chrome);
   juncd takes the app's stream by any name of that entry once it plays.
 - **A DAW under JACK (REAPER, Ardour) does not offer a Junction**: such a
-  DAW connects its inputs only to sound cards. Suggest giving it more
-  input channels and linking the Junction to free ones by hand
-  (`pw-link junc.NAME:capture_FL REAPER:in5`); the links last until the
-  DAW restarts. JUNC does not hold them.
+  DAW connects its inputs only to sound cards itself. Make the Junction
+  the DAW's microphone on inputs the card does not use:
+  `junc mic-for add NAME REAPER --inputs 5,6` (in `junc describe --json`
+  a JACK app's candidate lists `inputs`, each with `used` when something
+  else links into it; pick unused ones). JUNC links them and keeps them
+  across DAW restarts. The DAW may need more input channels in its audio
+  settings first; the user then picks those inputs on a track.
 - **The config file has errors**: `junc status` and `junc doctor` show
   them with file, line and column; JUNC keeps using the last good config
   meanwhile. `junc config validate` checks the file.

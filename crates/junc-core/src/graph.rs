@@ -385,8 +385,9 @@ impl Graph {
             .nth(usize::from(ch).checked_sub(1)?)
     }
 
-    /// App capture streams linked from any of `nodes` (a Junction's source
-    /// and sink, whose monitor apps can record too), each once, by id.
+    /// App capture streams, and JACK apps, linked from any of `nodes` (a
+    /// Junction's source and sink, whose monitor apps can record too), each
+    /// once, by id.
     /// JUNC's own streams (meters, Listen) and plumbing are not apps.
     pub fn recorders(&self, nodes: &[u32]) -> Vec<&Node> {
         let mut ids: Vec<u32> = self
@@ -399,7 +400,9 @@ impl Graph {
         ids.dedup();
         ids.iter()
             .filter_map(|id| self.nodes.get(id))
-            .filter(|n| n.kind() == NodeKind::AppCapture && n.is_app_stream())
+            .filter(|n| {
+                (n.kind() == NodeKind::AppCapture || n.is_jack_client()) && n.is_app_stream()
+            })
             .collect()
     }
 

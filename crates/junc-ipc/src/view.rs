@@ -242,6 +242,22 @@ pub struct Candidate {
     /// A Bluetooth headset's microphone (F18, API 1.1).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub bluetooth: Option<BluetoothView>,
+    /// A JACK app's input ports, the numbers `inputs` in `mic_for` or
+    /// `cable.to` names (API 1.3). Empty for any other node.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub inputs: Vec<JackInput>,
+}
+
+/// An input port of a JACK app.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct JackInput {
+    /// Its number from 1, as `inputs` names it.
+    pub number: u8,
+    /// Port name, e.g. `in5`.
+    pub name: String,
+    /// Something other than JUNC links into it (the app's own connection
+    /// to a sound card).
+    pub used: bool,
 }
 
 /// A Bluetooth headset's state (F18).
@@ -585,7 +601,28 @@ pub fn candidates(graph: &Graph) -> Vec<Candidate> {
                 binary: prop("application.process.binary"),
                 bluetooth: junc_core::bluetooth::mic(graph, n)
                     .map(|h| BluetoothView::new(&h, true)),
+                inputs: jack_inputs(graph, n),
             })
+        })
+        .collect()
+}
+
+/// A JACK app's input ports with whether another tool links into each.
+fn jack_inputs(graph: &Graph, n: &Node) -> Vec<JackInput> {
+    if !n.is_jack_client() || n.is_junc() {
+        return Vec::new();
+    }
+    graph
+        .ports_of(n.id, Direction::In)
+        .take(64)
+        .zip(1..)
+        .map(|(p, number)| JackInput {
+            number,
+            name: p.name.clone(),
+            used: graph
+                .links
+                .values()
+                .any(|l| l.input_port == p.id && !l.is_junc()),
         })
         .collect()
 }

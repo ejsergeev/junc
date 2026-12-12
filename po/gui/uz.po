@@ -1455,3 +1455,11 @@ msgstr "U bu Junctiondan ham yozib oladi: ijro etgani oʻziga qaytadi va qoʻng�
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Boshqa kirishni tanlash"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Kirishlar {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Kirish {0}"

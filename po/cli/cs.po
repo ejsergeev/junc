@@ -851,3 +851,8 @@ msgstr "! {input} vytváří zpětnou vazbu: aplikace z této Junction také nah
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Nahrává:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} na vstupech {inputs}"

@@ -1445,3 +1445,11 @@ msgstr "它也在从此 Junction 录音：它播放的声音会回到它自己�
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "选择其他输入"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "输入 {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "输入 {0}"

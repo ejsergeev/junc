@@ -846,3 +846,8 @@ msgstr "! {input} tekitab tagasisidet: rakendus salvestab ka sellest Junctionist
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Salvestajad:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} sisenditel {inputs}"

@@ -75,6 +75,30 @@ browser sharing a tab's sound keeps that stream as it is.
 
 Ask the user before adding an app: it changes what the app records.
 
+A JACK app (a DAW such as REAPER or Ardour on pipewire-jack) is not moved
+by WirePlumber and has no `binary`: name it as it shows (`REAPER`), and
+JUNC links the Junction into its input ports itself. `inputs` picks which
+(numbers from 1; Bus channels 1, 2… go to them in order); without it, its
+first inputs, which the DAW usually links to the sound card itself:
+
+```sh
+junc mic-for add grabber REAPER --inputs 5,6
+```
+
+```toml
+schema = 1
+[[junction]]
+id = "grabber"
+name = "Grabber"
+mic_for = [{ app = "REAPER", inputs = [5, 6] }]
+```
+
+`junc describe --json` lists a JACK app's `inputs` with `used: true` on
+those something else links into. A Cable delivers to a JACK app the same
+way (`cable.to = { app = "REAPER", inputs = [5, 6] }`, or
+`junc create cable FROM REAPER --inputs 5,6`). `inputs` anywhere else is
+an error.
+
 ## Feedback: an app that hears itself
 
 An app that plays into a Junction (it is an Input) and also records from

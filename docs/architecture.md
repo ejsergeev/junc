@@ -1336,7 +1336,23 @@ costs a read. The GUI reads them on a thread off the start path; a
 scenario gives its own (`launcher = [[id, Name, program]]`), per thread,
 so tests never see the machine's. A running app's row says "added" when
 an Input names it by its launcher entry. Apps without an entry
-(command-line players) are still offered only while they play. Not built: the picker's
+(command-line players) are still offered only while they play.
+
+As built (2026-12-12, owner: REAPER under JACK lists only sound cards):
+a JACK client with input ports counts as a recording app for `mic_for`
+and `cable.to` (`Use::MicFor`, `Use::CableTarget`). WirePlumber does not
+move JACK clients, so `stream_targets` leaves them out and
+`junction_links` links the Junction's source into them, Bus channel to
+the input `Match.inputs` names (default: its first inputs), mapped as an
+Input's default (F4); references `mic/<n>/<a>-><b>` and
+`cable/<a>-><b>`. A link another tool removes is held as any other
+(F17) until the app restarts. `graph.recorders` counts a JACK client
+linked from a Junction as recording it. The `Describe` candidate of a
+JACK client lists its `inputs` with `used` when a non-JUNC link feeds
+one (API 1.3); the window's Default menu and Cable picker offer JACK
+apps and fill `inputs` with the first run of unused inputs as wide as
+the Bus (else the free ones from the first free one), shown as
+"Inputs 5–6". Not built: the picker's
 "playing" detail, since the graph keeps no node state. Components gained
 what the boards use: `JButton` `flat`, `JPicker` icons and search icon, a
 `down` state in `JCheckRow`, `JLogo`.

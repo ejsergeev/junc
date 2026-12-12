@@ -348,6 +348,10 @@ pub enum Create {
         /// Name of the Cable (default: "FROM to TO").
         #[arg(long)]
         name: Option<String>,
+        /// For a JACK app (a DAW such as REAPER): its inputs that hear the
+        /// Cable, e.g. `5,6` (default: its first ones).
+        #[arg(long, value_name = "N,N", value_delimiter = ',')]
+        inputs: Vec<u8>,
     },
 }
 
@@ -427,8 +431,14 @@ pub enum MicForCmd {
     Add {
         /// Junction id or name (any case).
         name: String,
-        /// The app's executable (`binary` in `junc describe`), e.g. chromium.
+        /// The app's executable (`binary` in `junc describe`), e.g. chromium;
+        /// for a JACK app, the name it shows, e.g. REAPER.
         app: String,
+        /// For a JACK app (a DAW such as REAPER): its inputs that hear the
+        /// Junction, e.g. `5,6` (default: its first ones). Pick them on a
+        /// track there.
+        #[arg(long, value_name = "N,N", value_delimiter = ',')]
+        inputs: Vec<u8>,
     },
     /// The app records from the microphone it picked itself again.
     Remove {

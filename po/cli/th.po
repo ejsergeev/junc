@@ -841,3 +841,8 @@ msgstr "! {input} ทำให้เสียงย้อนกลับ: แอ
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "บันทึกโดย:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} ที่อินพุต {inputs}"

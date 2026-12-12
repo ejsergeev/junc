@@ -1465,3 +1465,11 @@ msgstr "Z této Junction také nahrává: co přehrává, by se mu vracelo, a ho
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Vybrat jiný vstup"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Vstupy {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Vstup {0}"

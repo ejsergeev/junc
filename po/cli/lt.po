@@ -851,3 +851,8 @@ msgstr "! {input} sukelia grįžtamąjį ryšį: programa taip pat įrašo iš �
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Įrašo:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app}, įvestys {inputs}"

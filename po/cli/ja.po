@@ -965,3 +965,8 @@ msgstr "! {input} はフィードバックします: このアプリはこのジ
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "録音中のアプリ:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app}（入力 {inputs}）"

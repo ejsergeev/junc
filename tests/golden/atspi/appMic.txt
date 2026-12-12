@@ -114,3 +114,4 @@ application name='junc-gui' states=[]
       check box name='Chromium' desc='Recording' states=[focusable,checkable,checked,enabled,sensitive,showing,visible] actions=click
       check box name='Discord' desc='Uses Music' states=[focusable,checkable,enabled,sensitive,showing,visible] actions=click
       check box name='OBS' desc='Recording' states=[focusable,checkable,enabled,sensitive,showing,visible] actions=click
+      check box name='REAPER' desc='Inputs 5–6' states=[focusable,checkable,enabled,sensitive,showing,visible] actions=click

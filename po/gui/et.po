@@ -1455,3 +1455,11 @@ msgstr "See salvestab ka sellest Junctionist: mida see esitab, tuleks sellele ta
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Vali teine sisend"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Sisendid {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Sisend {0}"

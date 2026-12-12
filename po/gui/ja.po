@@ -1443,3 +1443,11 @@ msgstr "このジャンクションからも録音しています。再生した
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "別の入力を選ぶ"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "入力 {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "入力 {0}"

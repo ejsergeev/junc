@@ -1721,7 +1721,8 @@ fn the_default_menu_sets_an_apps_microphone() {
         [
             "Chromium true Recording",
             "Discord false Uses Music",
-            "OBS false Recording"
+            "OBS false Recording",
+            "REAPER false Inputs 5–6"
         ]
     );
     assert!(has(&w, "Chromium") && has(&w, "Discord"));

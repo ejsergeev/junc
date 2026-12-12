@@ -851,3 +851,8 @@ msgstr "! {input} створює зворотний зв'язок: застос�
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Записують:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} на входах {inputs}"

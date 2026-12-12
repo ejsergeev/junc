@@ -846,3 +846,8 @@ msgstr "! Nagfi-feedback ang {input}: nagre-record din ang app mula sa Junction 
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Nire-record ng:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} sa mga input {inputs}"

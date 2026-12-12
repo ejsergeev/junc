@@ -841,3 +841,8 @@ msgstr "! {input} 会形成回授：该应用也在从此 Junction 录音"
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "正在录音的应用："
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app}（输入 {inputs}）"

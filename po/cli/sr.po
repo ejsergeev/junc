@@ -851,3 +851,8 @@ msgstr "! {input} ствара повратну спрегу: апликациј
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Снима:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} на улазима {inputs}"

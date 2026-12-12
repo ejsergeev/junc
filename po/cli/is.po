@@ -846,3 +846,8 @@ msgstr "! {input} veldur afturverkun: forritið tekur líka upp frá þessari Ju
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Tekið upp af:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app} á inntökum {inputs}"

@@ -1445,3 +1445,11 @@ msgstr "Ia juga merakam daripada Junction ini: apa yang dimainkannya akan kembal
 #: crates/junc-gui/ui/view.slint
 msgid "Choose another input"
 msgstr "Pilih input lain"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr "Input {0}"
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr "Input {0}"

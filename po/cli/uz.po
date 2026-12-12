@@ -846,3 +846,8 @@ msgstr "! {input} teskari aloqa beradi: ilova bu Junctiondan ham yozib oladi"
 #: crates/junc-cli/src/human.rs
 msgid "Recorded by:"
 msgstr "Yozib olayotganlar:"
+
+#: crates/junc-cli/src/human.rs
+#, rust-format
+msgid "{app} on inputs {inputs}"
+msgstr "{app}, kirishlar {inputs}"

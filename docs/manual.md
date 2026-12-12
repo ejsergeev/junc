@@ -274,6 +274,7 @@ junc input add "Zoom Mic" --device alsa_input.usb-Blue_Yeti-00.analog-stereo
 junc input add "Zoom Mic" --app spotify
 junc volume "Zoom Mic" spotify 70
 junc mic-for add "Zoom Mic" chrome
+junc mic-for add Grabber REAPER --inputs 5,6
 junc create cable firefox obs
 junc default "Zoom Mic" --as input
 ```
@@ -322,11 +323,13 @@ fix for anything wrong.
 - **Audio from a JACK app is missing**: replace `jack2` with
   `pipewire-jack` (`junc doctor` says so).
 - **A DAW under JACK (REAPER, Ardour) does not offer a Junction**: such a
-  DAW connects its inputs only to sound cards. Give it more input
-  channels than your card has, then link the Junction to the free ones,
-  e.g. `pw-link junc.grabber:capture_FL REAPER:in5` and `…capture_FR
-  REAPER:in6` (the Junction's node name is at the top right of its page
-  in the window). The links last until the DAW restarts.
+  DAW connects its inputs only to sound cards itself. Give it more input
+  channels than your card has (REAPER: Preferences → Audio → Device,
+  inputs), then open the Junction's Default menu and check the DAW under
+  Microphone for apps: JUNC links the Junction to the DAW's first free
+  inputs and shows which ones ("Inputs 5–6"); pick those on a track. JUNC
+  keeps the links when the DAW restarts. A Cable can deliver to the DAW
+  the same way.
 - **A short click when another sound ends** (a notification, a terminal
   bell): PipeWire skips one buffer when its buffer size shrinks back after
   a sound that asked for a larger one, with or without JUNC

@@ -1365,6 +1365,14 @@ msgid "Uses {0}"
 msgstr ""
 
 #: crates/junc-gui/ui/view.slint
+msgid "Inputs {0}"
+msgstr ""
+
+#: crates/junc-gui/ui/view.slint
+msgid "Input {0}"
+msgstr ""
+
+#: crates/junc-gui/ui/view.slint
 msgid "Default input restored to {0}"
 msgstr ""
 
