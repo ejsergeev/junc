@@ -3250,17 +3250,52 @@ impl App {
 /// Asks the compositor to bring an open window forward (Open JUNC from
 /// the tray or the launcher while the window is already shown):
 /// `show()` alone does nothing then on Wayland. winit asks with an
-/// xdg-activation token; Hyprland with `misc:focus_on_activate` (on in
-/// Omarchy) switches to the window's workspace and focuses it, others
-/// mark it urgent. On X11 winit raises the window. No-op without winit
-/// (testing backend).
+/// xdg-activation token; on X11 it raises the window. Hyprland 0.57 lets
+/// a token activate only when it carries a serial of the app's own recent
+/// input, and a click in the tray is the shell's (Quickshell passes no
+/// token on), so there the window was only marked urgent and the user
+/// stayed on their workspace (owner, 2026-12-12). Under Hyprland JUNC
+/// also asks Hyprland itself to focus its window, which switches to the
+/// window's workspace. No-op without winit (testing backend).
 fn bring_forward(w: &slint::Window) {
     use slint::winit_030::WinitWindowAccessor;
     use slint::winit_030::winit::window::UserAttentionType;
     w.with_winit_window(|ww| {
         ww.request_user_attention(Some(UserAttentionType::Informational));
         ww.focus_window();
+        if std::env::var_os("HYPRLAND_INSTANCE_SIGNATURE").is_some() {
+            let _ = std::thread::Builder::new()
+                .name("junc-focus".into())
+                .spawn(|| hyprland_focus(std::process::id()));
+        }
     });
+}
+
+/// `hyprctl dispatch` lines that focus the window of process `pid`:
+/// Hyprland 0.57's Lua dispatcher, then the older `focuswindow`.
+fn hyprland_focus_commands(pid: u32) -> [String; 2] {
+    [
+        format!("hl.dsp.focus({{ window = \"pid:{pid}\" }})"),
+        format!("focuswindow pid:{pid}"),
+    ]
+}
+
+/// Asks Hyprland to focus `pid`'s window; the older syntax only when the
+/// newer one is not understood. Failures are ignored.
+fn hyprland_focus(pid: u32) {
+    for cmd in hyprland_focus_commands(pid) {
+        let Ok(out) = std::process::Command::new("hyprctl")
+            .args(["dispatch", &cmd])
+            .stdin(std::process::Stdio::null())
+            .output()
+        else {
+            return;
+        };
+        let text = String::from_utf8_lossy(&out.stdout);
+        if out.status.success() && !text.starts_with("error") {
+            return;
+        }
+    }
 }
 
 thread_local! {
@@ -3474,4 +3509,14 @@ fn neighbour<'a>(before: &[String], gone: Option<&str>, now: &[&'a str]) -> Opti
         .iter()
         .find_map(still)
         .or_else(|| before[..at].iter().rev().find_map(still))
+}
+
+#[cfg(test)]
+mod focus_tests {
+    #[test]
+    fn hyprland_is_asked_in_both_syntaxes() {
+        let [lua, old] = super::hyprland_focus_commands(42);
+        assert_eq!(lua, r#"hl.dsp.focus({ window = "pid:42" })"#);
+        assert_eq!(old, "focuswindow pid:42");
+    }
 }
