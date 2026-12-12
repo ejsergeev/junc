@@ -230,8 +230,9 @@ Settings (Ctrl+,):
 - **Diagnostics**: **Run checks** (the same as `junc doctor`), **Copy bug
   report…** and **Open logs**.
 
-On Omarchy, `junc omarchy install` adds "Audio routing · JUNC" under Setup
-in the Omarchy menu. JUNC binds no key itself; Super+Shift+J is free in
+On Omarchy, `junc omarchy install` adds "JUNC" (Audio routing) under Setup
+in the Omarchy menu, and JUNC's icon to Omarchy's icon sets, so the icon
+takes the style of the set you chose and the colours of your theme. JUNC binds no key itself; Super+Shift+J is free in
 Omarchy's defaults if you want one for the app.
 
 ## Keyboard

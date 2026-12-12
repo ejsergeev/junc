@@ -1485,10 +1485,11 @@ beside `onboarded`); off, the window takes the built-in theme for the
 portal's colour scheme and ignores theme changes until it is on again.
 About shows the version, the licence with a GitHub icon button, "Source code" on hover (`xdg-open` on
 the repository), Import… (board 24), and Open logs. Greyed until their
-stage: the default sample rate (juncd has no such setting yet), the
-language rows (B20), Copy bug report… and Run checks (B22). Not built:
+stage: the language rows (B20), Copy bug report… and Run checks (B22). Not built:
 the board's Third-party licenses link, which waits for the package's
-licence file.
+licence file, and board 25's default sample rate: juncd has no such
+setting (a Junction's own `rate` is in its config), and its greyed row
+was taken out before v1 (owner, 2026-12-12).
 
 As built (B19, Import): Settings › Existing setups › Import… opens board
 24's dialog. juncd's `ScanImportable` lists the setups; one that
@@ -1725,7 +1726,7 @@ server fed by the fixture; screenshot and AT-SPI tests use it (§11).
 | 41 | Bug report | `bugReport` | Settings › Diagnostics › Copy bug report… |
 | 42 | Doctor issue | `doctorIssue` | Settings › Run checks finds an issue |
 | 43 | Updated | `updated` | Daemon version changed since last GUI start |
-| 45 | Omarchy menu | `omarchyMenu` | Omarchy menu › Setup › "Audio routing · JUNC" (menu JSON test) |
+| 45 | Omarchy menu | `omarchyMenu` | Omarchy menu › Setup › "JUNC" (Audio routing; menu JSON test) |
 | 46 | Export preset | `exportPreset` | Ctrl+E |
 | 47 | Config error | `configError` | Invalid hand edit → error banner |
 | 48 | New menu | `newMenu` | "+ New" › From template… |
@@ -2225,7 +2226,23 @@ the window follows that theme; without a readable Omarchy theme it writes
 nothing, so the built-in theme never paints the icon. Omarchy's launcher
 looks there before `/usr/share/icons`; the packaged icon is the fallback, and
 a file there that JUNC did not write is left alone. After a theme change
-made while the GUI is closed, the icon catches up when the GUI next starts. The GUI sets its
+made while the GUI is closed, the icon catches up when the GUI next starts.
+Omarchy 4.6 draws app icons itself (2026-12-12): an icon set
+(`omarchy icons set`: papercraft, the default, arcade, or original for
+every app's own icon) holds `<Icon=>.svg.tpl` templates drawn in roles
+derived from the theme (`icon_main`, `icon_body`, `icon_edge`,
+`icon_shadow`, …) by `omarchy-theme-set-icons` on every theme change,
+with `~/.config/omarchy/icons/<set>/` laid over Omarchy's own sets; the
+drawing is linked into `~/.local/share/icons/hicolor/scalable/apps`
+unless a file the user put there is in the way. JUNC's templates for
+both sets are `packaging/omarchy/icons/{papercraft,arcade}/junc.svg.tpl`
+(the board 50 mark: the frame as the set's body and edge, the ports and
+the Link in the main colour). `junc omarchy install` copies them, marked,
+into the user's sets and has Omarchy redraw (`uninstall` takes only the
+marked ones away); where Omarchy draws icons (`icons.revision` beside
+the theme) the GUI draws none and removes the one it drew before, which
+Omarchy would otherwise keep as the user's. The upstream PR (V11) puts
+the templates into Omarchy's own sets. The GUI sets its
 Wayland app_id / X11 class to `junc`, matching `junc.desktop`. Completions
 are not built yet (man pages came in V6, below). CI's `package` job (both architectures)
 builds from the commit with `scripts/ci/package.sh` (pkgver
@@ -2323,9 +2340,10 @@ As built (B25, 2026-12-01):
 | Piece | v1 (JUNC ships) | Upstream later (owner opens PRs) |
 | --- | --- | --- |
 | Launcher entry | `junc.desktop` (Omarchy's app launcher reads XDG data dirs) | — |
-| Menu entry "Audio routing · JUNC" under Setup, next to Audio | `junc omarchy install` adds a marked entry to `~/.config/omarchy/extensions/omarchy-menu.jsonc` (only with consent, idempotent, removable) | PR to omacom/omarchy: entry in `default/omarchy/omarchy-menu.jsonc` with `when: command -v junc-gui` + `menu.json` catalog key |
+| Menu entry "JUNC" (Audio routing) under Setup | `junc omarchy install` adds a marked entry to `~/.config/omarchy/extensions/omarchy-menu.jsonc` (only with consent, idempotent, removable) | PR to omacom/omarchy: entry in `default/omarchy/omarchy-menu.jsonc` with `when: command -v junc-gui` + `menu.json` catalog key |
 | Keybinding | Suggest Super+Shift+J (free in Omarchy's defaults) in onboarding and skill; never written automatically | — |
 | Theme + language live | §7.7, §8 | — |
+| App icon in the icon set's style and the theme's colours (Omarchy 4.6) | `junc omarchy install` adds `junc.svg.tpl` to the user's papercraft and arcade sets (marked, removable) | PR to omacom/omarchy: `icons/papercraft/junc.svg.tpl`, `icons/arcade/junc.svg.tpl` |
 | Skill pointer | `junc skill link` | PR adds a pointer in the `omarchy` skill |
 | Package | own repo | PR to omacom/omarchy-pkgs: `pkgbuilds/junc/` + `.omarchy/package.json` with a GitHub release watch |
 
@@ -2336,7 +2354,13 @@ language); `uninstall` (and `junc teardown`) takes it out, `status` shows
 it. The row lands at the end of Setup: user extensions are appended after
 Omarchy's own rows, so "next to Audio" needs the upstream entry. Checked
 on the owner's desktop with Omarchy 4.5.0: `omarchy menu summon
-setup.junc` ran the row, which brought JUNC forward.
+setup.junc` ran the row, which brought JUNC forward. Revised 2026-12-12
+(owner: the row looked like Git): Omarchy 4.6's menu is 300 units wide and
+cut "Audio routing · JUNC" off, and the row had nf-md-source_branch, a git
+branch. The row is now "JUNC" (Omarchy names an app's row after the app)
+with the faders of a mixer (nf-md-tune_vertical_variant); "Audio routing"
+is its description, shown and found by a search, with the aliases audio
+and routing. Setup has no Audio row in 4.6.
 
 ---
 

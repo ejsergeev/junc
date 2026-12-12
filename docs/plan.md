@@ -475,7 +475,7 @@ de/ja, AT-SPI dump, keyboard test):
   a DBusMenu tree. 9 new scenarios with goldens in four languages and
   their AT-SPI trees. Greyed until their stage: the language rows (B20),
   Copy bug report… and Run checks (B22), presets in the menus (B22), a
-  default sample rate. Not built: naming the apps that record from a
+  default sample rate (taken out before v1, 2026-12-12). Not built: naming the apps that record from a
   deleted Junction (juncd does not report them), the Third-party
   licenses link (waits for the package's licence file), destroying the
   hidden window behind the tray.
@@ -747,7 +747,8 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
   incl. D-Bus API and config schema versions.
 - [ ] **V11** [auto prepares, owner opens] Upstream PRs after stable:
   omacom/omarchy-pkgs (`pkgbuilds/junc`), omacom/omarchy (menu entry +
-  `menu.json` key, skill pointer in `system.md`).
+  `menu.json` key, skill pointer in `system.md`, `junc.svg.tpl` in the
+  papercraft and arcade icon sets).
 - [x] **V12** [auto] "Use this Junction as the microphone of app X", set
   per app (F16 neighbour): Zoom in Chromium keeps Chromium's default
   capture stream and ignores its own microphone choice (B30). Moving the
@@ -864,3 +865,5 @@ decisions log once the owner answers.
 | 2026-12-08 | V4: the owner listened before the last two fixes (menu and Settings focus return) were heard; those checked by the silent walk only; V4 accepted (owner) | owner, developer |
 | 2026-12-08 | V4: "50 50 percent" on sliders stays (Orca's own slider phrase) | developer |
 | 2026-12-11 | `blocking` held at 1.6.2 in `Cargo.lock` (Slint maintainer's advice on slint-ui/slint#15234): 1.7.0 wakes an idle window's `blocking-1` at 2 Hz; back to the latest once smol-rs/blocking#84 is released | developer |
+| 2026-12-12 | Settings' greyed "Default sample rate" row goes for v1: juncd has no default rate and nothing set it; Junctions follow PipeWire's rate unless their config sets `rate` | owner |
+| 2026-12-12 | JUNC's icon follows Omarchy 4.6's icon sets instead of being redrawn by the GUI: templates for papercraft and arcade, added by `junc omarchy install`; the GUI stops drawing where Omarchy draws icons; templates go upstream in V11 | owner |

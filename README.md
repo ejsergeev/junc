@@ -97,10 +97,16 @@ the others follow at once.
 </table>
 
 - **Keyboard first.** Every action has a shortcut, and every control has an
-  accessible name for screen readers.
+  accessible name; the app has been walked through with the Orca screen
+  reader.
 - **Lives in the tray.** Closing the window keeps JUNC in the tray, and the
-  tray menu turns Junctions on and off. Routing never depends on the app:
-  `juncd` keeps it running.
+  tray menu turns Junctions on and off and brings the window back, from
+  whichever workspace it is on. Routing never depends on the app: `juncd`
+  keeps it running.
+- **At home on Omarchy.** It follows the Omarchy theme and language live.
+  `junc omarchy install` adds a JUNC row under Setup in the Omarchy menu
+  and gives Omarchy JUNC's icon for its icon sets, so the launcher shows it
+  in the set's style and the theme's colours.
 - **46 languages.** English plus 45 machine-drafted translations, picked by
   their own names in Settings or following Omarchy's language.
 - **Light on the system.** First frame in 0.1–0.2 s, about 78 MB of memory,
@@ -184,8 +190,8 @@ itself in place; audio keeps playing because its devices and links live on
 in PipeWire.
 
 Removing: `junc teardown --yes` stops and disables `juncd`, removes every
-JUNC device and link, gives the default input and output back and unlinks
-the agent skill. Your config stays in `~/.config/junc`. The package does
+JUNC device and link, gives the default input and output back, unlinks
+the agent skill and takes JUNC out of the Omarchy menu and icon sets. Your config stays in `~/.config/junc`. The package does
 this for every logged-in user before it is removed.
 
 ### Your first virtual microphone
@@ -266,14 +272,17 @@ junc apply my.toml                    # do it
 | Create, copy, remove | `junc create junction NAME` · `junc create cable FROM_APP TO_APP` · `junc duplicate` · `junc rename` · `junc delete NAME --yes` |
 | Turn on and off | `junc enable` · `junc disable` · `junc toggle` · `junc switch NAME --as input` |
 | Default device | `junc default NAME --as input\|output` · `junc default NAME --clear` |
-| Inputs | `junc input add NAME --app BIN \| --device NODE \| --monitor SINK \| --junction J` · `remove` · `enable` · `disable` |
-| Channels and links | `junc bus add NAME [--mono] [--count N]` · `junc link NAME mic:1 2` · `junc unlink …` |
+| An app's microphone | `junc mic-for add NAME APP` · `junc mic-for remove NAME APP` (for apps that ignore the default, such as Zoom in a browser) |
+| Inputs | `junc input add NAME --app BIN \| --device NODE \| --monitor SINK \| --junction J` · `remove` · `enable` · `disable` · `exclusive` |
+| Channels and links | `junc bus add NAME [--mono] [--count N]` · `junc link NAME mic:1 2` · `junc unlink …` · `junc relink …` |
 | Hearing a mix | `junc listen add NAME default\|OUTPUT` · `junc listen remove NAME ID` |
 | Volume | `junc volume NAME [INPUT \| --listen ID] PERCENT` |
 | Config | `junc config path\|validate\|edit` · `junc apply FILE [--dry-run] [--expect-revision N]` · `junc schema` |
-| Service and health | `junc service enable\|disable\|status` · `junc doctor` |
+| Templates and presets | `junc template list\|show` · `junc preset export\|import` |
+| Service and health | `junc service enable\|disable\|status` · `junc doctor [--bug-report]` |
 | Live events | `junc watch --json` (captured apps, Junctions on/off, notices) |
 | Existing setups | `junc import scan` · `junc import ID… [--as junction\|cable]` |
+| Desktop and agents | `junc omarchy install\|uninstall\|status` · `junc skill link\|unlink\|status` |
 | Remove JUNC | `junc teardown --yes` |
 
 Junctions can be named by id or by name, in any case, and a typo gets a
@@ -347,7 +356,11 @@ running Asahi Linux. The details are in [`docs/alpha-review.md`](docs/alpha-revi
 | Re-link after an app or device returns | < 100 ms | p95 6–9 ms in CI, 81–101 ms on a busy desktop |
 | Daemon binary | < 5 MB | 2.9–3.1 MB |
 
-A performance gate runs on every pull request.
+A performance gate runs on every pull request. For v1, a 24 h soak on the
+M1 kept the daemon's memory flat at 4.5 MB with no audio errors outside
+an hour when the laptop ran out of memory, and JUNC's real-time cost grows
+linearly: about 5 µs per channel or Input per 21 ms cycle, 1.5 % of the
+cycle for 64 channels ([details](docs/architecture.md#114-performance-gates-prd-targets)).
 
 ## Status and roadmap
 
@@ -355,11 +368,16 @@ A performance gate runs on every pull request.
 | --- | --- | --- |
 | **Alpha** | `juncd`, CLI, agent skill, systemd and D-Bus integration | ✅ `v0.1.0-alpha` |
 | **Beta** | Volumes, Exclusive, Pro Audio, Bluetooth warnings, import of existing setups, presets and templates, desktop app and tray, signed pacman repository | ✅ `v0.1.0-beta` |
-| **v1** | App microphones ✅, feedback warning ✅, user manual and man pages ✅, 24 h soak, accessibility pass, stable channel | 🚧 in progress |
+| **v1** | App microphones ✅, feedback warning ✅, user manual and man pages ✅, 24 h soak ✅, scaling measured ✅, screen reader pass ✅, stable channel | 🚧 in progress |
 
 Known limitations right now:
 - The translations are machine-drafted. Corrections are welcome.
 - Right-to-left languages are not supported yet: Arabic shows English.
+- No default sample rate setting: a Junction follows PipeWire's rate
+  unless its config sets `rate`.
+- A short click when another sound ends is a PipeWire bug
+  ([pipewire#5590](https://gitlab.freedesktop.org/pipewire/pipewire/-/work_items/5590)),
+  with or without JUNC; the [manual](docs/manual.md) has the workaround.
 
 The full plan, including known issues, is in [`docs/plan.md`](docs/plan.md).
 
