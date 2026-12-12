@@ -110,12 +110,12 @@ application name='junc-gui' states=[]
       list item name='Import preset…' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
     panel name='From template…' states=[enabled,sensitive,showing,visible]
       entry name='Search templates and presets' desc='Mic + App' states=[focusable,enabled,sensitive,editable,showing,visible]
-      label name='BUILT-IN' states=[enabled,sensitive,showing,visible]
+      label name='Built-in' states=[enabled,sensitive,showing,visible]
       list item name='Cable' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Mic + App' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
       list item name='Combine Inputs' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Separate tracks' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Stream mix' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Start empty' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-      label name='YOUR PRESETS' states=[enabled,sensitive,showing,visible]
+      label name='Your presets' states=[enabled,sensitive,showing,visible]
       list item name='virtual-mic-for-zoom' desc='preset' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click

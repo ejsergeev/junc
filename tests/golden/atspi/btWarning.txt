@@ -105,19 +105,19 @@ application name='junc-gui' states=[]
     toggle button name='Show Listen' states=[focusable,pressed,enabled,sensitive,showing,visible] actions=click
     panel name='Add input' states=[enabled,sensitive,showing,visible]
       entry name='Search apps, inputs, system audio' desc='AirPods - Find My, A2DP · hi-fi playback' states=[focusable,enabled,sensitive,editable,showing,visible]
-      label name='RUNNING APPS' states=[enabled,sensitive,showing,visible]
+      label name='Running apps' states=[enabled,sensitive,showing,visible]
       list item name='Firefox' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Soundux' desc='added' states=[focusable,showing,visible] actions=click
       list item name='Spotify' desc='added' states=[focusable,showing,visible] actions=click
-      label name='HARDWARE INPUTS' states=[enabled,sensitive,showing,visible]
+      label name='System audio' states=[enabled,sensitive,showing,visible]
+      list item name='Monitor of AirPods - Find My' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='Monitor of Built-in Audio Analog Stereo' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='Monitor of HDMI Output' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      label name='Hardware inputs' states=[enabled,sensitive,showing,visible]
       list item name='AirPods - Find My' desc='A2DP · hi-fi playback' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
       label name='Its mic switches the headset to the call profile (HFP): playback drops to call quality.' states=[enabled,sensitive,showing,visible]
       button name='Add anyway' desc='Shift+Enter' states=[focusable,enabled,sensitive,showing,visible] actions=click
       button name='Choose another mic' desc='↑' states=[focusable,enabled,sensitive,showing,visible] actions=click
       list item name='USB Microphone' desc='added' states=[focusable,showing,visible] actions=click
-      label name='SYSTEM AUDIO' states=[enabled,sensitive,showing,visible]
-      list item name='Monitor of AirPods - Find My' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-      list item name='Monitor of Built-in Audio Analog Stereo' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-      list item name='Monitor of HDMI Output' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-      label name='JUNCTIONS' states=[enabled,sensitive,showing,visible]
+      label name='Junctions' states=[enabled,sensitive,showing,visible]
       list item name='Firefox → OBS' desc='Cable' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click

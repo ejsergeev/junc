@@ -105,18 +105,18 @@ application name='junc-gui' states=[]
     toggle button name='Show Listen' states=[focusable,pressed,enabled,sensitive,showing,visible] actions=click
     panel name='Add input' states=[enabled,sensitive,showing,visible]
       entry name='Search apps, inputs, system audio' desc='JUNC Test 18in Analog Stereo, 2 of 18 channels' states=[focusable,enabled,sensitive,editable,showing,visible]
-      label name='RUNNING APPS' states=[enabled,sensitive,showing,visible]
+      label name='Running apps' states=[enabled,sensitive,showing,visible]
       list item name='Firefox' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Soundux' desc='added' states=[focusable,showing,visible] actions=click
       list item name='Spotify' desc='added' states=[focusable,showing,visible] actions=click
-      label name='HARDWARE INPUTS' states=[enabled,sensitive,showing,visible]
+      label name='System audio' states=[enabled,sensitive,showing,visible]
+      list item name='Monitor of Built-in Audio Analog Stereo' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='Monitor of HDMI Output' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='Monitor of JUNC Test 18in Analog Stereo' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      label name='Hardware inputs' states=[enabled,sensitive,showing,visible]
       list item name='JUNC Test 18in Analog Stereo' desc='2 of 18 channels' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
       label name='Switches the device to the Pro Audio profile' states=[enabled,sensitive,showing,visible]
       button name='Use all channels' desc='Shift+Enter' states=[focusable,enabled,sensitive,showing,visible] actions=click
       list item name='USB Microphone' desc='added' states=[focusable,showing,visible] actions=click
-      label name='SYSTEM AUDIO' states=[enabled,sensitive,showing,visible]
-      list item name='Monitor of Built-in Audio Analog Stereo' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-      list item name='Monitor of HDMI Output' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-      list item name='Monitor of JUNC Test 18in Analog Stereo' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-      label name='JUNCTIONS' states=[enabled,sensitive,showing,visible]
+      label name='Junctions' states=[enabled,sensitive,showing,visible]
       list item name='Firefox → OBS' desc='Cable' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click

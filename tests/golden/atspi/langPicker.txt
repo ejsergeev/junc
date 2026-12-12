@@ -55,9 +55,9 @@ application name='junc-gui' states=[]
     button name='Open logs' states=[focusable,enabled,sensitive,showing,visible] actions=click
     panel name='Language' states=[enabled,sensitive,showing,visible]
       entry name='Search languages' desc='Español (México)' states=[focusable,enabled,sensitive,editable,showing,visible]
-      label name='CURRENT' states=[enabled,sensitive,showing,visible]
+      label name='Current' states=[enabled,sensitive,showing,visible]
       list item name='English' desc='current' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-      label name='ALL LANGUAGES' states=[enabled,sensitive,showing,visible]
+      label name='All languages' states=[enabled,sensitive,showing,visible]
       list item name='Български' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='বাংলা' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Català' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click

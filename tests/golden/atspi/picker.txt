@@ -104,21 +104,20 @@ application name='junc-gui' states=[]
     button name='Delete' desc='Ctrl+Delete' states=[focusable,enabled,sensitive,showing,visible] actions=click
     toggle button name='Show Listen' states=[focusable,pressed,enabled,sensitive,showing,visible] actions=click
     panel name='Add input' states=[enabled,sensitive,showing,visible]
-      entry name='Search apps, inputs, system audio' desc='Discord' states=[focusable,enabled,sensitive,editable,showing,visible]
-      label name='RUNNING APPS' states=[enabled,sensitive,showing,visible]
-      list item name='Discord' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
+      entry name='Search apps, inputs, system audio' desc='Select application…' states=[focusable,enabled,sensitive,editable,showing,visible]
+      list item name='Select application…' states=[focusable,enabled,sensitive,selectable,selected,showing,visible] actions=click
+      label name='Running apps' states=[enabled,sensitive,showing,visible]
+      list item name='Discord' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Firefox' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='OBS' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Soundux' desc='added' states=[focusable,showing,visible] actions=click
       list item name='Spotify' desc='added' states=[focusable,showing,visible] actions=click
-      label name='HARDWARE INPUTS' states=[enabled,sensitive,showing,visible]
-      list item name='Built-in Audio Analog Stereo' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-      list item name='USB Microphone' desc='added' states=[focusable,showing,visible] actions=click
-      label name='SYSTEM AUDIO' states=[enabled,sensitive,showing,visible]
+      list item name='Telegram' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      label name='System audio' states=[enabled,sensitive,showing,visible]
       list item name='Monitor of Built-in Audio Analog Stereo' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
       list item name='Monitor of HDMI Output' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-      label name='JUNCTIONS' states=[enabled,sensitive,showing,visible]
+      label name='Hardware inputs' states=[enabled,sensitive,showing,visible]
+      list item name='Built-in Audio Analog Stereo' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
+      list item name='USB Microphone' desc='added' states=[focusable,showing,visible] actions=click
+      label name='Junctions' states=[enabled,sensitive,showing,visible]
       list item name='Firefox → OBS' desc='Cable' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-      label name='INSTALLED APPS' states=[enabled,sensitive,showing,visible]
-      list item name='Google Chrome' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
-      list item name='mpv Media Player' states=[focusable,enabled,sensitive,selectable,showing,visible] actions=click
