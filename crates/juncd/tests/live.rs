@@ -2266,3 +2266,243 @@ fn an_upgrade_reexecs_without_an_audio_gap() {
     clean(&dir, &rx, &mut g);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A media player on a private session bus, as WirePlumber's `mpris`
+/// module sees one: it counts the `Pause` (and `Stop`, `PlayPause`) calls.
+struct FakePlayer {
+    pauses: std::sync::Arc<std::sync::atomic::AtomicUsize>,
+}
+
+#[zbus::interface(name = "org.mpris.MediaPlayer2.Player")]
+impl FakePlayer {
+    fn pause(&self) {
+        self.pauses
+            .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    }
+    fn play_pause(&self) {
+        self.pause();
+    }
+    fn stop(&self) {
+        self.pause();
+    }
+    fn play(&self) {}
+    #[zbus(property)]
+    fn playback_status(&self) -> String {
+        "Playing".into()
+    }
+    #[zbus(property)]
+    fn can_pause(&self) -> bool {
+        true
+    }
+    #[zbus(property)]
+    fn can_play(&self) -> bool {
+        true
+    }
+    #[zbus(property)]
+    fn can_control(&self) -> bool {
+        true
+    }
+}
+
+struct FakePlayerRoot;
+
+#[zbus::interface(name = "org.mpris.MediaPlayer2")]
+impl FakePlayerRoot {
+    #[zbus(property)]
+    fn identity(&self) -> String {
+        "JUNC test player".into()
+    }
+}
+
+const PLAIN_BUS: &str = r#"<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig>
+  <type>session</type>
+  <listen>unix:tmpdir=/tmp</listen>
+  <auth>EXTERNAL</auth>
+  <policy context="default">
+    <allow send_destination="*" eavesdrop="true"/>
+    <allow eavesdrop="true"/>
+    <allow own="*"/>
+  </policy>
+</busconfig>
+"#;
+
+/// A session bus of the test's own (no service directories), and its
+/// address.
+fn private_bus(dir: &std::path::Path) -> Option<(Kill, String)> {
+    use std::io::BufRead;
+    let conf = dir.join("bus.conf");
+    std::fs::write(&conf, PLAIN_BUS).ok()?;
+    let mut child = Command::new("dbus-daemon")
+        .arg(format!("--config-file={}", conf.display()))
+        .args(["--nofork", "--nopidfile", "--print-address=1"])
+        .stdout(Stdio::piped())
+        .spawn()
+        .ok()?;
+    let mut line = String::new();
+    std::io::BufReader::new(child.stdout.take()?)
+        .read_line(&mut line)
+        .ok()?;
+    Some((Kill(child), line.trim().to_owned()))
+}
+
+/// Restarts the isolated session (`pw-session.sh`), with WirePlumber on
+/// `bus` (or the test's own environment with `None`).
+fn restart_session(bus: Option<&str>) {
+    let session = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../bench/validation/bench/pw-session.sh");
+    let mut c = Command::new(&session);
+    c.arg("restart");
+    if let Some(b) = bus {
+        c.env("DBUS_SESSION_BUS_ADDRESS", b);
+    }
+    assert!(c.status().expect("pw-session.sh").success());
+    // The pulse socket and WirePlumber's linking need a moment.
+    std::thread::sleep(Duration::from_millis(1500));
+}
+
+/// WirePlumber (0.5.9 and later) pauses a media player when a sink-like
+/// node its sound reached goes away, as when headphones are pulled out.
+/// Turning an Input off or removing it must not do that to the app it
+/// captured: the browser's video stopped each time (owner, 2026-12-13).
+/// The control at the end shows the check can see a pause.
+#[test]
+fn turning_off_or_removing_an_input_does_not_pause_the_app() {
+    if !enabled() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("juncd-nopause-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("tmp dir");
+    let Some((_bus, address)) = private_bus(&dir) else {
+        assert!(
+            std::env::var_os("CI").is_none(),
+            "dbus-daemon is missing in CI"
+        );
+        eprintln!("skipped: no dbus-daemon");
+        return;
+    };
+    restart_session(Some(&address));
+    // Restored for the tests after this one, however this one ends.
+    struct Restore;
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            restart_session(None);
+        }
+    }
+    let _restore = Restore;
+
+    // The player is this process; pw-cat, its child, plays (WirePlumber
+    // matches a player to a stream by process and its children).
+    let pauses = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let _player = zbus::block_on(async {
+        zbus::connection::Builder::address(address.as_str())
+            .name("org.mpris.MediaPlayer2.junctest")
+            .serve_at("/org/mpris/MediaPlayer2", FakePlayerRoot)
+            .serve_at(
+                "/org/mpris/MediaPlayer2",
+                FakePlayer {
+                    pauses: pauses.clone(),
+                },
+            )
+            .build()
+            .await
+    })
+    .expect("player on the bus");
+    let paused = || pauses.load(std::sync::atomic::Ordering::SeqCst);
+
+    let config = |input: &str| {
+        format!(
+            "schema = 1\n[[junction]]\nid = \"np\"\nname = \"No Pause\"\n{input}\
+             [[junction.listen]]\nid = \"hp\"\ntarget = \"fake.hp\"\n"
+        )
+    };
+    let input = |on: bool| {
+        format!(
+            "[[junction.input]]\nid = \"player\"\nmatch = {{ app = \"np-player\" }}\nenabled = {on}\n"
+        )
+    };
+    let (d, log) = run_juncd(&dir, "np", &config(&input(true)));
+    let (tx, rx) = channel();
+    let _observer = PwBackend::spawn(move |e| {
+        let _ = tx.send(e);
+    })
+    .expect("observer");
+    let mut g = Graph::default();
+
+    let audio = dir.join("np.raw");
+    let bytes: Vec<u8> = noise(RATE * 60)
+        .iter()
+        .flat_map(|s| s.to_le_bytes())
+        .collect();
+    std::fs::write(&audio, bytes).expect("audio");
+    let _app = pw_cat("--playback", "np-player", &audio);
+    let captured = |g: &Graph| {
+        g.links.values().any(|l| {
+            l.props.get("junc.junction") == Some("np")
+                && l.props
+                    .get("junc.ref")
+                    .is_some_and(|r| r.starts_with("in/player/"))
+        })
+    };
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(10), captured).is_some(),
+        "{}",
+        read(&log)
+    );
+    std::thread::sleep(Duration::from_millis(500));
+    assert_eq!(paused(), 0, "nothing paused yet");
+
+    // Off, and on again.
+    std::fs::write(dir.join("np.toml"), config(&input(false))).expect("hand edit");
+    std::thread::sleep(Duration::from_millis(1000));
+    assert_eq!(paused(), 0, "turning the Input off paused the app");
+    std::fs::write(dir.join("np.toml"), config(&input(true))).expect("hand edit");
+    std::thread::sleep(Duration::from_millis(1000));
+    assert_eq!(paused(), 0, "turning the Input on paused the app");
+
+    // Removed: its node goes, after its links.
+    std::fs::write(dir.join("np.toml"), config("")).expect("hand edit");
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(5), |g| g
+            .node_by_name("junc.np.in.player")
+            .is_none())
+        .is_some(),
+        "{}",
+        read(&log)
+    );
+    std::thread::sleep(Duration::from_millis(1000));
+    assert_eq!(paused(), 0, "removing the Input paused the app");
+
+    // Control: a sink the app plays into, pulled out from under it.
+    let module = sh_ok(
+        "pactl",
+        &[
+            "load-module",
+            "module-null-sink",
+            "sink_name=np_pulled",
+            "channels=2",
+        ],
+    );
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(5), |g| g
+            .node_by_name("np_pulled")
+            .is_some())
+        .is_some()
+    );
+    sh_ok("pw-link", &["np-player:output_FL", "np_pulled:playback_FL"]);
+    std::thread::sleep(Duration::from_millis(500));
+    sh_ok("pactl", &["unload-module", module.trim()]);
+    let end = Instant::now() + Duration::from_secs(3);
+    while paused() == 0 && Instant::now() < end {
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    assert!(
+        paused() > 0,
+        "control: WirePlumber did not pause the player for a sink pulled out \
+         (is its linking.pause-playback there?)"
+    );
+    drop(d);
+    clean(&dir, &rx, &mut g);
+    let _ = std::fs::remove_dir_all(&dir);
+}

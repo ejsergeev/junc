@@ -62,7 +62,8 @@ enum Msg {
     Upgraded,
     /// `--teardown` ran out of time.
     TeardownTimeout,
-    /// Time to make the JACK ports the routing left for later.
+    /// Time to make the JACK ports the routing left for later, or to
+    /// destroy the nodes whose links went first.
     JackDue,
 }
 
@@ -70,6 +71,12 @@ enum Msg {
 /// ports: pipewire-pulse loading ten modules at once slowed the restore it
 /// followed (CI bench, 2026-12-13), and a DAW is restarted for them anyway.
 const JACK_DELAY: std::time::Duration = std::time::Duration::from_millis(250);
+
+/// How long a node whose links JUNC removed first stays before juncd
+/// destroys it: WirePlumber must have seen the links go, or it pauses the
+/// apps that played through the node (`junc_core::plan::drains`). It
+/// updates its view of the links one round trip after they go.
+const DRAIN_DELAY: std::time::Duration = std::time::Duration::from_millis(200);
 
 /// Daemon state that is not user intent.
 #[derive(Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -261,6 +268,8 @@ struct Daemon {
     jack_due: Option<Instant>,
     /// "JACK ports in place" was logged for this convergence.
     jack_logged: bool,
+    /// When a plan last had nodes draining ([`DRAIN_DELAY`]).
+    drained: Option<Instant>,
     /// The main loop, for the [`Msg::JackDue`] wake-up.
     wake: mpsc::Sender<Msg>,
 }
@@ -358,6 +367,7 @@ impl Daemon {
         if step.refresh {
             backend.refresh();
         }
+        self.hold_drained(&step.plan, &mut step.actions);
         let new_config = step.config.take();
         let status_changed = step.plan.status != self.statuses;
         self.statuses.clone_from(&step.plan.status);
@@ -442,6 +452,33 @@ impl Daemon {
             }
         }
         Some(step.plan)
+    }
+
+    /// Holds back destroying nodes until [`DRAIN_DELAY`] after the last
+    /// plan that unlinked nodes first, and wakes the loop then.
+    fn hold_drained(&mut self, plan: &Plan, actions: &mut Vec<junc_core::backend::Action>) {
+        if !plan.draining.is_empty() {
+            self.drained = Some(Instant::now());
+        }
+        let Some(at) = self.drained else {
+            return;
+        };
+        let left = DRAIN_DELAY.saturating_sub(at.elapsed());
+        if left.is_zero() {
+            self.drained = None;
+            return;
+        }
+        let before = actions.len();
+        actions.retain(|a| !matches!(a, junc_core::backend::Action::DestroyNode { .. }));
+        // Draining itself needs no wake-up: its links going is a graph
+        // change, which plans again.
+        if actions.len() != before {
+            let wake = self.wake.clone();
+            std::thread::spawn(move || {
+                std::thread::sleep(left);
+                let _ = wake.send(Msg::JackDue);
+            });
+        }
     }
 
     /// Runs `f` on the D-Bus server, logging failures (a client going away
@@ -883,6 +920,7 @@ fn main() -> ExitCode {
         started: Instant::now(),
         converged: false,
         jack_due: None,
+        drained: None,
         jack_logged: false,
         wake,
     };
