@@ -62,7 +62,14 @@ enum Msg {
     Upgraded,
     /// `--teardown` ran out of time.
     TeardownTimeout,
+    /// Time to make the JACK ports the routing left for later.
+    JackDue,
 }
+
+/// How long after the routing is in place juncd makes the Junctions' JACK
+/// ports: pipewire-pulse loading ten modules at once slowed the restore it
+/// followed (CI bench, 2026-12-13), and a DAW is restarted for them anyway.
+const JACK_DELAY: std::time::Duration = std::time::Duration::from_secs(1);
 
 /// Daemon state that is not user intent.
 #[derive(Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -249,6 +256,13 @@ struct Daemon {
     notifier: notify::Notifier,
     started: Instant,
     converged: bool,
+    /// When the pending JACK ports may be made ([`JACK_DELAY`] after the
+    /// routing converged); `None` with none pending.
+    jack_due: Option<Instant>,
+    /// "JACK ports in place" was logged for this convergence.
+    jack_logged: bool,
+    /// The main loop, for the [`Msg::JackDue`] wake-up.
+    wake: mpsc::Sender<Msg>,
 }
 
 /// Any node or link JUNC made, meters included.
@@ -362,9 +376,19 @@ impl Daemon {
         if status_changed || shown_changed {
             self.signal(Server::graph_changed);
         }
-        if step.actions.is_empty() {
+        // JACK ports are not routing: "graph complete" (restore time) is
+        // the routing, and the ports follow it after JACK_DELAY. Without
+        // pipewire-pulse they never come; the session says so once.
+        let jack_only = !step.actions.is_empty()
+            && step
+                .actions
+                .iter()
+                .all(|a| matches!(a, junc_core::backend::Action::CreateJackPort(_)));
+        if step.actions.is_empty() || jack_only {
             if !self.converged {
                 self.converged = true;
+                self.jack_due = None;
+                self.jack_logged = false;
                 log(&format!(
                     "graph complete after {} ms",
                     self.started.elapsed().as_millis()
@@ -372,6 +396,28 @@ impl Daemon {
                 self.notifier.status(&format!(
                     "{} Junction(s) routed",
                     self.store.config().junction.len()
+                ));
+            }
+            if jack_only {
+                match self.jack_due {
+                    None => {
+                        self.jack_due = Some(Instant::now() + JACK_DELAY);
+                        let wake = self.wake.clone();
+                        std::thread::spawn(move || {
+                            std::thread::sleep(JACK_DELAY);
+                            let _ = wake.send(Msg::JackDue);
+                        });
+                    }
+                    Some(due) if Instant::now() >= due => {
+                        backend.apply(std::mem::take(&mut step.actions));
+                    }
+                    Some(_) => {}
+                }
+            } else if self.jack_due.is_some() && !self.jack_logged {
+                self.jack_logged = true;
+                log(&format!(
+                    "JACK ports in place after {} ms",
+                    self.started.elapsed().as_millis()
                 ));
             }
         } else {
@@ -778,6 +824,8 @@ fn main() -> ExitCode {
     } else {
         None
     };
+    // For the JACK ports' wake-up; `tx` itself goes to the config watcher.
+    let wake = tx.clone();
     let backend = {
         let tx = tx.clone();
         match PwBackend::spawn(move |e| {
@@ -834,6 +882,9 @@ fn main() -> ExitCode {
         notifier: notify::Notifier::from_env(),
         started: Instant::now(),
         converged: false,
+        jack_due: None,
+        jack_logged: false,
+        wake,
     };
     d.publish();
     // Ready once D-Bus is served and the config is loaded: callers can talk
@@ -879,6 +930,9 @@ fn main() -> ExitCode {
                     log("teardown: no JUNC objects left");
                     return ExitCode::SUCCESS;
                 }
+            }
+            Msg::JackDue => {
+                d.reconcile(&backend);
             }
             Msg::TeardownTimeout => {
                 return match &d.graph {

@@ -259,11 +259,17 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
             .any(|l| l.output_port == *o && l.input_port == *i)
     });
 
+    // Nodes made last round get their ports a moment later: with none yet
+    // there is nothing to link, which is not the routing being done.
+    let ports_pending = ready
+        .values()
+        .any(|&id| !graph.ports.values().any(|p| p.node == id));
     let routed = destroy_links.is_empty()
         && destroy_nodes.is_empty()
         && create_nodes.is_empty()
         && want_links.is_empty()
-        && set_targets.is_empty();
+        && set_targets.is_empty()
+        && !ports_pending;
     out.actions.extend(destroy_links);
     out.actions.extend(destroy_nodes);
     out.actions.extend(create_nodes);

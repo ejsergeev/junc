@@ -619,12 +619,15 @@ fn live_dry_run_changes_nothing_and_doctor_is_happy() {
         (nodes, links)
     };
     e.ok(&["create", "junction", "Base"]);
-    // Wait until juncd has finished routing: two equal snapshots in a row.
+    // Wait until juncd has finished routing and the JACK port that follows
+    // it a second later: two equal snapshots in a row.
     let mut last = graph();
     wait(|| {
         std::thread::sleep(Duration::from_millis(300));
         let now = graph();
-        let settled = now == last && now.1.iter().filter(|r| r.starts_with("sink/")).count() == 4;
+        let settled = now == last
+            && now.1.iter().filter(|r| r.starts_with("sink/")).count() == 4
+            && now.1.iter().filter(|r| r.starts_with("jack/")).count() == 4;
         last = now;
         settled
     });

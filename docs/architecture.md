@@ -1405,7 +1405,14 @@ The capture side has no target (`source=` left out) and
 `node.autoconnect = false`: juncd links the Junction into it like its
 other links. Given a target, WirePlumber rescanned every port's capture
 on each graph change, ~10 ms each, and a new app waited 260 ms for its
-ports with ten Junctions (bench `relink_p95_ms` 6 → 33 ms on CI).
+ports with ten Junctions (bench `relink_p95_ms` 6 → 33 ms on CI). juncd
+makes the ports `JACK_DELAY` (1 s) after the routing is in place, and
+only once every JUNC node has its ports: ten pactl modules loaded at
+once slowed the restore they followed (bench `restore_ms` 114 → 251 ms on
+CI). "graph complete" (the restore time) is the routing; a plan with
+only JACK ports left counts as complete, so juncd without pipewire-pulse
+converges and says once that there are no ports. "JACK ports in place
+after N ms" follows when they are; the bit-exact live tests wait for it.
 
 As built (B18, Junction off): a Junction that is off (board 18) keeps its
 cards, dimmed to 45 % with their own switches as they were, and draws no
