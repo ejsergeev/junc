@@ -70,3 +70,10 @@ The built-in speakers are reached only through the system's speaker
 processing; their raw device nodes are hidden. Use `target = "default"`
 for Listen outputs to the built-in speakers; never a raw `alsa_output`
 node of the internal speakers.
+
+Speakers silent after sleep while routing looks right: check
+`journalctl -k | grep macaudio` for `Speaker volumes locked: Lock timeout`
+before touching JUNC. It is Asahi's speaker protection, not JUNC: the user
+runs `sudo systemctl restart speakersafetyd`, then
+`systemctl --user restart wireplumber` (ask first: all sound stops for a
+moment and JACK apps lose their connections), or reboots.

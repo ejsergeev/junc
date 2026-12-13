@@ -345,6 +345,16 @@ fix for anything wrong.
   `~/.config/pipewire/pipewire.conf.d/10-max-quantum.conf` and run
   `systemctl --user restart pipewire`.
 
+- **Apple Silicon: the built-in speakers are silent after sleep**, with or
+  without JUNC (the routing looks right, other outputs play). On resume
+  the kernel locks the speakers when `speakersafetyd`, which keeps them
+  from overheating, misses its deadline; `journalctl -k | grep macaudio`
+  then shows `Speaker volumes locked: Lock timeout`. Run
+  `sudo systemctl restart speakersafetyd`, then
+  `systemctl --user restart wireplumber` (a DAW under JACK loses its
+  connections: restart it). A reboot also fixes it. If it happens after
+  every sleep, report it to Asahi Linux.
+
 Logs: `journalctl --user -u juncd`, or Settings → Open logs.
 
 To report a bug, **Copy bug report…** in Settings (or `junc doctor

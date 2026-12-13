@@ -378,6 +378,13 @@ Known limitations right now:
 - A short click when another sound ends is a PipeWire bug
   ([pipewire#5590](https://gitlab.freedesktop.org/pipewire/pipewire/-/work_items/5590)),
   with or without JUNC; the [manual](docs/manual.md) has the workaround.
+- Apple Silicon (Asahi Linux): the built-in speakers can go silent after
+  sleep, with or without JUNC. The kernel locks them when the speaker
+  protection daemon misses its deadline on resume. The
+  [manual](docs/manual.md) has the fix.
+- A DAW under JACK numbers a Junction's input after the sound cards'
+  (`JUNC <name>`), so the numbers move when a card or Junction comes or
+  goes; pick the input again on the track.
 
 The full plan, including known issues, is in [`docs/plan.md`](docs/plan.md).
 
