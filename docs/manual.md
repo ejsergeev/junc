@@ -112,7 +112,8 @@ The selected Junction fills the rest of the window, in three columns:
   takes it as soon as it plays. Apps without a launcher entry
   (command-line players) appear only while they play. Type to search all
   of them at once. Each Input card
-  has a switch (off keeps it but routes nothing), a meter per channel and
+  has a switch (off silences it in the Junction; the app plays on
+  untouched), a meter per channel and
   a volume slider. **Options** holds:
   - **Exclusive** (apps only): the app is no longer heard on your speakers
     while the Junction takes it, and comes back when you turn it off.

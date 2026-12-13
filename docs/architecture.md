@@ -168,8 +168,8 @@ Validated shape: server-side adapter nodes + links (report §4,
 | --- | --- | --- | --- |
 | Junction source (the Bus) `junc.<slug>` | `adapter`, `factory.name = support.null-audio-sink`, `media.class = Audio/Source/Virtual` (spike S1) | 1 | What apps record from: the "virtual mic". `node.description` = Junction name. Bus = its channels. Master volume (F7) = its `channelVolumes`. Inputs are linked into its input ports. |
 | Junction sink `junc.<slug>.sink` | same factory, `media.class = Audio/Sink`, same channels | 1 | What apps can play into (F1, "Use as default output" F16). Its monitor ports are linked into the Junction source, so whatever is played into it reaches the Bus like any other Input. Always present, as a virtual device on macOS (owner decision 2026-11-25). |
-| Input gain node `junc.<slug>.in.<input-id>` | `adapter`, null-audio-sink, `media.class = Audio/Duplex/Internal` (spike S2), `monitor.channel-volumes = true` | *I* | Per-Input volume and on/off (F7, F8) without touching the app's own volume. Not listed as a device (still visible in JACK patchbays, like filter-chain nodes). |
-| Listen gain node `junc.<slug>.listen.<n>` | same as above | *L* | Per-Listen volume and on/off. |
+| Input gain node `junc.<slug>.in.<input-id>` | `adapter`, null-audio-sink, `media.class = Audio/Duplex/Internal` (spike S2), `monitor.channel-volumes = true` | *I* | Per-Input volume and on/off (F7, F8) without touching the app's own volume. Not listed as a device (still visible in JACK patchbays, like filter-chain nodes). An Input turned off keeps its node and links at 0 % (see below). |
+| Listen gain node `junc.<slug>.listen.<n>` | same as above | *L* | Per-Listen volume and on/off. A Listen output turned off keeps its node and drops its links. |
 | JACK port `junc.<slug>.jack` (+ `.jack.in`) | pipewire-pulse `module-loopback` (`pactl load-module`): playback `Stream/Output/Audio`, `node.physical = true`, `node.autoconnect = false`; capture `node.passive = true`, `node.autoconnect = false`, no target: juncd links the Junction source into it (`jack/<n>`) | 1 with `jack_ports`, Junctions only | JACK apps (REAPER, Ardour) list it as a sound card's capture ports `JUNC <name>:output_*`. |
 | Links | link factory | as configured | app → input gain → Junction source; Junction sink monitor → Junction source; Junction source outputs → listen gain → output device. |
 
@@ -201,6 +201,34 @@ So an Input's volume is one node's volume whatever its channel count, and the
 link layout does not depend on the source. A disabled Junction keeps both its
 nodes (apps keep their device and hear silence) and drops Input and Listen
 links.
+
+Turning an Input off changes nothing in the graph: its gain node goes to 0 %
+and keeps its links. Turning a Listen output off drops its links and keeps
+its node. Two things made this necessary (owner, 2026-12-13, Asahi
+MacBook):
+
+- WirePlumber 0.5.9 and later (`linking.pause-playback`, on by default)
+  pauses every media player (MPRIS) whose sound reached a sink-like node
+  when that node goes away, following links upstream, as when headphones
+  are pulled out. A gain node is such a node. Destroying an Input's gain
+  node paused the browser's video, and so would a Listen output's, since
+  the apps' sound reaches it through the Junction.
+- The speakers clicked each time the browser's links into the Junction came
+  or went. The sound itself was clean: the browser's stream plays both to
+  the speakers and into the Junction, and the speaker DSP clicked when that
+  stream's part of the graph changed.
+
+When JUNC does destroy a linked node (an Input or Listen output deleted, a
+Junction deleted, a node renewed), the planner removes its links first and
+reports the node as *draining* (`Plan::draining`, `plan::drains`). The next
+round destroys the node once nothing links to it. An Exclusive Input's node
+also waits for WirePlumber's link from the app, which goes once the app's
+`target.object` is cleared. juncd holds back node destroys for 200 ms
+(`DRAIN_DELAY`) after a draining plan. WirePlumber updates its view of the
+links one round trip after they go; without the hold, removing an Input still
+paused the player one time in three (live test
+`turning_off_or_removing_an_input_does_not_pause_the_app`, with WirePlumber
+and an MPRIS player on a private bus).
 
 Cost is constant per configured item (no per-buffer work by JUNC). A plain
 route at unity gain must stay bit-exact (null test) and add 0 quanta; this is
@@ -296,7 +324,8 @@ existing JUNC links are compared by their port pair; `junc.ref` names each
 link (`in/<input>/<from>-><to>`, `gain/<input>/<ch>`, `sink/<ch>`,
 `listen/<id>/…`; a Cable's target stream is held as `cable/target/<serial>`).
 Links are planned only once both nodes' ports
-exist, so a new Junction converges in two rounds. Links in the *held* set
+exist, so a new Junction converges in two rounds. A linked node JUNC
+destroys loses its links one round before the node itself (§3.2, *draining*). Links in the *held* set
 (removed by another tool, awaiting Restore / Leave as is) are not recreated,
 and no JUNC link is added where a foreign link already joins the same ports.
 A property test over random configs on six recorded graphs checks that only
