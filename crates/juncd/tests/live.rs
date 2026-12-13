@@ -616,6 +616,9 @@ fn cable_delivers_one_app_to_another_bit_exact() {
     let dir = std::env::temp_dir().join(format!("juncd-cable-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("tmp dir");
     let (_d, log) = run_juncd(&dir, "cable", CABLE);
+    // Routing and the JACK port in place before any audio: a port joining
+    // the graph mid-recording broke a bit-exact run on CI (2026-12-13).
+    graph_complete_ms(&log);
     let (tx, rx) = channel();
     let _observer = PwBackend::spawn(move |e| {
         let _ = tx.send(e);
@@ -939,6 +942,9 @@ fn mic_for_gives_an_app_the_junction_as_its_microphone() {
     let dir = std::env::temp_dir().join(format!("juncd-micfor-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("tmp dir");
     let (_d, log) = run_juncd(&dir, "micfor", MIC_FOR);
+    // Routing and the JACK port in place before any audio: a port joining
+    // the graph mid-recording broke a bit-exact run on CI (2026-12-13).
+    graph_complete_ms(&log);
     let (tx, rx) = channel();
     let _observer = PwBackend::spawn(move |e| {
         let _ = tx.send(e);
@@ -1073,6 +1079,9 @@ fn a_monitor_input_carries_what_an_output_plays() {
         "schema = 1\n[[junction]]\nid = \"mon\"\nname = \"Monitor\"\n\
          [[junction.input]]\nid = \"obs\"\nmatch = { monitor = \"fake.obs\" }\n",
     );
+    // Routing and the JACK port in place before any audio: a port joining
+    // the graph mid-recording broke a bit-exact run on CI (2026-12-13).
+    graph_complete_ms(&log);
     let (tx, rx) = channel();
     let _observer = PwBackend::spawn(move |e| {
         let _ = tx.send(e);
@@ -1191,6 +1200,9 @@ fn a_junction_as_the_default_output() {
         )
     };
     let (d, log) = run_juncd(&dir, "defout", &config(true));
+    // Routing and the JACK port in place before any audio: a port joining
+    // the graph mid-recording broke a bit-exact run on CI (2026-12-13).
+    graph_complete_ms(&log);
     assert!(
         wait_for(&rx, &mut g, Duration::from_secs(5), |g| sink(g).as_deref()
             == Some("junc.out.sink"))
@@ -1272,6 +1284,9 @@ fn nesting_four_deep_is_bit_exact() {
         ));
     }
     let (_d, log) = run_juncd(&dir, "nest", &config);
+    // Routing and the JACK port in place before any audio: a port joining
+    // the graph mid-recording broke a bit-exact run on CI (2026-12-13).
+    graph_complete_ms(&log);
     let (tx, rx) = channel();
     let _observer = PwBackend::spawn(move |e| {
         let _ = tx.send(e);
@@ -1450,6 +1465,9 @@ fn custom_links_place_an_input_on_chosen_bus_channels() {
                   bus = { channels = 4 }\n[[junction.input]]\nid = \"player\"\n\
                   match = { app = \"junc-player\" }\nlinks = [[1, 3], [2, 4]]\n";
     let (d, log) = run_juncd(&dir, "bus", config);
+    // Routing and the JACK port in place before any audio: a port joining
+    // the graph mid-recording broke a bit-exact run on CI (2026-12-13).
+    graph_complete_ms(&log);
     let (tx, rx) = channel();
     let _observer = PwBackend::spawn(move |e| {
         let _ = tx.send(e);

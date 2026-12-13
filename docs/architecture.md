@@ -1396,7 +1396,11 @@ port actions only to a round with no other action: routing first, then
 the ports. Loaded in the same round, ten pactl modules slowed a cold
 restore of ten Junctions past CI's 5 s and juncd acted on ids PipeWire
 had already reused (CI, 2026-12-13); now it restores in ~310 ms and the
-ports follow (~1.1 s to "graph complete").
+ports follow (~1.1 s to "graph complete"). A port joining the graph while
+something records the Junction can shift that recording once (a
+bit-exact run broke on CI); it happens only when a Junction is made,
+renamed or resized, or pipewire-pulse restarts, since the ports outlive
+juncd. The live tests record once "graph complete" is logged.
 
 As built (B18, Junction off): a Junction that is off (board 18) keeps its
 cards, dimmed to 45 % with their own switches as they were, and draws no
