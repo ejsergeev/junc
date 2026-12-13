@@ -180,10 +180,11 @@ fn builds_adopts_and_cleans_up_a_junction() {
     assert!(jack.contains("Zoom Mic:"), "{jack}");
 
     let junc_links = |g: &Graph| g.links.values().filter(|l| l.is_junc()).count();
-    // spotify 2 + mic 2 + 2 gains→bus 4 + sink→bus 2 + bus→listen 2 + listen→hp 2
+    // spotify 2 + mic 2 + 2 gains→bus 4 + sink→bus 2 + bus→listen 2 +
+    // listen→hp 2 + bus→its JACK port 2
     assert_eq!(
         junc_links(&g),
-        14,
+        16,
         "{:#?}",
         g.links
             .values()

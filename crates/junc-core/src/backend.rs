@@ -180,6 +180,11 @@ impl JackPortSpec {
             ("node.description", self.description.clone()),
             // It never keeps the Junction running by itself.
             ("node.passive", "true".to_owned()),
+            // juncd links the Junction into it, as its other links.
+            // WirePlumber, given a target, rescanned every port's capture
+            // on each graph change (~10 ms each): with ten Junctions an
+            // app took 260 ms to get its ports (bench, 2026-12-13).
+            ("node.autoconnect", "false".to_owned()),
             ("node.dont-reconnect", "true".to_owned()),
         ];
         p.extend(self.tags());
@@ -202,8 +207,7 @@ impl JackPortSpec {
         vec![
             "load-module".to_owned(),
             "module-loopback".to_owned(),
-            format!("source={}", self.source),
-            "source_dont_move=true".to_owned(),
+            // No `source=`: that is a target WirePlumber would manage.
             "sink_dont_move=true".to_owned(),
             format!("channels={}", self.channels),
             format!("channel_map={}", map.join(",")),
@@ -577,34 +581,8 @@ impl Backend for MockBackend {
                 cap.set("media.class", "Stream/Input/Audio");
                 cap.set("pulse.module.id", module.clone());
                 self.add_node(play, spec.channels);
-                let cap = self.add_node(cap, spec.channels);
-                // pipewire-pulse links the capture node to the Junction
-                // (links not tagged ours).
-                let source = self
-                    .graph
-                    .nodes
-                    .values()
-                    .find(|n| n.name() == spec.source)
-                    .map(|n| n.id);
-                if let Some(source) = source {
-                    let ports = |node: u32, dir: Direction| -> Vec<u32> {
-                        let mut v: Vec<&Port> = self
-                            .graph
-                            .ports
-                            .values()
-                            .filter(|p| p.node == node && p.direction == dir)
-                            .collect();
-                        v.sort_by_key(|p| p.index);
-                        v.into_iter().map(|p| p.id).collect()
-                    };
-                    let pairs: Vec<(u32, u32)> = ports(source, Direction::Out)
-                        .into_iter()
-                        .zip(ports(cap, Direction::In))
-                        .collect();
-                    for (o, i) in pairs {
-                        self.add_foreign_link(o, i);
-                    }
-                }
+                // juncd links the Junction into the capture node itself.
+                self.add_node(cap, spec.channels);
             }
             Action::CreateLink(spec) => {
                 for (port, dir) in [

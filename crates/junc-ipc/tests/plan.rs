@@ -71,7 +71,8 @@ fn creating_a_junction() {
 fn routing_once_the_nodes_exist_and_changing_it() {
     let new = cfg(LINE);
     let mut b = MockBackend::new(graph());
-    for round in 0..3 {
+    // Nodes, links, then the JACK port and its links.
+    for round in 0..4 {
         let p = plan(&new, b.graph(), &Held::new());
         if round == 1 {
             // The nodes exist; this round links them.

@@ -212,6 +212,9 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
     for j in &config.junction {
         junction_links(j, graph, &ready, held, &mut want_links, &mut out.status);
     }
+    if config.jack_ports {
+        jack_port_links(config, graph, &ready, held, &mut want_links);
+    }
     let set_targets: Vec<Action> = stream_targets(config, graph)
         .into_iter()
         .filter(|t| {
@@ -272,6 +275,54 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
         out.actions.extend(jack_create);
     }
     out
+}
+
+/// The Junction into its JACK port's capture node, channel by channel
+/// (`jack/<n>`): juncd links it, not WirePlumber (see
+/// [`JackPortSpec::capture_props`]).
+fn jack_port_links(
+    config: &Config,
+    graph: &Graph,
+    ready: &BTreeMap<String, u32>,
+    held: &Held,
+    want: &mut BTreeMap<(u32, u32), LinkSpec>,
+) {
+    for j in config.junction.iter().filter(|j| j.kind == Kind::Junction) {
+        let Some(&source) = ready.get(&junction_node_name(&j.id)) else {
+            continue;
+        };
+        let capture = format!("{}.in", jack_port_name(&j.id));
+        let Some(cap) = graph
+            .node_by_name(&capture)
+            .filter(|n| n.is_junc())
+            .map(|n| n.id)
+        else {
+            continue;
+        };
+        for ch in 1..=j.bus.channels {
+            let reference = format!("jack/{ch}");
+            if held.contains(&(j.id.clone(), reference.clone())) {
+                continue;
+            }
+            let (Some(o), Some(i)) = (
+                graph.channel_port(source, Direction::Out, ch),
+                graph.channel_port(cap, Direction::In, ch),
+            ) else {
+                continue;
+            };
+            want.insert(
+                (o.id, i.id),
+                LinkSpec {
+                    output_node: source,
+                    output_port: o.id,
+                    input_node: cap,
+                    input_port: i.id,
+                    junction: j.id.clone(),
+                    reference,
+                },
+            );
+        }
+    }
 }
 
 /// `node.name` of Junction `id`'s JACK port.

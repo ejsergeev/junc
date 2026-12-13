@@ -170,7 +170,7 @@ Validated shape: server-side adapter nodes + links (report §4,
 | Junction sink `junc.<slug>.sink` | same factory, `media.class = Audio/Sink`, same channels | 1 | What apps can play into (F1, "Use as default output" F16). Its monitor ports are linked into the Junction source, so whatever is played into it reaches the Bus like any other Input. Always present, as a virtual device on macOS (owner decision 2026-11-25). |
 | Input gain node `junc.<slug>.in.<input-id>` | `adapter`, null-audio-sink, `media.class = Audio/Duplex/Internal` (spike S2), `monitor.channel-volumes = true` | *I* | Per-Input volume and on/off (F7, F8) without touching the app's own volume. Not listed as a device (still visible in JACK patchbays, like filter-chain nodes). |
 | Listen gain node `junc.<slug>.listen.<n>` | same as above | *L* | Per-Listen volume and on/off. |
-| JACK port `junc.<slug>.jack` (+ `.jack.in`) | pipewire-pulse `module-loopback` (`pactl load-module`): playback `Stream/Output/Audio`, `node.physical = true`, `node.autoconnect = false`; capture `node.passive = true` from the Junction source | 1 with `jack_ports`, Junctions only | JACK apps (REAPER, Ardour) list it as a sound card's capture ports `JUNC <name>:output_*`. |
+| JACK port `junc.<slug>.jack` (+ `.jack.in`) | pipewire-pulse `module-loopback` (`pactl load-module`): playback `Stream/Output/Audio`, `node.physical = true`, `node.autoconnect = false`; capture `node.passive = true`, `node.autoconnect = false`, no target: juncd links the Junction source into it (`jack/<n>`) | 1 with `jack_ports`, Junctions only | JACK apps (REAPER, Ardour) list it as a sound card's capture ports `JUNC <name>:output_*`. |
 | Links | link factory | as configured | app → input gain → Junction source; Junction sink monitor → Junction source; Junction source outputs → listen gain → output device. |
 
 Properties on every node and link JUNC creates:
@@ -1401,6 +1401,11 @@ something records the Junction can shift that recording once (a
 bit-exact run broke on CI); it happens only when a Junction is made,
 renamed or resized, or pipewire-pulse restarts, since the ports outlive
 juncd. The live tests record once "graph complete" is logged.
+The capture side has no target (`source=` left out) and
+`node.autoconnect = false`: juncd links the Junction into it like its
+other links. Given a target, WirePlumber rescanned every port's capture
+on each graph change, ~10 ms each, and a new app waited 260 ms for its
+ports with ten Junctions (bench `relink_p95_ms` 6 → 33 ms on CI).
 
 As built (B18, Junction off): a Junction that is off (board 18) keeps its
 cards, dimmed to 45 % with their own switches as they were, and draws no

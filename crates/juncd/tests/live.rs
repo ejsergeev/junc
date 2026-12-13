@@ -898,6 +898,26 @@ fn jack_ports_show_a_junction_to_jack_apps_as_hardware() {
         read(&log),
         Command::new("pw-jack").args(["jack_lsp", "-p"]).output()
     );
+    // juncd links the Junction into the port's capture (WirePlumber does
+    // not manage it), one JUNC link per channel.
+    let fed = |g: &Graph| {
+        let (Some(src), Some(cap)) = (
+            g.node_by_name("junc.grabber"),
+            g.node_by_name("junc.grabber.jack.in"),
+        ) else {
+            return false;
+        };
+        g.links
+            .values()
+            .filter(|l| l.output_node == src.id && l.input_node == cap.id && l.is_junc())
+            .count()
+            == 2
+    };
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(10), fed).is_some(),
+        "the Junction is not linked into its JACK port\n{}",
+        read(&log)
+    );
     // A juncd restart keeps it, and makes no second one.
     drop(d);
     let (d, log) = run_juncd(&dir, "jp", &jack_ports_config(true));

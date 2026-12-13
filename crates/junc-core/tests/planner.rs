@@ -97,8 +97,9 @@ fn builds_a_junction_and_is_idempotent() {
     let c = cfg(ZOOM);
     let rounds = converge(&mut b, &c, &Held::new());
     assert_eq!(
-        rounds, 3,
-        "nodes first, links once their ports exist, then the JACK port"
+        rounds, 4,
+        "nodes first, links once their ports exist, then the JACK port and \
+         its links"
     );
     for n in [
         "junc.zoom",
@@ -194,7 +195,10 @@ fn disabling_keeps_nodes_and_drops_routing() {
     node_id(&b, "junc.zoom.sink");
     let links = junc_links(&b);
     assert!(
-        links.iter().all(|l| l.0 == "junc.zoom.sink"),
+        links
+            .iter()
+            .filter(|l| l.2 == "junc.zoom")
+            .all(|l| l.0 == "junc.zoom.sink"),
         "only the sink feeds the Bus: {links:?}"
     );
     let st = plan(&off, b.graph(), &Held::new()).status;
@@ -867,7 +871,8 @@ fn nesting_one_to_four_deep_converges_and_routes_every_level() {
         let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));
         let c = chain(depth);
         let rounds = converge(&mut b, &c, &Held::new());
-        assert!(rounds <= 3, "depth {depth}: {rounds} rounds");
+        // Nodes, links, then the JACK ports and their links.
+        assert!(rounds <= 4, "depth {depth}: {rounds} rounds");
         let links = junc_links(&b);
         for k in 1..=depth {
             // Both Bus channels of the level below feed this level's gain node.
