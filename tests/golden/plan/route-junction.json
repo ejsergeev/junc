@@ -4,6 +4,14 @@
   ],
   "actions": [
     {
+      "op": "create_node",
+      "node": "junc.line.jack",
+      "media_class": "Stream/Output/Audio",
+      "channels": 2,
+      "junction": "line",
+      "role": "jack-port"
+    },
+    {
       "op": "create_link",
       "from": "alsa_input.platform-snd_aloop.0.analog-stereo:2",
       "to": "junc.line.in.aloop:2",

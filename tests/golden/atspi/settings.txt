@@ -36,7 +36,7 @@ application name='junc-gui' states=[]
     label name='Recording apps' states=[enabled,sensitive,showing,visible]
     label name='Show Junctions to JACK apps' states=[enabled,sensitive,showing,visible]
     label name='REAPER and Ardour list each Junction as a sound card input, after your cards. Restart them after turning this on.' states=[enabled,sensitive,showing,visible]
-    toggle button name='Show Junctions to JACK apps' desc='off' states=[enabled,sensitive,showing,visible] actions=click
+    toggle button name='Show Junctions to JACK apps' desc='on' states=[pressed,enabled,sensitive,showing,visible] actions=click
     label name='About' states=[enabled,sensitive,showing,visible]
     label name='Version' states=[enabled,sensitive,showing,visible]
     label name='JUNC for Linux' states=[enabled,sensitive,showing,visible]

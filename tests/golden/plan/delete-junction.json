@@ -27,6 +27,11 @@
       "op": "destroy_node",
       "node": "junc.line.sink",
       "junction": "line"
+    },
+    {
+      "op": "destroy_node",
+      "node": "junc.line.jack",
+      "junction": "line"
     }
   ],
   "complete": true,

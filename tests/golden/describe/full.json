@@ -14,7 +14,7 @@
       "output": null
     },
     "devices": [],
-    "jack_ports": false,
+    "jack_ports": true,
     "junctions": [
       {
         "channels": 4,
