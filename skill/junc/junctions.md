@@ -23,7 +23,7 @@ mic_for = [{ binary = "chromium" }]  # apps that record from this Junction, what
 id = "spotify"
 match = { binary = "spotify" }
 name = "Spotify"             # optional: what JUNC shows, also while the source is away
-enabled = true
+enabled = true               # off silences it; the app plays on untouched
 volume = 70
 exclusive = false            # true: the app is no longer heard on the speakers (apps only)
 links = [[1, 1], [2, 2]]     # [input channel, Bus channel]; omit for the default
