@@ -1479,6 +1479,14 @@ msgid "Inputs {0}"
 msgstr "Входи {0}"
 
 #: crates/junc-gui/ui/view.slint
+msgid "{0}: pick “{1}” as a track input."
+msgstr "{0}: виберіть «{1}» входом доріжки."
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} lists Junctions once Settings → Show Junctions to JACK apps is on."
+msgstr "{0} побачить Junctions, коли ввімкнено Налаштування → Показувати Junctions JACK-застосункам."
+
+#: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Вхід {0}"
 

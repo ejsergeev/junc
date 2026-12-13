@@ -326,7 +326,7 @@ pub struct Describe {
     #[serde(default)]
     pub devices: Vec<DeviceView>,
     /// Junctions show to JACK apps as inputs (`jack_ports`, API 1.4).
-    #[serde(default)]
+    #[serde(default = "yes")]
     pub jack_ports: bool,
 }
 
@@ -674,4 +674,9 @@ pub fn describe(
         devices: graph.map(devices).unwrap_or_default(),
         jack_ports: config.jack_ports,
     }
+}
+
+/// `jack_ports`' default, as the config's.
+fn yes() -> bool {
+    true
 }

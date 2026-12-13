@@ -928,7 +928,7 @@ Commands:
   path        Print where the config file is
   validate    Check a config file without applying it (default: the one in use)
   edit        Open the config in $VISUAL or $EDITOR, then check it
-  jack-ports  Show every Junction to JACK apps (REAPER, Ardour) as a sound card input (`on`), or not (`off`); without a state, print it. Needs pipewire-pulse
+  jack-ports  Show every Junction to JACK apps (REAPER, Ardour) as a sound card input (`on`, the default), or not (`off`); without a state, print it. Needs pipewire-pulse
   help        Print this message or the help of the given subcommand(s)
 
 Options:
@@ -990,7 +990,7 @@ Options:
 ### `junc config jack-ports`
 
 ```text
-Show every Junction to JACK apps (REAPER, Ardour) as a sound card input (`on`), or not (`off`); without a state, print it. Needs pipewire-pulse
+Show every Junction to JACK apps (REAPER, Ardour) as a sound card input (`on`, the default), or not (`off`); without a state, print it. Needs pipewire-pulse
 
 Usage: junc config jack-ports [OPTIONS] [STATE]
 

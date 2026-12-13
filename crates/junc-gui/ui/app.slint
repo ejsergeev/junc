@@ -710,6 +710,7 @@ export component AppWindow inherits Window {
             set-default(r) => { View.set-default(r); }
             mic-apps: View.mic-apps;
             mic-on: View.mic-on;
+            jack-hint: View.jack-hint;
             mic-toggled(k) => { View.mic-toggled(k); }
             defaults-open <=> View.defaults-open;
             defaults-closed => { root.back(); }

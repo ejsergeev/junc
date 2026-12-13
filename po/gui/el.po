@@ -1469,6 +1469,14 @@ msgid "Inputs {0}"
 msgstr "Είσοδοι {0}"
 
 #: crates/junc-gui/ui/view.slint
+msgid "{0}: pick “{1}” as a track input."
+msgstr "{0}: επιλέξτε «{1}» ως είσοδο κομματιού."
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} lists Junctions once Settings → Show Junctions to JACK apps is on."
+msgstr "Το {0} δείχνει τα Junctions όταν είναι ενεργό το Ρυθμίσεις → Εμφάνιση των Junctions στις εφαρμογές JACK."
+
+#: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Είσοδος {0}"
 

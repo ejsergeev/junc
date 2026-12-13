@@ -3145,6 +3145,20 @@ impl App {
                     i32::try_from(self.mic_apps.iter().filter(|a| a.on).count()).unwrap_or(0),
                 );
                 view.set_mic_apps(ModelRc::new(VecModel::from(items)));
+                let jack = self
+                    .describe
+                    .as_ref()
+                    .map(|d| main_view::jack_apps(d, &m.id))
+                    .unwrap_or_default();
+                let hint = match (jack.is_empty(), self.describe.as_ref()) {
+                    (false, Some(d)) if d.jack_ports => words.invoke_jack_pick(
+                        jack.join(", ").into(),
+                        format!("JUNC {}", m.name).into(),
+                    ),
+                    (false, Some(_)) => words.invoke_jack_off(jack.join(", ").into()),
+                    _ => SharedString::new(),
+                };
+                view.set_jack_hint(hint);
                 let (lines, note) = removal_words(&w.global::<Words>(), &main_view::removal(m));
                 view.set_delete_lines(ModelRc::new(VecModel::from(lines)));
                 view.set_delete_note(note);

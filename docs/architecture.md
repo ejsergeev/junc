@@ -1369,9 +1369,13 @@ the Bus (else the free ones from the first free one), shown as
 what the boards use: `JButton` `flat`, `JPicker` icons and search icon, a
 `down` state in `JCheckRow`, `JLogo`.
 
-As built (2026-12-12, owner: "делай A′ до v1", as Loopback): with
-`jack_ports = true` (Settings → Recording apps, `junc config jack-ports`)
-every Junction (not Cable) also has a JACK port. JACK apps list only
+As built (2026-12-12, owner: "делай A′ до v1", as Loopback; on by
+default since 2026-12-13): with `jack_ports` (Settings → Recording apps,
+`junc config jack-ports`; only `false` is written) every Junction (not
+Cable) also has a JACK port. The window offers JACK apps neither under
+Microphone for apps nor as a Cable target (`main_view::jack_apps` names
+them in the Default menu's hint instead); `inputs` pins stay for the
+config and CLI. Without pactl or pipewire-pulse juncd says so once. JACK apps list only
 ports marked physical, and PipeWire 1.6 copies `node.physical` to
 `port.physical` only on non-monitor ports (`impl-port.c`); a Junction's
 capture ports are its null sink's monitor, so marking the Junction does

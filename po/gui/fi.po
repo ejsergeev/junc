@@ -1469,6 +1469,14 @@ msgid "Inputs {0}"
 msgstr "Tulot {0}"
 
 #: crates/junc-gui/ui/view.slint
+msgid "{0}: pick “{1}” as a track input."
+msgstr "{0}: valitse raidan tuloksi ”{1}”."
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} lists Junctions once Settings → Show Junctions to JACK apps is on."
+msgstr "{0} näyttää Junctionit, kun Asetukset → Näytä Junctionit JACK-sovelluksille on päällä."
+
+#: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Tulo {0}"
 

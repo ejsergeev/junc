@@ -495,10 +495,12 @@ pub fn cable_apps_in(
         me.inputs.first().map(|i| &i.matcher)
     };
     let kind = if to { "app_capture" } else { "app_playback" };
-    // A JACK app (a DAW) hears a Cable on its inputs, which JUNC links.
+    // A JACK app (a DAW) is not offered: it picks a Junction's JACK input
+    // itself, as on a Mac. A Cable to one from the CLI (`inputs`) still
+    // shows as the current target.
     let jack = |c: &Candidate| to && !c.inputs.is_empty();
     let mut out: Vec<Entry> = Vec::new();
-    for c in d.candidates.iter().filter(|c| c.kind == kind || jack(c)) {
+    for c in d.candidates.iter().filter(|c| c.kind == kind && !jack(c)) {
         let Some(name) = c.app.clone().or_else(|| c.binary.clone()) else {
             continue;
         };
@@ -936,5 +938,22 @@ mod tests {
         assert_eq!(rows, [("OBS", true)]);
         assert!(matches!(to[0].pick, Pick::CableTo(_)));
         assert!(cable_apps(&d, "gone", true).is_empty());
+        // A DAW under JACK is not offered as a target (owner, 2026-12-13):
+        // it picks a Junction's JACK input itself, as on a Mac.
+        d.candidates.push(Candidate {
+            node: "REAPER".into(),
+            description: "REAPER".into(),
+            kind: "app_playback".into(),
+            app: Some("REAPER".into()),
+            binary: None,
+            bluetooth: None,
+            inputs: vec![junc_ipc::view::JackInput {
+                number: 1,
+                name: "in1".into(),
+                used: false,
+            }],
+        });
+        let to = cable_apps(&d, "firefox-to-obs", true);
+        assert!(to.iter().all(|e| e.label != "REAPER"));
     }
 }

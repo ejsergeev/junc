@@ -1469,6 +1469,14 @@ msgid "Inputs {0}"
 msgstr "ආදාන {0}"
 
 #: crates/junc-gui/ui/view.slint
+msgid "{0}: pick “{1}” as a track input."
+msgstr "{0}: ධාවන පථ ආදානය ලෙස “{1}” තෝරන්න."
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} lists Junctions once Settings → Show Junctions to JACK apps is on."
+msgstr "සැකසීම් → JACK යෙදුම්වලට Junctions පෙන්වන්න සක්‍රිය වූ විට {0} Junctions පෙන්වයි."
+
+#: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "ආදානය {0}"
 

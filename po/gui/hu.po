@@ -1469,6 +1469,14 @@ msgid "Inputs {0}"
 msgstr "Bemenetek: {0}"
 
 #: crates/junc-gui/ui/view.slint
+msgid "{0}: pick “{1}” as a track input."
+msgstr "{0}: válaszd a(z) „{1}” bemenetet a sávhoz."
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} lists Junctions once Settings → Show Junctions to JACK apps is on."
+msgstr "A(z) {0} akkor mutatja a Junctionokat, ha be van kapcsolva a Beállítások → Junctionok megjelenítése JACK-alkalmazásoknak."
+
+#: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Bemenet: {0}"
 

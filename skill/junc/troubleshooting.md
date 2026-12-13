@@ -48,9 +48,10 @@ for problems a `fix`: show it to the user and run it only if they agree
   launcher entry runs as `binary` (`google-chrome-stable` for Chrome);
   juncd takes the app's stream by any name of that entry once it plays.
 - **A DAW under JACK (REAPER, Ardour) does not offer a Junction**: such a
-  DAW lists only sound cards. Ask, then `junc config jack-ports on`: every
-  Junction shows as a card input `JUNC <name>`; the user restarts the DAW
-  (needs pipewire-pulse). Or make the Junction
+  DAW lists only sound cards; every Junction shows as a card input
+  `JUNC <name>` (`junc config jack-ports` says whether it is on; needs
+  pipewire-pulse). The user picks it on a track, restarting a DAW started
+  before the Junction. Or make the Junction
   the DAW's microphone on inputs the card does not use:
   `junc mic-for add NAME REAPER --inputs 5,6` (in `junc describe --json`
   a JACK app's candidate lists `inputs`, each with `used` when something

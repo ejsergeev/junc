@@ -1479,6 +1479,14 @@ msgid "Inputs {0}"
 msgstr "Ieejas {0}"
 
 #: crates/junc-gui/ui/view.slint
+msgid "{0}: pick “{1}” as a track input."
+msgstr "{0}: izvēlieties “{1}” kā celiņa ievadi."
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} lists Junctions once Settings → Show Junctions to JACK apps is on."
+msgstr "{0} rāda Junctions, kad ieslēgts Iestatījumi → Rādīt Junctions JACK lietotnēm."
+
+#: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Ieeja {0}"
 

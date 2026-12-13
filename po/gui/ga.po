@@ -1499,6 +1499,14 @@ msgid "Inputs {0}"
 msgstr "Ionchuir {0}"
 
 #: crates/junc-gui/ui/view.slint
+msgid "{0}: pick “{1}” as a track input."
+msgstr "{0}: roghnaigh “{1}” mar ionchur riain."
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} lists Junctions once Settings → Show Junctions to JACK apps is on."
+msgstr "Liostaíonn {0} Junctions nuair atá Socruithe → Taispeáin Junctions d'aipeanna JACK air."
+
+#: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Ionchur {0}"
 

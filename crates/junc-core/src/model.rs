@@ -35,8 +35,9 @@ pub struct Config {
     pub schema: u32,
     /// Show every Junction to JACK apps (REAPER, Ardour) as a hardware
     /// input: a `JUNC <name>` capture port they list and connect like a
-    /// sound card's. Needs pipewire-pulse. Off by default.
-    #[serde(default, skip_serializing_if = "is_false")]
+    /// sound card's. Needs pipewire-pulse. On by default, as a Loopback
+    /// device is in every app (owner, 2026-12-13); only `false` is written.
+    #[serde(default = "yes", skip_serializing_if = "is_true")]
     pub jack_ports: bool,
     /// Junctions and Cables, in the order the sidebar shows them.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -73,7 +74,7 @@ impl Default for Config {
     fn default() -> Self {
         Self {
             schema: SCHEMA_VERSION,
-            jack_ports: false,
+            jack_ports: true,
             junction: Vec::new(),
         }
     }
@@ -404,4 +405,8 @@ fn full() -> u16 {
 
 fn is_false(b: &bool) -> bool {
     !*b
+}
+
+fn is_true(b: &bool) -> bool {
+    *b
 }

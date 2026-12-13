@@ -872,15 +872,12 @@ pub fn mic_apps(d: &Describe, id: &str) -> Vec<MicApp> {
         .collect();
     let mut others: Vec<MicApp> = Vec::new();
     for c in &recording {
-        // A JACK app has no binary: it is named by its client name.
+        // A JACK app (a DAW) picks its inputs itself, as on a Mac: the menu
+        // names the Junction's JACK input instead ([`jack_apps`]). One
+        // already in `mic_for` (by the CLI) stays above, to uncheck.
         let m = match (&c.binary, &c.app) {
-            (Some(binary), _) => Match {
+            (Some(binary), _) if c.inputs.is_empty() => Match {
                 binary: Some(binary.clone()),
-                ..Match::default()
-            },
-            (None, Some(app)) if !c.inputs.is_empty() => Match {
-                app: Some(app.clone()),
-                inputs: free_inputs(c, width),
                 ..Match::default()
             },
             _ => continue,
@@ -899,6 +896,28 @@ pub fn mic_apps(d: &Describe, id: &str) -> Vec<MicApp> {
     }
     others.sort_by_key(|a| a.name.to_lowercase());
     out.extend(others);
+    out
+}
+
+/// The JACK apps (DAWs such as REAPER) running now, by name, for the
+/// Default menu's hint of Junction `id`: they pick "JUNC <name>" as an
+/// input themselves. None for a Cable or one already in its `mic_for`.
+pub fn jack_apps(d: &Describe, id: &str) -> Vec<String> {
+    let Some(j) = d.junctions.iter().find(|j| j.id == id) else {
+        return Vec::new();
+    };
+    if j.kind == Kind::Cable {
+        return Vec::new();
+    }
+    let mut out: Vec<String> = d
+        .candidates
+        .iter()
+        .filter(|c| !c.inputs.is_empty())
+        .filter(|c| !j.mic_for.iter().any(|m| same_app(&m.matcher, c)))
+        .filter_map(|c| c.app.clone().or_else(|| c.binary.clone()))
+        .collect();
+    out.sort_by_key(|n| n.to_lowercase());
+    out.dedup();
     out
 }
 
@@ -1154,23 +1173,23 @@ mod tests {
         }
     }
 
+    /// Owner, 2026-12-13 ("as on a Mac"): a JACK app picks the Junction's
+    /// JACK input itself; the menu names it instead of offering the app.
+    /// One the CLI pinned (`inputs`) stays listed, to uncheck.
     #[test]
-    fn a_jack_app_is_offered_on_its_first_free_inputs() {
-        // Owner, 2026-12-12: REAPER takes the card on in1–in4 itself.
+    fn a_jack_app_is_named_not_offered() {
         let mut d = golden();
         d.candidates.push(reaper(&[1, 2, 3, 4]));
         let id = "virtual-mic-for-zoom";
-        let width = d.junctions.iter().find(|j| j.id == id).expect("j").channels;
         let apps = mic_apps(&d, id);
-        let r = apps.iter().find(|a| a.name == "REAPER").expect("REAPER");
-        // Two free inputs: a wider Junction folds onto them (F4).
-        let want: Vec<u8> = (5..=6).take(usize::from(width)).collect();
-        assert!(!r.on);
-        assert_eq!(r.inputs, want);
-        assert_eq!(r.matcher.app.as_deref(), Some("REAPER"));
-        assert_eq!(r.matcher.inputs.as_ref(), Some(&want));
+        assert!(apps.iter().all(|a| a.name != "REAPER"), "{apps:?}");
+        assert_eq!(jack_apps(&d, id), ["REAPER"]);
+        assert_eq!(
+            free_inputs(d.candidates.last().expect("REAPER"), 2),
+            Some(vec![5, 6])
+        );
 
-        // Once picked, the entry keeps the inputs it names.
+        // Pinned by the CLI, the entry keeps the inputs it names.
         let j = d.junctions.iter_mut().find(|j| j.id == id).expect("j");
         j.mic_for.push(junc_ipc::view::MicForView {
             matcher: Match {
@@ -1186,6 +1205,7 @@ mod tests {
         assert_eq!(r.len(), 1, "listed once");
         assert!(r[0].on && r[0].recording);
         assert_eq!(r[0].inputs, [6]);
+        assert!(jack_apps(&d, id).is_empty(), "pinned: no hint");
     }
 
     #[test]

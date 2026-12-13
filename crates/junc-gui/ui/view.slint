@@ -141,6 +141,12 @@ export global Words {
     // menu and on a Cable; {0} is the numbers of its inputs that hear the
     // Junction, e.g. "5–6" or "5, 7": the inputs to pick on a track there.
     public pure function jack-inputs(numbers: string) -> string { @tr("Inputs {0}", numbers) }
+    // TRANSLATORS: in the Default menu while a JACK app (a DAW) runs; {0}
+    // is the app ("REAPER"), {1} the input name it lists, "JUNC Zoom Mic".
+    public pure function jack-pick(app: string, input: string) -> string { @tr("{0}: pick “{1}” as a track input.", app, input) }
+    // TRANSLATORS: as "{0}: pick …" while Settings' "Show Junctions to
+    // JACK apps" is off; {0} is the app.
+    public pure function jack-off(app: string) -> string { @tr("{0} lists Junctions once Settings → Show Junctions to JACK apps is on.", app) }
     // TRANSLATORS: as "Inputs {0}" for one input; {0} is its number.
     public pure function jack-input(number: string) -> string { @tr("Input {0}", number) }
     // TRANSLATORS: board 38's toast; {0} is the device now the default.
@@ -389,6 +395,9 @@ export global View {
     // Junction, and how many do.
     in-out property <[MicItem]> mic-apps;
     in-out property <int> mic-on;
+    // Under them: which input a running JACK app (REAPER) picks for the
+    // Junction, or empty.
+    in-out property <string> jack-hint;
     // Board 39: a link another tool removed, for the selected Junction.
     in-out property <string> overridden;
     // Board 47: the config file's error, the banner's text.

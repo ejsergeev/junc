@@ -325,18 +325,17 @@ fix for anything wrong.
 - **A call hears itself**: see Feeds back above.
 - **Audio from a JACK app is missing**: replace `jack2` with
   `pipewire-jack` (`junc doctor` says so).
-- **A DAW under JACK (REAPER, Ardour) does not offer a Junction**: such a
-  DAW lists and connects only sound cards. Turn on Settings → Recording
-  apps → Show Junctions to JACK apps (`junc config jack-ports on`) and
-  restart the DAW: every Junction appears as a sound card's input named
-  `JUNC <name>`, numbered after your cards' inputs (give the DAW enough
-  input channels: REAPER, Preferences → Audio → Device). Pick it on a
-  track as any input. Needs pipewire-pulse.
-  To pin a Junction to given inputs instead, check the DAW under
-  Microphone for apps in the Junction's Default menu: JUNC links it to
-  the DAW's first free inputs and shows which ones ("Inputs 5–6"), and
-  again when the DAW restarts. A Cable can deliver to the DAW the same
-  way.
+- **Recording a Junction in a DAW under JACK (REAPER, Ardour)**: as on a
+  Mac, pick it in the DAW. Such a DAW lists only sound cards, so JUNC
+  shows every Junction as one: an input named `JUNC <name>`, numbered
+  after your cards' inputs (give the DAW enough input channels: REAPER,
+  Preferences → Audio → Device). Pick it on a track as any input; a
+  stereo Junction is the pair `JUNC <name>:output_FL / output_FR`. Start
+  the DAW after the Junction exists, or restart it. The numbers move when
+  a card or Junction comes or goes. Needs pipewire-pulse; Settings →
+  Recording apps → Show Junctions to JACK apps turns it off. To pin a
+  Junction to given inputs of the DAW instead, see `inputs` under
+  `junc mic-for` in `man junc`.
 - **A short click when another sound ends** (a notification, a terminal
   bell): PipeWire skips one buffer when its buffer size shrinks back after
   a sound that asked for a larger one, with or without JUNC

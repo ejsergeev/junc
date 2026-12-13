@@ -803,16 +803,16 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     assert!(!view.get_start_at_login());
     view.invoke_follow_theme_changed(false);
     assert!(!view.get_follow_theme());
-    // Junctions shown to JACK apps: juncd's config, off by default.
+    // Junctions shown to JACK apps: juncd's config, on by default.
     assert!(view.get_jack_ports_known());
-    assert!(!view.get_jack_ports());
+    assert!(view.get_jack_ports());
     let jack = ElementHandle::find_by_accessible_label(&w, "Show Junctions to JACK apps")
         .find(|e| e.accessible_role() == Some(AccessibleRole::Switch))
         .expect("the JACK switch");
     jack.invoke_accessible_default_action();
     settle();
-    assert!(mock.config().expect("config").jack_ports);
-    assert!(view.get_jack_ports());
+    assert!(!mock.config().expect("config").jack_ports);
+    assert!(!view.get_jack_ports());
     // Show icon in tray: off leaves no tray, so closing would quit.
     assert!(view.get_show_tray());
     view.invoke_show_tray_changed(false);
@@ -1834,9 +1834,13 @@ fn the_default_menu_sets_an_apps_microphone() {
         [
             "Chromium true Recording",
             "Discord false Uses Music",
-            "OBS false Recording",
-            "REAPER false Inputs 5–6"
+            "OBS false Recording"
         ]
+    );
+    // REAPER (JACK) picks the Junction's input itself, as on a Mac.
+    assert_eq!(
+        view.get_jack_hint(),
+        "REAPER: pick “JUNC Virtual Mic for Zoom” as a track input."
     );
     assert!(has(&w, "Chromium") && has(&w, "Discord"));
 

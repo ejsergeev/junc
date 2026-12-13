@@ -239,8 +239,8 @@ fn rename_recreates_when_idle_and_waits_while_in_use() {
     let rec = b.add_foreign_link(out, inp).expect("link");
     let renamed = cfg(&ZOOM.replace("Zoom Mic", "Meeting Mic"));
     let p = plan(&renamed, b.graph(), &Held::new());
-    // The source Discord records from waits; the idle sink is recreated now;
-    // gain nodes are not renamed at all.
+    // The source Discord records from waits; the idle sink and the idle
+    // JACK port are recreated now; gain nodes are not renamed at all.
     assert!(
         !p.actions.contains(&Action::DestroyNode { node: src }),
         "{:?}",
@@ -248,13 +248,15 @@ fn rename_recreates_when_idle_and_waits_while_in_use() {
     );
     assert_eq!(p.deferred, ["junc.zoom"]);
     let sink = node_id(&b, "junc.zoom.sink");
+    let jack = node_id(&b, "junc.zoom.jack");
     assert!(p.actions.contains(&Action::DestroyNode { node: sink }));
+    assert!(p.actions.contains(&Action::DestroyNode { node: jack }));
     assert_eq!(
         p.actions
             .iter()
             .filter(|a| matches!(a, Action::DestroyNode { .. }))
             .count(),
-        1
+        2
     );
     // Discord stops; the rename goes through and routing is rebuilt.
     b.remove_link(rec);
@@ -277,8 +279,14 @@ fn nodes_from_before_link_groups_are_renewed_when_idle() {
     let zoom = cfg(ZOOM);
     converge(&mut b, &zoom, &Held::new());
     // Every node of a Junction shares one link group (WirePlumber follows
-    // it to switch a Bluetooth headset mic to its call profile).
-    for n in b.graph().nodes.values().filter(|n| n.is_junc()) {
+    // it to switch a Bluetooth headset mic to its call profile); its JACK
+    // port is pipewire-pulse's loopback, with the module's own.
+    for n in b
+        .graph()
+        .nodes
+        .values()
+        .filter(|n| n.is_junc() && n.props.get("junc.role") != Some("jack-port"))
+    {
         assert_eq!(
             n.props.get("node.link-group"),
             Some("junc-zoom"),
@@ -636,7 +644,8 @@ fn jack_port(b: &MockBackend) -> Option<(u32, String, bool)> {
     })
 }
 
-/// Owner, 2026-12-12 ("as Loopback"): with `jack_ports`, each Junction
+/// Owner, 2026-12-12 ("as Loopback"), on by default since 2026-12-13:
+/// with `jack_ports`, each Junction
 /// (not a Cable) gets a loopback JACK apps take for a sound card; off,
 /// it goes, capture node and all. A rename waits while REAPER uses it.
 #[test]
@@ -695,7 +704,7 @@ fn jack_ports_show_junctions_to_jack_apps() {
     // Off: the port goes, its capture node with it.
     converge(
         &mut b,
-        &cfg(&JACK.replace("jack_ports = true\n", "")),
+        &cfg(&JACK.replace("jack_ports = true", "jack_ports = false")),
         &Held::new(),
     );
     assert!(jack_port(&b).is_none());

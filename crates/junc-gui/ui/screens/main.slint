@@ -468,6 +468,8 @@ component DefaultMenu inherits Rectangle {
     in property <string> role;
     // V12: apps that record now or record from this Junction.
     in property <[MicItem]> apps;
+    // Which input a running DAW picks for this Junction, or empty.
+    in property <string> jack-hint;
     in-out property <int> cursor;
     callback chosen(string);
     callback mic-toggled(int);
@@ -626,6 +628,20 @@ component DefaultMenu inherits Rectangle {
                 line-height-factor: Tokens.line-small;
                 wrap: word-wrap;
                 accessible-role: none;
+            }
+        }
+        // A DAW under JACK picks the Junction itself (as on a Mac).
+        if root.jack-hint != "": HorizontalLayout {
+            padding-left: Tokens.space-control-pad-x;
+            padding-right: Tokens.space-control-pad-x;
+            padding-bottom: 4px * Tokens.scale;
+            JQuietText {
+                text: root.jack-hint;
+                color: Tokens.text-subtle;
+                font-size: Tokens.type-body-small;
+                line-height-factor: Tokens.line-small;
+                wrap: word-wrap;
+                accessible-role: text;
             }
         }
     }
@@ -788,6 +804,7 @@ export component MainScreen inherits Rectangle {
     // V12: apps the Default menu offers; how many record from it.
     in property <[MicItem]> mic-apps;
     in property <int> mic-on;
+    in property <string> jack-hint;
     callback mic-toggled(int);
     // Where the Default button sits: after the title and the pencil.
     property <length> defaults-x: root.pad + title-width.preferred-width + 2 * Tokens.space-row-gap + Tokens.size-control;
@@ -1556,6 +1573,7 @@ export component MainScreen inherits Rectangle {
             height: self.preferred-height;
             role: root.default-role;
             apps: root.mic-apps;
+            jack-hint: root.jack-hint;
             init => { self.open(); }
             chosen(r) => { root.set-default(r); }
             mic-toggled(k) => { root.mic-toggled(k); }

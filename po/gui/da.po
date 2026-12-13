@@ -1469,6 +1469,14 @@ msgid "Inputs {0}"
 msgstr "Indgange {0}"
 
 #: crates/junc-gui/ui/view.slint
+msgid "{0}: pick “{1}” as a track input."
+msgstr "{0}: vælg “{1}” som sporets input."
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} lists Junctions once Settings → Show Junctions to JACK apps is on."
+msgstr "{0} viser Junctions, når Indstillinger → Vis Junctions for JACK-apps er slået til."
+
+#: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Indgang {0}"
 

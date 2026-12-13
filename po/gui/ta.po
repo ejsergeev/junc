@@ -1469,6 +1469,14 @@ msgid "Inputs {0}"
 msgstr "உள்ளீடுகள் {0}"
 
 #: crates/junc-gui/ui/view.slint
+msgid "{0}: pick “{1}” as a track input."
+msgstr "{0}: டிராக் உள்ளீடாக “{1}”-ஐத் தேர்வுசெய்யவும்."
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} lists Junctions once Settings → Show Junctions to JACK apps is on."
+msgstr "அமைப்புகள் → JACK ஆப்ஸுக்கு Junctions-ஐக் காட்டு இயக்கப்பட்டால் {0} Junctions-ஐக் காட்டும்."
+
+#: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "உள்ளீடு {0}"
 

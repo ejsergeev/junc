@@ -1469,6 +1469,14 @@ msgid "Inputs {0}"
 msgstr "Kirishlar {0}"
 
 #: crates/junc-gui/ui/view.slint
+msgid "{0}: pick “{1}” as a track input."
+msgstr "{0}: trek kirishi sifatida “{1}”ni tanlang."
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} lists Junctions once Settings → Show Junctions to JACK apps is on."
+msgstr "Sozlamalar → Junctionlarni JACK ilovalariga koʻrsatish yoqilganda {0} Junctionlarni koʻrsatadi."
+
+#: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Kirish {0}"
 

@@ -1469,6 +1469,14 @@ msgid "Inputs {0}"
 msgstr "Mga input {0}"
 
 #: crates/junc-gui/ui/view.slint
+msgid "{0}: pick “{1}” as a track input."
+msgstr "{0}: piliin ang “{1}” bilang input ng track."
+
+#: crates/junc-gui/ui/view.slint
+msgid "{0} lists Junctions once Settings → Show Junctions to JACK apps is on."
+msgstr "Ipinapakita ng {0} ang mga Junction kapag naka-on ang Settings → Ipakita ang mga Junction sa mga JACK app."
+
+#: crates/junc-gui/ui/view.slint
 msgid "Input {0}"
 msgstr "Input {0}"
 

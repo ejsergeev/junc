@@ -762,21 +762,34 @@ const JACK_PORT_WAIT: std::time::Duration = std::time::Duration::from_secs(5);
 /// Asks pipewire-pulse for a Junction's JACK port (`pactl load-module
 /// module-loopback`), without waiting: the PipeWire loop keeps running,
 /// and the port's nodes arrive in a later snapshot. A failure is logged.
+///
+/// It is on by default: without pipewire-pulse (or pactl) it is said once,
+/// not every few seconds.
 fn load_jack_port(spec: &junc_core::backend::JackPortSpec) -> Result<(), String> {
-    let child = std::process::Command::new("pactl")
+    static WARNED: AtomicBool = AtomicBool::new(false);
+    let child = match std::process::Command::new("pactl")
         .args(spec.pulse_args())
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::piped())
         .spawn()
-        .map_err(|e| format!("cannot run pactl for the JACK port (install libpulse): {e}"))?;
+    {
+        Ok(c) => c,
+        Err(_) if WARNED.swap(true, Ordering::SeqCst) => return Ok(()),
+        Err(e) => {
+            return Err(format!(
+                "no JACK ports for Junctions: cannot run pactl (install pipewire-pulse): {e}"
+            ));
+        }
+    };
     let name = spec.name.clone();
     std::thread::spawn(move || {
         if let Ok(out) = child.wait_with_output()
             && !out.status.success()
+            && !WARNED.swap(true, Ordering::SeqCst)
         {
             eprintln!(
-                "junc-pw: pipewire-pulse refused JACK port {name}: {}",
+                "junc-pw: no JACK port for {name}, pipewire-pulse said: {}",
                 String::from_utf8_lossy(&out.stderr).trim()
             );
         }

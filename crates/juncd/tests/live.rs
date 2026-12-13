@@ -831,7 +831,7 @@ fn a_jack_app_hears_a_junction_on_the_inputs_it_names() {
 fn jack_ports_config(on: bool) -> String {
     format!(
         "schema = 1\n{}[[junction]]\nid = \"grabber\"\nname = \"Grabber\"\n",
-        if on { "jack_ports = true\n" } else { "" }
+        if on { "" } else { "jack_ports = false\n" }
     )
 }
 
