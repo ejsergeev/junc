@@ -270,6 +270,10 @@ struct Daemon {
     jack_logged: bool,
     /// When a plan last had nodes draining ([`DRAIN_DELAY`]).
     drained: Option<Instant>,
+    /// A wake-up for the held node changes is on its way: one at a time.
+    /// Each plans against the last snapshot, so a second one before the
+    /// graph shows the first's changes would make the same nodes again.
+    drain_wake: bool,
     /// The main loop, for the [`Msg::JackDue`] wake-up.
     wake: mpsc::Sender<Msg>,
 }
@@ -454,8 +458,8 @@ impl Daemon {
         Some(step.plan)
     }
 
-    /// Holds back destroying nodes until [`DRAIN_DELAY`] after the last
-    /// plan that unlinked nodes first, and wakes the loop then.
+    /// Holds back destroying (and making) nodes until [`DRAIN_DELAY`] after
+    /// the last plan that unlinked nodes first, and wakes the loop then.
     fn hold_drained(&mut self, plan: &Plan, actions: &mut Vec<junc_core::backend::Action>) {
         if !plan.draining.is_empty() {
             self.drained = Some(Instant::now());
@@ -468,11 +472,22 @@ impl Daemon {
             self.drained = None;
             return;
         }
+        // Creates wait too: a node renewed under its own name is destroyed
+        // and made again in one plan, and making it alone put a second node
+        // of that name next to the first, every round, as fast as PipeWire
+        // answered (62 Junction sinks in 30 ms; owner, 2026-12-13).
         let before = actions.len();
-        actions.retain(|a| !matches!(a, junc_core::backend::Action::DestroyNode { .. }));
+        actions.retain(|a| {
+            !matches!(
+                a,
+                junc_core::backend::Action::DestroyNode { .. }
+                    | junc_core::backend::Action::CreateNode(_)
+            )
+        });
         // Draining itself needs no wake-up: its links going is a graph
         // change, which plans again.
-        if actions.len() != before {
+        if actions.len() != before && !self.drain_wake {
+            self.drain_wake = true;
             let wake = self.wake.clone();
             std::thread::spawn(move || {
                 std::thread::sleep(left);
@@ -921,6 +936,7 @@ fn main() -> ExitCode {
         converged: false,
         jack_due: None,
         drained: None,
+        drain_wake: false,
         jack_logged: false,
         wake,
     };
@@ -970,6 +986,7 @@ fn main() -> ExitCode {
                 }
             }
             Msg::JackDue => {
+                d.drain_wake = false;
                 d.reconcile(&backend);
             }
             Msg::TeardownTimeout => {

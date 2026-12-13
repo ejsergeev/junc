@@ -2622,3 +2622,73 @@ fn a_wireplumber_restart_is_not_taken_for_the_user_unlinking() {
     clean(&dir, &rx, &mut g);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Renaming a Junction renews its sink (a node's description is fixed): the
+/// sink loses its links first and is made again once, under its name.
+/// Holding back the destroy but not the create put a new sink next to the
+/// old one every round (62 sinks in 30 ms; owner, 2026-12-13).
+#[test]
+fn renaming_a_junction_makes_its_sink_again_once() {
+    if !enabled() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("juncd-rename-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("tmp dir");
+    let config = |name: &str| {
+        format!(
+            "schema = 1\n[[junction]]\nid = \"rn\"\nname = \"{name}\"\n\
+             [[junction.input]]\nid = \"mic\"\nmatch = {{ device = \"fake.hwin\" }}\n"
+        )
+    };
+    let (d, log) = run_juncd(&dir, "rn", &config("Before"));
+    let (tx, rx) = channel();
+    let _observer = PwBackend::spawn(move |e| {
+        let _ = tx.send(e);
+    })
+    .expect("observer");
+    let mut g = Graph::default();
+    let sink_routed = |g: &Graph| {
+        g.links.values().any(|l| {
+            l.props.get("junc.junction") == Some("rn") && l.props.get("junc.ref") == Some("sink/1")
+        })
+    };
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(10), sink_routed).is_some(),
+        "{}",
+        read(&log)
+    );
+    std::thread::sleep(Duration::from_millis(500));
+    let sinks = |g: &Graph| -> Vec<u64> {
+        g.nodes
+            .values()
+            .filter(|n| n.name() == "junc.rn.sink")
+            .map(|n| u64::from(n.props.number("object.serial").unwrap_or(n.id)))
+            .collect()
+    };
+    let mut seen: BTreeSet<u64> = sinks(&g).into_iter().collect();
+    let mut most = seen.len();
+    std::fs::write(dir.join("rn.toml"), config("After")).expect("hand edit");
+    let end = Instant::now() + Duration::from_secs(3);
+    while let Ok(ev) = rx.recv_timeout(end.saturating_duration_since(Instant::now())) {
+        if let Event::Graph(n) = ev {
+            g = *n;
+            let now = sinks(&g);
+            most = most.max(now.len());
+            seen.extend(now);
+        }
+    }
+    eprintln!(
+        "rename: {} sink node(s) seen, at most {most} at once",
+        seen.len()
+    );
+    assert_eq!(most, 1, "two sinks of one name at once\n{}", read(&log));
+    assert_eq!(seen.len(), 2, "the sink is made again exactly once");
+    let desc = g
+        .node_by_name("junc.rn.sink")
+        .map(|n| n.description().to_owned());
+    assert_eq!(desc.as_deref(), Some("After"));
+    assert!(sink_routed(&g), "{}", read(&log));
+    drop(d);
+    clean(&dir, &rx, &mut g);
+    let _ = std::fs::remove_dir_all(&dir);
+}
