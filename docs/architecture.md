@@ -167,7 +167,7 @@ Validated shape: server-side adapter nodes + links (report §4,
 | Object | Factory / class | Count | Purpose |
 | --- | --- | --- | --- |
 | Junction source (the Bus) `junc.<slug>` | `adapter`, `factory.name = support.null-audio-sink`, `media.class = Audio/Source/Virtual` (spike S1) | 1 | What apps record from: the "virtual mic". `node.description` = Junction name. Bus = its channels. Master volume (F7) = its `channelVolumes`. Inputs are linked into its input ports. |
-| Junction sink `junc.<slug>.sink` | same factory, `media.class = Audio/Sink`, same channels | 1 | What apps can play into (F1, "Use as default output" F16). Its monitor ports are linked into the Junction source, so whatever is played into it reaches the Bus like any other Input. Always present, like a Loopback device (owner decision 2026-11-25). |
+| Junction sink `junc.<slug>.sink` | same factory, `media.class = Audio/Sink`, same channels | 1 | What apps can play into (F1, "Use as default output" F16). Its monitor ports are linked into the Junction source, so whatever is played into it reaches the Bus like any other Input. Always present, as a virtual device on macOS (owner decision 2026-11-25). |
 | Input gain node `junc.<slug>.in.<input-id>` | `adapter`, null-audio-sink, `media.class = Audio/Duplex/Internal` (spike S2), `monitor.channel-volumes = true` | *I* | Per-Input volume and on/off (F7, F8) without touching the app's own volume. Not listed as a device (still visible in JACK patchbays, like filter-chain nodes). |
 | Listen gain node `junc.<slug>.listen.<n>` | same as above | *L* | Per-Listen volume and on/off. |
 | JACK port `junc.<slug>.jack` (+ `.jack.in`) | pipewire-pulse `module-loopback` (`pactl load-module`): playback `Stream/Output/Audio`, `node.physical = true`, `node.autoconnect = false`; capture `node.passive = true` from the Junction source | 1 with `jack_ports`, Junctions only | JACK apps (REAPER, Ardour) list it as a sound card's capture ports `JUNC <name>:output_*`. |
@@ -1320,11 +1320,11 @@ add` makes it). Words Rust needs in the UI language (group captions,
 "Monitor of …", the New Junction name) come from the `Words` global's
 functions, so Rust stays without catalogs.
 
-As built (2026-12-12, owner: "as Loopback does"): the picker offers the
+As built (2026-12-12, owner): the picker offers the
 app launcher's entries (`junc_core::launcher`: `.desktop` files in the
 XDG data dirs, `NoDisplay` and JUNC's own left out) that are not among
 the playing apps, so an app can be picked before it plays; the Cable
-pickers offer them too. Its groups then followed Loopback's menu (owner,
+pickers offer them too. Its groups then changed (owner,
 2026-12-12): "Select application…" first, which turns the list into
 every launcher app by name (← or Esc back); running apps; system audio;
 hardware inputs; Junctions; captions as written with a line between
@@ -1369,7 +1369,7 @@ the Bus (else the free ones from the first free one), shown as
 what the boards use: `JButton` `flat`, `JPicker` icons and search icon, a
 `down` state in `JCheckRow`, `JLogo`.
 
-As built (2026-12-12, owner: "делай A′ до v1", as Loopback; on by
+As built (2026-12-12, owner: "делай A′ до v1"; on by
 default since 2026-12-13): with `jack_ports` (Settings → Recording apps,
 `junc config jack-ports`; only `false` is written) every Junction (not
 Cable) also has a JACK port. The window offers JACK apps neither under
@@ -2815,7 +2815,7 @@ Scripts: `bench/spikes/`. All ran in an isolated instance on the owner's M1.
 
 | ID | Result | Consequence |
 | --- | --- | --- |
-| S1 | **Fallback taken.** `Audio/Duplex` is listed by PulseAudio as both sink and source and by JACK, but WirePlumber does not link recording apps to it: `parecord -d`, `pw-record --target` and the default source all fall back to another source. `Audio/Source/Virtual` is linked in all three cases. Playback into Duplex/Internal nodes is linked. | A Junction is two nodes: `junc.<slug>` (`Audio/Source/Virtual`, what apps record; Inputs are linked into its input ports) and `junc.<slug>.sink` (`Audio/Sink`, what apps can play into, F1/F16 output) whose monitor feeds the source. Owner chose Loopback-like behaviour: both nodes always (2026-11-25). |
+| S1 | **Fallback taken.** `Audio/Duplex` is listed by PulseAudio as both sink and source and by JACK, but WirePlumber does not link recording apps to it: `parecord -d`, `pw-record --target` and the default source all fall back to another source. `Audio/Source/Virtual` is linked in all three cases. Playback into Duplex/Internal nodes is linked. | A Junction is two nodes: `junc.<slug>` (`Audio/Source/Virtual`, what apps record; Inputs are linked into its input ports) and `junc.<slug>.sink` (`Audio/Sink`, what apps can play into, F1/F16 output) whose monitor feeds the source. Owner chose both nodes always (2026-11-25). |
 | S2 | `Audio/Duplex/Internal` is hidden from PulseAudio and `wpctl` device lists but linkable; `Audio/Sink/Internal` still shows in `wpctl`; `node.hidden`/`node.virtual` hide nothing. JACK lists every node's ports. | Gain nodes use `Audio/Duplex/Internal`. They are visible in JACK patchbays, like PipeWire's own filter-chain nodes. |
 | S3 | **Pass.** A link created through the link factory with `object.linger=true` and `junc.*` props stays after its creator exits, with all props in the registry; without linger it disappears. Prop values containing `:` or `>` must be quoted in SPA-JSON. | Ownership tags on links as designed (§3.2). |
 | S4 | **Pass.** pw-cat → gain node → Junction → recorder is bit-exact at 100 % and exactly ×0.5 at 50 % (144 k frames, max error 0). | No direct-link fallback needed. |

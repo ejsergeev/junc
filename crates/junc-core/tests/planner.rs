@@ -648,7 +648,7 @@ fn jack_port(b: &MockBackend) -> Option<(u32, String, bool)> {
     })
 }
 
-/// Owner, 2026-12-12 ("as Loopback"), on by default since 2026-12-13:
+/// Owner, 2026-12-12, on by default since 2026-12-13:
 /// with `jack_ports`, each Junction
 /// (not a Cable) gets a loopback JACK apps take for a sound card; off,
 /// it goes, capture node and all. A rename waits while REAPER uses it.

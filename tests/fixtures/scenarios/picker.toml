@@ -1,7 +1,6 @@
 # GUI scenario: design board 7, "Add Input picker" — "+" on Inputs or
 # Ctrl+N: "Select application…", running apps, system audio, hardware
-# inputs and the other Junctions, in Loopback's order (owner,
-# 2026-12-12); what the Junction takes already says "added".
+# inputs and the other Junctions (owner, 2026-12-12); what the Junction takes already says "added".
 board = 7
 title = "Add Input picker"
 base = "default"

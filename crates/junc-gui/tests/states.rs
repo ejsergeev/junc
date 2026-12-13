@@ -1698,7 +1698,7 @@ fn open_options_hold_the_canvas_still() {
     assert!(card() < before - 1.0, "the wheel scrolls once they close");
 }
 
-/// Owner, 2026-12-12: the Add Input picker as Loopback's menu. "Select
+/// Owner, 2026-12-12: the Add Input picker's menu. "Select
 /// application…" first, then the running apps (Telegram runs silent),
 /// system audio, hardware inputs, Junctions; Chrome, not running, waits
 /// behind the first row. Esc there goes back to the groups, Esc again

@@ -13,7 +13,7 @@ use junc_core::model::Match;
 use junc_ipc::view::{Candidate, Describe};
 use std::collections::BTreeSet;
 
-/// The picker's groups, in Loopback's order (owner, 2026-12-12): the way
+/// The picker's groups, in their order (owner, 2026-12-12): the way
 /// to every app, running apps, then what the system plays, the devices
 /// and the virtual ones.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -29,8 +29,8 @@ pub enum Group {
     /// Other Junctions and Cables.
     Junctions,
     /// The launcher's apps that do not run now: an Input on one takes it
-    /// when it plays (owner, 2026-12-12, as Loopback offers every
-    /// installed app). Shown behind "Select application…" and in a search.
+    /// when it plays (owner, 2026-12-12). Shown behind "Select
+    /// application…" and in a search.
     Installed,
     /// Output devices (Add Listen output).
     Outputs,

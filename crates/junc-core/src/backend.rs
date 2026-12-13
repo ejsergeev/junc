@@ -113,7 +113,7 @@ pub fn channel_positions(n: u8) -> Vec<String> {
     }
 }
 
-/// A Junction's JACK port (`jack_ports`, owner 2026-12-12, "as Loopback").
+/// A Junction's JACK port (`jack_ports`, owner 2026-12-12).
 ///
 /// JACK apps such as REAPER connect only ports marked physical, and
 /// PipeWire marks a node's ports physical (`node.physical`) only when they

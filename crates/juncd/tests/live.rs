@@ -853,7 +853,7 @@ fn jack_physical_outputs() -> Vec<String> {
         .collect()
 }
 
-/// Owner, 2026-12-12 ("as Loopback"): with `jack_ports` a Junction shows
+/// Owner, 2026-12-12: with `jack_ports` a Junction shows
 /// to JACK apps as a sound card's capture ports, which REAPER connects by
 /// itself; a juncd restart keeps the same port (pipewire-pulse holds it);
 /// off, it goes.

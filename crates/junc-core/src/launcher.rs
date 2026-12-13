@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The apps in the app launcher (`.desktop` entries), so an app can be
-//! picked before it plays, as Loopback offers every installed app (owner,
-//! 2026-12-12).
+//! picked before it plays (owner, 2026-12-12).
 //!
 //! An entry's `Exec` is not always the executable PipeWire reports: Chrome's
 //! entry runs `google-chrome-stable`, its stream says binary `chrome` and

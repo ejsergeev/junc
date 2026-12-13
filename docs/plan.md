@@ -120,7 +120,7 @@ checks green in CI (x86_64 + aarch64) and on the owner's laptop.
 - [x] **A2** [auto] Spikes S1–S5 and S8 (`architecture.md` §12), each
   ending in a note and, if needed, a design change. Req: F1, F7, F11, F17,
   F20. Acceptance: every spike has a recorded pass or chosen fallback.
-  Done 2026-11-25: S2–S5, S8 pass; S1 took the two-node fallback (owner: always source + sink, like Loopback). Results in architecture §12.1; scripts in `bench/spikes/`.
+  Done 2026-11-25: S2–S5, S8 pass; S1 took the two-node fallback (owner: always source + sink). Results in architecture §12.1; scripts in `bench/spikes/`.
 - [x] **A3** [auto] `junc-core` model + config: TOML load/save with
   `toml_edit`, schema v1 types, JSON Schema generation (generated file in
   its own commit), validator with file/line/column diagnostics and
@@ -830,7 +830,7 @@ decisions log once the owner answers.
 | 2026-11-25 | Split packages `junc` (daemon, CLI, skill) and `junc-gui`; Omarchy's install entry installs `junc-gui`; no `junc-bin` | owner |
 | 2026-11-25 | The language picker lists the 46 v1 languages; the four RTL languages are added when RTL ships | owner |
 | 2026-11-25 | The Junction node class follows spike S1 without another owner decision, unless S1 ends in the two-node fallback | owner |
-| 2026-11-25 | Spike S1 ended in the two-node fallback; every Junction is always both a source (`Audio/Source/Virtual`) and a sink (`Audio/Sink`), like a Loopback device | owner |
+| 2026-11-25 | Spike S1 ended in the two-node fallback; every Junction is always both a source (`Audio/Source/Virtual`) and a sink (`Audio/Sink`), as a virtual device on macOS | owner |
 | 2026-11-25 | Public repository `ejsergeev/junc` on GitHub | owner |
 | 2026-11-25 | The developer merges a PR once its CI is green, by fast-forwarding `main` (no GitHub merge commits, so every commit keeps the owner as author and committer); the owner reviews at will and signs off stages and releases | owner |
 | 2026-11-25 | Alpha go: tag `v0.1.0-alpha` | owner |
@@ -868,11 +868,11 @@ decisions log once the owner answers.
 | 2026-12-08 | V4: the owner listened before the last two fixes (menu and Settings focus return) were heard; those checked by the silent walk only; V4 accepted (owner) | owner, developer |
 | 2026-12-08 | V4: "50 50 percent" on sliders stays (Orca's own slider phrase) | developer |
 | 2026-12-11 | `blocking` held at 1.6.2 in `Cargo.lock` (Slint maintainer's advice on slint-ui/slint#15234): 1.7.0 wakes an idle window's `blocking-1` at 2 Hz; back to the latest once smol-rs/blocking#84 is released | developer |
-| 2026-12-12 | Add Input and the Cable pickers offer the app launcher's apps that are not playing ("Installed apps"), as Loopback offers every installed app; an Input on one matches its stream by any name of the launcher entry, with no new config key | owner |
+| 2026-12-12 | Add Input and the Cable pickers offer the app launcher's apps that are not playing ("Installed apps"); an Input on one matches its stream by any name of the launcher entry, with no new config key | owner |
 | 2026-12-12 | JACK DAWs (REAPER) list only physical capture ports. Marking a Junction physical (`node.physical`) was tried and dropped: PipeWire marks the Junction source's input ports, never its capture (monitor) ports, so JACK apps would connect their outputs into Junctions. Until something better, link by hand (`pw-link`) | owner |
 | 2026-12-12 | Before v1 after all (owner: "делай до v1"): JUNC holds links into a JACK app's inputs. A JACK app counts as a recording app for `mic_for` and `cable.to`; juncd links the Junction into the inputs `inputs = [5, 6]` names (default: its first ones) instead of setting `target.object`, which WirePlumber ignores for JACK clients. The window picks the first inputs nothing else links into and shows them ("Inputs 5–6"); D-Bus API 1.3 | owner |
-| 2026-12-12 | The pickers follow Loopback's menu: "Select application…" (every launcher app) first, then running apps (playing, or a launcher app's process running), system audio, hardware inputs, Junctions; captions as written, a line between groups; the Cable picker's "Only apps that are playing…" note goes | owner |
-| 2026-12-12 | A′ before v1 (owner: "да, делай A′ до v1", as Loopback): Settings → Recording apps → "Show Junctions to JACK apps" (`jack_ports`, off by default, `junc config jack-ports`). juncd keeps a pipewire-pulse loopback per Junction whose output ports are marked physical, `JUNC <name>`; REAPER and Ardour list it after the cards. `mic_for` with `inputs` stays for pinned inputs | owner |
-| 2026-12-13 | JACK apps as on a Mac (owner, after comparing Loopback, BlackHole, VB-Cable, qpwgraph: every DAW picks a virtual device itself, none is patched into a DAW): `jack_ports` on by default (F1: a Junction is a device for JACK too); the window no longer offers JACK apps under Microphone for apps or as a Cable target, and names the input to pick instead ("REAPER: pick “JUNC Zoom” as a track input."). Pinning inputs (`inputs`) stays in the config and CLI | owner |
+| 2026-12-12 | The pickers' menu: "Select application…" (every launcher app) first, then running apps (playing, or a launcher app's process running), system audio, hardware inputs, Junctions; captions as written, a line between groups; the Cable picker's "Only apps that are playing…" note goes | owner |
+| 2026-12-12 | A′ before v1 (owner: "да, делай A′ до v1"): Settings → Recording apps → "Show Junctions to JACK apps" (`jack_ports`, off by default, `junc config jack-ports`). juncd keeps a pipewire-pulse loopback per Junction whose output ports are marked physical, `JUNC <name>`; REAPER and Ardour list it after the cards. `mic_for` with `inputs` stays for pinned inputs | owner |
+| 2026-12-13 | JACK apps as on a Mac (owner, after comparing virtual audio devices on macOS and Windows and Linux patchbays: every DAW picks a virtual device itself, none is patched into a DAW): `jack_ports` on by default (F1: a Junction is a device for JACK too); the window no longer offers JACK apps under Microphone for apps or as a Cable target, and names the input to pick instead ("REAPER: pick “JUNC Zoom” as a track input."). Pinning inputs (`inputs`) stays in the config and CLI | owner |
 | 2026-12-12 | Settings' greyed "Default sample rate" row goes for v1: juncd has no default rate and nothing set it; Junctions follow PipeWire's rate unless their config sets `rate` | owner |
 | 2026-12-12 | JUNC's icon follows Omarchy 4.6's icon sets instead of being redrawn by the GUI: templates for papercraft and arcade, added by `junc omarchy install`; the GUI stops drawing where Omarchy's set draws JUNC (or is original) and draws on otherwise; templates go upstream in V11 | owner |

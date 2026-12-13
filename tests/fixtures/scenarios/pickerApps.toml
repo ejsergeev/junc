@@ -1,5 +1,5 @@
-# GUI scenario: "Select application…" in the Add Input picker, as
-# Loopback's (owner, 2026-12-12): every app in the launcher by name, the
+# GUI scenario: "Select application…" in the Add Input picker (owner,
+# 2026-12-12): every app in the launcher by name, the
 # playing and running ones too; picking one adds an Input that takes it
 # when it plays. ← or Esc goes back to the groups.
 board = 7

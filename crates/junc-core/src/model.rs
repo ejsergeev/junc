@@ -35,7 +35,7 @@ pub struct Config {
     pub schema: u32,
     /// Show every Junction to JACK apps (REAPER, Ardour) as a hardware
     /// input: a `JUNC <name>` capture port they list and connect like a
-    /// sound card's. Needs pipewire-pulse. On by default, as a Loopback
+    /// sound card's. Needs pipewire-pulse. On by default, as a virtual
     /// device is in every app (owner, 2026-12-13); only `false` is written.
     #[serde(default = "yes", skip_serializing_if = "is_true")]
     pub jack_ports: bool,

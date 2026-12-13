@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The launcher's apps that run now, playing or not, for the pickers'
-//! Running apps, as Loopback lists running applications (owner,
-//! 2026-12-12).
+//! Running apps (owner, 2026-12-12).
 //!
 //! A process is the user's when they own its `/proc` entry; its executable
 //! is the app's when its name is one of the entry's names (`foot`), or
