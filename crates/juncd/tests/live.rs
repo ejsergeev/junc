@@ -2473,6 +2473,10 @@ fn turning_off_or_removing_an_input_does_not_pause_the_app() {
     );
     std::thread::sleep(Duration::from_millis(1000));
     assert_eq!(paused(), 0, "removing the Input paused the app");
+    // Each link was asked to go once (a draining node used to repeat the
+    // destroys left on every round).
+    let text = read(&log);
+    assert!(!text.contains("action failed"), "{text}");
 
     // Control: a sink the app plays into, pulled out from under it.
     let module = sh_ok(
@@ -2484,10 +2488,14 @@ fn turning_off_or_removing_an_input_does_not_pause_the_app() {
             "channels=2",
         ],
     );
+    // Its ports come a moment after the node.
     assert!(
         wait_for(&rx, &mut g, Duration::from_secs(5), |g| g
             .node_by_name("np_pulled")
-            .is_some())
+            .is_some_and(|n| g
+                .ports
+                .values()
+                .any(|p| p.node == n.id && p.name == "playback_FL")))
         .is_some()
     );
     sh_ok("pw-link", &["np-player:output_FL", "np_pulled:playback_FL"]);
@@ -2502,6 +2510,114 @@ fn turning_off_or_removing_an_input_does_not_pause_the_app() {
         "control: WirePlumber did not pause the player for a sink pulled out \
          (is its linking.pause-playback there?)"
     );
+    drop(d);
+    clean(&dir, &rx, &mut g);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Restarts only this session's WirePlumber, as `systemctl --user restart
+/// wireplumber` does on a desktop (the fix for Asahi's silent speakers).
+fn restart_wireplumber() {
+    let runtime = std::env::var("XDG_RUNTIME_DIR").expect("runtime dir");
+    let ours = |pid: &str| {
+        std::fs::read(format!("/proc/{pid}/environ"))
+            .unwrap_or_default()
+            .split(|b| *b == 0)
+            .any(|kv| kv == format!("XDG_RUNTIME_DIR={runtime}").as_bytes())
+    };
+    let pids = sh_ok("pgrep", &["-x", "wireplumber"]);
+    let pid = pids
+        .lines()
+        .find(|p| ours(p))
+        .expect("this session's WirePlumber")
+        .to_owned();
+    sh_ok("kill", &[&pid]);
+    let end = Instant::now() + Duration::from_secs(5);
+    while std::path::Path::new(&format!("/proc/{pid}")).exists() && Instant::now() < end {
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    let log = std::env::var("LOGDIR").map_or_else(
+        |_| std::fs::File::create("/dev/null"),
+        |d| std::fs::File::create(format!("{d}/wireplumber-restarted.log")),
+    );
+    // It outlives the test, as the session's WirePlumber; pw-session.sh
+    // stops it with the rest.
+    #[allow(clippy::zombie_processes)]
+    let child = Command::new("wireplumber")
+        .stdout(Stdio::null())
+        .stderr(log.expect("log"))
+        .spawn()
+        .expect("wireplumber");
+    // pw-session.sh stops what its pid file lists.
+    let pids = std::path::Path::new(&runtime).join("pw-session.pids");
+    let mut list = read(&pids);
+    list.push_str(&format!("{}\n", child.id()));
+    std::fs::write(&pids, list).expect("pid file");
+}
+
+/// WirePlumber reconfigures every stream's ports when it starts: the ports
+/// come back under the same ids, without their links. JUNC links them again
+/// at once and raises no "link removed by another tool" notice (restarting
+/// WirePlumber left the browser out of its Junction; owner, 2026-12-13).
+#[test]
+fn a_wireplumber_restart_is_not_taken_for_the_user_unlinking() {
+    if !enabled() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("juncd-wprestart-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("tmp dir");
+    let config = "schema = 1\n[[junction]]\nid = \"wr\"\nname = \"WP Restart\"\n\
+                  [[junction.input]]\nid = \"app\"\nmatch = { app = \"wr-app\" }\n\
+                  [[junction.input]]\nid = \"mic\"\nmatch = { device = \"fake.hwin\" }\n";
+    let (d, log) = run_juncd(&dir, "wr", config);
+    let (tx, rx) = channel();
+    let _observer = PwBackend::spawn(move |e| {
+        let _ = tx.send(e);
+    })
+    .expect("observer");
+    let mut g = Graph::default();
+    let audio = dir.join("wr.raw");
+    let bytes: Vec<u8> = noise(RATE * 60)
+        .iter()
+        .flat_map(|s| s.to_le_bytes())
+        .collect();
+    std::fs::write(&audio, bytes).expect("audio");
+    let _app = pw_cat("--playback", "wr-app", &audio);
+    let routed = |g: &Graph| {
+        let refs: Vec<&str> = g
+            .links
+            .values()
+            .filter(|l| l.props.get("junc.junction") == Some("wr"))
+            .filter_map(|l| l.props.get("junc.ref"))
+            .collect();
+        ["in/app/1->1", "in/app/2->2", "in/mic/1->1", "in/mic/1->2"]
+            .iter()
+            .all(|r| refs.contains(r))
+    };
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(10), routed).is_some(),
+        "{}",
+        read(&log)
+    );
+    std::thread::sleep(Duration::from_millis(500));
+
+    let t = Instant::now();
+    restart_wireplumber();
+    // The links go while WirePlumber starts, then come back.
+    assert!(
+        wait_for(&rx, &mut g, Duration::from_secs(10), |g| !routed(g)).is_some(),
+        "the restart took no link away: the test shows nothing"
+    );
+    let back = wait_for(&rx, &mut g, Duration::from_secs(10), routed)
+        .unwrap_or_else(|| panic!("not linked again\n{}", read(&log)));
+    eprintln!(
+        "WirePlumber restart: JUNC links back {:.0} ms after the restart began",
+        back.duration_since(t).as_secs_f64() * 1000.0
+    );
+    std::thread::sleep(Duration::from_millis(1500));
+    assert!(routed(&g), "{}", read(&log));
+    let text = read(&log);
+    assert!(!text.contains("link_overridden"), "{text}");
     drop(d);
     clean(&dir, &rx, &mut g);
     let _ = std::fs::remove_dir_all(&dir);
