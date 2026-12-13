@@ -12,8 +12,13 @@ use std::collections::BTreeMap;
 
 /// Object properties as strings (PipeWire properties are strings; `pw-dump`
 /// turns some into JSON numbers and booleans, which are converted back).
+///
+/// Shared, copied on write: the backend sends a whole graph on every
+/// change, and copying every property of every object each time made
+/// juncd's heap peak (and its PSS) grow with the number of objects
+/// (heaptrack, 2026-12-13).
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Props(BTreeMap<String, String>);
+pub struct Props(std::sync::Arc<BTreeMap<String, String>>);
 
 impl Props {
     /// Value of a property.
@@ -33,12 +38,19 @@ impl Props {
 
     /// Sets a property.
     pub fn set(&mut self, key: impl Into<String>, value: impl Into<String>) {
-        self.0.insert(key.into(), value.into());
+        let (key, value) = (key.into(), value.into());
+        // The same value again (a node's full props come with every info
+        // change) copies nothing a snapshot shares.
+        if self.0.get(&key) != Some(&value) {
+            std::sync::Arc::make_mut(&mut self.0).insert(key, value);
+        }
     }
 
     /// Removes `key`.
     pub fn remove(&mut self, key: &str) {
-        self.0.remove(key);
+        if self.0.contains_key(key) {
+            std::sync::Arc::make_mut(&mut self.0).remove(key);
+        }
     }
 
     /// All properties.
@@ -64,11 +76,11 @@ impl Props {
 
 impl<K: Into<String>, V: Into<String>> FromIterator<(K, V)> for Props {
     fn from_iter<I: IntoIterator<Item = (K, V)>>(iter: I) -> Self {
-        Self(
+        Self(std::sync::Arc::new(
             iter.into_iter()
                 .map(|(k, v)| (k.into(), v.into()))
                 .collect(),
-        )
+        ))
     }
 }
 
