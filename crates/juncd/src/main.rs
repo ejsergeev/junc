@@ -69,7 +69,7 @@ enum Msg {
 /// How long after the routing is in place juncd makes the Junctions' JACK
 /// ports: pipewire-pulse loading ten modules at once slowed the restore it
 /// followed (CI bench, 2026-12-13), and a DAW is restarted for them anyway.
-const JACK_DELAY: std::time::Duration = std::time::Duration::from_secs(1);
+const JACK_DELAY: std::time::Duration = std::time::Duration::from_millis(250);
 
 /// Daemon state that is not user intent.
 #[derive(Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]

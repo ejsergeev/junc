@@ -711,10 +711,12 @@ fn apply(
         }
         Action::CreateJackPort(spec) => {
             let mut s = st.borrow_mut();
+            // One there already, perhaps before its props are in (the plan
+            // does not know it yet): never a second module.
             let seen = s.graph.nodes.values().any(|n| n.name() == spec.name);
             let now = std::time::Instant::now();
-            if !seen
-                && s.jack_requested
+            if seen
+                || s.jack_requested
                     .get(&spec.name)
                     .is_some_and(|t| now.duration_since(*t) < JACK_PORT_WAIT)
             {
@@ -760,41 +762,54 @@ fn apply(
 const JACK_PORT_WAIT: std::time::Duration = std::time::Duration::from_secs(5);
 
 /// Asks pipewire-pulse for a Junction's JACK port (`pactl load-module
-/// module-loopback`), without waiting: the PipeWire loop keeps running,
-/// and the port's nodes arrive in a later snapshot. A failure is logged.
+/// module-loopback`), without waiting: one worker thread runs pactl for
+/// each port in turn (ten at once, each with its own thread, showed in
+/// juncd's memory and CPU right after a restore), and the port's nodes
+/// arrive in a later snapshot.
 ///
 /// It is on by default: without pipewire-pulse (or pactl) it is said once,
 /// not every few seconds.
+/// A JACK port for the worker: its name and pactl's arguments.
+type JackJob = (String, Vec<String>);
+
 fn load_jack_port(spec: &junc_core::backend::JackPortSpec) -> Result<(), String> {
-    static WARNED: AtomicBool = AtomicBool::new(false);
-    let child = match std::process::Command::new("pactl")
-        .args(spec.pulse_args())
-        .stdin(std::process::Stdio::null())
-        .stdout(std::process::Stdio::null())
-        .stderr(std::process::Stdio::piped())
-        .spawn()
-    {
-        Ok(c) => c,
-        Err(_) if WARNED.swap(true, Ordering::SeqCst) => return Ok(()),
-        Err(e) => {
-            return Err(format!(
-                "no JACK ports for Junctions: cannot run pactl (install pipewire-pulse): {e}"
-            ));
-        }
-    };
-    let name = spec.name.clone();
-    std::thread::spawn(move || {
-        if let Ok(out) = child.wait_with_output()
-            && !out.status.success()
-            && !WARNED.swap(true, Ordering::SeqCst)
-        {
-            eprintln!(
-                "junc-pw: no JACK port for {name}, pipewire-pulse said: {}",
-                String::from_utf8_lossy(&out.stderr).trim()
-            );
-        }
+    static WORKER: std::sync::OnceLock<std::sync::Mutex<std::sync::mpsc::Sender<JackJob>>> =
+        std::sync::OnceLock::new();
+    let tx = WORKER.get_or_init(|| {
+        let (tx, rx) = std::sync::mpsc::channel::<JackJob>();
+        std::thread::Builder::new()
+            .name("junc-jack-ports".into())
+            .spawn(move || {
+                let mut warned = false;
+                for (name, args) in rx {
+                    let out = std::process::Command::new("pactl")
+                        .args(&args)
+                        .stdin(std::process::Stdio::null())
+                        .stdout(std::process::Stdio::null())
+                        .stderr(std::process::Stdio::piped())
+                        .output();
+                    let why = match out {
+                        Ok(o) if o.status.success() => continue,
+                        Ok(o) => format!(
+                            "pipewire-pulse said: {}",
+                            String::from_utf8_lossy(&o.stderr).trim()
+                        ),
+                        Err(e) => format!("cannot run pactl (install pipewire-pulse): {e}"),
+                    };
+                    if !warned {
+                        warned = true;
+                        eprintln!("junc-pw: no JACK port for {name}, {why}");
+                    }
+                }
+            })
+            .map(|_| ())
+            .unwrap_or_else(|e| eprintln!("junc-pw: no JACK port worker: {e}"));
+        std::sync::Mutex::new(tx)
     });
-    Ok(())
+    tx.lock()
+        .map_err(|_| "JACK port worker lock".to_owned())?
+        .send((spec.name.clone(), spec.pulse_args()))
+        .map_err(|_| "the JACK port worker stopped".to_owned())
 }
 
 /// `Props` with `channelVolumes` = `gain` on every channel, serialized.
