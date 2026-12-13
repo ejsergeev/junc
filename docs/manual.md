@@ -356,6 +356,20 @@ fix for anything wrong.
   connections: restart it). A reboot also fixes it. If it happens after
   every sleep, report it to Asahi Linux.
 
+- **Apple Silicon: the built-in speakers stop when an app starts playing
+  into a Junction.** The app plays on the speakers at one sample rate (a
+  44.1 kHz video), and the Junction runs at another (48 kHz, with the
+  microphone and a recording app). When JUNC adds the app to the Junction,
+  PipeWire must switch the playing speakers to one rate for both, and the
+  Asahi speaker driver fails: `journalctl --user -u pipewire` shows
+  `set_hw_params: File descriptor in bad state` for `RawSpeakers` and then
+  `hw:AppleJ293,1p` errors. This is still being investigated. To get the
+  sound back, run the two commands above. A single rate for the whole system
+  should avoid it, since then nothing has to switch (not confirmed yet): put
+  `context.properties = { default.clock.allowed-rates = [ 48000 ] }` in
+  `~/.config/pipewire/pipewire.conf.d/10-rate.conf` and run
+  `systemctl --user restart pipewire`.
+
 Logs: `journalctl --user -u juncd`, or Settings → Open logs.
 
 To report a bug, **Copy bug report…** in Settings (or `junc doctor

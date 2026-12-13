@@ -382,6 +382,12 @@ Known limitations right now:
   sleep, with or without JUNC. The kernel locks them when the speaker
   protection daemon misses its deadline on resume. The
   [manual](docs/manual.md) has the fix.
+- Apple Silicon (Asahi Linux): the built-in speakers can stop when JUNC
+  adds an app that plays on them to a Junction running at another sample
+  rate (a 44.1 kHz video while the microphone runs at 48 kHz). PipeWire
+  must switch the playing speakers to the Junction's rate, and the Asahi
+  speaker driver fails. Under investigation; the
+  [manual](docs/manual.md) has the fix and a likely way to avoid it.
 - A DAW under JACK numbers a Junction's input after the sound cards'
   (`JUNC <name>`), so the numbers move when a card or Junction comes or
   goes; pick the input again on the track.
