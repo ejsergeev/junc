@@ -4,32 +4,105 @@
   ],
   "actions": [
     {
-      "op": "destroy_node",
-      "node": "junc.line",
-      "junction": "line"
+      "op": "destroy_link",
+      "from": "alsa_input.platform-snd_aloop.0.analog-stereo:2",
+      "to": "junc.line.in.aloop:2",
+      "junction": "line",
+      "ref": "in/aloop/2->2"
     },
     {
-      "op": "destroy_node",
-      "node": "junc.line.in.aloop",
-      "junction": "line"
+      "op": "destroy_link",
+      "from": "alsa_input.platform-snd_aloop.0.analog-stereo:1",
+      "to": "junc.line.in.aloop:1",
+      "junction": "line",
+      "ref": "in/aloop/1->1"
     },
     {
-      "op": "destroy_node",
-      "node": "junc.line.in.spotify",
-      "junction": "line"
+      "op": "destroy_link",
+      "from": "junc.line:1",
+      "to": "junc.line.listen.out:1",
+      "junction": "line",
+      "ref": "listen/out/bus/1"
     },
     {
-      "op": "destroy_node",
-      "node": "junc.line.listen.out",
-      "junction": "line"
+      "op": "destroy_link",
+      "from": "junc.line:2",
+      "to": "junc.line.listen.out:2",
+      "junction": "line",
+      "ref": "listen/out/bus/2"
     },
     {
-      "op": "destroy_node",
-      "node": "junc.line.sink",
-      "junction": "line"
+      "op": "destroy_link",
+      "from": "junc.line.sink:1",
+      "to": "junc.line:1",
+      "junction": "line",
+      "ref": "sink/1"
+    },
+    {
+      "op": "destroy_link",
+      "from": "junc.line.sink:2",
+      "to": "junc.line:2",
+      "junction": "line",
+      "ref": "sink/2"
+    },
+    {
+      "op": "destroy_link",
+      "from": "junc.line.in.aloop:1",
+      "to": "junc.line:1",
+      "junction": "line",
+      "ref": "gain/aloop/1"
+    },
+    {
+      "op": "destroy_link",
+      "from": "junc.line.in.aloop:2",
+      "to": "junc.line:2",
+      "junction": "line",
+      "ref": "gain/aloop/2"
+    },
+    {
+      "op": "destroy_link",
+      "from": "junc.line.in.spotify:1",
+      "to": "junc.line:1",
+      "junction": "line",
+      "ref": "gain/spotify/1"
+    },
+    {
+      "op": "destroy_link",
+      "from": "junc.line.in.spotify:2",
+      "to": "junc.line:2",
+      "junction": "line",
+      "ref": "gain/spotify/2"
+    },
+    {
+      "op": "destroy_link",
+      "from": "junc.line.listen.out:1",
+      "to": "alsa_output.platform-snd_aloop.0.analog-stereo:1",
+      "junction": "line",
+      "ref": "listen/out/1->1"
+    },
+    {
+      "op": "destroy_link",
+      "from": "junc.line.listen.out:2",
+      "to": "alsa_output.platform-snd_aloop.0.analog-stereo:2",
+      "junction": "line",
+      "ref": "listen/out/2->2"
+    },
+    {
+      "op": "destroy_link",
+      "from": "junc.line:1",
+      "to": "junc.line.jack.in:1",
+      "junction": "line",
+      "ref": "jack/1"
+    },
+    {
+      "op": "destroy_link",
+      "from": "junc.line:2",
+      "to": "junc.line.jack.in:2",
+      "junction": "line",
+      "ref": "jack/2"
     }
   ],
-  "complete": true,
+  "complete": false,
   "deferred": [],
   "junctions": []
 }

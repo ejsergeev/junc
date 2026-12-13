@@ -7,12 +7,29 @@
   ],
   "actions": [
     {
-      "op": "destroy_node",
-      "node": "junc.line.in.spotify",
-      "junction": "line"
+      "op": "destroy_link",
+      "from": "junc.line.in.spotify:1",
+      "to": "junc.line:1",
+      "junction": "line",
+      "ref": "gain/spotify/1"
+    },
+    {
+      "op": "destroy_link",
+      "from": "junc.line.in.spotify:2",
+      "to": "junc.line:2",
+      "junction": "line",
+      "ref": "gain/spotify/2"
+    },
+    {
+      "op": "create_node",
+      "node": "junc.line.in.mon",
+      "media_class": "Audio/Duplex/Internal",
+      "channels": 2,
+      "junction": "line",
+      "role": "input-gain"
     }
   ],
-  "complete": true,
+  "complete": false,
   "deferred": [],
   "junctions": [
     {
