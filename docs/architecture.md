@@ -223,8 +223,13 @@ Junction deleted, a node renewed), the planner removes its links first and
 reports the node as *draining* (`Plan::draining`, `plan::drains`). The next
 round destroys the node once nothing links to it. An Exclusive Input's node
 also waits for WirePlumber's link from the app, which goes once the app's
-`target.object` is cleared. juncd holds back node destroys for 200 ms
-(`DRAIN_DELAY`) after a draining plan. WirePlumber updates its view of the
+`target.object` is cleared. juncd holds back node destroys, and the creates
+that go with them (a renewed node is destroyed and made again under its own
+name), for 200 ms (`DRAIN_DELAY`) after a draining plan, with one wake-up
+pending at a time: each wake-up plans against the last snapshot, and a
+second one before the graph showed the first's changes made the same nodes
+again (62 sinks for one Junction renamed; live test
+`renaming_a_junction_makes_its_sink_again_once`). WirePlumber updates its view of the
 links one round trip after they go; without the hold, removing an Input still
 paused the player one time in three (live test
 `turning_off_or_removing_an_input_does_not_pause_the_app`, with WirePlumber
