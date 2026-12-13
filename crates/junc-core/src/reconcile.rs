@@ -114,15 +114,28 @@ struct Seen {
     input: End,
 }
 
-/// One end of a link: its node, by [`node_key`], and its port's id. An app
-/// that quits takes its ports away one by one, each with its links, and its
-/// node after them (a JACK client such as REAPER does): a link gone with its
-/// port is the app leaving, not another tool's choice.
-type End = (NodeKey, u32);
+/// One end of a link: its node, by [`node_key`], and its port, by id and
+/// `object.serial`. An app that quits takes its ports away one by one, each
+/// with its links, and its node after them (a JACK client such as REAPER
+/// does): a link gone with its port is the app leaving, not another tool's
+/// choice. So is a port made again under the same id: WirePlumber
+/// reconfigures every stream's ports when it starts, and their links go
+/// (restarting it to bring back Asahi's speakers held every JUNC link of a
+/// playing app; owner, 2026-12-13).
+type End = (NodeKey, (u32, Option<u32>));
 
-/// The end `e` names is still in the graph: its node and its port on it.
+/// The end `e` names is still in the graph: its node and the same port on it.
 fn end_present(graph: &Graph, e: End) -> bool {
-    present(graph, e.0) && graph.ports.get(&e.1).is_some_and(|p| p.node == e.0.0)
+    let (node, (port, serial)) = e;
+    present(graph, node)
+        && graph
+            .ports
+            .get(&port)
+            .is_some_and(|p| p.node == node.0 && p.serial == serial)
+}
+
+fn port_key(graph: &Graph, port: u32) -> (u32, Option<u32>) {
+    (port, graph.ports.get(&port).and_then(|p| p.serial))
 }
 
 /// A node's id with its `object.serial`: the same id with another serial is
@@ -235,8 +248,11 @@ impl Reconciler {
                         serial: l.props.number("object.serial"),
                         junction: l.props.get("junc.junction")?.to_owned(),
                         reference: l.props.get("junc.ref")?.to_owned(),
-                        output: (node_key(graph, l.output_node), l.output_port),
-                        input: (node_key(graph, l.input_node), l.input_port),
+                        output: (
+                            node_key(graph, l.output_node),
+                            port_key(graph, l.output_port),
+                        ),
+                        input: (node_key(graph, l.input_node), port_key(graph, l.input_port)),
                     },
                 ))
             })
@@ -325,12 +341,19 @@ impl Reconciler {
         });
 
         let p = plan(config, graph, &self.held());
-        for a in &p.actions {
-            if let Action::DestroyLink { link } = a {
-                self.destroying.insert(*link);
-            }
-        }
-        let mut actions = p.actions.clone();
+        // A link asked to go once is not asked again while it is still on
+        // its way out: when a node drains, every link that goes plans
+        // another round, and each round named all the links left (14 000
+        // failed destroys for one Junction deleted; owner, 2026-12-13).
+        let mut actions: Vec<Action> = p
+            .actions
+            .iter()
+            .filter(|a| match a {
+                Action::DestroyLink { link } => self.destroying.insert(*link),
+                _ => true,
+            })
+            .cloned()
+            .collect();
         actions.extend(self.track_targets(config, graph, &p.actions));
         actions.extend(self.track_volumes(config, graph));
         let (profile_actions, new_config) = self.track_profiles(config, graph, &mut notices);

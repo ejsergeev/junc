@@ -406,6 +406,7 @@ fn on_global(
                 channel: props.get("audio.channel").map(str::to_owned),
                 monitor: props.flag("port.monitor"),
                 name: props.get("port.name").unwrap_or("").to_owned(),
+                serial: props.number("object.serial"),
             };
             st.borrow_mut().graph.ports.insert(id, port);
         }

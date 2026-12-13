@@ -500,11 +500,34 @@ impl MockBackend {
                         channel: Some(pos.clone()),
                         monitor: monitor && dir == Direction::Out,
                         name: format!("{prefix}_{pos}"),
+                        serial: Some(pid),
                     },
                 );
             }
         }
         id
+    }
+
+    /// Makes a node's ports again under the same ids, as reconfiguring a
+    /// stream does (WirePlumber, when it starts): their links go and each
+    /// port gets a new `object.serial`.
+    pub fn remake_ports(&mut self, node: u32) {
+        let ports: Vec<u32> = self
+            .graph
+            .ports
+            .values()
+            .filter(|p| p.node == node)
+            .map(|p| p.id)
+            .collect();
+        self.graph
+            .links
+            .retain(|_, l| !ports.contains(&l.output_port) && !ports.contains(&l.input_port));
+        for id in ports {
+            let serial = self.id();
+            if let Some(p) = self.graph.ports.get_mut(&id) {
+                p.serial = Some(serial);
+            }
+        }
     }
 
     /// Removes a link as another tool would.

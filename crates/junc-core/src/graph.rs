@@ -230,6 +230,10 @@ pub struct Port {
     pub monitor: bool,
     /// `port.name` (for logs only; never used to find a port).
     pub name: String,
+    /// `object.serial`: a port removed and made again keeps its id but not
+    /// its serial (WirePlumber reconfigures every stream's ports when it
+    /// starts).
+    pub serial: Option<u32>,
 }
 
 /// A link.
@@ -464,6 +468,7 @@ impl Graph {
                             channel: props.get("audio.channel").map(str::to_owned),
                             monitor: props.flag("port.monitor"),
                             name: props.get("port.name").unwrap_or("").to_owned(),
+                            serial: props.number("object.serial"),
                         },
                     );
                 }

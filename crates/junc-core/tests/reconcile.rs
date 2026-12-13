@@ -662,3 +662,60 @@ fn mic_for_sends_the_apps_capture_to_the_junction_and_back() {
         assert_eq!(b.graph().targets.get(s), None, "stream {s} still targeted");
     }
 }
+
+/// A link asked to go is not asked again while it is still there: removing
+/// an Input drains its node link by link, and every snapshot in between
+/// used to repeat all the destroys left (thousands for one Junction).
+#[test]
+fn a_link_asked_to_go_is_not_asked_again() {
+    let (mut b, cfg, mut r) = setup();
+    let mut without = cfg.clone();
+    without.junction[0].input.retain(|i| i.id != "firefox");
+    let destroys = |s: &Step| {
+        s.actions
+            .iter()
+            .filter(|a| matches!(a, Action::DestroyLink { .. }))
+            .count()
+    };
+    let first = r.on_graph(&without, b.graph());
+    assert!(destroys(&first) > 0, "{:?}", first.actions);
+    // The backend has not removed them yet: nothing to repeat.
+    let again = r.on_graph(&without, b.graph());
+    assert_eq!(destroys(&again), 0, "{:?}", again.actions);
+    for a in &first.actions {
+        b.apply(a).expect("apply");
+    }
+    for _ in 0..4 {
+        step(&mut b, &without, &mut r);
+    }
+    assert!(b.graph().node_by_name("junc.zoom.in.firefox").is_none());
+    assert!(r.on_graph(&without, b.graph()).actions.is_empty());
+}
+
+/// WirePlumber reconfigures every stream's ports when it starts: the ports
+/// come back under the same ids with new serials, and their links are gone.
+/// That is not another tool's choice; JUNC links them again, without a
+/// notice (owner, 2026-12-13: restarting WirePlumber held every link).
+#[test]
+fn ports_made_again_are_relinked_without_a_notice() {
+    let (mut b, cfg, mut r) = setup();
+    let firefox: Vec<u32> = junc_core::matcher::resolve(
+        &cfg.junction[0].input[0].matcher,
+        junc_core::matcher::Use::Input,
+        b.graph(),
+    );
+    assert!(!firefox.is_empty());
+    let before = b.graph().links.values().filter(|l| l.is_junc()).count();
+    for &s in &firefox {
+        b.remake_ports(s);
+    }
+    for _ in 0..3 {
+        let s = step(&mut b, &cfg, &mut r);
+        assert!(s.notices.is_empty(), "{:?}", s.notices);
+    }
+    assert!(r.held().is_empty(), "{:?}", r.held());
+    assert_eq!(
+        b.graph().links.values().filter(|l| l.is_junc()).count(),
+        before
+    );
+}
