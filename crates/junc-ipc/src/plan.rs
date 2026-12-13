@@ -75,7 +75,8 @@ pub struct PlanView {
     /// Graph actions of the next step.
     pub actions: Vec<ActionView>,
     /// False when new nodes are created first and their links follow once
-    /// they exist (the actions then show only the first step).
+    /// they exist, or when linked nodes lose their links first and go in a
+    /// later step (the actions then show only the first step).
     pub complete: bool,
     /// Nodes whose new name waits until no app uses them.
     pub deferred: Vec<String>,
@@ -445,7 +446,8 @@ pub fn view(old: &Config, new: &Config, p: &Plan, graph: Option<&Graph>) -> Plan
     PlanView {
         summary,
         actions: p.actions.iter().map(|a| action(a, graph)).collect(),
-        complete: !p.actions.iter().any(|a| matches!(a, Action::CreateNode(_))),
+        complete: p.draining.is_empty()
+            && !p.actions.iter().any(|a| matches!(a, Action::CreateNode(_))),
         deferred: p.deferred.clone(),
         junctions: new
             .junction

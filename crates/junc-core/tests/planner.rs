@@ -33,7 +33,7 @@ fn cfg(toml: &str) -> Config {
 
 /// Plans and applies until nothing is left to do. Returns the rounds taken.
 fn converge(b: &mut MockBackend, c: &Config, held: &Held) -> usize {
-    for round in 1..=5 {
+    for round in 1..=8 {
         let p = plan(c, b.graph(), held);
         if p.is_empty() {
             return round - 1;
@@ -43,7 +43,7 @@ fn converge(b: &mut MockBackend, c: &Config, held: &Held) -> usize {
                 .unwrap_or_else(|e| panic!("round {round}: {a}: {e}"));
         }
     }
-    panic!("did not converge in 5 rounds");
+    panic!("did not converge in 8 rounds");
 }
 
 fn node_id(b: &MockBackend, name: &str) -> u32 {
@@ -210,6 +210,112 @@ fn disabling_keeps_nodes_and_drops_routing() {
 }
 
 #[test]
+fn an_input_turned_off_keeps_its_node_and_links() {
+    // Removing the gain node would make WirePlumber pause the browser, and
+    // relinking clicked on Asahi's speakers: an Input turned off is silenced
+    // (its volume, by the reconciler) and nothing in the graph changes.
+    let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));
+    converge(&mut b, &cfg(ZOOM), &Held::new());
+    let gain = node_id(&b, "junc.zoom.in.firefox");
+    let links = junc_links(&b);
+    let off = cfg(&ZOOM.replace(
+        "match = { binary = \"firefox\" }",
+        "match = { binary = \"firefox\" }\nenabled = false",
+    ));
+    let p = plan(&off, b.graph(), &Held::new());
+    assert!(p.is_empty(), "{:?}", p.actions);
+    assert_eq!(node_id(&b, "junc.zoom.in.firefox"), gain);
+    assert_eq!(junc_links(&b), links);
+    let st = p
+        .status
+        .iter()
+        .find(|s| s.entity == Entity::Input("firefox".into()))
+        .expect("status");
+    assert_eq!(st.status, Status::Disabled);
+}
+
+#[test]
+fn removing_an_input_unlinks_it_before_destroying_its_node() {
+    let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));
+    converge(&mut b, &cfg(ZOOM), &Held::new());
+    let gain = node_id(&b, "junc.zoom.in.firefox");
+    let without = cfg(&ZOOM.replace(
+        "[[junction.input]]\nid = \"firefox\"\nmatch = { binary = \"firefox\" }\n",
+        "",
+    ));
+    // First round: only links go, the node drains.
+    let p = plan(&without, b.graph(), &Held::new());
+    assert_eq!(p.draining, [gain]);
+    assert!(
+        !p.actions
+            .iter()
+            .any(|a| matches!(a, Action::DestroyNode { .. })),
+        "{:?}",
+        p.actions
+    );
+    assert!(
+        p.actions
+            .iter()
+            .any(|a| matches!(a, Action::DestroyLink { .. }))
+    );
+    for a in &p.actions {
+        b.apply(a).expect("apply");
+    }
+    assert!(junc_links(&b).iter().all(|l| l.0 != "Firefox"));
+    // Then, with nothing linked to it, the node itself.
+    let p = plan(&without, b.graph(), &Held::new());
+    assert!(p.draining.is_empty());
+    assert!(p.actions.contains(&Action::DestroyNode { node: gain }));
+    converge(&mut b, &without, &Held::new());
+    assert!(b.graph().node_by_name("junc.zoom.in.firefox").is_none());
+}
+
+#[test]
+fn an_exclusive_input_waits_for_wireplumber_to_let_go() {
+    // WirePlumber's own link from the app (made for `target.object`) also
+    // keeps the gain node until it goes.
+    let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));
+    converge(&mut b, &cfg(ZOOM), &Held::new());
+    let gain = node_id(&b, "junc.zoom.in.firefox");
+    // Two Firefox streams share the name: the first will do.
+    let firefox = b
+        .graph()
+        .nodes
+        .values()
+        .filter(|n| n.name() == "Firefox")
+        .map(|n| n.id)
+        .min()
+        .expect("Firefox");
+    let out = b
+        .graph()
+        .ports_of(firefox, Direction::Out)
+        .next()
+        .expect("port")
+        .id;
+    let inp = b
+        .graph()
+        .ports_of(gain, Direction::In)
+        .next()
+        .expect("port")
+        .id;
+    let wp = b.add_foreign_link(out, inp).expect("link");
+    let without = cfg(&ZOOM.replace(
+        "[[junction.input]]\nid = \"firefox\"\nmatch = { binary = \"firefox\" }\n",
+        "",
+    ));
+    for _ in 0..3 {
+        let p = plan(&without, b.graph(), &Held::new());
+        assert!(!p.actions.contains(&Action::DestroyNode { node: gain }));
+        for a in &p.actions {
+            b.apply(a).expect("apply");
+        }
+    }
+    b.remove_link(wp);
+    converge(&mut b, &without, &Held::new());
+    assert!(b.graph().node_by_name("junc.zoom.in.firefox").is_none());
+}
+
+#[test]
 fn removing_from_config_cleans_up_only_junc_objects() {
     let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));
     let before_nodes = b.graph().nodes.len();
@@ -246,9 +352,9 @@ fn rename_recreates_when_idle_and_waits_while_in_use() {
     let rec = b.add_foreign_link(out, inp).expect("link");
     let renamed = cfg(&ZOOM.replace("Zoom Mic", "Meeting Mic"));
     let p = plan(&renamed, b.graph(), &Held::new());
-    // The source Discord records from waits; the idle sink is recreated
-    // now, the idle JACK port once that is done; gain nodes are not
-    // renamed at all.
+    // The source Discord records from waits; the idle sink is recreated,
+    // its links first (it drains), the idle JACK port once that is done;
+    // gain nodes are not renamed at all.
     assert!(
         !p.actions.contains(&Action::DestroyNode { node: src }),
         "{:?}",
@@ -257,14 +363,14 @@ fn rename_recreates_when_idle_and_waits_while_in_use() {
     assert_eq!(p.deferred, ["junc.zoom"]);
     let sink = node_id(&b, "junc.zoom.sink");
     let jack = node_id(&b, "junc.zoom.jack");
-    assert!(p.actions.contains(&Action::DestroyNode { node: sink }));
+    assert_eq!(p.draining, [sink]);
     assert!(!p.actions.contains(&Action::DestroyNode { node: jack }));
-    assert_eq!(
-        p.actions
+    assert!(
+        !p.actions
             .iter()
-            .filter(|a| matches!(a, Action::DestroyNode { .. }))
-            .count(),
-        1
+            .any(|a| matches!(a, Action::DestroyNode { .. })),
+        "{:?}",
+        p.actions
     );
     // Discord stops; the rename goes through and routing is rebuilt.
     b.remove_link(rec);
@@ -330,7 +436,7 @@ fn nodes_from_before_link_groups_are_renewed_when_idle() {
     let rec = b.add_foreign_link(out, inp).expect("link");
     let p = plan(&zoom, b.graph(), &Held::new());
     assert_eq!(p.deferred, ["junc.zoom"]);
-    assert!(p.actions.contains(&Action::DestroyNode { node: sink }));
+    assert_eq!(p.draining, [sink]);
     assert!(!p.actions.contains(&Action::DestroyNode { node: src }));
     b.remove_link(rec);
     converge(&mut b, &zoom, &Held::new());

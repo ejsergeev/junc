@@ -544,8 +544,11 @@ impl Reconciler {
         let mut want: Vec<(String, u16)> = Vec::new();
         for j in &config.junction {
             want.push((crate::matcher::junction_node_name(&j.id), j.volume));
+            // An Input turned off is silenced, not unlinked (see
+            // `plan::drains`).
             for i in &j.input {
-                want.push((crate::plan::gain_node_name(&j.id, &i.id), i.volume));
+                let v = if i.enabled { i.volume } else { 0 };
+                want.push((crate::plan::gain_node_name(&j.id, &i.id), v));
             }
             for l in &j.listen {
                 want.push((crate::plan::listen_node_name(&j.id, &l.id), l.volume));

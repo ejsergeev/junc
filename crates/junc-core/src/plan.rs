@@ -7,7 +7,7 @@
 //!
 //! Object layout per Junction (§3.2, spike S1): a source `junc.<id>` (the Bus
 //! apps record from), a sink `junc.<id>.sink` whose monitor feeds the source,
-//! one gain node per enabled Input and per enabled Listen output. Gain nodes
+//! one gain node per Input and per Listen output, turned off or not. Gain nodes
 //! are as wide as the Bus: Input channels link straight into the Bus channel
 //! they feed, and the gain node feeds the Bus one to one.
 //!
@@ -73,6 +73,9 @@ pub struct Plan {
     pub status: Vec<EntityStatus>,
     /// Nodes whose new name waits until no app uses them (spike S10).
     pub deferred: Vec<String>,
+    /// Nodes JUNC is about to destroy that are still linked: their links
+    /// go first and the node in a later round (see [`drains`]).
+    pub draining: Vec<u32>,
 }
 
 impl Plan {
@@ -122,7 +125,7 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
     // One node per name; extra copies (a create that raced its own
     // snapshot) are destroyed, keeping the oldest (lowest object.serial).
     let mut existing: BTreeMap<&str, &Node> = BTreeMap::new();
-    let mut duplicates = Vec::new();
+    let mut duplicates: Vec<&Node> = Vec::new();
     let mut ours: Vec<&Node> = graph
         .nodes
         .values()
@@ -133,7 +136,7 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
     ours.sort_by_key(|n| (n.props.number("object.serial").unwrap_or(u32::MAX), n.id));
     for n in ours {
         if existing.contains_key(n.name()) {
-            duplicates.push(Action::DestroyNode { node: n.id });
+            duplicates.push(n);
         } else {
             existing.insert(n.name(), n);
         }
@@ -173,13 +176,18 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
                     if is_busy(n.id, graph) || jack_busy {
                         out.deferred.push(spec.name.clone());
                     } else {
-                        destroy_nodes.push(Action::DestroyNode { node: n.id });
-                        create_nodes.push(Action::CreateNode(spec.clone()));
+                        if drains(n, graph) {
+                            out.draining.push(n.id);
+                        } else {
+                            destroy_nodes.push(Action::DestroyNode { node: n.id });
+                            create_nodes.push(Action::CreateNode(spec.clone()));
+                        }
                         continue;
                     }
                 }
                 ready.insert(spec.name.clone(), n.id);
             }
+            Some(n) if drains(n, graph) => out.draining.push(n.id),
             Some(n) => {
                 destroy_nodes.push(Action::DestroyNode { node: n.id });
                 create_nodes.push(Action::CreateNode(spec.clone()));
@@ -187,12 +195,17 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
             None => create_nodes.push(Action::CreateNode(spec.clone())),
         }
     }
-    for (name, n) in &existing {
-        if !wanted_names.contains(name) {
+    let unwanted = existing
+        .iter()
+        .filter(|(name, _)| !wanted_names.contains(*name))
+        .map(|(_, n)| *n);
+    for n in unwanted.chain(duplicates) {
+        if drains(n, graph) {
+            out.draining.push(n.id);
+        } else {
             destroy_nodes.push(Action::DestroyNode { node: n.id });
         }
     }
-    destroy_nodes.extend(duplicates);
     // JACK ports go last, once the routing is in place: pipewire-pulse
     // loads each as a module, and ten at once in the same round slowed
     // every Junction's restore (CI, 2026-12-13).
@@ -269,6 +282,7 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
         && create_nodes.is_empty()
         && want_links.is_empty()
         && set_targets.is_empty()
+        && out.draining.is_empty()
         && !ports_pending;
     out.actions.extend(destroy_links);
     out.actions.extend(destroy_nodes);
@@ -546,6 +560,33 @@ fn jack_pairs(app: &Match, graph: &Graph, node: u32, bus: u8) -> Vec<[u8; 2]> {
 
 /// Another program links to `node`: an app, a JACK app, a tool. The links
 /// of JUNC's own nodes (a JACK port reading the Junction) do not count.
+/// Whether destroying JUNC node `n` must wait for its links to go first.
+///
+/// WirePlumber (0.5.9 and later, `linking.pause-playback`) pauses every
+/// media player whose sound reached a sink-like node when that node goes
+/// away, following links upstream, as if headphones were pulled out. A
+/// gain node is such a node: removing an Input while its app played (or a
+/// Listen output while any app played into the Junction) paused the video
+/// in the browser (owner, 2026-12-13). So JUNC's own links of a node go
+/// first; the node follows in a later round, which juncd holds back a
+/// moment longer, until WirePlumber has seen the links go. An Exclusive
+/// Input's gain node also waits for WirePlumber's link from the app, gone
+/// once the app's `target.object` is cleared.
+///
+/// GUI meter links do not count: they come and go with the window.
+pub fn drains(n: &Node, graph: &Graph) -> bool {
+    let gain = n.props.get("junc.role") == Some(Role::InputGain.as_str());
+    let ours = |id: u32| graph.nodes.get(&id).is_some_and(Node::is_junc);
+    graph.links.values().any(|l| {
+        (l.output_node == n.id || l.input_node == n.id)
+            && if l.is_junc() {
+                l.props.get("junc.role") != Some("meter")
+            } else {
+                gain && l.input_node == n.id && !ours(l.output_node)
+            }
+    })
+}
+
 fn is_busy(node: u32, graph: &Graph) -> bool {
     let ours = |id: u32| graph.nodes.get(&id).is_some_and(Node::is_junc);
     graph.links.values().any(|l| {
@@ -590,7 +631,10 @@ fn junction_nodes(j: &Junction) -> Vec<NodeSpec> {
             j.name.clone(),
         ),
     ];
-    for i in j.input.iter().filter(|i| i.enabled) {
+    // Turned off, an Input or Listen output keeps its node: removing it would
+    // make WirePlumber pause the apps that played through it (see
+    // [`drains`]). Every Input and Listen output has one.
+    for i in &j.input {
         v.push(base(
             gain_node_name(&j.id, &i.id),
             "Audio/Duplex/Internal",
@@ -599,7 +643,7 @@ fn junction_nodes(j: &Junction) -> Vec<NodeSpec> {
             format!("JUNC {} · input {}", j.id, i.id),
         ));
     }
-    for l in j.listen.iter().filter(|l| l.enabled) {
+    for l in &j.listen {
         v.push(base(
             listen_node_name(&j.id, &l.id),
             "Audio/Duplex/Internal",
@@ -702,10 +746,15 @@ fn junction_links(
 
     for input in &j.input {
         let entity = Entity::Input(input.id.clone());
-        if !j.enabled || !input.enabled {
+        if !j.enabled {
             status.push(st(entity, Status::Disabled, vec![]));
             continue;
         }
+        // An Input turned off keeps its links and is silenced instead (its
+        // gain node at 0 %, see `Reconciler::track_volumes`): nothing in the
+        // graph changes, so the app plays on, and on the speakers it also
+        // plays without a click. Asahi's speaker DSP clicked whenever the
+        // app's links into the Junction came or went (owner, 2026-12-13).
         let matched = resolve(&input.matcher, Use::Input, graph);
         let gain = ready.get(&gain_node_name(&j.id, &input.id)).copied();
         if let Some(gain) = gain {
@@ -724,6 +773,10 @@ fn junction_links(
                     }
                 }
             }
+        }
+        if !input.enabled {
+            status.push(st(entity, Status::Disabled, vec![]));
+            continue;
         }
         let s = if matched.is_empty() {
             Status::Waiting

@@ -94,7 +94,9 @@ fn routing_once_the_nodes_exist_and_changing_it() {
         .replace("[[junction.listen]]", "[[junction.input]]\nid = \"mon\"\nmatch = { monitor = \"alsa_output.platform-snd_aloop.0.analog-stereo\" }\nenabled = false\n[[junction.listen]]"));
     let p = plan(&changed, b.graph(), &Held::new());
     let v = view(&new, &changed, &p, Some(b.graph()));
-    assert!(v.complete);
+    // The removed Input's node loses its links first and goes next step,
+    // and the new Input (off) gets its node.
+    assert!(!v.complete);
     golden("change-junction", &v);
 
     let p = plan(&cfg(EMPTY), b.graph(), &Held::new());

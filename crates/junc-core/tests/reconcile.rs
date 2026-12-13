@@ -429,6 +429,17 @@ fn volumes_are_set_where_they_belong_and_only_when_needed() {
         step(&mut b, &c, &mut r);
     }
     assert!((b.volume(node(&b, "junc.zoom.in.firefox")) - 0.343).abs() < 1e-6);
+
+    // Turned off, an Input is silenced on its node, which stays; turned on
+    // again, it gets its volume back.
+    let mut off = c.clone();
+    off.junction[0].input[0].enabled = false;
+    let id = node(&b, "junc.zoom.in.firefox");
+    step(&mut b, &off, &mut r);
+    assert_eq!(node(&b, "junc.zoom.in.firefox"), id);
+    assert_eq!(b.volume(id), 0.0);
+    step(&mut b, &c, &mut r);
+    assert!((b.volume(id) - 0.343).abs() < 1e-6);
 }
 
 /// F11 (B2): an Exclusive Input sends the app's streams to its gain node,
