@@ -193,12 +193,17 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
         }
     }
     destroy_nodes.extend(duplicates);
+    // JACK ports go last, once the routing is in place: pipewire-pulse
+    // loads each as a module, and ten at once in the same round slowed
+    // every Junction's restore (CI, 2026-12-13).
+    let mut jack = Vec::new();
+    let mut jack_create = Vec::new();
     jack_ports(
         config,
         graph,
         &ready,
-        &mut destroy_nodes,
-        &mut create_nodes,
+        &mut jack,
+        &mut jack_create,
         &mut out.deferred,
     );
 
@@ -207,7 +212,7 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
     for j in &config.junction {
         junction_links(j, graph, &ready, held, &mut want_links, &mut out.status);
     }
-    let set_targets = stream_targets(config, graph)
+    let set_targets: Vec<Action> = stream_targets(config, graph)
         .into_iter()
         .filter(|t| {
             graph.targets.get(&t.stream) != Some(&t.target)
@@ -218,7 +223,8 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
             target: Some(t.target),
             junction: t.junction,
             reference: t.reference,
-        });
+        })
+        .collect();
     let destroyed: HashSet<u32> = destroy_nodes
         .iter()
         .filter_map(|a| {
@@ -250,12 +256,21 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
             .any(|l| l.output_port == *o && l.input_port == *i)
     });
 
+    let routed = destroy_links.is_empty()
+        && destroy_nodes.is_empty()
+        && create_nodes.is_empty()
+        && want_links.is_empty()
+        && set_targets.is_empty();
     out.actions.extend(destroy_links);
     out.actions.extend(destroy_nodes);
     out.actions.extend(create_nodes);
     out.actions
         .extend(want_links.into_values().map(Action::CreateLink));
     out.actions.extend(set_targets);
+    if routed {
+        out.actions.extend(jack);
+        out.actions.extend(jack_create);
+    }
     out
 }
 

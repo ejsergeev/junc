@@ -96,7 +96,10 @@ fn builds_a_junction_and_is_idempotent() {
     let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));
     let c = cfg(ZOOM);
     let rounds = converge(&mut b, &c, &Held::new());
-    assert_eq!(rounds, 2, "nodes first, links once their ports exist");
+    assert_eq!(
+        rounds, 3,
+        "nodes first, links once their ports exist, then the JACK port"
+    );
     for n in [
         "junc.zoom",
         "junc.zoom.sink",
@@ -239,8 +242,9 @@ fn rename_recreates_when_idle_and_waits_while_in_use() {
     let rec = b.add_foreign_link(out, inp).expect("link");
     let renamed = cfg(&ZOOM.replace("Zoom Mic", "Meeting Mic"));
     let p = plan(&renamed, b.graph(), &Held::new());
-    // The source Discord records from waits; the idle sink and the idle
-    // JACK port are recreated now; gain nodes are not renamed at all.
+    // The source Discord records from waits; the idle sink is recreated
+    // now, the idle JACK port once that is done; gain nodes are not
+    // renamed at all.
     assert!(
         !p.actions.contains(&Action::DestroyNode { node: src }),
         "{:?}",
@@ -250,13 +254,13 @@ fn rename_recreates_when_idle_and_waits_while_in_use() {
     let sink = node_id(&b, "junc.zoom.sink");
     let jack = node_id(&b, "junc.zoom.jack");
     assert!(p.actions.contains(&Action::DestroyNode { node: sink }));
-    assert!(p.actions.contains(&Action::DestroyNode { node: jack }));
+    assert!(!p.actions.contains(&Action::DestroyNode { node: jack }));
     assert_eq!(
         p.actions
             .iter()
             .filter(|a| matches!(a, Action::DestroyNode { .. }))
             .count(),
-        2
+        1
     );
     // Discord stops; the rename goes through and routing is rebuilt.
     b.remove_link(rec);

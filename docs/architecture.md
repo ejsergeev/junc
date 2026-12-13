@@ -1391,7 +1391,12 @@ and all (`DestroyNode`). `plan` keeps one per Junction, recreates it on a
 rename or channel change, and waits (`deferred`) while a non-JUNC link
 uses it; renewing the Junction source waits too while its port is used,
 and `is_busy` no longer counts links from JUNC's own nodes (the port's
-capture node). Describe carries `jack_ports` (API 1.4).
+capture node). Describe carries `jack_ports` (API 1.4). `plan` adds JACK
+port actions only to a round with no other action: routing first, then
+the ports. Loaded in the same round, ten pactl modules slowed a cold
+restore of ten Junctions past CI's 5 s and juncd acted on ids PipeWire
+had already reused (CI, 2026-12-13); now it restores in ~310 ms and the
+ports follow (~1.1 s to "graph complete").
 
 As built (B18, Junction off): a Junction that is off (board 18) keeps its
 cards, dimmed to 45 % with their own switches as they were, and draws no
