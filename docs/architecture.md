@@ -325,7 +325,11 @@ link (`in/<input>/<from>-><to>`, `gain/<input>/<ch>`, `sink/<ch>`,
 `listen/<id>/…`; a Cable's target stream is held as `cable/target/<serial>`).
 Links are planned only once both nodes' ports
 exist, so a new Junction converges in two rounds. A linked node JUNC
-destroys loses its links one round before the node itself (§3.2, *draining*). Links in the *held* set
+destroys loses its links one round before the node itself (§3.2, *draining*).
+The reconciler asks for each link to go once: every link that goes brings
+another round, and a draining Junction used to repeat all the destroys left
+each round (about 14 000 failed destroys for one Junction deleted). Links in
+the *held* set
 (removed by another tool, awaiting Restore / Leave as is) are not recreated,
 and no JUNC link is added where a foreign link already joins the same ports.
 A property test over random configs on six recorded graphs checks that only
@@ -369,7 +373,14 @@ Each desired link has a state:
   are still present then and in the next snapshot it was another tool and a
   notice is raised, otherwise (an app quitting removes its links before its
   node; a JACK client such as REAPER removes its ports one by one, each with
-  its links, and its node last) the hold is dropped silently. Links
+  its links, and its node last) the hold is dropped silently. A port is
+  known by its id and `object.serial`: WirePlumber, when it starts,
+  reconfigures every stream's ports, which come back under the same ids
+  with new serials and without their links. That is no one's choice, and
+  JUNC links them again within ~100 ms. Restarting WirePlumber to bring
+  back Asahi's speakers had held every JUNC link of the playing apps
+  (owner, 2026-12-13; live test
+  `a_wireplumber_restart_is_not_taken_for_the_user_unlinking`). Links
   between JUNC's own nodes are always restored. JUNC does not fight: it raises a `LinkOverridden`
   notice ("EasyEffects removed the Link …", culprit from the client that
   owns the replacing link when known) with **Restore** / **Leave as is**
