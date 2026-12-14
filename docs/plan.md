@@ -741,13 +741,20 @@ no open P0 bugs; owner listening test and release sign-off. Full F1–F25.
   (`X-Junc-Machine-Drafted: no` only after a person read the whole
   catalog), bug reports and the code of conduct. README's bug report
   line now names `--bug-report`.
-- [ ] **V9** [owner] Listening test in Discord/OBS (no clicks, sounds right)
+- [x] **V9** [owner] Listening test in Discord/OBS (no clicks, sounds right)
   and release sign-off; approve the stable promotion environment.
+  Done 2026-12-13: the owner's checks found that turning a browser Input
+  off paused the video and clicked the speakers, and that a WirePlumber
+  restart left apps out of their Junctions; both fixed (PR #109) and
+  checked again on the owner's MacBook. Owner: "9 ок" (2026-12-14).
 - [ ] **V10** [auto] Tag `v1.0.0`, promote to `junc` (stable), release notes
   incl. D-Bus API and config schema versions. The notes say: if you ran
   `junc omarchy install` before, run it again (the menu row is now Junc
   with a mixer icon, and JUNC's icon joins Omarchy's icon sets); nothing
   updates it by itself (owner, 2026-12-12).
+  Prepared 2026-12-14: version 1.0.0, `release.yml` (owner approves in the
+  environment `stable`), `docs/release-notes/v1.0.0.md`; architecture
+  §10.3.
 - [ ] **V11** [auto prepares, owner opens] Upstream PRs after stable:
   omacom/omarchy-pkgs (`pkgbuilds/junc`), omacom/omarchy (menu entry +
   `menu.json` key, skill pointer in `system.md`, `junc.svg.tpl` in the

@@ -115,9 +115,9 @@ the others follow at once.
 ## Quick start
 
 > [!NOTE]
-> JUNC is in **beta** ([`v0.1.0-beta`](https://github.com/ejsergeev/junc/tree/v0.1.0-beta)).
-> Packages come from the signed `junc-testing` repository, which follows
-> every change; the stable `junc` repository starts with 1.0.
+> The current release is **1.0** ([`v1.0.0`](https://github.com/ejsergeev/junc/releases/tag/v1.0.0)),
+> in the signed `junc` repository. `junc-testing` follows every change on
+> main; set it up the same way, with `[junc-testing]` in place of `[junc]`.
 
 ### Requirements
 
@@ -136,7 +136,7 @@ add the repository and install:
 curl -fsSL https://ejsergeev.github.io/junc-pkgs/junc.asc -o /tmp/junc.asc
 sudo pacman-key --add /tmp/junc.asc
 sudo pacman-key --lsign-key B130F9001007A7896B806280A1144334DB94F1F1
-printf '\n[junc-testing]\nServer = https://ejsergeev.github.io/junc-pkgs/$repo/$arch\n' \
+printf '\n[junc]\nServer = https://ejsergeev.github.io/junc-pkgs/$repo/$arch\n' \
   | sudo tee -a /etc/pacman.conf
 sudo pacman -Syu junc-keyring junc-gui    # or just `junc` without a desktop
 
@@ -368,7 +368,7 @@ cycle for 64 channels ([details](docs/architecture.md#114-performance-gates-prd-
 | --- | --- | --- |
 | **Alpha** | `juncd`, CLI, agent skill, systemd and D-Bus integration | ✅ `v0.1.0-alpha` |
 | **Beta** | Volumes, Exclusive, Pro Audio, Bluetooth warnings, import of existing setups, presets and templates, desktop app and tray, signed pacman repository | ✅ `v0.1.0-beta` |
-| **v1** | App microphones ✅, feedback warning ✅, user manual and man pages ✅, 24 h soak ✅, scaling measured ✅, screen reader pass ✅, stable channel | 🚧 in progress |
+| **v1** | App microphones, feedback warning, user manual and man pages, 24 h soak, scaling measured, screen reader pass, stable channel | ✅ `v1.0.0` |
 
 Known limitations right now:
 - The translations are machine-drafted. Corrections are welcome.

@@ -2483,8 +2483,26 @@ As built (B25, 2026-12-01):
   (its CDN caches for up to 10 minutes; a stale db with a fresh signature
   fails pacman's check, so users can see the same right after a publish).
 - `junc-testing` gets `junc` and `junc-gui` as built from `main`
-  (`0.1.0.r<commits>.g<hash>`), not a separate `junc-git` package. Tags,
-  the stable `junc` repository and its owner-approved promotion are V10.
+  (`<version>.r<commits>.g<hash>`), not a separate `junc-git` package.
+
+As built (V10, 2026-12-14):
+
+- A tag `vX.Y.Z` runs `ci` like a push to `main`; `package.sh` names the
+  packages `X.Y.Z` when HEAD is the tag `v<workspace version>`. `publish.yml`
+  takes only runs of `main`.
+- `.github/workflows/release.yml`, after the tag's green `ci` run: the job
+  `approve` waits in the environment `stable`, whose required reviewer is
+  the owner (the release sign-off); it holds no secrets. Then `promote`
+  (environment `release`, the signing subkey) checks that the tag, the
+  workspace version and `docs/release-notes/vX.Y.Z.md` agree, signs that
+  run's packages into the `junc` repository (`publish.sh` with
+  `JUNC_REPO=junc`), installs them from the new folder and checks the
+  version, and pushes the site. `verify` installs from the live site on
+  both architectures, and `github-release` attaches the packages to a
+  GitHub release with those notes.
+- The site keeps both repositories: each workflow clones it, changes its
+  own folder and force-pushes one commit, never two at once (concurrency
+  group `publish`). Its page sets up `[junc]` once that folder exists.
 
 ### 10.4 Omarchy integration (F21, F23)
 
