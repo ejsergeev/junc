@@ -3,3 +3,5 @@
 /.ci-cache/
 # pipewire-pulse writes its cookie into the isolated config dir
 /bench/validation/bench/ci-config/pulse/
+# Built by scripts/site/build-docs.py
+/site/docs/
