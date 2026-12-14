@@ -1,0 +1,290 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JUNC — declarative audio routing for PipeWire</title>
+<meta name="description" content="Virtual microphones, app-to-app audio and multichannel mixes for PipeWire that survive reboots, re-plugs and app restarts, with zero added latency.">
+<meta property="og:title" content="JUNC — declarative audio routing for PipeWire">
+<meta property="og:description" content="Virtual microphones, app-to-app audio and multichannel mixes that survive reboots, re-plugs and app restarts. Zero added latency.">
+<meta property="og:image" content="https://ejsergeev.github.io/junc/img/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06070d">
+<link rel="icon" href="img/junc.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preload" href="fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="status" aria-label="Status line">
+  <a class="status__brand" href="#top"><img src="img/junc.svg" width="20" height="20" alt=""> JUNC</a>
+  <div class="status__readout" aria-hidden="true">
+    <span>48&nbsp;kHz</span><span class="ok">+0&nbsp;samples</span>
+  </div>
+  <nav class="status__nav" aria-label="Sections">
+    <a href="#signal">How it works</a><a href="#modules">Features</a><a href="#screens">Screens</a><a href="#install">Install</a><a href="docs/">Docs</a><a href="https://github.com/ejsergeev/junc">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ───────────── HERO ───────────── -->
+<section class="hero" id="top" aria-labelledby="title">
+  <div class="hero__text">
+    <pre class="boot" id="boot" aria-hidden="true"></pre>
+    <h1 id="title" class="logo">JUNC<span class="logo__cursor" aria-hidden="true">▮</span></h1>
+    <p class="tagline">Declarative audio routing for PipeWire.</p>
+    <p class="lede">Virtual microphones, app-to-app audio and multichannel mixes that
+      <span class="hl">survive reboots, re-plugs and app restarts</span>, without adding a
+      single sample of latency.</p>
+    <div class="keys">
+      <a class="key key--go" href="#install" data-click><span class="key__cap">INSTALL</span><span class="key__sub">pacman · aarch64 · x86_64</span></a>
+      <a class="key" href="https://github.com/ejsergeev/junc" data-click><span class="key__cap">SOURCE</span><span class="key__sub">github · GPL-3.0</span></a>
+    </div>
+  </div>
+
+  <figure class="unit" aria-label="The JUNC desktop app on the screen of a rack-mounted audio unit">
+    <div class="unit__ear" aria-hidden="true"><i></i><i></i></div>
+    <div class="unit__face">
+      <div class="unit__top" aria-hidden="true">
+        <span class="unit__brand">JUNC<b>-1</b></span>
+        <span class="unit__model">PIPEWIRE ROUTING TERMINAL</span>
+        <span class="unit__pwr"><span class="led led--on"></span>PWR</span>
+        <span class="unit__pwr"><span class="led led--rec"></span>LINK</span>
+      </div>
+      <div class="unit__main">
+        <div class="unit__screen">
+          <img src="img/main.webp" width="1920" height="1120" alt="The JUNC desktop app: a Junction called Virtual Mic for Zoom with Spotify, Soundux and a USB microphone as Inputs, a four-channel Bus and two Listen outputs, with the links drawn between their channels">
+        </div>
+        <div class="unit__meters" aria-hidden="true">
+          <div class="ledbar" data-ch="0"></div><div class="ledbar" data-ch="1"></div>
+          <span>L</span><span>R</span>
+        </div>
+      </div>
+      <div class="unit__controls" aria-hidden="true">
+        <div class="sticker">
+          <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+            <filter id="ink" x="-5%" y="-20%" width="110%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="grain"/>
+              <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+              <feTurbulence type="fractalNoise" baseFrequency="0.035 0.22" numOctaves="3" seed="11" result="wear"/>
+              <feColorMatrix in="wear" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.85" result="worn"/>
+              <feComposite in="rough" in2="worn" operator="in"/>
+            </filter>
+            <filter id="tape" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9 0.05" numOctaves="2" seed="2"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.29  0 0 0 0 0.16  0 0 0 0.55 -0.12"/>
+              <feComposite in2="SourceGraphic" operator="in"/>
+              <feBlend in2="SourceGraphic" mode="multiply"/>
+            </filter>
+          </svg>
+          <span class="sticker__tape"></span>
+          <span class="sticker__ink"><span class="w1">zoom mic</span> <span class="w2">→ <s>OBS</s></span><span class="w4">stream</span><span class="w3">don't unplug!</span></span>
+          <span class="sticker__smear"></span>
+        </div>
+        <div class="unit__knob"><span class="knob" style="--r:-40deg"></span><span>GAIN</span></div>
+        <div class="unit__knob"><span class="knob" style="--r:25deg"></span><span>MIX</span></div>
+        <div class="unit__jacks">
+          <span class="jackhole"></span><span class="jackhole jackhole--on"></span><span class="jackhole jackhole--on"></span><span class="jackhole"></span>
+          <span class="jacklbl">IN 1</span><span class="jacklbl">IN 2</span><span class="jacklbl">BUS</span><span class="jacklbl">OUT</span>
+        </div>
+      </div>
+    </div>
+    <div class="unit__ear" aria-hidden="true"><i></i><i></i></div>
+  </figure>
+</section>
+
+<!-- ───────────── SIGNAL FLOW ───────────── -->
+<section id="signal" class="block" aria-labelledby="signal-h">
+  <h2 id="signal-h" class="h2"><span class="idx">01</span> How it works</h2>
+  <p class="intro">Say <q>a mic called Zoom Mic, made of my USB mic and Spotify at 70&nbsp;%</q>.
+    The <code>juncd</code> daemon keeps the PipeWire graph matching that, all the time.
+    Apps record from the Junction like any microphone.</p>
+
+  <div class="patchbay">
+    <svg class="flow" viewBox="0 0 960 360" role="img" aria-labelledby="flow-t">
+      <title id="flow-t">Three Inputs (USB mic, Spotify at 70 percent, Soundux) feed the Bus channels of the Junction Zoom Mic, which plays to the headphones and is recorded by Zoom.</title>
+      <defs>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g class="col-label"><text x="110" y="28">INPUTS</text><text x="480" y="28">BUS</text><text x="850" y="28">LISTEN</text></g>
+      <g class="node">
+        <rect x="20" y="60" width="180" height="56" rx="3"/><text x="38" y="94">USB MIC</text>
+        <rect x="20" y="152" width="180" height="56" rx="3"/><text x="38" y="186">SPOTIFY · 70%</text>
+        <rect x="20" y="244" width="180" height="56" rx="3"/><text x="38" y="278">SOUNDUX</text>
+        <rect x="390" y="80" width="180" height="80" rx="3"/><text x="418" y="126">CH 1–2</text>
+        <rect x="390" y="200" width="180" height="80" rx="3"/><text x="418" y="246">CH 3–4</text>
+        <rect x="760" y="80" width="180" height="56" rx="3"/><text x="778" y="114">HEADPHONES</text>
+        <rect x="760" y="220" width="180" height="56" rx="3" class="app"/><text x="778" y="254">ZOOM · REC</text>
+      </g>
+      <g class="wire" filter="url(#glow)">
+        <path d="M200 88 C300 88 290 110 390 110"/>
+        <path d="M200 180 C300 180 290 130 390 130"/>
+        <path d="M200 272 C300 272 290 240 390 240"/>
+        <path d="M570 120 C670 120 660 108 760 108"/>
+        <path d="M570 240 C650 240 680 248 760 248" class="wire--rec"/>
+        <path d="M570 130 C650 130 680 238 760 238" class="wire--rec"/>
+      </g>
+      <g class="jack">
+        <circle cx="200" cy="88" r="5"/><circle cx="200" cy="180" r="5"/><circle cx="200" cy="272" r="5"/>
+        <circle cx="390" cy="110" r="5"/><circle cx="390" cy="130" r="5"/><circle cx="390" cy="240" r="5"/>
+        <circle cx="570" cy="120" r="5"/><circle cx="570" cy="130" r="5"/><circle cx="570" cy="240" r="5"/>
+        <circle cx="760" cy="108" r="5"/><circle cx="760" cy="238" r="5"/><circle cx="760" cy="248" r="5"/>
+      </g>
+      <g class="pulse">
+        <circle r="3.5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M200 88 C300 88 290 110 390 110"/></circle>
+        <circle r="3.5"><animateMotion dur="1.9s" repeatCount="indefinite" path="M200 180 C300 180 290 130 390 130"/></circle>
+        <circle r="3.5"><animateMotion dur="1.4s" repeatCount="indefinite" path="M200 272 C300 272 290 240 390 240"/></circle>
+        <circle r="3.5"><animateMotion dur="1.7s" repeatCount="indefinite" path="M570 120 C670 120 660 108 760 108"/></circle>
+        <circle r="3.5" class="rec"><animateMotion dur="1.5s" repeatCount="indefinite" path="M570 130 C650 130 680 238 760 238"/></circle>
+      </g>
+      <text class="caption" x="480" y="340" text-anchor="middle">JUNCTION “ZOOM MIC”</text>
+    </svg>
+  </div>
+
+  <dl class="glossary">
+    <div><dt>Junction</dt><dd>A virtual device. Apps record from it like a microphone and can play into it like a speaker.</dd></div>
+    <div><dt>Input</dt><dd>What feeds it: an app (by binary), a hardware input, what an output plays, or another Junction.</dd></div>
+    <div><dt>Bus</dt><dd>The Junction’s channels: 2 by default, up to 64.</dd></div>
+    <div><dt>Listen</dt><dd>Where you hear it. <code>default</code> follows the system output.</dd></div>
+    <div><dt>Cable</dt><dd>One app straight into another, for example a browser into OBS.</dd></div>
+  </dl>
+</section>
+
+<!-- ───────────── MODULES ───────────── -->
+<section id="modules" class="block" aria-labelledby="modules-h">
+  <h2 id="modules-h" class="h2"><span class="idx">02</span> Features</h2>
+  <ul class="rack">
+    <li class="mod"><i class="dot" data-icon="wave"></i><h3>Zero latency</h3><p>JUNC never touches samples. It makes native PipeWire nodes and links; PipeWire’s real-time thread does the rest. Bit-exact at unity.</p></li>
+    <li class="mod"><i class="dot" data-icon="loop"></i><h3>Self-healing</h3><p>Apps and devices are matched by who they are, not by object id. When they come back, JUNC links them again within milliseconds.</p></li>
+    <li class="mod"><i class="dot" data-icon="power"></i><h3>Survives restarts</h3><p>Everything JUNC owns lingers in PipeWire, so restarting or upgrading the daemon does not drop a sound.</p></li>
+    <li class="mod"><i class="dot" data-icon="mic"></i><h3>App microphones</h3><p>Make a Junction the microphone of one app, such as Zoom in a browser, without touching the system default.</p></li>
+    <li class="mod"><i class="dot" data-icon="jack"></i><h3>Every API</h3><p>Junctions are ordinary devices to PulseAudio, JACK and native PipeWire apps. A DAW under JACK lists them as inputs.</p></li>
+    <li class="mod"><i class="dot" data-icon="tag"></i><h3>Plays fair</h3><p>JUNC only changes objects it tagged. Remove one of its links with another tool, and it tells you instead of fighting.</p></li>
+    <li class="mod"><i class="dot" data-icon="idle"></i><h3>Idle means asleep</h3><p>0 wakeups per second when nothing changes, about 6&nbsp;MB of memory with ten Junctions, a 3&nbsp;MB binary.</p></li>
+    <li class="mod"><i class="dot" data-icon="prompt"></i><h3>Scripts &amp; agents</h3><p>Every command has <code>--json</code>, stable error and exit codes, validate and dry-run. An agent skill ships in the repo.</p></li>
+    <li class="mod"><i class="dot" data-icon="window"></i><h3>At home on Omarchy</h3><p>Follows the Omarchy theme and language live, adds a menu row, lives in the tray. Keyboard first, screen-reader ready.</p></li>
+  </ul>
+</section>
+
+<!-- ───────────── SCREENS ───────────── -->
+<section id="screens" class="block" aria-labelledby="screens-h">
+  <h2 id="screens-h" class="h2"><span class="idx">03</span> Screens</h2>
+  <p class="intro">The desktop app, the config file and the CLI are equal ways in: change one, and the others follow at once.</p>
+  <ul class="shots">
+    <li><button class="shot" type="button" data-click><img loading="lazy" src="img/docs/pickerApps.webp" width="1440" height="900" alt="Add Input picker listing running apps, devices and monitors"><span class="shot__cap">Pick a source</span></button></li>
+    <li><button class="shot" type="button" data-click><img loading="lazy" src="img/docs/linkDrag.webp" width="1440" height="900" alt="Dragging a new link from an Input channel to a Bus channel"><span class="shot__cap">Drag a link</span></button></li>
+    <li><button class="shot" type="button" data-click><img loading="lazy" src="img/docs/multichannel.webp" width="1440" height="900" alt="An 18-channel interface as one Input, its channels grouped"><span class="shot__cap">Multichannel</span></button></li>
+    <li><button class="shot" type="button" data-click><img loading="lazy" src="img/docs/cable.webp" width="1440" height="900" alt="A Cable from Firefox to OBS"><span class="shot__cap">App → app Cable</span></button></li>
+    <li><button class="shot" type="button" data-click><img loading="lazy" src="img/docs/flexoki.webp" width="1440" height="900" alt="The same Junction in the light Flexoki theme"><span class="shot__cap">Themes</span></button></li>
+    <li><button class="shot" type="button" data-click><img loading="lazy" src="img/commandPalette-ja.webp" width="1440" height="900" alt="The command palette in Japanese"><span class="shot__cap">46 languages</span></button></li>
+  </ul>
+</section>
+
+<!-- ───────────── TERMINAL ───────────── -->
+<section id="terminal" class="block" aria-labelledby="terminal-h">
+  <h2 id="terminal-h" class="h2"><span class="idx">04</span> Terminal</h2>
+  <div class="split">
+    <div class="crt" role="img" aria-label="A terminal session: junc create junction Zoom Mic, junc input add with Spotify, junc default as input, junc list and junc doctor">
+      <div class="crt__bar"><b>tty1</b><span>~ — junc</span></div>
+      <pre class="crt__body" id="term" aria-hidden="true"></pre>
+    </div>
+    <div class="crt crt--amber">
+      <div class="crt__bar"><b>EDIT</b><span>~/.config/junc/junctions.toml</span></div>
+<pre class="crt__body toml"><span class="k">schema</span> = 1
+
+[[junction]]
+<span class="k">id</span>      = <span class="s">"zoom-mic"</span>
+<span class="k">name</span>    = <span class="s">"Zoom Mic"</span>
+<span class="k">default</span> = <span class="s">"input"</span>   <span class="c"># every app's mic</span>
+
+[[junction.input]]
+<span class="k">id</span>    = <span class="s">"mic"</span>
+<span class="k">match</span> = { <span class="k">device</span> = <span class="s">"alsa_input.usb-…"</span> }
+<span class="k">links</span> = [[1, 1], [1, 2]]  <span class="c"># mono → both</span>
+
+[[junction.input]]
+<span class="k">id</span>     = <span class="s">"spotify"</span>
+<span class="k">match</span>  = { <span class="k">binary</span> = <span class="s">"spotify"</span> }
+<span class="k">volume</span> = 70
+
+[[junction.listen]]
+<span class="k">id</span>     = <span class="s">"headphones"</span>
+<span class="k">target</span> = <span class="s">"default"</span></pre>
+    </div>
+  </div>
+  <p class="intro small">Edit the file by hand: the daemon picks up every save, checks it, and keeps the last good version if it is invalid.
+    <code>junc config validate</code> points at file, line and column, with a “did you mean”.</p>
+</section>
+
+<!-- ───────────── MEASURED ───────────── -->
+<section class="block" aria-labelledby="meters-h">
+  <h2 id="meters-h" class="h2"><span class="idx">05</span> Measured</h2>
+  <ul class="meters">
+    <li><span class="seg">0</span><span class="unit">samples</span><span class="lbl">added latency</span></li>
+    <li><span class="seg">0</span><span class="unit">/s</span><span class="lbl">wakeups when idle</span></li>
+    <li><span class="seg">4.5</span><span class="unit">MB</span><span class="lbl">daemon memory, flat for 24 h</span></li>
+    <li><span class="seg">~5</span><span class="unit">µs</span><span class="lbl">per channel per 21 ms cycle</span></li>
+    <li><span class="seg">64</span><span class="unit">ch</span><span class="lbl">on one Bus</span></li>
+    <li><span class="seg">46</span><span class="unit">lang</span><span class="lbl">in the app and the CLI</span></li>
+  </ul>
+</section>
+
+<!-- ───────────── INSTALL ───────────── -->
+<section id="install" class="block" aria-labelledby="install-h">
+  <h2 id="install-h" class="h2"><span class="idx">06</span> Install</h2>
+  <p class="intro">Arch Linux and Arch Linux ARM, x86_64 and aarch64, from the signed <code>junc</code> repository.
+    Trust the key once (fingerprint <code class="fpr">B130 F900 1007 A789 6B80&nbsp; 6280 A114 4334 DB94 F1F1</code>):</p>
+  <div class="crt crt--install">
+    <div class="crt__bar"><b>sh</b><span>install</span>
+      <button class="copy" type="button" data-copy="install-cmd" data-click>COPY</button></div>
+<pre class="crt__body" id="install-cmd">curl -fsSL https://ejsergeev.github.io/junc-pkgs/junc.asc -o /tmp/junc.asc
+sudo pacman-key --add /tmp/junc.asc
+sudo pacman-key --lsign-key B130F9001007A7896B806280A1144334DB94F1F1
+printf '\n[junc]\nServer = https://ejsergeev.github.io/junc-pkgs/$repo/$arch\n' \
+  | sudo tee -a /etc/pacman.conf
+sudo pacman -Syu junc-keyring junc-gui
+
+junc service enable   # start juncd now and at every login
+junc doctor           # check PipeWire, WirePlumber and juncd</pre>
+  </div>
+  <p class="intro small">On Omarchy, run <code>omarchy update</code> instead of <code>pacman -Syu</code>, then
+    <code>junc omarchy install</code> for the menu row. Other distributions:
+    <a href="https://github.com/ejsergeev/junc#build-from-source">build from source</a> (Rust 1.99+).
+    Needs PipeWire 1.0+ and WirePlumber.</p>
+  <div class="keys">
+    <a class="key" href="docs/manual.html" data-click><span class="key__cap">MANUAL</span><span class="key__sub">with screenshots</span></a>
+    <a class="key" href="docs/recipes.html" data-click><span class="key__cap">RECIPES</span><span class="key__sub">ready-made setups</span></a>
+    <a class="key" href="docs/reference.html" data-click><span class="key__cap">CLI</span><span class="key__sub">every command</span></a>
+    <a class="key" href="https://github.com/ejsergeev/junc/releases" data-click><span class="key__cap">RELEASES</span><span class="key__sub">notes · packages</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <pre class="eof" aria-hidden="true">-- EOF --</pre>
+  <p><a href="https://github.com/ejsergeev/junc">github.com/ejsergeev/junc</a></p>
+  <p class="fine">JUNC is free software under the GPL-3.0-or-later. Fonts: VT323 (SIL OFL), Permanent Marker (Apache-2.0).</p>
+  <p class="fine"><button class="clicks" id="clicks" type="button" aria-pressed="false">Key clicks: <b>off</b></button></p>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <button class="lightbox__close" type="button" aria-label="Close">✕</button>
+  <button class="lightbox__nav prev" type="button" aria-label="Previous screenshot">◀</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lightbox__nav next" type="button" aria-label="Next screenshot">▶</button>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<script src="main.js" defer></script>
+</body>
+</html>
