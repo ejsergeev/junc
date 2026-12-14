@@ -1,0 +1,181 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Release a tag vX.Y.Z to the stable junc repository (architecture §10.3).
+# After the tag's ci run is green, the job `approve` waits in the
+# environment `stable` until the owner approves the release (sign-off);
+# then the packages that run built are signed into `junc` (environment
+# `release`, which holds the signing subkey), installed from the new
+# repository in a fresh container, pushed to ejsergeev/junc-pkgs, installed
+# again from the live site on both architectures, and attached to a GitHub
+# release whose notes are docs/release-notes/vX.Y.Z.md.
+name: release
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SITE: https://ejsergeev.github.io/junc-pkgs
+  TAG: ${{ github.event.workflow_run.head_branch }}
+
+jobs:
+  approve:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+      && startsWith(github.event.workflow_run.head_branch, 'v')
+    runs-on: ubuntu-24.04
+    environment: stable
+    steps:
+      - name: The release is approved
+        run: echo "releasing $TAG (${{ github.event.workflow_run.head_sha }})"
+
+  promote:
+    needs: approve
+    runs-on: ubuntu-24.04
+    environment: release
+    # The site is one force-pushed commit: never two writers at once.
+    concurrency:
+      group: publish
+      cancel-in-progress: false
+    outputs:
+      db-x86_64: ${{ steps.db.outputs.x86_64 }}
+      db-aarch64: ${{ steps.db.outputs.aarch64 }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: The tag names this commit and the workspace version
+        run: |
+          git fetch -q --depth 1 origin "refs/tags/$TAG:refs/tags/$TAG"
+          [ "$(git rev-parse "$TAG^{commit}")" = "${{ github.event.workflow_run.head_sha }}" ]
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          [ "v$version" = "$TAG" ] || { echo "Cargo.toml says $version, the tag $TAG"; exit 1; }
+          [ -s "docs/release-notes/$TAG.md" ] || { echo "no docs/release-notes/$TAG.md"; exit 1; }
+      - name: Packages from the ci run
+        uses: actions/download-artifact@v7
+        with:
+          pattern: packages-*
+          path: .ci-cache/in
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Name the folders after their architecture
+        run: |
+          for a in x86_64 aarch64; do mv ".ci-cache/in/packages-$a" ".ci-cache/in/$a"; done
+          ls -lR .ci-cache/in
+      - name: The site as it is
+        env:
+          DEPLOY_KEY: ${{ secrets.JUNC_PKGS_DEPLOY_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" >~/.ssh/junc-pkgs
+          chmod 600 ~/.ssh/junc-pkgs
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >~/.ssh/known_hosts
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/junc-pkgs -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          git clone --depth 1 git@github.com:ejsergeev/junc-pkgs.git .ci-cache/site
+          rm -rf .ci-cache/site/.git
+      - name: Sign and add the packages to junc
+        timeout-minutes: 15
+        env:
+          JUNC_REPO: junc
+          JUNC_SIGNING_KEY: ${{ secrets.JUNC_SIGNING_KEY }}
+          JUNC_SIGNING_PASSPHRASE: ${{ secrets.JUNC_SIGNING_PASSPHRASE }}
+        run: >-
+          docker run --rm -e JUNC_REPO -e JUNC_SIGNING_KEY -e JUNC_SIGNING_PASSPHRASE -v "$PWD:/src" -w /src
+          docker.io/library/archlinux:base-devel
+          scripts/ci/publish.sh /src/.ci-cache/site /src/.ci-cache/in/x86_64 /src/.ci-cache/in/aarch64
+      - name: Install from the new repository into a fresh container and use it
+        timeout-minutes: 15
+        run: >-
+          docker run --rm -e JUNC_REPO=junc -e "JUNC_WANT_VERSION=${TAG#v}" -v "$PWD:/src" -w /src
+          docker.io/library/archlinux:base-devel
+          scripts/ci/package-smoke.sh --repo file:///src/.ci-cache/site /src/packaging/arch/junc-keyring/junc.gpg
+      - name: The databases as published
+        id: db
+        run: |
+          for a in x86_64 aarch64; do
+            echo "$a=$(cat .ci-cache/site/junc/$a/junc.db{,.sig} | sha256sum | cut -c1-64)" >>"$GITHUB_OUTPUT"
+          done
+      - name: Push the site
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" .ci-cache
+          cd .ci-cache/site
+          git init -q -b main
+          git add -A
+          git -c user.name="JUNC publish" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "junc $TAG from ejsergeev/junc@${{ github.event.workflow_run.head_sha }}"
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/junc-pkgs -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          git push -q --force git@github.com:ejsergeev/junc-pkgs.git main
+      - name: Forget the deploy key
+        if: always()
+        run: rm -f ~/.ssh/junc-pkgs
+
+  verify:
+    needs: promote
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    name: verify (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Wait until GitHub Pages serves the new database and its signature
+        timeout-minutes: 20
+        env:
+          WANT: ${{ matrix.arch == 'x86_64' && needs.promote.outputs.db-x86_64 || needs.promote.outputs.db-aarch64 }}
+        run: |
+          db="$SITE/junc/${{ matrix.arch }}/junc.db"
+          until [ "$( (curl -fsS "$db" && curl -fsS "$db.sig") 2>/dev/null | sha256sum | cut -c1-64)" = "$WANT" ]; do
+            sleep 20
+          done
+      - name: Container image
+        id: image
+        run: |
+          if [ "${{ matrix.arch }}" = x86_64 ]; then
+            echo "name=docker.io/library/archlinux:base-devel" >> "$GITHUB_OUTPUT"
+          else
+            scripts/ci/alarm-image.sh
+            echo "name=junc-ci-alarm" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install from the live site and use it
+        timeout-minutes: 15
+        run: >-
+          docker run --rm -e JUNC_REPO=junc -e "JUNC_WANT_VERSION=${TAG#v}" -v "$PWD:/src" -w /src
+          "${{ steps.image.outputs.name }}"
+          scripts/ci/package-smoke.sh --repo "$SITE" /src/packaging/arch/junc-keyring/junc.gpg
+
+  github-release:
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Packages from the ci run
+        uses: actions/download-artifact@v7
+        with:
+          pattern: packages-*
+          path: .ci-cache/in
+          merge-multiple: true
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: The GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$TAG" --verify-tag --title "JUNC ${TAG#v}"
+          --notes-file "docs/release-notes/$TAG.md"
+          $(ls .ci-cache/in/*.pkg.tar.* | grep -v -- '-debug-')

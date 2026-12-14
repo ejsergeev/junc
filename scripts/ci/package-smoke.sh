@@ -10,7 +10,8 @@
 #        package-smoke.sh --repo URL KEYFILE   from the signed repository at
 #          URL (…/$repo/$arch below it), as a user sets it up (§10.2): the
 #          key from KEYFILE, locally signed, then junc-keyring and junc-gui
-#          with signatures required for packages and database
+#          with signatures required for packages and database; the
+#          repository is JUNC_REPO (junc-testing, or junc for a release)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 # The archlinux Docker image skips /usr/share/locale (NoExtract); a desktop
@@ -29,7 +30,7 @@ if [[ ${1:-} == --repo ]]; then
   pacman-key --lsign-key "$fpr" >/dev/null
   cat >>/etc/pacman.conf <<CONF
 
-[junc-testing]
+[${JUNC_REPO:-junc-testing}]
 SigLevel = Required DatabaseRequired
 Server = $url/\$repo/\$arch
 CONF
@@ -45,6 +46,11 @@ for i in 1 2 3; do
   (( i == 3 )) && exit 1; sleep 20; pacman -Syy >/dev/null || true
 done
 pacman -Q junc junc-gui
+# A release installs exactly the version it was asked for.
+if [[ -n ${JUNC_WANT_VERSION:-} ]]; then
+  [[ $(pacman -Q junc | cut -d' ' -f2) == "$JUNC_WANT_VERSION"-* ]] \
+    || { echo "junc is not $JUNC_WANT_VERSION"; exit 1; }
+fi
 if [[ ${1:-} == --repo ]]; then
   pacman -Q junc-keyring
   # The keyring put JUNC's key into pacman's keyring, trusted.

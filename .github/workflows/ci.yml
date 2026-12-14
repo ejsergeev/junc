@@ -4,6 +4,8 @@ name: ci
 on:
   push:
     branches: [main]
+    # A release tag builds its packages here; release.yml publishes them.
+    tags: ['v*']
   pull_request:
 
 permissions:

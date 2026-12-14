@@ -4,7 +4,8 @@
 # §10.3), inside an Arch Linux / Arch Linux ARM container, as root:
 # makepkg runs as an unprivileged user, namcap checks the result, and the
 # packages land in .ci-cache/pkg/. The source is this repository at HEAD
-# (not the release tag), the version 0.1.0.r<commits>.g<hash>.
+# (not the release tag), the version <version>.r<commits>.g<hash>, or just
+# <version> when HEAD is the tag v<version> (a release, §10.3).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 # The PKGBUILD's makedepends, so the two lists cannot drift apart.
@@ -19,7 +20,11 @@ work=$(mktemp -d /tmp/junc-pkg-XXXXXX)
 rm -rf "$out"; mkdir -p "$out" /src/.ci-cache/cargo
 commit=$(git -c safe.directory='*' rev-parse HEAD)
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-pkgver=$version.r$(git -c safe.directory='*' rev-list --count HEAD).g${commit:0:7}
+if [ "$(git -c safe.directory='*' tag --points-at HEAD --list "v$version")" = "v$version" ]; then
+  pkgver=$version
+else
+  pkgver=$version.r$(git -c safe.directory='*' rev-list --count HEAD).g${commit:0:7}
+fi
 sed -e "s|^pkgver=.*|pkgver=$pkgver|" \
     -e "s|^source=.*|source=(\"junc::git+file:///src#commit=$commit\")|" \
     packaging/arch/PKGBUILD > "$work/PKGBUILD"
