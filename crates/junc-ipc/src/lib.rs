@@ -125,6 +125,24 @@ impl ErrorBody {
     }
 }
 
+/// The error codes of the D-Bus API (docs/dbus.md) besides the config's
+/// own (`junc_core::diag::codes`): what [`ErrorBody::code`] holds.
+pub mod codes {
+    pub use junc_core::store::CONFLICT;
+    /// No such Junction, Input, Listen output, link or unit.
+    pub const NOT_FOUND: &str = "E_NOT_FOUND";
+    /// The daemon is waiting for PipeWire.
+    pub const PIPEWIRE_UNAVAILABLE: &str = "E_PIPEWIRE_UNAVAILABLE";
+    /// A destructive call without confirmation.
+    pub const NEEDS_CONFIRMATION: &str = "E_NEEDS_CONFIRMATION";
+    /// juncd could not write the config file.
+    pub const WRITE_FAILED: &str = "E_WRITE_FAILED";
+    /// No session bus, or the call failed on the bus.
+    pub const DBUS: &str = "E_DBUS";
+    /// A bug, or junc and juncd of different versions.
+    pub const INTERNAL: &str = "E_INTERNAL";
+}
+
 /// D-Bus errors of the JUNC API; each carries an [`ErrorBody`] as JSON.
 #[derive(Debug, zbus::DBusError)]
 #[zbus(prefix = "io.github.ejsergeev.Junc1.Error")]
@@ -151,10 +169,10 @@ impl Error {
     pub fn from_body(b: &ErrorBody) -> Self {
         let json = b.json();
         match b.code.as_str() {
-            "E_NOT_FOUND" => Self::NotFound(json),
-            "E_CONFIG_CONFLICT" => Self::Conflict(json),
-            "E_PIPEWIRE_UNAVAILABLE" => Self::PipeWireUnavailable(json),
-            "E_NEEDS_CONFIRMATION" => Self::NeedsConfirmation(json),
+            codes::NOT_FOUND => Self::NotFound(json),
+            codes::CONFLICT => Self::Conflict(json),
+            codes::PIPEWIRE_UNAVAILABLE => Self::PipeWireUnavailable(json),
+            codes::NEEDS_CONFIRMATION => Self::NeedsConfirmation(json),
             c if c.starts_with("E_CONFIG_") => Self::InvalidConfig(json),
             _ => Self::Failed(json),
         }
@@ -187,7 +205,7 @@ pub fn error_body(e: &zbus::Error) -> ErrorBody {
                 ErrorBody::new(name.as_str(), msg.clone().unwrap_or_default(), None)
             }),
         other => ErrorBody::new(
-            "E_DBUS",
+            codes::DBUS,
             other.to_string(),
             Some("Is juncd running? Try `systemctl --user status juncd`."),
         ),
@@ -277,7 +295,7 @@ pub async fn edit_config<T, E>(
     daemon: &DaemonProxy<'_>,
     mut edit: impl FnMut(&mut junc_core::model::Config) -> Result<T, E>,
 ) -> Result<(T, u64), EditFailed<E>> {
-    use junc_core::store::{CONFLICT, Store};
+    use junc_core::store::Store;
     let mut last = None;
     for _ in 0..3 {
         let (text, revision) = daemon.get_config().await.map_err(EditFailed::Daemon)?;
@@ -287,7 +305,7 @@ pub async fn edit_config<T, E>(
         let (next, _) = store.update(None, config).map_err(EditFailed::Config)?;
         match daemon.apply(&next, revision).await {
             Ok((revision, _plan)) => return Ok((out, revision)),
-            Err(e) if error_body(&e).code == CONFLICT => last = Some(e),
+            Err(e) if error_body(&e).code == codes::CONFLICT => last = Some(e),
             Err(e) => return Err(EditFailed::Daemon(e)),
         }
     }

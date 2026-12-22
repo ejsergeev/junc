@@ -17,7 +17,7 @@ use junc_core::model::{Config, DefaultRole};
 use junc_core::plan::{EntityStatus, Plan};
 use junc_core::reconcile::{Notice, Reconciler, Resolution};
 use junc_core::store::{Reload, Store};
-use junc_ipc::{ErrorBody, view};
+use junc_ipc::{ErrorBody, codes as ipc_codes, view};
 use serde_json::json;
 use std::io::Write as _;
 use std::path::{Path, PathBuf};
@@ -237,7 +237,7 @@ fn json<T: serde::Serialize>(v: &T) -> String {
 
 fn not_found(what: String) -> ErrorBody {
     ErrorBody::new(
-        "E_NOT_FOUND",
+        ipc_codes::NOT_FOUND,
         what,
         Some("List what exists with `junc describe`."),
     )
@@ -605,7 +605,7 @@ impl Daemon {
         if let Err(e) = write_atomic(&self.config_path, self.store.good_text()) {
             self.store = before;
             return Err(ErrorBody::new(
-                "E_WRITE_FAILED",
+                ipc_codes::WRITE_FAILED,
                 format!("cannot write {}: {e}", self.config_path.display()),
                 Some("Check that the config directory is writable."),
             ));
@@ -695,7 +695,7 @@ impl Daemon {
             Req::ScanImportable => {
                 let Some(graph) = &self.graph else {
                     return Err(ErrorBody::new(
-                        "E_PIPEWIRE_UNAVAILABLE",
+                        ipc_codes::PIPEWIRE_UNAVAILABLE,
                         "PipeWire is not running, so there is nothing to scan",
                         Some("Start PipeWire: systemctl --user start pipewire wireplumber"),
                     ));
@@ -706,7 +706,7 @@ impl Daemon {
                 let loaded = config::load(&text, &file).map_err(|d| diags(&d))?;
                 let Some(graph) = &self.graph else {
                     return Err(ErrorBody::new(
-                        "E_PIPEWIRE_UNAVAILABLE",
+                        ipc_codes::PIPEWIRE_UNAVAILABLE,
                         "PipeWire is not running, so there is no graph to plan against",
                         Some("Start PipeWire: systemctl --user start pipewire wireplumber"),
                     ));
@@ -796,7 +796,7 @@ impl Daemon {
                     Edit::Delete(confirm) => {
                         if !confirm {
                             return Err(ErrorBody::new(
-                                "E_NEEDS_CONFIRMATION",
+                                ipc_codes::NEEDS_CONFIRMATION,
                                 format!("deleting '{id}' removes it and its routing"),
                                 Some("Call Delete(true) to confirm."),
                             ));
@@ -1019,7 +1019,7 @@ target = "default"
         let Err(e) = f.apply(&renamed) else {
             panic!("the write cannot have succeeded");
         };
-        assert_eq!(e.code, "E_WRITE_FAILED");
+        assert_eq!(e.code, ipc_codes::WRITE_FAILED);
         assert_eq!(
             (f.d.store.revision(), f.d.store.good_text().to_owned()),
             before,

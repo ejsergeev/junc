@@ -84,7 +84,7 @@ fn run(args: &[&str]) -> Result<()> {
     }
     if message.contains("not found") || message.contains("does not exist") {
         return Err(ErrorBody::new(
-            "E_NOT_FOUND",
+            junc_ipc::codes::NOT_FOUND,
             trf("{unit} is not installed", &[("unit", &UNIT)]),
             Some("Install the junc package (it ships the user unit)."),
         ));

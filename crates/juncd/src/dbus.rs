@@ -133,7 +133,7 @@ async fn call(dispatch: &Dispatch, req: Req) -> Result<Resp, Error> {
 
 fn unexpected() -> Error {
     Error::from_body(&ErrorBody::new(
-        "E_INTERNAL",
+        junc_ipc::codes::INTERNAL,
         "the daemon dropped the call",
         Some("See `journalctl --user -u juncd`."),
     ))

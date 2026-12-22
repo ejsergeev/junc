@@ -12,6 +12,15 @@ use junc_ipc::{
 use zbus::Connection;
 use zbus::proxy::CacheProperties;
 
+/// An answer from juncd that does not parse: junc and juncd differ.
+fn unexpected_answer(e: serde_json::Error) -> ErrorBody {
+    ErrorBody::new(
+        junc_ipc::codes::INTERNAL,
+        format!("unexpected answer from juncd: {e}"),
+        Some("Are junc and juncd the same version?"),
+    )
+}
+
 /// An error from zbus, with "daemon not running" recognised.
 fn failed(e: &zbus::Error) -> ErrorBody {
     let unavailable = match e {
@@ -86,25 +95,13 @@ impl Client {
     /// [`Self::describe`] inside an async context.
     pub async fn describe_async(&self) -> Result<Describe> {
         let text = self.daemon.describe().await.map_err(|e| failed(&e))?;
-        serde_json::from_str(&text).map_err(|e| {
-            ErrorBody::new(
-                "E_INTERNAL",
-                format!("unexpected answer from juncd: {e}"),
-                Some("Are junc and juncd the same version?"),
-            )
-        })
+        serde_json::from_str(&text).map_err(unexpected_answer)
     }
 
     /// Setups that can be imported (F13).
     pub fn scan_importable(&self) -> Result<Vec<junc_core::import::Importable>> {
         let text = zbus::block_on(self.daemon.scan_importable()).map_err(|e| failed(&e))?;
-        serde_json::from_str(&text).map_err(|e| {
-            ErrorBody::new(
-                "E_INTERNAL",
-                format!("unexpected answer from juncd: {e}"),
-                Some("Are junc and juncd the same version?"),
-            )
-        })
+        serde_json::from_str(&text).map_err(unexpected_answer)
     }
 
     pub fn get_config(&self) -> Result<(String, u64)> {
@@ -126,13 +123,7 @@ impl Client {
     /// Dry run of a config text against the live graph.
     pub fn plan(&self, text: &str) -> Result<junc_ipc::plan::PlanView> {
         let json = zbus::block_on(self.daemon.plan(text)).map_err(|e| failed(&e))?;
-        serde_json::from_str(&json).map_err(|e| {
-            ErrorBody::new(
-                "E_INTERNAL",
-                format!("unexpected answer from juncd: {e}"),
-                Some("Are junc and juncd the same version?"),
-            )
-        })
+        serde_json::from_str(&json).map_err(unexpected_answer)
     }
 
     /// Answers a `link_overridden` notice: `restore` or `leave`.
