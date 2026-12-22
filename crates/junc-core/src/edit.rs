@@ -424,7 +424,9 @@ pub fn add_bus(j: &mut Junction, count: u16) -> Result<()> {
 pub fn remove_bus(j: &mut Junction, first: u8, count: u8) -> Result<()> {
     let channels = j.bus.channels;
     let last = u16::from(first) + u16::from(count.max(1)) - 1;
-    if first == 0 || last > u16::from(channels) {
+    // No channels named (an empty group) is no channel to remove, not an
+    // edit that changes nothing.
+    if first == 0 || count == 0 || last > u16::from(channels) {
         let ch = if first == 0 {
             0
         } else {
@@ -912,6 +914,7 @@ to = { binary = "obs" }
             remove_bus(j, 0, 1),
             Err(EditError::NoBusChannel { ch: 0, channels: 2 })
         );
+        assert!(remove_bus(j, 1, 0).is_err(), "no channels named");
         assert_eq!(j.bus.channels, 2, "unchanged");
         remove_bus(j, 2, 1).expect("one");
         assert_eq!(remove_bus(j, 1, 1), Err(EditError::LastBusChannel));
