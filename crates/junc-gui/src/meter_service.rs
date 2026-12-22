@@ -177,13 +177,10 @@ pub fn start(window: &AppWindow, levels: &Levels) -> Option<MeterService> {
         }
     });
 
-    {
-        let g = gate.clone();
-        window.window().on_close_requested(move || {
-            g.set(Signal::Closed, true);
-            slint::CloseRequestResponse::HideWindow
-        });
-    }
+    // A closed (hidden) window is noticed by the frames it stops
+    // presenting (Signal::Starved), and comes back with the first frame
+    // shown. The window's close request belongs to main, which decides
+    // between hiding to the tray and quitting.
     {
         let g = gate.clone();
         // Not under Hyprland: no events, the other signals remain.
