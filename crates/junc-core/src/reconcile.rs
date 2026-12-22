@@ -20,6 +20,7 @@
 
 use crate::backend::{Action, DefaultKind, Role};
 use crate::defaults::{DefaultNotice, DefaultsState, plan_defaults};
+use crate::edit::{LinkRef, Part};
 use crate::graph::Graph;
 use crate::model::Config;
 use crate::plan::{Held, Plan, plan};
@@ -657,16 +658,12 @@ fn is_internal(reference: &str) -> bool {
 /// The config with the link named by `reference` added to its entry's
 /// `suppressed` list, or `None` if the reference names no such entry.
 pub fn suppress(config: &Config, junction: &str, reference: &str) -> Option<Config> {
-    let (kind, rest) = reference.split_once('/')?;
-    let (entry, pair) = rest.split_once('/')?;
-    let (from, to) = pair.split_once("->")?;
-    let pair = [from.parse().ok()?, to.parse().ok()?];
+    let LinkRef { part, pair } = reference.parse().ok()?;
     let mut out = config.clone();
     let j = out.junction.iter_mut().find(|j| j.id == junction)?;
-    let list = match kind {
-        "in" => &mut j.input.iter_mut().find(|i| i.id == entry)?.suppressed,
-        "listen" => &mut j.listen.iter_mut().find(|l| l.id == entry)?.suppressed,
-        _ => return None,
+    let list = match &part {
+        Part::Input(id) => &mut j.input.iter_mut().find(|i| &i.id == id)?.suppressed,
+        Part::Listen(id) => &mut j.listen.iter_mut().find(|l| &l.id == id)?.suppressed,
     };
     if !list.contains(&pair) {
         list.push(pair);

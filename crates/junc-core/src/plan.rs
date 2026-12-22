@@ -15,6 +15,7 @@
 //! destroyed, and links of the GUI meters (`junc.role = meter`) are left alone.
 
 use crate::backend::{Action, JackPortSpec, LinkSpec, NodeSpec, Role};
+use crate::edit::{LinkRef, Part};
 use crate::graph::{Direction, Graph, Node};
 use crate::matcher::{Use, junction_node_name, resolve, resolve_output};
 use crate::model::{Config, Junction, Kind, Match};
@@ -769,7 +770,11 @@ fn junction_links(
                     .unwrap_or_else(|| default_map(n_src, usize::from(bus)));
                 for [from, to] in pairs {
                     if !input.suppressed.contains(&[from, to]) {
-                        add(src, from, gain, to, format!("in/{}/{from}->{to}", input.id));
+                        let reference = LinkRef {
+                            part: Part::Input(input.id.clone()),
+                            pair: [from, to],
+                        };
+                        add(src, from, gain, to, reference.to_string());
                     }
                 }
             }
@@ -807,13 +812,11 @@ fn junction_links(
                 .unwrap_or_else(|| default_map(usize::from(bus), n_out));
             for [from, to] in pairs {
                 if !listen.suppressed.contains(&[from, to]) {
-                    add(
-                        lg,
-                        from,
-                        out,
-                        to,
-                        format!("listen/{}/{from}->{to}", listen.id),
-                    );
+                    let reference = LinkRef {
+                        part: Part::Listen(listen.id.clone()),
+                        pair: [from, to],
+                    };
+                    add(lg, from, out, to, reference.to_string());
                 }
             }
         }

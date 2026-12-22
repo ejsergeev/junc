@@ -84,6 +84,44 @@ pub enum Part {
     Listen(String),
 }
 
+/// A link the user routes, as its `junc.ref` names it: an Input channel
+/// into a Bus channel (`in/<input>/<from>-><to>`) or a Bus channel to a
+/// Listen output's (`listen/<listen>/<from>-><to>`). JUNC's internal
+/// wiring (`gain/…`, `listen/<id>/bus/<ch>`, `jack/…`) is not one.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LinkRef {
+    pub part: Part,
+    /// `[from, to]`, 1-based.
+    pub pair: [u8; 2],
+}
+
+impl std::fmt::Display for LinkRef {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let [from, to] = self.pair;
+        match &self.part {
+            Part::Input(id) => write!(f, "in/{id}/{from}->{to}"),
+            Part::Listen(id) => write!(f, "listen/{id}/{from}->{to}"),
+        }
+    }
+}
+
+impl std::str::FromStr for LinkRef {
+    type Err = ();
+
+    fn from_str(s: &str) -> std::result::Result<Self, ()> {
+        let (kind, rest) = s.split_once('/').ok_or(())?;
+        let (id, pair) = rest.split_once('/').ok_or(())?;
+        let (from, to) = pair.split_once("->").ok_or(())?;
+        let pair = [from.parse().map_err(drop)?, to.parse().map_err(drop)?];
+        let part = match kind {
+            "in" => Part::Input(id.to_owned()),
+            "listen" => Part::Listen(id.to_owned()),
+            _ => return Err(()),
+        };
+        Ok(Self { part, pair })
+    }
+}
+
 /// The fields Inputs and Listen outputs share, borrowed from one of them.
 struct Routed<'a> {
     enabled: &'a mut bool,
@@ -529,6 +567,34 @@ pub fn remove_mic_for(j: &mut Junction, which: impl Fn(&Match) -> bool) -> usize
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn link_references_read_back_as_written() {
+        use super::{LinkRef, Part};
+        for text in ["in/spotify/1->2", "listen/hp/12->1", "in/a-b-2/64->64"] {
+            let r: LinkRef = text.parse().expect(text);
+            assert_eq!(r.to_string(), text);
+        }
+        let r: LinkRef = "in/mic/1->2".parse().expect("parse");
+        assert_eq!(
+            r,
+            LinkRef {
+                part: Part::Input("mic".into()),
+                pair: [1, 2]
+            }
+        );
+        for internal in [
+            "gain/mic/1",
+            "listen/hp/bus/1",
+            "jack/1",
+            "out/x/1->2",
+            "in/mic/1-2",
+            "in/mic/a->2",
+            "in/mic/1->300",
+        ] {
+            assert!(internal.parse::<LinkRef>().is_err(), "{internal}");
+        }
+    }
+
     use super::*;
     use crate::config;
 

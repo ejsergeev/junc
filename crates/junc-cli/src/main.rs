@@ -28,6 +28,7 @@ use junc_cli::args::{
     BusCmd, Cli, Cmd, ConfigCmd, Create, InputCmd, ListenCmd, MicForCmd, OmarchyCmd, PresetCmd,
     Role, ServiceCmd, SkillCmd, SourceArgs, TemplateCmd,
 };
+use junc_core::edit::{LinkRef, Part};
 use junc_ipc::ErrorBody;
 use junc_l10n::{tr, trf};
 use serde_json::{Value, json};
@@ -628,8 +629,16 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
         } => {
             let (id, shown) = resolve(&c, &name)?;
             let reference = match (from.parse::<End>()?, to.parse::<End>()?) {
-                (End::Entry(input, ch), End::Bus(bus)) => format!("in/{input}/{ch}->{bus}"),
-                (End::Bus(bus), End::Entry(listen, ch)) => format!("listen/{listen}/{bus}->{ch}"),
+                (End::Entry(input, ch), End::Bus(bus)) => LinkRef {
+                    part: Part::Input(input),
+                    pair: [ch, bus],
+                }
+                .to_string(),
+                (End::Bus(bus), End::Entry(listen, ch)) => LinkRef {
+                    part: Part::Listen(listen),
+                    pair: [bus, ch],
+                }
+                .to_string(),
                 _ => {
                     return Err(usage(
                         tr(

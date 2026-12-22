@@ -6,6 +6,7 @@
 //! text: the window formats counts and channel labels through its own
 //! translations, so this is tested without a window and in any language.
 
+use junc_core::edit::{LinkRef, Part};
 use junc_core::model::{DefaultRole, Kind, Match};
 use junc_core::plan::{default_map, gain_node_name, listen_node_name};
 use junc_ipc::view::{Describe, InputView, JunctionView, ListenView, State};
@@ -997,23 +998,24 @@ pub fn removal(m: &Main) -> Removal {
 /// to a Listen output's). Names come from the cards; `None` for a
 /// reference it cannot read.
 pub fn link_ends(m: &Main, reference: &str) -> Option<(String, u8, u8)> {
-    let mut parts = reference.split('/');
-    let side = parts.next()?;
-    let id = parts.next()?;
-    let (a, b) = parts.next()?.split_once("->")?;
-    let (a, b) = (a.parse().ok()?, b.parse().ok()?);
-    let cards = match side {
-        "in" => &m.inputs,
-        "listen" => &m.listens,
-        _ => return None,
+    let LinkRef { part, pair: [a, b] } = reference.parse().ok()?;
+    let (cards, id) = match &part {
+        Part::Input(id) => (&m.inputs, id),
+        Part::Listen(id) => (&m.listens, id),
     };
-    let card = cards.iter().find(|c| c.id == id)?;
+    let card = cards.iter().find(|c| &c.id == id)?;
     Some((card.title.clone(), a, b))
 }
 
 /// Whether reference `reference` is an Input's (else a Listen output's).
 pub fn link_is_input(reference: &str) -> bool {
-    reference.starts_with("in/")
+    matches!(
+        reference.parse(),
+        Ok(LinkRef {
+            part: Part::Input(_),
+            ..
+        })
+    )
 }
 
 #[cfg(test)]
