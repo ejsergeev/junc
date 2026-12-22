@@ -17,7 +17,7 @@ reboots, re-plugs and app restarts, without adding a single sample of latency.
 
 <img src="docs/screenshots/main.png" alt="The JUNC desktop app: a Junction called Virtual Mic for Zoom with Spotify, Soundux and a USB microphone as Inputs, a four-channel Bus, and two Listen outputs, with a Cable from Firefox to OBS in the sidebar" width="860">
 
-<sub>The desktop app, in beta testing. The daemon and CLI have been available since the alpha.</sub>
+<sub>The desktop app, JUNC 1.0.</sub>
 
 </div>
 
@@ -340,7 +340,7 @@ The design is described in [`docs/architecture.md`](docs/architecture.md).
 | [`juncd`](crates/juncd) | The daemon |
 | [`junc-cli`](crates/junc-cli) | The `junc` command |
 | [`junc-l10n`](crates/junc-l10n) | Localization |
-| [`junc-gui`](crates/junc-gui) | Desktop app and tray (Slint), in beta testing |
+| [`junc-gui`](crates/junc-gui) | Desktop app and tray (Slint) |
 
 ## Performance
 
