@@ -180,22 +180,47 @@ msgstr ""
 
 #: crates/junc-cli/src/edit.rs
 #, rust-format
+msgid "'{j}' already has an Input '{id}'."
+msgstr ""
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "'{j}' already has a Listen output '{id}'."
+msgstr ""
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
+msgstr ""
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "'{j}' needs at least one Bus channel."
+msgstr ""
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "'{j}' can have at most {max} Bus channels, not {n}."
+msgstr ""
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "There is no link {a} → {b}."
+msgstr ""
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "{name} is a Cable; it already delivers to its app."
+msgstr ""
+
+#: crates/junc-cli/src/edit.rs
+#, rust-format
 msgid "{from} to {to}"
 msgstr ""
 
 #: crates/junc-cli/src/edit.rs
 #, rust-format
 msgid "{name} copy"
-msgstr ""
-
-#: crates/junc-cli/src/edit.rs
-#, rust-format
-msgid "'{j}' already has an Input '{id}'."
-msgstr ""
-
-#: crates/junc-cli/src/edit.rs
-#, rust-format
-msgid "{name} is a Cable; it already delivers to its app."
 msgstr ""
 
 #: crates/junc-cli/src/edit.rs
@@ -214,32 +239,12 @@ msgstr ""
 
 #: crates/junc-cli/src/edit.rs
 #, rust-format
-msgid "'{j}' already has a Listen output '{id}'."
-msgstr ""
-
-#: crates/junc-cli/src/edit.rs
-#, rust-format
 msgid "'{j}' has channels 1 to {n}; there is no channel {ch}."
 msgstr ""
 
 #: crates/junc-cli/src/edit.rs
 #, rust-format
-msgid "'{j}' needs at least one Bus channel."
-msgstr ""
-
-#: crates/junc-cli/src/edit.rs
-#, rust-format
 msgid "'{t}' is not a channel number."
-msgstr ""
-
-#: crates/junc-cli/src/edit.rs
-#, rust-format
-msgid "'{j}' has Bus channels 1 to {n}; there is no channel {b}."
-msgstr ""
-
-#: crates/junc-cli/src/edit.rs
-#, rust-format
-msgid "There is no link {a} → {b}."
 msgstr ""
 
 #: crates/junc-cli/src/edit.rs
