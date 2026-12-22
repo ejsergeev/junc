@@ -17,6 +17,7 @@ use junc_core::model::{Config, DefaultRole};
 use junc_core::plan::{EntityStatus, Plan};
 use junc_core::reconcile::{Notice, Reconciler, Resolution};
 use junc_core::store::{Reload, Store};
+use junc_ipc::view::JunctionView;
 use junc_ipc::{ErrorBody, codes as ipc_codes, view};
 use serde_json::json;
 use std::io::Write as _;
@@ -67,6 +68,20 @@ pub(crate) struct State {
 
 fn width_key(junction: &str, input: &str) -> String {
     format!("{junction}/{input}")
+}
+
+/// Gives each Input whose source is away the width it last had, so
+/// `Describe` and each Junction's `View` show the same channels.
+fn fill_widths(widths: &std::collections::BTreeMap<String, u8>, junctions: &mut [JunctionView]) {
+    for j in junctions {
+        for i in &mut j.inputs {
+            if i.channels == 0
+                && let Some(&n) = widths.get(&width_key(&j.id, &i.id))
+            {
+                i.channels = n;
+            }
+        }
+    }
 }
 
 /// Writes to a temporary file, flushes it to disk and renames it over
@@ -545,7 +560,9 @@ impl Daemon {
     }
 
     fn shared(&self) -> Shared {
-        shared_of(self.phase, &self.store, &self.statuses, self.graph.as_ref())
+        let mut shared = shared_of(self.phase, &self.store, &self.statuses, self.graph.as_ref());
+        fill_widths(&self.state.widths, &mut shared.junctions);
+        shared
     }
 
     pub(crate) fn publish(&mut self) {
@@ -671,15 +688,7 @@ impl Daemon {
             &self.statuses,
             self.graph.as_ref(),
         );
-        for j in &mut d.junctions {
-            for i in &mut j.inputs {
-                if i.channels == 0
-                    && let Some(&n) = self.state.widths.get(&width_key(&j.id, &i.id))
-                {
-                    i.channels = n;
-                }
-            }
-        }
+        fill_widths(&self.state.widths, &mut d.junctions);
         json(&d)
     }
 
@@ -1057,6 +1066,16 @@ target = "default"
                 .map(|j| j.default)
                 .collect();
         assert_eq!(roles, [DefaultRole::None, DefaultRole::Input]);
+    }
+
+    #[test]
+    fn describe_and_view_show_the_same_remembered_width() {
+        let mut f = daemon(ZOOM);
+        f.d.state.widths.insert(width_key("zoom", "firefox"), 6);
+        let shared = f.d.shared();
+        let described: view::Describe = serde_json::from_str(&f.d.describe()).expect("describe");
+        assert_eq!(shared.junctions[0].inputs[0].channels, 6);
+        assert_eq!(described.junctions[0].inputs[0].channels, 6);
     }
 
     #[test]
