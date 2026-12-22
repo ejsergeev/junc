@@ -1050,9 +1050,9 @@ export component MainScreen inherits Rectangle {
             // once they close.
             property <length> held-y;
             property <bool> hold: root.options-open;
-            changed hold => { self.held-y = self.viewport-y; }
-            changed viewport-y => {
-                if self.hold && self.viewport-y != self.held-y { self.viewport-y = self.held-y; }
+            changed hold => { self.held-y = self.content-y; }
+            changed content-y => {
+                if self.hold && self.content-y != self.held-y { self.content-y = self.held-y; }
             }
             content-height: max(self.height, root.canvas-height + root.pad);
             content-width: self.width;
@@ -1356,7 +1356,7 @@ export component MainScreen inherits Rectangle {
             // room under the card (the last Input near the window's bottom)
             // it opens above it; beside the card it moves up to fit.
             if root.options-open: InputOptions {
-                property <length> view-top: -canvas.viewport-y;
+                property <length> view-top: -canvas.content-y;
                 property <length> view-bottom: self.view-top + canvas.height;
                 property <length> below: root.options-y + root.options-h + 4px * Tokens.scale;
                 property <length> above: root.options-y - self.height - 4px * Tokens.scale;
@@ -1497,7 +1497,7 @@ export component MainScreen inherits Rectangle {
         background: Tokens.control-normal-fill;
         Rectangle {
             x: 0;
-            y: -canvas.viewport-y / canvas.content-height * parent.height;
+            y: -canvas.content-y / canvas.content-height * parent.height;
             height: parent.height * canvas.height / canvas.content-height;
             background: Tokens.control-normal-border;
         }
@@ -1515,7 +1515,7 @@ export component MainScreen inherits Rectangle {
             // Listen heading's in the canvas.
             // Never so low that fewer than four rows fit.
             y: min(root.picker-listen && root.stacked
-                ? root.canvas-top + root.listen-heading-y + 46px * Tokens.scale + canvas.viewport-y
+                ? root.canvas-top + root.listen-heading-y + 46px * Tokens.scale + canvas.content-y
                 : root.heading-top + 46px * Tokens.scale, root.height - 300px * Tokens.scale);
             height: self.preferred-height;
             title: root.picker-listen ? @tr("Add listen output") : @tr("Add input");

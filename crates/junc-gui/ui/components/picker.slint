@@ -79,7 +79,7 @@ export component JPicker inherits Rectangle {
     // Another page of rows (a flyout's) starts at its top.
     changed flyout => {
         root.cursor = 0;
-        list.viewport-y = 0;
+        list.content-y = 0;
     }
     function step(d: int) {
         root.cursor = clamp(root.cursor + d, 0, max(0, root.items.length - 1));
@@ -142,7 +142,7 @@ export component JPicker inherits Rectangle {
                 accessible-placeholder-text: root.placeholder;
                 edited => {
                     root.cursor = 0;
-                    list.viewport-y = 0;
+                    list.content-y = 0;
                     root.search-edited(self.text);
                 }
                 key-pressed(e) => {
@@ -175,7 +175,7 @@ export component JPicker inherits Rectangle {
         // Rows touch (28 px apart); a group's caption sits above its first.
         list := Flickable {
             height: root.max-list-height > 0 ? min(rows.preferred-height, root.max-list-height) : rows.preferred-height;
-            viewport-height: rows.preferred-height;
+            content-height: rows.preferred-height;
             interactive: root.max-list-height > 0;
         rows := VerticalLayout {
         width: list.width;
@@ -184,10 +184,10 @@ export component JPicker inherits Rectangle {
             property <bool> current: i == root.cursor;
             changed current => {
                 if self.current && root.max-list-height > 0 {
-                    if self.y + list.viewport-y < 0 {
-                        list.viewport-y = -self.y;
-                    } else if self.y + self.height + list.viewport-y > list.height {
-                        list.viewport-y = list.height - self.y - self.height;
+                    if self.y + list.content-y < 0 {
+                        list.content-y = -self.y;
+                    } else if self.y + self.height + list.content-y > list.height {
+                        list.content-y = list.height - self.y - self.height;
                     }
                 }
             }
