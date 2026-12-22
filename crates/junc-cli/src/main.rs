@@ -405,7 +405,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             let id = &config.junction[edit::find(&config, &name)?].id;
             let j = d.junctions.iter().find(|j| &j.id == id).ok_or_else(|| {
                 ErrorBody::new(
-                    "E_NOT_FOUND",
+                    junc_ipc::codes::NOT_FOUND,
                     trf("No Junction called '{name}'.", &[("name", &name)]),
                     None,
                 )

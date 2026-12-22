@@ -459,6 +459,18 @@ pub fn link(
     to: &End,
 ) -> Result<bool> {
     on(config, index, |j| {
+        // A Bus channel out of range is reported before the Input or
+        // Listen output named, as it always was (exit code 2, not 4).
+        for end in [from, to] {
+            if let End::Bus(b) = end
+                && *b > j.bus.channels
+            {
+                return Err(EditError::NoBusChannel {
+                    ch: *b,
+                    channels: j.bus.channels,
+                });
+            }
+        }
         let (part, pair, in_use) = target(j, view, from, to)?;
         core::link(j, &part, pair, &in_use)
     })
@@ -777,6 +789,15 @@ name = "OBS Mix"
             "'Zoom Mic' has Bus channels 1 to 4; there is no channel 9."
         );
         let bus = |s: &str| s.parse::<End>().expect("end");
+        // The Bus channel is checked first, as before the shared edits.
+        let e = link(&mut c, 0, None, &"nope:1".parse().expect("end"), &bus("9"))
+            .expect_err("bus range first");
+        assert_eq!(e.code, "E_USAGE");
+        let e = link(&mut c, 0, None, &bus("1"), &bus("9")).expect_err("bus range first");
+        assert_eq!(
+            e.message,
+            "'Zoom Mic' has Bus channels 1 to 4; there is no channel 9."
+        );
         let e = link(&mut c, 0, None, &bus("1"), &bus("2")).expect_err("bus to bus");
         assert_eq!(e.code, "E_USAGE");
         let e = unlink(&mut c, 0, None, &from, &bus("1")).expect_err("gone");

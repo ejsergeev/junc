@@ -310,7 +310,6 @@ fn commands_change_the_config_and_keep_comments() {
     );
 }
 
-/// V12: a Junction is the microphone of an app, and an app has one.
 #[test]
 fn switching_moves_a_default_role_from_the_junction_that_had_it() {
     let Some(e) = start("switch", true, false) else {
@@ -333,6 +332,7 @@ fn switching_moves_a_default_role_from_the_junction_that_had_it() {
     assert_eq!(e.status("headphones-mix")["default"], "none");
 }
 
+/// V12: a Junction is the microphone of an app, and an app has one.
 #[test]
 fn mic_for_moves_an_app_between_junctions() {
     let Some(e) = start("micfor", true, false) else {
