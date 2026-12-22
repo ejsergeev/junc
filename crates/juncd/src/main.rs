@@ -184,7 +184,7 @@ fn main() -> ExitCode {
     };
     if !teardown
         && store.error().is_none()
-        && let Err(e) = write_atomic(&last_good, store.good_text())
+        && let Err(e) = write_atomic(&last_good, store.good_text(), false)
     {
         log(&format!("cannot save {}: {e}", last_good.display()));
     }

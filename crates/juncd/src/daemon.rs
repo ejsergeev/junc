@@ -84,30 +84,71 @@ fn fill_widths(widths: &std::collections::BTreeMap<String, u8>, junctions: &mut 
     }
 }
 
-/// Writes to a temporary file, flushes it to disk and renames it over
-/// `path`, so neither a crash nor a power cut leaves half a file or an
-/// empty one behind: the user's config is either the old text or the new.
-pub(crate) fn write_atomic(path: &Path, text: &str) -> std::io::Result<()> {
-    // A config kept in a dotfiles repository is a symlink: write where it
-    // points, or the rename would put a plain file in place of the link.
-    let resolved = std::fs::canonicalize(path).ok();
-    let path = resolved.as_deref().unwrap_or(path);
-    let tmp = path.with_extension("tmp");
+/// Where a write to `path` lands: the file a symlink points to, followed
+/// even when it is not there yet (a config kept in a dotfiles repository),
+/// else `path` itself.
+fn write_target(path: &Path) -> PathBuf {
+    let mut p = path.to_path_buf();
+    // A loop of links ends here instead of running forever.
+    for _ in 0..40 {
+        let Ok(to) = std::fs::read_link(&p) else {
+            break;
+        };
+        p = match p.parent() {
+            Some(dir) if to.is_relative() => dir.join(to),
+            _ => to,
+        };
+    }
+    p
+}
+
+/// Writes to a temporary file and renames it over `path`, so a crash
+/// leaves either the old text or the new, never half a file. `durable`
+/// also flushes it to disk first, for what a power cut must not empty
+/// (the user's config); state that is rebuilt anyway skips the cost on
+/// the daemon's one thread.
+pub(crate) fn write_atomic(path: &Path, text: &str, durable: bool) -> std::io::Result<()> {
+    use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
+    // Written where a symlink points, or the rename would put a plain
+    // file in place of the link.
+    let path = &write_target(path);
+    let mut name = path.file_name().unwrap_or_default().to_os_string();
+    name.push(".tmp");
+    let tmp = path.with_file_name(name);
     let dir = path.parent().filter(|d| !d.as_os_str().is_empty());
     if let Some(dir) = dir {
         std::fs::create_dir_all(dir)?;
     }
-    let mut file = std::fs::File::create(&tmp)?;
-    file.write_all(text.as_bytes())?;
-    // The file keeps its mode (a config the user made private stays so).
-    if let Ok(meta) = std::fs::metadata(path) {
-        file.set_permissions(meta.permissions())?;
+    // The file keeps its mode from the first byte (a config the user made
+    // private is never readable by others, not even as the temporary).
+    let mode = std::fs::metadata(path)
+        .ok()
+        .map(|m| m.permissions().mode() & 0o7777);
+    let write = || -> std::io::Result<()> {
+        let mut options = std::fs::OpenOptions::new();
+        options.write(true).create(true).truncate(true);
+        if let Some(m) = mode {
+            options.mode(m);
+        }
+        let mut file = options.open(&tmp)?;
+        if let Some(m) = mode {
+            // A temporary left by an earlier failure kept its own mode.
+            file.set_permissions(std::fs::Permissions::from_mode(m))?;
+        }
+        file.write_all(text.as_bytes())?;
+        if durable {
+            file.sync_all()?;
+        }
+        std::fs::rename(&tmp, path)
+    };
+    if let Err(e) = write() {
+        let _ = std::fs::remove_file(&tmp);
+        return Err(e);
     }
-    file.sync_all()?;
-    std::fs::rename(&tmp, path)?;
     // The rename itself is durable once the directory is: best effort, as
     // the new text is in place either way.
-    if let Some(d) = dir.and_then(|d| std::fs::File::open(d).ok())
+    if durable
+        && let Some(d) = dir.and_then(|d| std::fs::File::open(d).ok())
         && let Err(e) = d.sync_all()
     {
         log(&format!("cannot flush {}: {e}", path.display()));
@@ -131,7 +172,7 @@ pub(crate) fn load_state(path: &Path) -> State {
 pub(crate) fn save_state(path: &Path, state: &State) {
     match toml::to_string_pretty(state) {
         Ok(t) => {
-            if let Err(e) = write_atomic(path, &t) {
+            if let Err(e) = write_atomic(path, &t, false) {
                 log(&format!("cannot save {}: {e}", path.display()));
             }
         }
@@ -621,7 +662,7 @@ impl Daemon {
     }
 
     fn save_last_good(&self) {
-        if let Err(e) = write_atomic(&self.last_good, self.store.good_text()) {
+        if let Err(e) = write_atomic(&self.last_good, self.store.good_text(), false) {
             log(&format!("cannot save {}: {e}", self.last_good.display()));
         }
     }
@@ -630,7 +671,7 @@ impl Daemon {
     /// the file cannot be written the store goes back to `before`, so
     /// memory, disk and graph never disagree: the change did not happen.
     fn commit(&mut self, before: Store, backend: &impl Routing) -> Result<Option<Plan>, ErrorBody> {
-        if let Err(e) = write_atomic(&self.config_path, self.store.good_text()) {
+        if let Err(e) = write_atomic(&self.config_path, self.store.good_text(), true) {
             self.store = before;
             return Err(ErrorBody::new(
                 ipc_codes::WRITE_FAILED,
@@ -1134,8 +1175,8 @@ target = "default"
     fn write_atomic_replaces_the_file_and_leaves_no_temporary() {
         let dir = tempdir::Dir::new();
         let p = dir.path().join("sub/junctions.toml");
-        write_atomic(&p, "a").expect("first");
-        write_atomic(&p, "b").expect("second");
+        write_atomic(&p, "a", true).expect("first");
+        write_atomic(&p, "b", true).expect("second");
         assert_eq!(std::fs::read_to_string(&p).expect("read"), "b");
         let names: Vec<_> = std::fs::read_dir(p.parent().expect("dir"))
             .expect("list")
@@ -1154,7 +1195,7 @@ target = "default"
         std::fs::set_permissions(&real, std::fs::Permissions::from_mode(0o600)).expect("chmod");
         let link = dir.path().join("junctions.toml");
         std::os::unix::fs::symlink(&real, &link).expect("symlink");
-        write_atomic(&link, "b").expect("write");
+        write_atomic(&link, "b", true).expect("write");
         assert!(
             std::fs::symlink_metadata(&link)
                 .expect("meta")
@@ -1164,5 +1205,37 @@ target = "default"
         assert_eq!(std::fs::read_to_string(&real).expect("read"), "b");
         let mode = std::fs::metadata(&real).expect("meta").permissions().mode();
         assert_eq!(mode & 0o777, 0o600);
+    }
+
+    #[test]
+    fn write_atomic_follows_a_link_to_a_file_not_there_yet() {
+        let dir = tempdir::Dir::new();
+        std::fs::create_dir(dir.path().join("dotfiles")).expect("mkdir");
+        let link = dir.path().join("junctions.toml");
+        // Relative, as dotfile managers make them.
+        std::os::unix::fs::symlink("dotfiles/junctions.toml", &link).expect("symlink");
+        write_atomic(&link, "a", true).expect("write");
+        assert!(
+            std::fs::symlink_metadata(&link)
+                .expect("meta")
+                .file_type()
+                .is_symlink()
+        );
+        let real = dir.path().join("dotfiles/junctions.toml");
+        assert_eq!(std::fs::read_to_string(real).expect("read"), "a");
+    }
+
+    #[test]
+    fn a_failed_write_leaves_no_temporary() {
+        let dir = tempdir::Dir::new();
+        // A directory where the file should be: the rename fails.
+        let p = dir.path().join("junctions.toml");
+        std::fs::create_dir(&p).expect("dir");
+        assert!(write_atomic(&p, "a", true).is_err());
+        let names: Vec<_> = std::fs::read_dir(dir.path())
+            .expect("dir")
+            .map(|e| e.expect("entry").file_name())
+            .collect();
+        assert_eq!(names, ["junctions.toml"]);
     }
 }
