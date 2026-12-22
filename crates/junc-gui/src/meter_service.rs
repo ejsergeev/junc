@@ -60,6 +60,16 @@ impl Default for Levels {
 }
 
 impl Levels {
+    /// How many meters there are.
+    pub fn len(&self) -> usize {
+        self.levels.row_count()
+    }
+
+    /// Whether there are none.
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+
     /// `n` silent meters.
     pub fn reset(&self, n: usize) {
         self.levels.set_vec(vec![FLOOR; n]);
@@ -105,11 +115,11 @@ impl std::fmt::Debug for MeterService {
 }
 
 impl MeterService {
-    /// The meters on screen now (the window has already sized its models).
-    pub fn set_slots(&self, slots: &[Slot]) {
+    /// The meters on screen now; returns whether they changed.
+    pub fn set_slots(&self, slots: &[Slot]) -> bool {
         let mut inner = self.inner.borrow_mut();
         if inner.slots == slots {
-            return;
+            return false;
         }
         inner.slots = slots.to_vec();
         inner.balls = vec![Ballistics::default(); slots.len()];
@@ -121,6 +131,7 @@ impl MeterService {
             }
         }
         self.gate.set_nodes(nodes);
+        true
     }
 
     /// The gate, for signals from other threads.

@@ -49,9 +49,11 @@ impl App {
             .position(|r| Some(r.id.as_str()) == selected.as_deref());
         view.set_selected_row(row.and_then(|i| i32::try_from(i).ok()).unwrap_or(0));
         let slots = ui::slots(rows, self.main.as_ref());
-        self.levels.reset(slots.len());
-        if let Some(meters) = &self.meters {
-            meters.set_slots(&slots);
+        // Only for other meters: resetting every refresh blanked them all
+        // for a tick whenever juncd sent a snapshot.
+        let changed = self.meters.as_ref().is_some_and(|m| m.set_slots(&slots));
+        if changed || self.levels.len() != slots.len() {
+            self.levels.reset(slots.len());
         }
         match &self.main {
             Some(m) => {
