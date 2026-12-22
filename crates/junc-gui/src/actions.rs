@@ -351,8 +351,8 @@ async fn run(conn: &zbus::Connection, command: &Command) -> Result<(), String> {
                 let mut store = Store::open(&current, "junctions.toml")
                     .map_err(|d| format!("{} diagnostics", d.len()))?;
                 let mut config = store.config().clone();
-                if !edits::apply(&mut config, id, edit) {
-                    return Err(format!("{id} changed meanwhile"));
+                if let Err(e) = edits::try_apply(&mut config, id, edit) {
+                    return Err(format!("{id} changed meanwhile: {e}"));
                 }
                 let (next, _) = store
                     .update(None, config)

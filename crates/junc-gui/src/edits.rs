@@ -7,15 +7,9 @@
 //! Junction-level changes (on/off, master volume, delete) have their own
 //! D-Bus methods and do not come through here.
 
-use junc_core::config::slugify;
-use junc_core::model::{Config, DefaultRole, Input, Listen, MAX_BUS_CHANNELS, Match};
-
-/// An Input or a Listen output of a Junction.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Part {
-    Input(String),
-    Listen(String),
-}
+pub use junc_core::edit::Part;
+use junc_core::edit::{self, EditError};
+use junc_core::model::{Config, Match};
 
 /// One change.
 #[derive(Debug, Clone, PartialEq)]
@@ -89,279 +83,129 @@ pub enum Edit {
     },
 }
 
-/// Applies `edit` to Junction `junction`. Returns false when it or the
-/// part is gone (someone else changed the config meanwhile).
-pub fn apply(config: &mut Config, junction: &str, edit: &Edit) -> bool {
-    if let Edit::AddJunction(j) = edit {
-        let mut j = (**j).clone();
-        j.id = unique_id(&j.id, config.junction.iter().map(|k| k.id.as_str()));
-        config.junction.push(j);
-        return true;
-    }
-    if let Edit::NewCable {
-        name,
-        from,
-        label,
-        to,
-    } = edit
-    {
-        let mut t = toml::Table::new();
-        let id = unique_id(name, config.junction.iter().map(|j| j.id.as_str()));
-        t.insert("id".into(), id.into());
-        t.insert("name".into(), name.clone().into());
-        t.insert("kind".into(), "cable".into());
-        let mut cable = toml::Table::new();
-        let Ok(to) = toml::Value::try_from(&**to) else {
-            return false;
-        };
-        cable.insert("to".into(), to);
-        t.insert("cable".into(), cable.into());
-        let Ok(mut j) = toml::Value::Table(t).try_into::<junc_core::model::Junction>() else {
-            return false;
-        };
-        j.input.push(new_input(
-            unique_id(label, std::iter::empty()),
-            (**from).clone(),
-        ));
-        config.junction.push(j);
-        return true;
-    }
-    if let Edit::MicFor { app, on } = edit {
-        let Some(i) = config.junction.iter().position(|j| j.id == junction) else {
-            return false;
-        };
-        if *on {
-            config.set_mic_for(i, (**app).clone());
-        } else {
-            config.junction[i].mic_for.retain(|m| m != &**app);
+/// Why an edit was not made.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Refused {
+    /// The Junction is gone: someone else changed the config meanwhile.
+    Gone,
+    /// The edit does not fit the config as it is now.
+    Edit(EditError),
+}
+
+impl std::fmt::Display for Refused {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Gone => f.write_str("the Junction is gone"),
+            Self::Edit(e) => e.fmt(f),
         }
-        return true;
     }
-    if let Edit::Duplicate(name) = edit {
-        let Some(i) = config.junction.iter().position(|j| j.id == junction) else {
-            return false;
-        };
-        let mut copy = config.junction[i].clone();
-        copy.id = unique_id(name, config.junction.iter().map(|j| j.id.as_str()));
-        copy.name.clone_from(name);
-        copy.default = DefaultRole::None;
-        // An app records from one Junction: the original keeps its apps.
-        copy.mic_for.clear();
-        config.junction.insert(i + 1, copy);
-        return true;
+}
+
+impl From<EditError> for Refused {
+    fn from(e: EditError) -> Self {
+        Self::Edit(e)
     }
-    let Some(j) = config.junction.iter_mut().find(|j| j.id == junction) else {
-        return false;
-    };
-    let part = match edit {
-        Edit::Enabled(p, _)
-        | Edit::Volume(p, _)
-        | Edit::Unlink { part: p, .. }
-        | Edit::Link { part: p, .. } => p,
+}
+
+/// Applies `edit` to Junction `junction`. False when it or the part is
+/// gone or the edit no longer fits (someone else changed the config
+/// meanwhile); the config is then as it was.
+pub fn apply(config: &mut Config, junction: &str, edit: &Edit) -> bool {
+    try_apply(config, junction, edit).is_ok()
+}
+
+/// [`apply`], saying why an edit was not made.
+pub fn try_apply(config: &mut Config, junction: &str, edit: &Edit) -> Result<(), Refused> {
+    // Edits that add a Junction rather than change one.
+    match edit {
+        Edit::AddJunction(j) => {
+            // A role or an app another Junction has stays with it, as the
+            // CLI does, so the config the daemon gets stays valid.
+            edit::add_junction(config, (**j).clone());
+            return Ok(());
+        }
+        Edit::NewCable {
+            name,
+            from,
+            label,
+            to,
+        } => {
+            edit::add_cable(config, name, (**from).clone(), label, (**to).clone());
+            return Ok(());
+        }
+        _ => {}
+    }
+    let i = config
+        .junction
+        .iter()
+        .position(|j| j.id == junction)
+        .ok_or(Refused::Gone)?;
+    match edit {
+        Edit::Duplicate(name) => {
+            edit::duplicate(config, i, name);
+            return Ok(());
+        }
+        Edit::MicFor { app, on: true } => {
+            edit::set_mic_for(config, i, (**app).clone())?;
+            return Ok(());
+        }
+        _ => {}
+    }
+    let j = &mut config.junction[i];
+    match edit {
+        Edit::Enabled(part, on) => edit::set_enabled(j, part, *on)?,
+        Edit::Volume(part, v) => edit::set_volume(j, part, *v)?,
+        Edit::Unlink {
+            part,
+            remove,
+            in_use,
+        } => {
+            edit::unlink(j, part, remove, in_use)?;
+        }
+        Edit::Link { part, pair, in_use } => {
+            edit::link(j, part, *pair, in_use)?;
+        }
         Edit::AddInput { matcher, label } => {
-            let id = unique_id(label, j.input.iter().map(|i| i.id.as_str()));
-            let mut input = new_input(id, (**matcher).clone());
             // A device or an output keeps the name the picker showed, so it
             // still reads "Komplete Audio 2" while unplugged (owner,
             // 2026-12-01: it read "alsa_card.usb-Native_Instruments_…").
-            if (matcher.device.is_some() || matcher.monitor.is_some()) && !label.trim().is_empty() {
-                input.name = Some(label.trim().to_owned());
-            }
-            j.input.push(input);
-            return true;
-        }
-        Edit::AddBus(n) => {
-            let wanted = j.bus.channels.saturating_add(*n);
-            if wanted > MAX_BUS_CHANNELS {
-                return false;
-            }
-            j.bus.channels = wanted;
-            return true;
-        }
-        Edit::RemoveBus { first, count } => {
-            // A Bus keeps at least one channel.
-            if *count == 0 || j.bus.channels <= *count {
-                return false;
-            }
-            return (0..*count).all(|_| j.remove_bus_channel(*first));
+            let name =
+                (matcher.device.is_some() || matcher.monitor.is_some()).then_some(label.as_str());
+            edit::add_input(j, (**matcher).clone(), label, None, name)?;
         }
         Edit::AddListen { target, label } => {
-            let id = unique_id(label, j.listen.iter().map(|l| l.id.as_str()));
-            j.listen.push(new_listen(id, target));
-            return true;
+            edit::add_listen(j, target, label, None)?;
         }
-        Edit::CableFrom(m) => {
-            if j.cable.is_none() || j.input.len() != 1 {
-                return false;
-            }
-            j.input[0].matcher = (**m).clone();
-            return true;
-        }
-        Edit::CableTo(m) => {
-            let Some(c) = j.cable.as_mut() else {
-                return false;
-            };
-            c.to = (**m).clone();
-            return true;
-        }
-        Edit::ListenTarget { listen, target } => {
-            let Some(l) = j.listen.iter_mut().find(|l| &l.id == listen) else {
-                return false;
-            };
-            l.target.clone_from(target);
-            l.links = None;
-            return true;
-        }
-        // Done above: they add a Junction rather than change one.
-        Edit::Duplicate(_) | Edit::NewCable { .. } | Edit::AddJunction(_) | Edit::MicFor { .. } => {
-            return true;
-        }
-        Edit::RemoveInput(id) => {
-            let before = j.input.len();
-            j.input.retain(|i| &i.id != id);
-            return j.input.len() < before;
-        }
-        Edit::RemoveListen(id) => {
-            let before = j.listen.len();
-            j.listen.retain(|l| &l.id != id);
-            return j.listen.len() < before;
-        }
-        Edit::Exclusive { input, on } => {
-            let Some(i) = j.input.iter_mut().find(|i| &i.id == input) else {
-                return false;
-            };
-            i.exclusive = *on;
-            return true;
-        }
+        Edit::AddBus(n) => edit::add_bus(j, *n)?,
+        Edit::RemoveBus { first, count } => edit::remove_bus(j, *first, *count)?,
+        Edit::CableFrom(m) => edit::set_cable_from(j, (**m).clone())?,
+        Edit::CableTo(m) => edit::set_cable_to(j, (**m).clone())?,
+        Edit::ListenTarget { listen, target } => edit::set_listen_target(j, listen, target)?,
+        Edit::RemoveInput(id) => edit::remove(j, &Part::Input(id.clone()))?,
+        Edit::RemoveListen(id) => edit::remove(j, &Part::Listen(id.clone()))?,
+        Edit::Exclusive { input, on } => edit::set_exclusive(j, input, *on)?,
         Edit::Feed {
             input,
             ch,
             bus,
             in_use,
-        } => {
-            if bus.is_some_and(|b| b == 0 || b > j.bus.channels) {
-                return false;
-            }
-            let Some(i) = j.input.iter_mut().find(|i| &i.id == input) else {
-                return false;
-            };
-            let mut links: Vec<[u8; 2]> = i
-                .links
-                .as_deref()
-                .unwrap_or(in_use)
-                .iter()
-                .filter(|p| p[0] != *ch)
-                .copied()
-                .collect();
-            links.extend(bus.map(|b| [*ch, b]));
-            links.sort_unstable();
-            i.links = Some(links);
-            return true;
+        } => edit::feed(j, input, *ch, *bus, in_use)?,
+        Edit::MicFor { app, on: false } => {
+            edit::remove_mic_for(j, |m| m.same_app(app));
         }
-    };
-    match part {
-        Part::Input(id) => {
-            let Some(i) = j.input.iter_mut().find(|i| &i.id == id) else {
-                return false;
-            };
-            match edit {
-                Edit::Enabled(_, on) => i.enabled = *on,
-                Edit::Volume(_, v) => i.volume = *v,
-                Edit::Unlink { remove, in_use, .. } => {
-                    i.links = Some(remaining(i.links.as_deref(), in_use, remove));
-                }
-                Edit::Link { pair, in_use, .. } => {
-                    i.links = Some(with(i.links.as_deref(), in_use, *pair));
-                    i.suppressed.retain(|p| p != pair);
-                }
-                _ => {}
-            }
-        }
-        Part::Listen(id) => {
-            let Some(l) = j.listen.iter_mut().find(|l| &l.id == id) else {
-                return false;
-            };
-            match edit {
-                Edit::Enabled(_, on) => l.enabled = *on,
-                Edit::Volume(_, v) => l.volume = *v,
-                Edit::Unlink { remove, in_use, .. } => {
-                    l.links = Some(remaining(l.links.as_deref(), in_use, remove));
-                }
-                Edit::Link { pair, in_use, .. } => {
-                    l.links = Some(with(l.links.as_deref(), in_use, *pair));
-                    l.suppressed.retain(|p| p != pair);
-                }
-                _ => {}
-            }
-        }
+        // Done above.
+        Edit::AddJunction(_)
+        | Edit::NewCable { .. }
+        | Edit::Duplicate(_)
+        | Edit::MicFor { on: true, .. } => {}
     }
-    true
-}
-
-/// An id from `label` that no other Input (or Listen output) of the
-/// Junction has: the slug, then `-2`, `-3`, … (as the CLI makes them).
-fn unique_id<'a>(label: &str, taken: impl Iterator<Item = &'a str> + Clone) -> String {
-    let mut base = slugify(label);
-    base.truncate(56);
-    let base = match base.trim_end_matches('-') {
-        "" => "input".to_owned(),
-        b => b.to_owned(),
-    };
-    (1..)
-        .map(|n| {
-            if n == 1 {
-                base.clone()
-            } else {
-                format!("{base}-{n}")
-            }
-        })
-        .find(|id| taken.clone().all(|t| t != id))
-        .unwrap_or(base)
-}
-
-/// A new Input with the model's defaults (on, 100 %, default links).
-fn new_input(id: String, matcher: Match) -> Input {
-    let mut t = toml::Table::new();
-    t.insert("id".into(), id.into());
-    t.insert(
-        "match".into(),
-        toml::Value::try_from(&matcher).unwrap_or_else(|e| unreachable!("{e}")),
-    );
-    toml::Value::Table(t)
-        .try_into()
-        .unwrap_or_else(|e| unreachable!("a minimal Input always parses: {e}"))
-}
-
-/// A Listen output to `target` with everything else at its default.
-fn new_listen(id: String, target: &str) -> Listen {
-    let mut t = toml::Table::new();
-    t.insert("id".into(), id.into());
-    t.insert("target".into(), target.into());
-    toml::Value::Table(t)
-        .try_into()
-        .unwrap_or_else(|e| unreachable!("a minimal Listen always parses: {e}"))
-}
-
-fn with(own: Option<&[[u8; 2]]>, in_use: &[[u8; 2]], pair: [u8; 2]) -> Vec<[u8; 2]> {
-    let mut out = own.unwrap_or(in_use).to_vec();
-    if !out.contains(&pair) {
-        out.push(pair);
-        out.sort_unstable();
-    }
-    out
-}
-
-fn remaining(own: Option<&[[u8; 2]]>, in_use: &[[u8; 2]], remove: &[[u8; 2]]) -> Vec<[u8; 2]> {
-    own.unwrap_or(in_use)
-        .iter()
-        .filter(|p| !remove.contains(p))
-        .copied()
-        .collect()
+    Ok(())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use junc_core::model::{DefaultRole, MAX_BUS_CHANNELS};
 
     const CONFIG: &str = r#"schema = 1
 [[junction]]
@@ -463,6 +307,58 @@ target = "default"
         assert_ne!(ids[0], ids[1], "ids made unique");
         let text = toml::to_string(&c).expect("toml");
         junc_core::config::load(&text, "junctions.toml").expect("still valid");
+    }
+
+    #[test]
+    fn a_preset_with_a_taken_default_still_makes_a_valid_junction() {
+        // Before, the copy kept `default = "output"` beside the Junction
+        // that had it, and the daemon refused the whole config.
+        let mut c = config();
+        c.junction[0].default = DefaultRole::Output;
+        let mut j = c.junction[0].clone();
+        j.name = "Podcast".into();
+        assert!(apply(&mut c, "", &Edit::AddJunction(Box::new(j))));
+        let added = c.junction.last().expect("added");
+        assert_eq!(
+            (added.id.as_str(), added.default),
+            ("podcast", DefaultRole::None)
+        );
+        let text = toml::to_string(&c).expect("toml");
+        junc_core::config::load(&text, "junctions.toml").expect("still valid");
+    }
+
+    #[test]
+    fn an_app_stops_recording_from_the_junction_whatever_inputs_it_named() {
+        let mut c = config();
+        let reaper = |inputs| Match {
+            binary: Some("reaper".into()),
+            inputs,
+            ..Match::default()
+        };
+        c.junction[0].mic_for.push(reaper(Some(vec![1, 2])));
+        let off = Edit::MicFor {
+            app: Box::new(reaper(None)),
+            on: false,
+        };
+        assert!(apply(&mut c, "zoom", &off));
+        assert!(c.junction[0].mic_for.is_empty());
+    }
+
+    #[test]
+    fn edits_that_no_longer_fit_say_why() {
+        let mut c = config();
+        assert_eq!(
+            try_apply(&mut c, "gone", &Edit::AddBus(1)),
+            Err(Refused::Gone)
+        );
+        assert_eq!(
+            try_apply(&mut c, "zoom", &Edit::RemoveInput("x".into())),
+            Err(Refused::Edit(EditError::NoInput("x".into())))
+        );
+        assert_eq!(
+            try_apply(&mut c, "zoom", &Edit::CableTo(Box::default())).map_err(|e| e.to_string()),
+            Err("not a Cable".to_owned())
+        );
     }
 
     #[test]
