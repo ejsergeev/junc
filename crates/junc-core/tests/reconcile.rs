@@ -112,6 +112,26 @@ fn leave_as_is_writes_suppressed_and_survives_restarts() {
     );
 }
 
+/// The answer could not be saved (juncd failed to write the config): the
+/// link stays as the user left it, and the question stays open.
+#[test]
+fn an_answer_not_saved_keeps_the_link_held() {
+    let (mut b, cfg, mut r) = setup();
+    b.remove_link(link_by_ref(&b, "listen/hp/2->2").expect("link"));
+    step(&mut b, &cfg, &mut r);
+    step(&mut b, &cfg, &mut r);
+    assert!(r.is_held("zoom", "listen/hp/2->2"));
+    r.resolve(&cfg, "zoom", "listen/hp/2->2", Resolution::LeaveAsIs)
+        .expect("config change");
+    r.hold("zoom", "listen/hp/2->2");
+    let s = step(&mut b, &cfg, &mut r);
+    assert!(
+        !s.actions.iter().any(|a| matches!(a, Action::CreateLink(_))),
+        "not linked again: {s:?}"
+    );
+    assert!(r.is_held("zoom", "listen/hp/2->2"));
+}
+
 #[test]
 fn an_app_quitting_is_not_an_override() {
     let (mut b, cfg, mut r) = setup();

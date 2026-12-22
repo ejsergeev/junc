@@ -626,6 +626,14 @@ impl Reconciler {
             .contains(&(junction.to_owned(), reference.to_owned()))
     }
 
+    /// Holds an overridden link again: the answer [`Self::resolve`] took
+    /// could not be saved, so the link stays as the user left it and the
+    /// question stays open.
+    pub fn hold(&mut self, junction: &str, reference: &str) {
+        self.confirmed
+            .insert((junction.to_owned(), reference.to_owned()));
+    }
+
     /// Applies the user's answer. For [`Resolution::LeaveAsIs`] returns the
     /// config with the link added to `suppressed` (the caller saves it).
     pub fn resolve(

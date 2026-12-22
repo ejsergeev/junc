@@ -771,7 +771,13 @@ impl Daemon {
                 }
                 let config = self.store.config().clone();
                 match self.reconciler.resolve(&config, &junction, &reference, how) {
-                    Some(new) => self.write(&new, backend).map(Resp::Revision),
+                    Some(new) => self
+                        .write(&new, backend)
+                        .map(Resp::Revision)
+                        .inspect_err(|_| {
+                            // Not saved: the link is not linked again either.
+                            self.reconciler.hold(&junction, &reference);
+                        }),
                     // Restore, or a stream target, which is held in memory.
                     None => {
                         self.reconcile(backend);
