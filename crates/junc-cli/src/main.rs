@@ -284,7 +284,39 @@ fn offline(cmd: &Cmd) -> Option<Result<Done>> {
                 text,
             })
         }
-        _ => return None,
+        // juncd answers these. Listed, not `_`: a new command does not
+        // compile until it is put on one side or the other.
+        Cmd::Config(
+            ConfigCmd::Validate { file: None }
+            | ConfigCmd::Path
+            | ConfigCmd::Edit
+            | ConfigCmd::JackPorts { .. },
+        )
+        | Cmd::Teardown { .. }
+        | Cmd::Watch
+        | Cmd::Describe
+        | Cmd::Import { .. }
+        | Cmd::Apply { .. }
+        | Cmd::List
+        | Cmd::Status { .. }
+        | Cmd::Create(_)
+        | Cmd::Rename { .. }
+        | Cmd::Duplicate { .. }
+        | Cmd::Delete { .. }
+        | Cmd::Enable { .. }
+        | Cmd::Disable { .. }
+        | Cmd::Toggle { .. }
+        | Cmd::Switch { .. }
+        | Cmd::Default { .. }
+        | Cmd::Volume { .. }
+        | Cmd::Input(_)
+        | Cmd::MicFor(_)
+        | Cmd::Bus(_)
+        | Cmd::Link { .. }
+        | Cmd::Unlink { .. }
+        | Cmd::Relink { .. }
+        | Cmd::Listen(_)
+        | Cmd::Preset(_) => return None,
     })
 }
 
@@ -380,9 +412,11 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
         | Cmd::Omarchy(_)
         | Cmd::Teardown { .. }
         | Cmd::Template(_)
-        | Cmd::Watch => {
-            unreachable!("handled above")
-        }
+        | Cmd::Watch => Err(ErrorBody::new(
+            junc_ipc::codes::INTERNAL,
+            "a command without juncd reached the daemon's dispatch",
+            None,
+        )),
         Cmd::List => {
             let d = c.describe()?;
             let text = human::list(&d);
