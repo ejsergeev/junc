@@ -164,12 +164,19 @@ fn main() -> Result<(), slint::PlatformError> {
     // With an icon in the tray, closing the window keeps JUNC there (Quit
     // in its menu ends it); without one, closing quits (owner,
     // 2026-12-01). Asked at the close, as the switch can change meanwhile.
-    window.window().on_close_requested(|| {
+    let hidden = meters.clone();
+    window.window().on_close_requested(move || {
         if !app::has_tray_current() {
             let _ = slint::quit_event_loop();
         }
+        if let Some(m) = &hidden {
+            m.set_hidden(true);
+        }
         slint::CloseRequestResponse::HideWindow
     });
+    if background && let Some(m) = &meters {
+        m.set_hidden(true);
+    }
     // Started hidden with no tray to show it from: nothing to do.
     let run = if background && !app::has_tray_current() {
         Ok(())

@@ -134,6 +134,13 @@ impl MeterService {
         true
     }
 
+    /// The window was hidden (closed to the tray, started in the
+    /// background) or shown again: the meters stop and resume with it,
+    /// also where no renderer reports frames.
+    pub fn set_hidden(&self, hidden: bool) {
+        self.gate.set(Signal::Closed, hidden);
+    }
+
     /// The gate, for signals from other threads.
     pub fn gate(&self) -> Arc<Gate> {
         self.gate.clone()
@@ -171,7 +178,8 @@ pub fn start(window: &AppWindow, levels: &Levels) -> Option<MeterService> {
     };
 
     // Frame starvation: only where the renderer reports frames (femtovg);
-    // otherwise Hyprland and closing are the signals.
+    // otherwise Hyprland and the window hidden (`set_hidden`) are the
+    // signals.
     let frames = Frames::spawn(gate.clone()).ok().and_then(|f| {
         let (f2, g2) = (f.clone(), gate.clone());
         let set = window.window().set_rendering_notifier(move |state, _| {
@@ -188,10 +196,8 @@ pub fn start(window: &AppWindow, levels: &Levels) -> Option<MeterService> {
         }
     });
 
-    // A closed (hidden) window is noticed by the frames it stops
-    // presenting (Signal::Starved), and comes back with the first frame
-    // shown. The window's close request belongs to main, which decides
-    // between hiding to the tray and quitting.
+    // The window's close request belongs to main, which decides between
+    // hiding to the tray and quitting, and calls `set_hidden`.
     {
         let g = gate.clone();
         // Not under Hyprland: no events, the other signals remain.

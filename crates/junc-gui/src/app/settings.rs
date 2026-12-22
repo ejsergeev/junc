@@ -196,6 +196,9 @@ impl App {
                     let _ = w.show();
                     bring_forward(w.window());
                 }
+                if let Some(m) = &self.meters {
+                    m.set_hidden(false);
+                }
             }
             Event::Quit => {
                 let _ = slint::quit_event_loop();
