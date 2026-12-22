@@ -33,7 +33,7 @@ use junc_ipc::ErrorBody;
 use junc_l10n::{tr, trf};
 use serde_json::{Value, json};
 use std::io::{IsTerminal, Read, Write};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 fn to_source(a: SourceArgs) -> Source {
@@ -128,7 +128,7 @@ fn config_path(c: Option<&Client>) -> PathBuf {
         .join("junc/junctions.toml")
 }
 
-fn read_input(file: &std::path::Path) -> Result<String> {
+fn read_input(file: &Path) -> Result<String> {
     let mut text = String::new();
     let r = if file.as_os_str() == "-" {
         std::io::stdin().read_to_string(&mut text).map(|_| ())
@@ -144,7 +144,7 @@ fn read_input(file: &std::path::Path) -> Result<String> {
     })
 }
 
-fn validate(file: &std::path::Path) -> Result<Done> {
+fn validate(file: &Path) -> Result<Done> {
     let name = file.display().to_string();
     let text = read_input(file)?;
     match junc_core::config::load(&text, &name) {
@@ -369,34 +369,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             file,
             dry_run,
             expect_revision,
-        } => {
-            let text = read_input(&file)?;
-            // The daemon checks the text as its own config file: point its
-            // diagnostics at the file given (`-`: standard input).
-            let at_file = |mut e: ErrorBody| {
-                let name = file.display().to_string();
-                for d in &mut e.diagnostics {
-                    if let Some(l) = &mut d.location {
-                        l.file.clone_from(&name);
-                    }
-                }
-                e
-            };
-            if dry_run {
-                let (_, rev) = c.get_config()?;
-                let plan = c.plan(&text).map_err(at_file)?;
-                let out = human::plan(&plan, true);
-                Ok(done(rev, json!({ "applied": false, "plan": plan }), out))
-            } else {
-                let (rev, plan) = c
-                    .apply(&text, expect_revision.unwrap_or(0))
-                    .map_err(at_file)?;
-                let plan: Value = serde_json::from_str(&plan).unwrap_or(Value::Null);
-                let parsed = serde_json::from_value(plan.clone()).ok();
-                let out = parsed.map_or_else(String::new, |p| human::plan(&p, false));
-                Ok(done(rev, json!({ "applied": true, "plan": plan }), out))
-            }
-        }
+        } => apply(&c, &file, dry_run, expect_revision),
         Cmd::Schema { .. }
         | Cmd::Doctor { .. }
         | Cmd::Config(_)
@@ -415,36 +388,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             let text = human::list(&d);
             Ok(done(d.revision, json!({ "junctions": d.junctions }), text))
         }
-        Cmd::Status { name: None } => {
-            let d = c.describe()?;
-            let text = human::daemon(&d);
-            let data = json!({
-                "state": d.state, "daemon_version": d.daemon_version,
-                "config_file": d.config_file, "config_error": d.config_error,
-                "junctions": d.junctions.len(), "capture_apps": d.capture_apps,
-                "defaults": d.defaults,
-            });
-            Ok(done(d.revision, data, text))
-        }
-        Cmd::Status { name: Some(name) } => {
-            let d = c.describe()?;
-            let (config, _) = c.config()?;
-            let id = &config.junction[edit::find(&config, &name)?].id;
-            let j = d.junctions.iter().find(|j| &j.id == id).ok_or_else(|| {
-                ErrorBody::new(
-                    junc_ipc::codes::NOT_FOUND,
-                    trf("No Junction called '{name}'.", &[("name", &name)]),
-                    None,
-                )
-            })?;
-            let mut text = human::junction(j);
-            text.push_str(&human::config_error_note(&d));
-            Ok(done(
-                d.revision,
-                json!({ "junction": j, "config_error": d.config_error }),
-                text,
-            ))
-        }
+        Cmd::Status { name } => status(&c, name),
         Cmd::Create(Create::Junction {
             name,
             template: Some(t),
@@ -502,76 +446,68 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             );
             Ok(done(rev, json!({ "id": id }), text))
         }
-        Cmd::Delete { name, yes } => {
-            let (id, display) = resolve(&c, &name)?;
-            let interactive = std::io::stdin().is_terminal() && !json_mode;
-            if !yes
-                && !(interactive
-                    && confirm(&trf(
-                        "Delete {name}? Its routing stops.",
-                        &[("name", &display)],
-                    )))
-            {
-                return Err(ErrorBody::new(
-                    junc_ipc::codes::NEEDS_CONFIRMATION,
-                    trf("Not deleting {name}.", &[("name", &display)]),
-                    Some("Add --yes to delete without asking."),
-                ));
-            }
-            let rev = c.junction(&id, async |j| j.delete(true).await)?;
-            let text = trf("Deleted {name}.", &[("name", &display)]);
-            Ok(done(rev, json!({ "id": id }), text))
-        }
+        Cmd::Delete { name, yes } => delete(&c, &name, yes, json_mode),
         Cmd::Enable { name } => set_enabled(&c, &name, Some(true)),
         Cmd::Disable { name } => set_enabled(&c, &name, Some(false)),
         Cmd::Toggle { name } => set_enabled(&c, &name, None),
-        Cmd::Switch { name, role } => {
+        Cmd::Switch { name, role } => switch(&c, &name, role),
+        Cmd::Default { name, role, clear } => default(&c, &name, role, clear),
+        Cmd::Volume { name, args, listen } => volume(&c, &name, &args, listen.as_deref()),
+        Cmd::Input(cmd) => input(&c, cmd),
+        Cmd::MicFor(cmd) => mic_for(&c, cmd),
+        Cmd::Bus(cmd) => bus(&c, cmd),
+        Cmd::Link { name, from, to } => links(&c, &name, &from, &to, true),
+        Cmd::Unlink { name, from, to } => links(&c, &name, &from, &to, false),
+        Cmd::Relink {
+            name,
+            from,
+            to,
+            leave,
+        } => relink(&c, &name, &from, &to, leave),
+        Cmd::Listen(cmd) => listen(&c, cmd),
+    }
+}
+
+/// `junc status [NAME]`.
+fn status(c: &Client, name: Option<String>) -> Result<Done> {
+    match name {
+        None => {
+            let d = c.describe()?;
+            let text = human::daemon(&d);
+            let data = json!({
+                "state": d.state, "daemon_version": d.daemon_version,
+                "config_file": d.config_file, "config_error": d.config_error,
+                "junctions": d.junctions.len(), "capture_apps": d.capture_apps,
+                "defaults": d.defaults,
+            });
+            Ok(done(d.revision, data, text))
+        }
+        Some(name) => {
+            let d = c.describe()?;
             let (config, _) = c.config()?;
-            let j = &config.junction[edit::find(&config, &name)?];
-            let role = role.map_or_else(
-                || match j.default {
-                    junc_core::model::DefaultRole::Output => "output",
-                    _ => "input",
-                },
-                Role::as_str,
-            );
-            let (id, display) = (j.id.clone(), j.name.clone());
-            c.junction(&id, async |p| p.set_enabled(true).await)?;
-            let rev = c.junction(&id, async |p| p.set_default(role).await)?;
-            let text = trf(
-                "Switched to {name} as the default {role}.",
-                &[("name", &display), ("role", &role)],
-            );
+            let id = &config.junction[edit::find(&config, &name)?].id;
+            let j = d.junctions.iter().find(|j| &j.id == id).ok_or_else(|| {
+                ErrorBody::new(
+                    junc_ipc::codes::NOT_FOUND,
+                    trf("No Junction called '{name}'.", &[("name", &name)]),
+                    None,
+                )
+            })?;
+            let mut text = human::junction(j);
+            text.push_str(&human::config_error_note(&d));
             Ok(done(
-                rev,
-                json!({ "id": id, "enabled": true, "default": role }),
+                d.revision,
+                json!({ "junction": j, "config_error": d.config_error }),
                 text,
             ))
         }
-        Cmd::Default { name, role, clear } => {
-            let (id, display) = resolve(&c, &name)?;
-            let role = if clear {
-                "none"
-            } else {
-                role.map_or("none", Role::as_str)
-            };
-            let rev = c.junction(&id, async |j| j.set_default(role).await)?;
-            let text = if role == "none" {
-                trf(
-                    "{name} is no longer a default device.",
-                    &[("name", &display)],
-                )
-            } else {
-                trf(
-                    "{name} is now the default {role}.",
-                    &[("name", &display), ("role", &role)],
-                )
-            };
-            Ok(done(rev, json!({ "id": id, "default": role }), text))
-        }
-        Cmd::Volume { name, args, listen } => volume(&c, &name, &args, listen.as_deref()),
-        Cmd::Input(cmd) => input(&c, cmd),
-        Cmd::MicFor(MicForCmd::Add { name, app, inputs }) => {
+    }
+}
+
+/// `junc mic-for`.
+fn mic_for(c: &Client, cmd: MicForCmd) -> Result<Done> {
+    match cmd {
+        MicForCmd::Add { name, app, inputs } => {
             let inputs = (!inputs.is_empty()).then_some(inputs);
             let ((id, from), rev, shown) = c.edit_junction(&name, |cfg, i| {
                 let prev = edit::mic_for_add(cfg, i, &app, inputs.clone())?;
@@ -597,7 +533,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
                 text,
             ))
         }
-        Cmd::MicFor(MicForCmd::Remove { name, app }) => {
+        MicForCmd::Remove { name, app } => {
             let (id, rev, _) = c.edit_junction(&name, |cfg, i| {
                 edit::mic_for_remove(cfg, i, &app)?;
                 Ok(cfg.junction[i].id.clone())
@@ -612,7 +548,13 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
                 text,
             ))
         }
-        Cmd::Bus(BusCmd::Add { name, mono, count }) => {
+    }
+}
+
+/// `junc bus`.
+fn bus(c: &Client, cmd: BusCmd) -> Result<Done> {
+    match cmd {
+        BusCmd::Add { name, mono, count } => {
             let per = if mono { 1 } else { 2 };
             let n = count.saturating_mul(per);
             let (channels, rev, shown) = c.edit_junction(&name, |cfg, i| {
@@ -625,7 +567,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             );
             Ok(done(rev, json!({ "channels": channels }), text))
         }
-        Cmd::Bus(BusCmd::Remove { name, channel }) => {
+        BusCmd::Remove { name, channel } => {
             let (channels, rev, shown) = c.edit_junction(&name, |cfg, i| {
                 edit::bus_remove(cfg, i, channel)?;
                 Ok(cfg.junction[i].bus.channels)
@@ -636,56 +578,13 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             );
             Ok(done(rev, json!({ "channels": channels }), text))
         }
-        Cmd::Link { name, from, to } => links(&c, &name, &from, &to, true),
-        Cmd::Unlink { name, from, to } => links(&c, &name, &from, &to, false),
-        Cmd::Relink {
-            name,
-            from,
-            to,
-            leave,
-        } => {
-            let (id, shown) = resolve(&c, &name)?;
-            let reference = match (from.parse::<End>()?, to.parse::<End>()?) {
-                (End::Entry(input, ch), End::Bus(bus)) => LinkRef {
-                    part: Part::Input(input),
-                    pair: [ch, bus],
-                }
-                .to_string(),
-                (End::Bus(bus), End::Entry(listen, ch)) => LinkRef {
-                    part: Part::Listen(listen),
-                    pair: [bus, ch],
-                }
-                .to_string(),
-                _ => {
-                    return Err(usage(
-                        tr(
-                            "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel.",
-                        )
-                        .into_owned(),
-                        "Example: junc relink zoom mic:1 1",
-                    ));
-                }
-            };
-            let action = if leave { "leave" } else { "restore" };
-            let rev = c.resolve_link(&id, &reference, action)?;
-            let text = if leave {
-                trf(
-                    "Left {from} → {to} unlinked in {name}.",
-                    &[("from", &from), ("to", &to), ("name", &shown)],
-                )
-            } else {
-                trf(
-                    "Put {from} → {to} back in {name}.",
-                    &[("from", &from), ("to", &to), ("name", &shown)],
-                )
-            };
-            Ok(done(
-                rev,
-                json!({ "reference": reference, "action": action }),
-                text,
-            ))
-        }
-        Cmd::Listen(ListenCmd::Add { name, output, id }) => {
+    }
+}
+
+/// `junc listen`.
+fn listen(c: &Client, cmd: ListenCmd) -> Result<Done> {
+    match cmd {
+        ListenCmd::Add { name, output, id } => {
             let (id, rev, shown) = c.edit_junction(&name, |cfg, i| {
                 edit::listen_add(cfg, i, &output, id.as_deref())
             })?;
@@ -695,7 +594,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             );
             Ok(done(rev, json!({ "id": id }), text))
         }
-        Cmd::Listen(ListenCmd::Remove { name, id }) => {
+        ListenCmd::Remove { name, id } => {
             let ((), rev, shown) =
                 c.edit_junction(&name, |cfg, i| edit::listen_remove(cfg, i, &id))?;
             let text = trf(
@@ -705,6 +604,150 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             Ok(done(rev, json!({ "id": id }), text))
         }
     }
+}
+
+/// `junc apply FILE`.
+fn apply(c: &Client, file: &Path, dry_run: bool, expect_revision: Option<u64>) -> Result<Done> {
+    let text = read_input(file)?;
+    // The daemon checks the text as its own config file: point its
+    // diagnostics at the file given (`-`: standard input).
+    let at_file = |mut e: ErrorBody| {
+        let name = file.display().to_string();
+        for d in &mut e.diagnostics {
+            if let Some(l) = &mut d.location {
+                l.file.clone_from(&name);
+            }
+        }
+        e
+    };
+    if dry_run {
+        let (_, rev) = c.get_config()?;
+        let plan = c.plan(&text).map_err(at_file)?;
+        let out = human::plan(&plan, true);
+        Ok(done(rev, json!({ "applied": false, "plan": plan }), out))
+    } else {
+        let (rev, plan) = c
+            .apply(&text, expect_revision.unwrap_or(0))
+            .map_err(at_file)?;
+        let plan: Value = serde_json::from_str(&plan).unwrap_or(Value::Null);
+        let parsed = serde_json::from_value(plan.clone()).ok();
+        let out = parsed.map_or_else(String::new, |p| human::plan(&p, false));
+        Ok(done(rev, json!({ "applied": true, "plan": plan }), out))
+    }
+}
+
+/// `junc delete NAME`.
+fn delete(c: &Client, name: &str, yes: bool, json_mode: bool) -> Result<Done> {
+    let (id, display) = resolve(c, name)?;
+    let interactive = std::io::stdin().is_terminal() && !json_mode;
+    if !yes
+        && !(interactive
+            && confirm(&trf(
+                "Delete {name}? Its routing stops.",
+                &[("name", &display)],
+            )))
+    {
+        return Err(ErrorBody::new(
+            junc_ipc::codes::NEEDS_CONFIRMATION,
+            trf("Not deleting {name}.", &[("name", &display)]),
+            Some("Add --yes to delete without asking."),
+        ));
+    }
+    let rev = c.junction(&id, async |j| j.delete(true).await)?;
+    let text = trf("Deleted {name}.", &[("name", &display)]);
+    Ok(done(rev, json!({ "id": id }), text))
+}
+
+/// `junc switch NAME`.
+fn switch(c: &Client, name: &str, role: Option<Role>) -> Result<Done> {
+    let (config, _) = c.config()?;
+    let j = &config.junction[edit::find(&config, name)?];
+    let role = role.map_or_else(
+        || match j.default {
+            junc_core::model::DefaultRole::Output => "output",
+            _ => "input",
+        },
+        Role::as_str,
+    );
+    let (id, display) = (j.id.clone(), j.name.clone());
+    c.junction(&id, async |p| p.set_enabled(true).await)?;
+    let rev = c.junction(&id, async |p| p.set_default(role).await)?;
+    let text = trf(
+        "Switched to {name} as the default {role}.",
+        &[("name", &display), ("role", &role)],
+    );
+    Ok(done(
+        rev,
+        json!({ "id": id, "enabled": true, "default": role }),
+        text,
+    ))
+}
+
+/// `junc default NAME`.
+fn default(c: &Client, name: &str, role: Option<Role>, clear: bool) -> Result<Done> {
+    let (id, display) = resolve(c, name)?;
+    let role = if clear {
+        "none"
+    } else {
+        role.map_or("none", Role::as_str)
+    };
+    let rev = c.junction(&id, async |j| j.set_default(role).await)?;
+    let text = if role == "none" {
+        trf(
+            "{name} is no longer a default device.",
+            &[("name", &display)],
+        )
+    } else {
+        trf(
+            "{name} is now the default {role}.",
+            &[("name", &display), ("role", &role)],
+        )
+    };
+    Ok(done(rev, json!({ "id": id, "default": role }), text))
+}
+
+/// `junc relink NAME FROM TO`.
+fn relink(c: &Client, name: &str, from: &str, to: &str, leave: bool) -> Result<Done> {
+    let (id, shown) = resolve(c, name)?;
+    let reference = match (from.parse::<End>()?, to.parse::<End>()?) {
+        (End::Entry(input, ch), End::Bus(bus)) => LinkRef {
+            part: Part::Input(input),
+            pair: [ch, bus],
+        }
+        .to_string(),
+        (End::Bus(bus), End::Entry(listen, ch)) => LinkRef {
+            part: Part::Listen(listen),
+            pair: [bus, ch],
+        }
+        .to_string(),
+        _ => {
+            return Err(usage(
+                tr(
+                    "A link goes from an Input channel to a Bus channel, or from a Bus channel to a Listen output channel.",
+                )
+                .into_owned(),
+                "Example: junc relink zoom mic:1 1",
+            ));
+        }
+    };
+    let action = if leave { "leave" } else { "restore" };
+    let rev = c.resolve_link(&id, &reference, action)?;
+    let text = if leave {
+        trf(
+            "Left {from} → {to} unlinked in {name}.",
+            &[("from", &from), ("to", &to), ("name", &shown)],
+        )
+    } else {
+        trf(
+            "Put {from} → {to} back in {name}.",
+            &[("from", &from), ("to", &to), ("name", &shown)],
+        )
+    };
+    Ok(done(
+        rev,
+        json!({ "reference": reference, "action": action }),
+        text,
+    ))
 }
 
 fn set_enabled(c: &Client, name: &str, to: Option<bool>) -> Result<Done> {
