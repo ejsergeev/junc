@@ -118,18 +118,30 @@ the whole release profile, since Cargo cannot set `panic` per package).
 
 - `model` — `Junction`, `Input`, `Bus`, `Listen`, `LinkSpec`, `Cable`, ids.
 - `config` — TOML load/save with `toml_edit` (comments and order kept),
-  schema version, migrations, span-aware diagnostics (file, line, column).
+  schema version, span-aware diagnostics (file, line, column); `migrate`
+  upgrades older schemas.
+- `store` — the config in use with its `toml_edit` document and revision:
+  edits merge into the file, comments kept (§3.12).
+- `edit` — every change a front end makes to a config (add or remove an
+  Input, link a channel, move a default role, add a Junction from a preset,
+  …), with typed errors each front end words its own way. The CLI, the GUI,
+  the GUI's mock daemon and juncd all edit through it, so they agree; it
+  also holds `LinkRef`, the `in/…` and `listen/…` references of user links.
 - `schema` — `schemars` types; `junc schema` and `schema/*.json` come from here.
-- `preset` — preset/template format, slot filling (F22, F24).
+- `preset` — preset/template format, slot filling (F22, F24); `import`
+  finds setups made by other tools (F13).
 - `graph` — backend-neutral view of the live graph: `Node`, `Port`, `Link`,
   `Device`, `Profile`, with properties as a string map.
-- `matcher` — app/device identity matching (F2, F10).
-- `planner` — `plan(desired, observed) -> Vec<Action>`: pure, deterministic,
-  the heart of reconcile and of `apply --dry-run`.
-- `backend` — `trait Backend` (create/destroy node and link, set props/params,
-  set metadata, subscribe to graph events) and `MockBackend` (layer 1 tests).
+- `matcher` and `launcher` — app/device identity matching (F2, F10).
+- `plan` — `plan(desired, observed) -> Plan` (actions and statuses): pure,
+  deterministic, the heart of reconcile and of `apply --dry-run`.
+- `reconcile` — the link state machine (§3.5) over successive plans;
+  `defaults`, `proaudio` and `bluetooth` hold its device policies.
+- `backend` — `trait Backend` (apply an action, read the graph) and
+  `MockBackend` (layer 1 tests).
 - `diag` — `Diagnostic { code, severity, message, location, hint }` used by
-  validate, doctor, errors and banners.
+  validate, doctor, errors and banners; `diag::codes` names the config's
+  codes, `junc_ipc::codes` the D-Bus API's other ones.
 
 ---
 
@@ -137,26 +149,32 @@ the whole release profile, since Cargo cannot set `panic` per package).
 
 ### 3.1 Process model
 
-One process, two event loops, no timers in steady state:
+One process; every event goes through one channel to the main thread, and
+nothing wakes the daemon in steady state:
 
-```
-┌──────────────────────────── juncd ─────────────────────────────┐
-│  PipeWire thread (pw MainLoop)        Control thread (async)    │
-│  ├─ registry listener ──events──▶     ├─ zbus object server     │
-│  ├─ core proxies (create/destroy)◀──actions── reconciler        │
-│  ├─ metadata "default" proxy          ├─ config watcher (inotify)│
-│  └─ socket watch (inotify on          └─ self-upgrade watcher   │
-│      $XDG_RUNTIME_DIR/pipewire-0)        (inotify on /usr/bin)  │
-└────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+  pw["PipeWire thread\n(pw MainLoop, registry,\nsocket watch)"] -- "Event::Graph / Connected /\nDisconnected" --> ch(("mpsc\nchannel"))
+  dbus["zbus executor\n(D-Bus API v1)"] -- "Request + Responder" --> ch
+  cfg["config watcher\n(inotify)"] -- ConfigFile --> ch
+  up["upgrade watcher\n(inotify on the executable)"] -- Upgraded --> ch
+  ch --> main["main loop\nrecv_timeout(next wake-up)"]
+  main --> d["Daemon (daemon.rs)\nstore · reconciler · state"]
+  d -- "Routing::apply(actions)" --> pw
 ```
 
-- The PipeWire thread owns every pipewire-rs object (they are `!Send`). It
-  talks to the control thread over `pipewire::channel` (into the loop) and a
-  `async-channel` (out of it).
-- The control thread runs zbus on `async-io` and owns `junc-core` state:
-  desired config, observed graph, planner, notices.
-- `sd_notify(READY=1)` after the first successful reconcile, so
-  `systemctl --user start juncd` returns when Junctions exist.
+- The PipeWire thread owns every pipewire-rs object (they are `!Send`); the
+  daemon reaches it through the `Routing` trait (`apply`, `refresh`), which
+  `PwBackend` implements and tests implement over `MockBackend`.
+- `main.rs` parses arguments, starts the threads and runs the loop;
+  `daemon.rs` holds the state and handles each event, with no threads and
+  no PipeWire of its own.
+- Timers are one deadline, not threads: the daemon keeps the next time it
+  wants to plan again (the JACK ports `JACK_DELAY` after convergence, node
+  changes held while links drain, §3.4) and the loop waits on the channel
+  up to then. `--teardown`'s 10 s limit is a second deadline.
+- `sd_notify(READY=1)` once D-Bus is served and the config is loaded;
+  `STATUS=` follows the routing.
 
 ### 3.2 PipeWire object layout per Junction
 
@@ -407,6 +425,10 @@ Disconnected ──socket appears / poll──▶ Connecting ──ok──▶ S
   (`IN_CREATE`) instead of polling; if inotify is unavailable, fall back to the
   validated poll (20 ms for 2 s, then 500 ms) with the backoff **reset after
   every successful connection** (validation bug fix).
+- **Connecting** fails while the socket is there but nothing answers (a
+  crashed server, one still starting): the thread tries again after 20 ms,
+  doubling up to 2 s, and tells the daemon `Disconnected` once per outage,
+  not once per try.
 - **Syncing**: full registry round trip; *adopt* every `junc.managed` object
   that survived (lingering), index them by `junc.ref`.
 - **Reconciling**: diff and apply. Objects with a `junc.ref` that no longer
@@ -622,7 +644,10 @@ D-Bus property with change signals, consumed by the tray and `junc watch`
   `~/.local/state/junc/last-good.toml`), raise `ConfigError` with file, line,
   column and hint (design `configError` banner).
 - The daemon writes the config only through `toml_edit`, preserving comments,
-  order and formatting of untouched tables, using write-to-temp + `rename`.
+  order and formatting of untouched tables, using write-to-temp, `fsync`,
+  `rename`, then `fsync` of the directory. If the write fails the change is
+  not made: the store goes back to the revision on disk and the caller gets
+  `E_WRITE_FAILED`.
   Its own writes are recognised by content hash and do not re-trigger.
 - A monotonically increasing `revision` lets GUI, CLI and agents detect
   concurrent edits (`E_CONFIG_CONFLICT`).
@@ -792,6 +817,9 @@ the coarse class; `code` is the stable detail (`E_CONFIG_CYCLE`,
 | `PipeWireUnavailable` | The call needs the graph and the daemon is waiting for PipeWire. |
 | `NeedsConfirmation` | `Delete(false)`. |
 | `Failed` | Anything else (`E_WRITE_FAILED`, `E_INTERNAL`). |
+
+`junc_ipc::codes` names these codes; the config's own come from
+`junc_core::diag::codes`.
 
 ### 4.5 Versioning and access
 
@@ -1319,11 +1347,13 @@ groups, links with their `owner` and config pair; titles from the Input's
 new optional `name`, else the matched or matching node, else the match;
 a waiting Input keeps dashed links on the default stereo mapping; an Input
 that is off draws none); `layout.rs` places it (below); `ui.rs` makes the
-Slint models; `app.rs` is the controller (selection, layout, hovered link,
-callbacks → `actions::Command`); `edits.rs` holds the pure config edits
-(on/off, volume, unlink as "pairs in use less these") that `actions::Dbus`
-applies with `GetConfig` → `Apply(revision)`, retried on a conflict, on its
-own thread; Junction on/off, master volume and delete use their own
+Slint models; `app/` is the controller (selection, layout, hovered link,
+callbacks → `actions::Command`), one file per area (`install` wires the
+callbacks; `templates`, `panels`, `settings`, `junctions`, `commands`,
+`cards`, `drag`, `options`, `present`); `edits.rs` names the GUI's edits and
+carries them out through `junc_core::edit`, which `actions::Dbus` applies
+with `junc_ipc::edit_config` (`GetConfig` → `Apply(revision)`, retried on a
+conflict) on its own thread; Junction on/off, master volume and delete use their own
 methods. Volumes are sent once a slider rests 250 ms. Meters are numbered
 slots (a node's channel, or its loudest channel for a sidebar row) in
 level models the window owns, so an unfed meter reads silence. Show
@@ -2540,12 +2570,18 @@ and routing. Setup has no Audio row in 4.6.
 
 | Layer | What | Where | Gate |
 | --- | --- | --- | --- |
-| Unit | config parse/validate/migrate, matcher, planner (never touches untagged objects), preset slots, i18n resolution, number formatting, theme derivation | CI, every PR | must pass |
+| Unit | config parse/validate/migrate, config edits (`junc_core::edit`), matcher, planner (never touches untagged objects), preset slots, i18n resolution (proptest over damaged catalogs and plural rules), number formatting, theme derivation; juncd's event handling (`daemon.rs`) on `MockBackend` | CI, every PR | must pass |
 | 1 · Mocked graph | `MockBackend` + fixtures for 1–64 ch devices, odd channel maps, appear/disappear, profile changes, Bluetooth props, Asahi DSP topology, foreign links; full daemon (D-Bus + reconcile) against the mock | CI, every PR | must pass |
 | 2 · Virtual PipeWire devices | Headless PipeWire + WirePlumber (validation `ci-config`: null-audio-sink fake devices, no bluez/logind) in a container; real `juncd`; `pw-cat` test signals; record and compare bit-exact; app churn; PipeWire restart; re-exec upgrade continuity; 18-ch null device | CI, every PR (short), nightly (long soak) | must pass |
 | 3 · Virtual kernel cards | `snd-dummy`, `snd-aloop` (up to 32 ch) through the real ALSA path, ACP profiles incl. pro-audio (F15); hot-plug simulated by switching the card profile `off`/on (unloading the module needs WirePlumber stopped) | Owner laptop (sudo once per session); CI attempt if the runner kernel has the modules | per stage |
 | 4 · Emulated USB audio | UAC2 gadget via configfs on a virtual UDC | **Skipped** (owner agreed 2026-11-25): no `dummy_hcd` and no UDC on the owner's laptop. USB hot-plug is covered by `snd-aloop` reload and the real interface | — |
 | 5 · Real devices | Native Instruments Komplete Audio 2 (USB class-compliant, 2 in / 2 out), MacBook built-in audio behind the Asahi DSP, Google Pixel Buds 2a and Apple AirPods (Bluetooth, F18). No HDMI audio on this laptop. The Komplete Audio 2 has only 2 channels, so F15 (more channels in Pro Audio) is proven on `snd-aloop` only | Owner | per stage |
+
+Lints: the workspace adds to `clippy::all` the parts of `pedantic` that
+find extra work or lost data (`redundant_clone`, `needless_pass_by_value`,
+`needless_collect`, the `cast_*` lints, …), not style. An exception is
+`#[expect(lint, reason = "…")]`, never `#[allow]`, so it says why and
+fails once it is no longer needed.
 
 ### 11.2 Daemon integration scenarios (layer 2)
 
