@@ -164,12 +164,13 @@ fn main() -> Result<(), slint::PlatformError> {
     // With an icon in the tray, closing the window keeps JUNC there (Quit
     // in its menu ends it); without one, closing quits (owner,
     // 2026-12-01). Asked at the close, as the switch can change meanwhile.
-    let hidden = meters.clone();
+    // Weak: the service still goes with `drop((controller, meters))`.
+    let hidden = meters.as_ref().map(Rc::downgrade);
     window.window().on_close_requested(move || {
         if !app::has_tray_current() {
             let _ = slint::quit_event_loop();
         }
-        if let Some(m) = &hidden {
+        if let Some(m) = hidden.as_ref().and_then(std::rc::Weak::upgrade) {
             m.set_hidden(true);
         }
         slint::CloseRequestResponse::HideWindow

@@ -192,12 +192,14 @@ impl App {
                 }
             }
             Event::Open => {
-                if let Some(w) = self.window.upgrade() {
-                    let _ = w.show();
+                // The meters resume only for a window that did come back.
+                if let Some(w) = self.window.upgrade()
+                    && w.show().is_ok()
+                {
                     bring_forward(w.window());
-                }
-                if let Some(m) = &self.meters {
-                    m.set_hidden(false);
+                    if let Some(m) = &self.meters {
+                        m.set_hidden(false);
+                    }
                 }
             }
             Event::Quit => {
