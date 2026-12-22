@@ -15,12 +15,6 @@ application name='junc-gui' states=[]
     button name='New' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Commands' desc='Ctrl+K' states=[focusable,enabled,sensitive,showing,visible] actions=click
     entry name='Name' states=[focusable,enabled,sensitive,editable,showing,visible]
-    unknown name='' states=[enabled,sensitive,showing,visible]
-      label name='Enter' states=[enabled,sensitive,showing,visible]
-    label name='save' states=[enabled,sensitive,showing,visible]
-    unknown name='' states=[enabled,sensitive,showing,visible]
-      label name='Esc' states=[enabled,sensitive,showing,visible]
-    label name='cancel' states=[enabled,sensitive,showing,visible]
     button name='Default' states=[focusable,enabled,sensitive,showing,visible] actions=click
     label name='junc.virtual_mic_for_zoom · 4 ch' states=[enabled,sensitive,showing,visible]
     button name='Add input' desc='Ctrl+N' states=[focusable,enabled,sensitive,showing,visible] actions=click

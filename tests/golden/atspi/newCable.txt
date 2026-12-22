@@ -19,7 +19,7 @@ application name='junc-gui' states=[]
       slider name='New Cable volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..100] step=1
     button name='New' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Commands' desc='Ctrl+K' states=[focusable,enabled,sensitive,showing,visible] actions=click
-    button name='Rename' desc='F2' states=[focusable,enabled,sensitive,showing,visible] actions=click
+    button name='New Cable' desc='Double-click to rename' states=[focusable,enabled,sensitive,showing,visible] actions=click
     label name='Cable · junc.new_cable · 2 ch' states=[enabled,sensitive,showing,visible]
     label name='From' states=[enabled,sensitive,showing,visible]
     label name='Choose an app' states=[enabled,sensitive,showing,visible]

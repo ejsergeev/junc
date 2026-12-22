@@ -15,7 +15,7 @@ application name='junc-gui' states=[]
       slider name='Firefox → OBS volume' states=[focusable,enabled,sensitive,showing,visible] value=100 [0..100] step=1
     button name='New' states=[focusable,enabled,sensitive,showing,visible] actions=click
     button name='Commands' desc='Ctrl+K' states=[focusable,enabled,sensitive,showing,visible] actions=click
-    button name='Rename' desc='F2' states=[focusable,enabled,sensitive,showing,visible] actions=click
+    button name='Firefox → OBS' desc='Double-click to rename' states=[focusable,enabled,sensitive,showing,visible] actions=click
     label name='Cable · junc.firefox_to_obs · 2 ch' states=[enabled,sensitive,showing,visible]
     label name='From' states=[enabled,sensitive,showing,visible]
     label name='App · playing' states=[enabled,sensitive,showing,visible]
