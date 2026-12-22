@@ -12,6 +12,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Duration;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Outcome {
@@ -19,8 +20,40 @@ enum Outcome {
     Running,
     /// PipeWire went away.
     Lost,
+    /// No connection was made: the socket is there but nothing answers
+    /// (a server that crashed, or one still starting).
+    Refused,
     /// The owner asked us to stop.
     Shutdown,
+}
+
+/// The first wait before connecting again after a refused connection.
+const RETRY_FIRST: Duration = Duration::from_millis(20);
+/// The longest: a server that keeps refusing costs one try every 2 s.
+const RETRY_MAX: Duration = Duration::from_secs(2);
+
+/// How long to wait after `refused` connections in a row: 20 ms, doubling
+/// up to [`RETRY_MAX`].
+fn retry_delay(refused: u32) -> Duration {
+    RETRY_FIRST
+        .saturating_mul(1 << refused.saturating_sub(1).min(16))
+        .min(RETRY_MAX)
+}
+
+/// Sleeps for `d`, or less if the owner asks the thread to stop; false
+/// then.
+fn sleep_unless_stopped(d: Duration, stop: &AtomicBool) -> bool {
+    let until = std::time::Instant::now() + d;
+    loop {
+        if stop.load(Ordering::SeqCst) {
+            return false;
+        }
+        let left = until.saturating_duration_since(std::time::Instant::now());
+        if left.is_zero() {
+            return true;
+        }
+        std::thread::sleep(left.min(Duration::from_millis(100)));
+    }
 }
 
 /// A bound proxy and its listeners; dropping it unbinds.
@@ -89,22 +122,36 @@ pub(crate) fn run(
     on_event: impl Fn(Event) + 'static,
 ) {
     let on_event: OnEvent = Rc::new(on_event);
+    // Refused connections in a row, and whether the owner already heard
+    // that PipeWire is not there.
+    let (mut refused, mut told) = (0, false);
     loop {
         if !socket::wait_for_socket(stop) {
             return;
         }
         let (back, outcome) = serve(rx, &on_event);
         rx = back;
-        match outcome {
+        let wait = match outcome {
             Outcome::Shutdown => return,
-            Outcome::Running | Outcome::Lost => {
-                on_event(Event::Disconnected);
-                if stop.load(Ordering::SeqCst) {
-                    return;
+            // Said once: one per try would reset the daemon's state up to
+            // fifty times a second.
+            Outcome::Refused => {
+                if !std::mem::replace(&mut told, true) {
+                    on_event(Event::Disconnected);
                 }
-                // The socket can linger for a moment after the server died.
-                std::thread::sleep(std::time::Duration::from_millis(20));
+                refused += 1;
+                retry_delay(refused)
             }
+            Outcome::Running | Outcome::Lost => {
+                refused = 0;
+                told = true;
+                on_event(Event::Disconnected);
+                // The socket can linger for a moment after the server died.
+                RETRY_FIRST
+            }
+        };
+        if !sleep_unless_stopped(wait, stop) {
+            return;
         }
     }
 }
@@ -114,16 +161,16 @@ fn serve(
     on_event: &OnEvent,
 ) -> (pw::channel::Receiver<Command>, Outcome) {
     let Ok(mainloop) = pw::main_loop::MainLoopRc::new(None) else {
-        return (rx, Outcome::Lost);
+        return (rx, Outcome::Refused);
     };
     let Ok(context) = pw::context::ContextRc::new(&mainloop, None) else {
-        return (rx, Outcome::Lost);
+        return (rx, Outcome::Refused);
     };
     let Ok(core) = context.connect_rc(None) else {
-        return (rx, Outcome::Lost);
+        return (rx, Outcome::Refused);
     };
     let Ok(registry) = core.get_registry_rc() else {
-        return (rx, Outcome::Lost);
+        return (rx, Outcome::Refused);
     };
 
     let state: Shared = Rc::new(RefCell::new(State {
@@ -761,7 +808,7 @@ fn apply(
 
 /// How long a JACK port asked of pipewire-pulse may take to appear before
 /// it is asked again.
-const JACK_PORT_WAIT: std::time::Duration = std::time::Duration::from_secs(5);
+const JACK_PORT_WAIT: Duration = Duration::from_secs(5);
 
 /// Asks pipewire-pulse for a Junction's JACK port (`pactl load-module
 /// module-loopback`), without waiting: one worker thread runs pactl for
@@ -901,6 +948,25 @@ fn usb_channels(props: &Props) -> Option<junc_core::proaudio::UsbChannels> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_refusing_server_is_tried_less_and_less_often() {
+        let ms = |n| retry_delay(n).as_millis();
+        assert_eq!([ms(1), ms(2), ms(3), ms(4)], [20, 40, 80, 160]);
+        assert_eq!(ms(7), 1280);
+        assert_eq!(ms(8), 2000);
+        assert_eq!(ms(u32::MAX), 2000);
+    }
+
+    #[test]
+    fn a_stop_request_cuts_the_wait_short() {
+        let stop = AtomicBool::new(true);
+        let t = std::time::Instant::now();
+        assert!(!sleep_unless_stopped(Duration::from_secs(5), &stop));
+        assert!(t.elapsed() < Duration::from_secs(1));
+        stop.store(false, Ordering::SeqCst);
+        assert!(sleep_unless_stopped(Duration::from_millis(1), &stop));
+    }
 
     #[test]
     fn a_cleared_target_is_no_target() {
