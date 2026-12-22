@@ -101,6 +101,12 @@ struct CardProfile {
     confirmed: bool,
     /// The user switched away while the card stayed: leave it alone.
     user: bool,
+    /// The user's pick went into a config that could not be written:
+    /// offered again (without telling the user again) until it is saved.
+    unsaved: bool,
+    /// The user's pick went into the config this entry last offered (not
+    /// "off", which the config does not record).
+    saving: bool,
 }
 
 /// A JUNC link as seen in a snapshot.
@@ -502,11 +508,28 @@ impl Reconciler {
                 };
                 let entry = self.cards.get_mut(&key).filter(|e| &e.want == want);
                 match entry {
+                    Some(e) if e.unsaved => {
+                        if &active == want {
+                            // Back on the config's profile: nothing to save.
+                            e.unsaved = false;
+                            e.user = false;
+                            e.confirmed = true;
+                        } else if active == "off" {
+                            // Off for now: nothing to write; the pick still
+                            // waits for the card to come back on.
+                        } else {
+                            // Saved, the config wants `active` and this entry
+                            // gives way to a new one: one try per snapshot.
+                            let c = new_config.get_or_insert_with(|| config.clone());
+                            c.junction[jx].input[ix].matcher.profile = Some(active);
+                        }
+                    }
                     Some(e) if e.user => {}
                     Some(e) if &active == want => e.confirmed = true,
                     Some(e) if e.confirmed => {
                         e.user = true;
                         let keep = active != "off";
+                        e.saving = keep;
                         if keep {
                             let c = new_config.get_or_insert_with(|| config.clone());
                             c.junction[jx].input[ix].matcher.profile = Some(active.clone());
@@ -525,6 +548,8 @@ impl Reconciler {
                                 want: want.clone(),
                                 confirmed: true,
                                 user: false,
+                                unsaved: false,
+                                saving: false,
                             },
                         );
                     }
@@ -547,6 +572,8 @@ impl Reconciler {
                                 want: want.clone(),
                                 confirmed: false,
                                 user: false,
+                                unsaved: false,
+                                saving: false,
                             },
                         );
                     }
@@ -624,6 +651,17 @@ impl Reconciler {
     pub fn is_held(&self, junction: &str, reference: &str) -> bool {
         self.confirmed
             .contains(&(junction.to_owned(), reference.to_owned()))
+    }
+
+    /// The profiles the user picked could not be saved: the next snapshot
+    /// puts them in the config again, without a second notice. Only cards
+    /// whose pick changes the config (not ones turned off).
+    pub fn profiles_unsaved(&mut self) {
+        for e in self.cards.values_mut() {
+            if e.user && e.saving {
+                e.unsaved = true;
+            }
+        }
     }
 
     /// Holds an overridden link again: the answer [`Self::resolve`] took

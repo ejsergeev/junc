@@ -241,6 +241,43 @@ fn the_profile_is_applied_on_plug_kept_and_the_users_choice_remembered() {
             .iter()
             .any(|a| matches!(a, Action::SetDeviceProfile { .. }))
     );
+    // The save failed (juncd could not write the file): the pick is
+    // offered again with the old config, not forgotten.
+    r.profiles_unsaved();
+    let s = step(&mut b, &cfg, &mut r);
+    assert_eq!(s.config.as_ref(), Some(&saved), "saved again");
+    assert!(
+        s.notices.is_empty(),
+        "the user is told once: {:?}",
+        s.notices
+    );
+    // Back on the config's profile before the save got through: nothing
+    // to save, and no config offered again (juncd re-plans after a save,
+    // so a config equal to the old one would be written for ever).
+    let back = |b: &mut MockBackend, p: &str| {
+        b.graph_mut()
+            .devices
+            .get_mut(&id)
+            .expect("card")
+            .active_profile = Some(p.into());
+    };
+    back(&mut b, "pro-audio");
+    let s = step(&mut b, &cfg, &mut r);
+    assert!(s.config.is_none() && s.notices.is_empty(), "{s:?}");
+    // The user picks stereo again: told, and saved this time.
+    back(&mut b, stereo);
+    let s = step(&mut b, &cfg, &mut r);
+    assert_eq!(s.config.as_ref(), Some(&saved));
+    assert_eq!(s.notices.len(), 1);
+    // That save fails too, and the card is turned off and on again: off
+    // writes nothing, and the pick is still saved when it is back on.
+    r.profiles_unsaved();
+    back(&mut b, "off");
+    let s = step(&mut b, &cfg, &mut r);
+    assert!(s.config.is_none() && s.notices.is_empty(), "{s:?}");
+    back(&mut b, stereo);
+    let s = step(&mut b, &cfg, &mut r);
+    assert_eq!(s.config.as_ref(), Some(&saved), "still saved");
     let s = step(&mut b, &saved, &mut r);
     assert!(s.notices.is_empty() && s.config.is_none(), "{s:?}");
 

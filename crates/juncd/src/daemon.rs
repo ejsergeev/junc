@@ -557,6 +557,9 @@ impl Daemon {
             // it like any edit, which also routes the new config.
             if let Err(e) = self.write(&config, backend) {
                 log(&format!("cannot save the profile the user picked: {e:?}"));
+                // Not saved: the next snapshot sees the pick again and
+                // tries again, instead of the config never learning it.
+                self.reconciler.profiles_unsaved();
             }
         }
         Some(step.plan)
