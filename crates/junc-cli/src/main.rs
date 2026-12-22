@@ -556,7 +556,7 @@ fn bus(c: &Client, cmd: BusCmd) -> Result<Done> {
     match cmd {
         BusCmd::Add { name, mono, count } => {
             let per = if mono { 1 } else { 2 };
-            let n = count.saturating_mul(per);
+            let n = u16::from(count) * per;
             let (channels, rev, shown) = c.edit_junction(&name, |cfg, i| {
                 edit::bus_add(cfg, i, n)?;
                 Ok(cfg.junction[i].bus.channels)

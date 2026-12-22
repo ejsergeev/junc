@@ -32,7 +32,7 @@ pub enum EditError {
     /// Removing these channels would leave the Bus with none.
     LastBusChannel,
     /// The Bus would have more than [`MAX_BUS_CHANNELS`] channels.
-    BusFull { channels: u8 },
+    BusFull { channels: u16 },
     /// A link goes from an Input to the Bus or from the Bus to a Listen
     /// output; this one does neither.
     LinkDirection,
@@ -408,16 +408,14 @@ pub fn set_exclusive(j: &mut Junction, input: &str, on: bool) -> Result<()> {
 }
 
 /// Adds `count` channels to the Bus.
-pub fn add_bus(j: &mut Junction, count: u8) -> Result<()> {
-    let channels = u16::from(j.bus.channels) + u16::from(count);
+pub fn add_bus(j: &mut Junction, count: u16) -> Result<()> {
+    let channels = u16::from(j.bus.channels).saturating_add(count);
     match u8::try_from(channels) {
         Ok(c) if c <= MAX_BUS_CHANNELS => {
             j.bus.channels = c;
             Ok(())
         }
-        _ => Err(EditError::BusFull {
-            channels: u8::try_from(channels).unwrap_or(u8::MAX),
-        }),
+        _ => Err(EditError::BusFull { channels }),
     }
 }
 
@@ -885,10 +883,7 @@ to = { binary = "obs" }
         assert_eq!(j.bus.channels, 7);
         j.bus.channels = MAX_BUS_CHANNELS - 1;
         assert_eq!(add_bus(j, 2), Err(EditError::BusFull { channels: 65 }));
-        assert_eq!(
-            add_bus(j, u8::MAX),
-            Err(EditError::BusFull { channels: u8::MAX })
-        );
+        assert_eq!(add_bus(j, 256), Err(EditError::BusFull { channels: 319 }));
         assert_eq!(j.bus.channels, MAX_BUS_CHANNELS - 1, "unchanged");
         add_bus(j, 1).expect("to the limit");
         valid(&c);

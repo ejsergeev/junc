@@ -176,7 +176,7 @@ pub fn try_apply(config: &mut Config, junction: &str, edit: &Edit) -> Result<(),
         Edit::AddListen { target, label } => {
             edit::add_listen(j, target, label, None)?;
         }
-        Edit::AddBus(n) => edit::add_bus(j, *n)?,
+        Edit::AddBus(n) => edit::add_bus(j, u16::from(*n))?,
         Edit::RemoveBus { first, count } => edit::remove_bus(j, *first, *count)?,
         Edit::CableFrom(m) => edit::set_cable_from(j, (**m).clone())?,
         Edit::CableTo(m) => edit::set_cable_to(j, (**m).clone())?,

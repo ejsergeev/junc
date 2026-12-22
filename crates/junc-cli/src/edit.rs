@@ -145,12 +145,15 @@ fn refused(j: &Junction, e: EditError) -> ErrorBody {
             trf("'{j}' needs at least one Bus channel.", &[("j", &j.name)]),
             "Delete the Junction instead: `junc delete`.",
         ),
-        EditError::BusFull { channels } => usage(
+        // A value out of range, as juncd's validation answered it before
+        // the edits were shared (exit code 3).
+        EditError::BusFull { channels } => ErrorBody::new(
+            junc_core::diag::codes::RANGE,
             trf(
                 "'{j}' can have at most {max} Bus channels, not {n}.",
                 &[("j", &j.name), ("max", &MAX_BUS_CHANNELS), ("n", &channels)],
             ),
-            "See the Bus with `junc status`.",
+            Some("See the Bus with `junc status`."),
         ),
         EditError::LinkDirection => usage(
             "A link goes from an Input to the Bus, or from the Bus to a Listen output.".into(),
@@ -370,7 +373,7 @@ pub fn listen_remove(config: &mut Config, index: usize, id: &str) -> Result<()> 
 }
 
 /// Adds `count` channels to the Bus.
-pub fn bus_add(config: &mut Config, index: usize, count: u8) -> Result<()> {
+pub fn bus_add(config: &mut Config, index: usize, count: u16) -> Result<()> {
     on(config, index, |j| core::add_bus(j, count))
 }
 
@@ -762,6 +765,12 @@ name = "OBS Mix"
             "'Zoom Mic' can have at most 64 Bus channels, not 65."
         );
         assert_eq!(c.junction[0].bus.channels, 5, "unchanged");
+        assert_eq!(e.code, "E_CONFIG_RANGE", "exit code 3, as juncd answered");
+        let e = bus_add(&mut c, 0, 256).expect_err("far past 64");
+        assert_eq!(
+            e.message,
+            "'Zoom Mic' can have at most 64 Bus channels, not 261."
+        );
         c.junction[1].bus.channels = 1;
         let e = bus_remove(&mut c, 1, 1).expect_err("last channel");
         assert_eq!(e.message, "'OBS Mix' needs at least one Bus channel.");
