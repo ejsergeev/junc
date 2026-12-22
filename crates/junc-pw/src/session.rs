@@ -407,6 +407,7 @@ fn on_global(
                 monitor: props.flag("port.monitor"),
                 name: props.get("port.name").unwrap_or("").to_owned(),
                 serial: props.number("object.serial"),
+                midi: props.get("format.dsp").is_some_and(|f| f.contains("midi")),
             };
             st.borrow_mut().graph.ports.insert(id, port);
         }

@@ -585,6 +585,50 @@ mic_for = [{mic}]
 }
 
 #[test]
+fn a_jack_apps_midi_ports_are_not_its_inputs() {
+    // Owner, 2026-12-22: REAPER lists `MIDI Input 2` first (port.id 0),
+    // then in1, in2…; `inputs = [1, 2]` meant in1 and in2, yet the
+    // Junction's left channel went into the MIDI port.
+    let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));
+    let reaper = add_reaper(&mut b);
+    let g = b.graph_mut();
+    for p in g.ports.values_mut().filter(|p| p.node == reaper) {
+        p.index += 1;
+    }
+    let midi = 9_000;
+    g.ports.insert(
+        midi,
+        junc_core::graph::Port {
+            id: midi,
+            node: reaper,
+            direction: Direction::In,
+            index: 0,
+            channel: None,
+            monitor: false,
+            name: "MIDI Input 2".into(),
+            serial: Some(midi),
+            midi: true,
+        },
+    );
+    let c = grabber(r#"{ app = "REAPER", inputs = [1, 2] }"#);
+    converge(&mut b, &c, &Held::new());
+    let g = b.graph();
+    let mut into: Vec<(u32, &str)> = g
+        .links
+        .values()
+        .filter(|l| l.is_junc() && l.input_node == reaper)
+        .map(|l| {
+            (
+                g.ports[&l.output_port].index,
+                g.ports[&l.input_port].name.as_str(),
+            )
+        })
+        .collect();
+    into.sort_unstable();
+    assert_eq!(into, [(0, "playback_AUX0"), (1, "playback_AUX1")]);
+}
+
+#[test]
 fn a_jack_app_hears_its_junction_on_the_inputs_it_names() {
     let mut b = MockBackend::new(graph("apps-browser-two-streams.json"));
     let reaper = add_reaper(&mut b);

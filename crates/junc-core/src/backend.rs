@@ -501,6 +501,7 @@ impl MockBackend {
                         monitor: monitor && dir == Direction::Out,
                         name: format!("{prefix}_{pos}"),
                         serial: Some(pid),
+                        midi: false,
                     },
                 );
             }
