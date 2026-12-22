@@ -30,7 +30,7 @@ use junc_core::config;
 use junc_core::defaults::DefaultsState;
 use junc_core::diag::{Diagnostic, codes};
 use junc_core::graph::Graph;
-use junc_core::model::{Config, DefaultRole, Junction};
+use junc_core::model::{Config, DefaultRole};
 use junc_core::plan::{EntityStatus, Plan};
 use junc_core::reconcile::{Notice, Reconciler, Resolution};
 use junc_core::store::{Reload, Store};
@@ -583,10 +583,12 @@ impl Daemon {
     }
 
     /// Stores `config` (merged into the file, comments kept) and routes it.
-    fn write(&mut self, config: Config, backend: &PwBackend) -> Reply {
+    /// Makes `config` the config, on disk and in the graph; returns the
+    /// new revision.
+    fn write(&mut self, config: Config, backend: &PwBackend) -> Result<u64, ErrorBody> {
         self.store.update(None, config).map_err(|d| diags(&d))?;
         self.committed(backend)?;
-        Ok(Resp::Revision(self.store.revision()))
+        Ok(self.store.revision())
     }
 
     /// Records the width of every Input matched now and forgets Inputs
@@ -688,27 +690,8 @@ impl Daemon {
             }
             Req::Create { name } => {
                 let mut config = self.store.config().clone();
-                let base = config::slugify(&name);
-                let id = (1..)
-                    .map(|n| {
-                        if n == 1 {
-                            base.clone()
-                        } else {
-                            format!("{base}-{n}")
-                        }
-                    })
-                    .find(|id| config.junction.iter().all(|j| &j.id != id))
-                    .unwrap_or(base);
-                let mut table = toml::Table::new();
-                table.insert("id".into(), id.clone().into());
-                table.insert("name".into(), name.into());
-                let j: Junction = toml::Value::Table(table)
-                    .try_into()
-                    .map_err(|e| ErrorBody::new(codes::INVALID_VALUE, e.to_string(), None))?;
-                config.junction.push(j);
-                let Resp::Revision(rev) = self.write(config, backend)? else {
-                    unreachable!("write answers with a revision")
-                };
+                let id = junc_core::edit::add_named(&mut config, &name);
+                let rev = self.write(config, backend)?;
                 Ok(Resp::Created(junc_ipc::junction_path(&id), rev))
             }
             Req::ResolveLink {
@@ -734,7 +717,7 @@ impl Daemon {
                 }
                 let config = self.store.config().clone();
                 match self.reconciler.resolve(&config, &junction, &reference, how) {
-                    Some(new) => self.write(new, backend),
+                    Some(new) => self.write(new, backend).map(Resp::Revision),
                     // Restore, or a stream target, which is held in memory.
                     None => {
                         self.reconcile(backend);
@@ -753,7 +736,7 @@ impl Daemon {
                     Edit::Enabled(on) => j.enabled = on,
                     Edit::Volume(v) => j.volume = u16::try_from(v).unwrap_or(u16::MAX),
                     Edit::Default(role) => {
-                        j.default = match role.as_str() {
+                        let role = match role.as_str() {
                             "none" => DefaultRole::None,
                             "input" => DefaultRole::Input,
                             "output" => DefaultRole::Output,
@@ -765,6 +748,8 @@ impl Daemon {
                                 ));
                             }
                         };
+                        // The Junction that had the role lets it go.
+                        junc_core::edit::set_default(&mut config, pos, role);
                     }
                     Edit::Delete(confirm) => {
                         if !confirm {
@@ -777,7 +762,7 @@ impl Daemon {
                         config.junction.remove(pos);
                     }
                 }
-                self.write(config, backend)
+                self.write(config, backend).map(Resp::Revision)
             }
         }
     }

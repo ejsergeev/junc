@@ -770,34 +770,13 @@ impl Actions for Mock {
 }
 
 impl Mock {
-    /// Imports setups as `junc import` would, roughly: a Junction by its
-    /// name, or a Cable of its two apps.
+    /// Imports setups as `junc import` does.
     fn import(c: &mut Config, found: &[junc_core::import::Importable], items: &[(String, bool)]) {
         for (id, cable) in items {
-            let Some(item) = found.iter().find(|i| &i.id == id) else {
-                continue;
-            };
-            match (&item.cable, cable) {
-                (Some(p), true) => {
-                    edits::apply(
-                        c,
-                        "",
-                        &edits::Edit::NewCable {
-                            name: item.name.clone(),
-                            from: Box::new(p.from.clone()),
-                            label: p.from.binary.clone().unwrap_or_default(),
-                            to: Box::new(p.to.clone()),
-                        },
-                    );
-                }
-                _ => {
-                    let mut t = toml::Table::new();
-                    t.insert("id".into(), junc_core::config::slugify(&item.name).into());
-                    t.insert("name".into(), item.name.clone().into());
-                    if let Ok(j) = toml::Value::Table(t).try_into() {
-                        c.junction.push(j);
-                    }
-                }
+            if let Some(item) = found.iter().find(|i| &i.id == id) {
+                // A setup that cannot be a Cable is left out, as juncd
+                // would refuse it.
+                let _ = junc_core::edit::import(c, item, *cable);
             }
         }
     }
@@ -828,20 +807,13 @@ impl Mock {
             // pairs); a restored one comes back by itself.
             Command::ResolveLink { .. } => {}
             Command::SetDefault { path, role } => {
-                // As juncd: one Junction per role; the old one lets go.
                 let role = match role.as_str() {
                     "input" => DefaultRole::Input,
                     "output" => DefaultRole::Output,
                     _ => DefaultRole::None,
                 };
                 if let Some(i) = find(c, path) {
-                    for (k, j) in c.junction.iter_mut().enumerate() {
-                        if k == i {
-                            j.default = role;
-                        } else if role != DefaultRole::None && j.default == role {
-                            j.default = DefaultRole::None;
-                        }
-                    }
+                    junc_core::edit::set_default(c, i, role);
                 }
             }
             Command::Rename { path, name } => {
@@ -854,24 +826,7 @@ impl Mock {
             }
             Command::JackPorts(on) => c.jack_ports = *on,
             Command::Create { name } => {
-                // As juncd's CreateJunction: an id from the name, unique.
-                let base = junc_core::config::slugify(name);
-                let id = (1..)
-                    .map(|n| {
-                        if n == 1 {
-                            base.clone()
-                        } else {
-                            format!("{base}-{n}")
-                        }
-                    })
-                    .find(|id| c.junction.iter().all(|j| &j.id != id))
-                    .unwrap_or(base);
-                let mut t = toml::Table::new();
-                t.insert("id".into(), id.into());
-                t.insert("name".into(), name.clone().into());
-                if let Ok(j) = toml::Value::Table(t).try_into() {
-                    c.junction.push(j);
-                }
+                junc_core::edit::add_named(c, name);
             }
             Command::Check
             | Command::Copy(_)
