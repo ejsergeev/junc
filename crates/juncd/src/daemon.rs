@@ -553,9 +553,12 @@ impl Daemon {
             backend.apply(std::mem::take(&mut step.actions));
         }
         if let Some(config) = new_config {
-            // The user picked another device profile elsewhere (F15): save
-            // it like any edit, which also routes the new config.
-            if let Err(e) = self.write(&config, backend) {
+            // The user picked another device profile elsewhere (F15): saved
+            // without planning this snapshot again (its actions went out
+            // above; a second plan would send them twice and confirm links
+            // still on their way out as overridden). The next snapshot
+            // routes the new config.
+            if let Err(e) = self.save_only(&config, backend) {
                 log(&format!("cannot save the profile the user picked: {e:?}"));
                 // Not saved: the next snapshot sees the pick again and
                 // tries again, instead of the config never learning it.
@@ -679,6 +682,29 @@ impl Daemon {
     /// the file cannot be written the store goes back to `before`, so
     /// memory, disk and graph never disagree: the change did not happen.
     fn commit(&mut self, before: Store, backend: &impl Routing) -> Result<Option<Plan>, ErrorBody> {
+        self.persist(before)?;
+        self.converged = false;
+        self.started = Instant::now();
+        let plan = self.reconcile(backend);
+        self.publish();
+        Ok(plan)
+    }
+
+    /// Makes `config` the config on disk, as [`Daemon::write`] does, without
+    /// planning the current snapshot again: for a change a plan itself
+    /// found. Asks for a new snapshot, which routes it.
+    fn save_only(&mut self, config: &Config, backend: &impl Routing) -> Result<(), ErrorBody> {
+        let before = self.store.clone();
+        self.store.update(None, config).map_err(|d| diags(&d))?;
+        self.persist(before)?;
+        self.publish();
+        backend.refresh();
+        Ok(())
+    }
+
+    /// Writes the store's text; on failure puts `before` back, so memory
+    /// never runs ahead of the disk.
+    fn persist(&mut self, before: Store) -> Result<(), ErrorBody> {
         if let Err(e) = write_atomic(&self.config_path, self.store.good_text(), true) {
             self.store = before;
             return Err(ErrorBody::new(
@@ -693,11 +719,7 @@ impl Daemon {
             self.store.config().junction.len()
         ));
         self.save_last_good();
-        self.converged = false;
-        self.started = Instant::now();
-        let plan = self.reconcile(backend);
-        self.publish();
-        Ok(plan)
+        Ok(())
     }
 
     /// Makes `config` the config (merged into the file, comments kept), on
@@ -906,6 +928,14 @@ id = "hp"
 target = "default"
 "#;
 
+    fn fixture_graph(name: &str) -> Graph {
+        let p = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../tests/fixtures/graphs")
+            .join(name);
+        let text = std::fs::read_to_string(p).expect("fixture");
+        Graph::from_pw_dump(&text).expect("graph")
+    }
+
     /// The mock backend behind the daemon's [`Routing`]: what the daemon
     /// asks for happens at once, and the test hands the new graph back.
     struct Mock {
@@ -915,10 +945,10 @@ target = "default"
 
     impl Mock {
         fn new() -> Self {
-            let p = Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join("../../tests/fixtures/graphs/apps-browser-two-streams.json");
-            let text = std::fs::read_to_string(p).expect("fixture");
-            let graph = Graph::from_pw_dump(&text).expect("graph");
+            Self::with(fixture_graph("apps-browser-two-streams.json"))
+        }
+
+        fn with(graph: Graph) -> Self {
             Self {
                 backend: RefCell::new(MockBackend::new(graph)),
                 refreshes: Cell::new(0),
@@ -1124,6 +1154,50 @@ target = "default"
             f.d.wake_at().is_none_or(|at| at > stale),
             "{:?}",
             f.d.wake_at()
+        );
+    }
+
+    /// A profile the user picked elsewhere is saved to the file, and the
+    /// new config is routed from the next snapshot, not by planning the
+    /// one that showed the pick a second time.
+    #[test]
+    fn a_profile_pick_is_saved_without_planning_the_snapshot_again() {
+        const MIX: &str = r#"schema = 1
+
+[[junction]]
+id = "mix"
+name = "Mix"
+
+[[junction.input]]
+id = "desk"
+match = { device = "alsa_input.usb-JUNC_Test_18in-00.analog-stereo", profile = "pro-audio" }
+"#;
+        let mut f = daemon(MIX);
+        f.pw = Mock::with(fixture_graph("usb-18in-stereo.json"));
+        f.d.on_graph(f.pw.graph(), &f.pw);
+        // The card comes up in Pro Audio, as JUNC asked.
+        *f.pw.backend.borrow_mut().graph_mut() = fixture_graph("usb-18in-proaudio.json");
+        f.settle();
+        // The user picks the stereo profile in another mixer.
+        let stereo = "output:analog-stereo+input:analog-stereo";
+        {
+            let mut b = f.pw.backend.borrow_mut();
+            let card = b
+                .graph_mut()
+                .devices
+                .values_mut()
+                .find(|d| d.active_profile.as_deref() == Some("pro-audio"))
+                .expect("card");
+            card.active_profile = Some(stereo.into());
+        }
+        let refreshes = f.pw.refreshes.get();
+        f.d.on_graph(f.pw.graph(), &f.pw);
+        let text = std::fs::read_to_string(&f.d.config_path).expect("read");
+        assert!(text.contains(stereo), "saved: {text}");
+        assert_eq!(
+            f.pw.refreshes.get(),
+            refreshes + 1,
+            "routed from the next snapshot"
         );
     }
 
