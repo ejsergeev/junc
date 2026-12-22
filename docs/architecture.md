@@ -426,8 +426,9 @@ Disconnected ──socket appears / poll──▶ Connecting ──ok──▶ S
   validated poll (20 ms for 2 s, then 500 ms) with the backoff **reset after
   every successful connection** (validation bug fix).
 - **Connecting** fails while the socket is there but nothing answers (a
-  crashed server, one still starting): the thread tries again after 20 ms,
-  doubling up to 2 s, and tells the daemon `Disconnected` once per outage,
+  crashed server, one still starting): the thread tries again every 20 ms
+  for 2 s (a restarted server answers within them), then doubling up to
+  2 s, and tells the daemon `Disconnected` once per outage,
   not once per try.
 - **Syncing**: full registry round trip; *adopt* every `junc.managed` object
   that survived (lingering), index them by `junc.ref`.

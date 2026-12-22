@@ -27,16 +27,20 @@ enum Outcome {
     Shutdown,
 }
 
-/// The first wait before connecting again after a refused connection.
+/// The wait before connecting again after a refused connection.
 const RETRY_FIRST: Duration = Duration::from_millis(20);
+/// Tries at [`RETRY_FIRST`] before backing off: 2 s, the time a restarted
+/// server takes to answer, so routing comes back as fast as it did
+/// (architecture §3.6: restore < 1 s).
+const RETRY_FAST: u32 = 100;
 /// The longest: a server that keeps refusing costs one try every 2 s.
 const RETRY_MAX: Duration = Duration::from_secs(2);
 
-/// How long to wait after `refused` connections in a row: 20 ms, doubling
-/// up to [`RETRY_MAX`].
+/// How long to wait after `refused` connections in a row: 20 ms for the
+/// first 2 s, then doubling up to [`RETRY_MAX`].
 fn retry_delay(refused: u32) -> Duration {
     RETRY_FIRST
-        .saturating_mul(1 << refused.saturating_sub(1).min(16))
+        .saturating_mul(1 << refused.saturating_sub(RETRY_FAST).min(16))
         .min(RETRY_MAX)
 }
 
@@ -952,9 +956,11 @@ mod tests {
     #[test]
     fn a_refusing_server_is_tried_less_and_less_often() {
         let ms = |n| retry_delay(n).as_millis();
-        assert_eq!([ms(1), ms(2), ms(3), ms(4)], [20, 40, 80, 160]);
-        assert_eq!(ms(7), 1280);
-        assert_eq!(ms(8), 2000);
+        // As fast as before for the 2 s a restarted server needs.
+        assert_eq!([ms(1), ms(2), ms(50), ms(100)], [20, 20, 20, 20]);
+        assert_eq!([ms(101), ms(102), ms(103)], [40, 80, 160]);
+        assert_eq!(ms(106), 1280);
+        assert_eq!(ms(107), 2000);
         assert_eq!(ms(u32::MAX), 2000);
     }
 
