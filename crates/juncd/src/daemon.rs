@@ -936,6 +936,33 @@ target = "default"
         Graph::from_pw_dump(&text).expect("graph")
     }
 
+    /// One Input on a USB card that wants its Pro Audio profile.
+    const MIX: &str = r#"schema = 1
+
+[[junction]]
+id = "mix"
+name = "Mix"
+
+[[junction.input]]
+id = "desk"
+match = { device = "alsa_input.usb-JUNC_Test_18in-00.analog-stereo", profile = "pro-audio" }
+"#;
+
+    const STEREO: &str = "output:analog-stereo+input:analog-stereo";
+
+    /// The user switches the card in Pro Audio to `profile` in another
+    /// mixer.
+    fn pick(f: &Fixture, profile: &str) {
+        let mut b = f.pw.backend.borrow_mut();
+        let card = b
+            .graph_mut()
+            .devices
+            .values_mut()
+            .find(|d| d.active_profile.as_deref() == Some("pro-audio"))
+            .expect("card");
+        card.active_profile = Some(profile.into());
+    }
+
     /// The mock backend behind the daemon's [`Routing`]: what the daemon
     /// asks for happens at once, and the test hands the new graph back.
     struct Mock {
@@ -1139,6 +1166,70 @@ target = "default"
         assert_eq!(std::fs::read_to_string(&path).expect("read"), renamed);
     }
 
+    /// "Leave" answered while the config cannot be written: refused, and
+    /// the link stays held instead of being linked again.
+    #[test]
+    fn leave_not_saved_keeps_the_link_held() {
+        let mut f = daemon(ZOOM);
+        f.settle();
+        let reference = "listen/hp/2->2";
+        let link =
+            f.pw.graph()
+                .links
+                .values()
+                .find(|l| l.props.get("junc.ref") == Some(reference))
+                .map(|l| l.id)
+                .expect("link");
+        f.pw.backend.borrow_mut().remove_link(link);
+        f.d.on_graph(f.pw.graph(), &f.pw);
+        f.d.on_graph(f.pw.graph(), &f.pw);
+        assert!(f.d.reconciler.is_held("zoom", reference));
+        let path = f.d.config_path.clone();
+        std::fs::remove_file(&path).expect("remove");
+        std::fs::create_dir(&path).expect("dir");
+        let Err(e) = f.d.handle(
+            Req::ResolveLink {
+                junction: "zoom".into(),
+                reference: reference.into(),
+                action: "leave".into(),
+            },
+            &f.pw,
+        ) else {
+            panic!("the write cannot have succeeded");
+        };
+        assert_eq!(e.code, ipc_codes::WRITE_FAILED);
+        assert!(f.d.reconciler.is_held("zoom", reference), "still held");
+        f.d.on_graph(f.pw.graph(), &f.pw);
+        assert!(
+            f.pw.graph()
+                .links
+                .values()
+                .all(|l| l.props.get("junc.ref") != Some(reference)),
+            "not linked again"
+        );
+    }
+
+    /// A profile pick whose save failed is saved from a later snapshot,
+    /// once the file can be written.
+    #[test]
+    fn a_profile_pick_not_saved_is_saved_later() {
+        let mut f = daemon(MIX);
+        f.pw = Mock::with(fixture_graph("usb-18in-stereo.json"));
+        f.d.on_graph(f.pw.graph(), &f.pw);
+        *f.pw.backend.borrow_mut().graph_mut() = fixture_graph("usb-18in-proaudio.json");
+        f.settle();
+        let path = f.d.config_path.clone();
+        std::fs::remove_file(&path).expect("remove");
+        std::fs::create_dir(&path).expect("dir");
+        pick(&f, STEREO);
+        f.d.on_graph(f.pw.graph(), &f.pw);
+        assert!(!f.d.store.good_text().contains(STEREO), "not saved");
+        std::fs::remove_dir(&path).expect("rmdir");
+        f.d.on_graph(f.pw.graph(), &f.pw);
+        let text = std::fs::read_to_string(&path).expect("read");
+        assert!(text.contains(STEREO), "saved later: {text}");
+    }
+
     /// A plan made for any reason is the wake-up an earlier one asked
     /// for: a deadline left behind would plan the same snapshot again.
     #[test]
@@ -1162,16 +1253,6 @@ target = "default"
     /// one that showed the pick a second time.
     #[test]
     fn a_profile_pick_is_saved_without_planning_the_snapshot_again() {
-        const MIX: &str = r#"schema = 1
-
-[[junction]]
-id = "mix"
-name = "Mix"
-
-[[junction.input]]
-id = "desk"
-match = { device = "alsa_input.usb-JUNC_Test_18in-00.analog-stereo", profile = "pro-audio" }
-"#;
         let mut f = daemon(MIX);
         f.pw = Mock::with(fixture_graph("usb-18in-stereo.json"));
         f.d.on_graph(f.pw.graph(), &f.pw);
@@ -1179,17 +1260,8 @@ match = { device = "alsa_input.usb-JUNC_Test_18in-00.analog-stereo", profile = "
         *f.pw.backend.borrow_mut().graph_mut() = fixture_graph("usb-18in-proaudio.json");
         f.settle();
         // The user picks the stereo profile in another mixer.
-        let stereo = "output:analog-stereo+input:analog-stereo";
-        {
-            let mut b = f.pw.backend.borrow_mut();
-            let card = b
-                .graph_mut()
-                .devices
-                .values_mut()
-                .find(|d| d.active_profile.as_deref() == Some("pro-audio"))
-                .expect("card");
-            card.active_profile = Some(stereo.into());
-        }
+        let stereo = STEREO;
+        pick(&f, stereo);
         let refreshes = f.pw.refreshes.get();
         f.d.on_graph(f.pw.graph(), &f.pw);
         let text = std::fs::read_to_string(&f.d.config_path).expect("read");
