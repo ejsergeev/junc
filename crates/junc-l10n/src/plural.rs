@@ -296,7 +296,10 @@ mod tests {
         let po = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../po");
         let mut rules = std::collections::BTreeSet::new();
         for domain in std::fs::read_dir(&po).expect("po").flatten() {
-            for file in std::fs::read_dir(domain.path()).expect("domain").flatten() {
+            let Ok(files) = std::fs::read_dir(domain.path()) else {
+                continue;
+            };
+            for file in files.flatten() {
                 // The template (.pot) holds a placeholder, not a rule.
                 if file.path().extension().is_none_or(|e| e != "po") {
                     continue;
