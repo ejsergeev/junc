@@ -548,6 +548,36 @@ msgstr ""
 
 #: crates/junc-cli/src/main.rs
 #, rust-format
+msgid "{app} records from {name} now, whatever microphone it picked."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "It no longer records from {other}."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{app} records from the microphone it picked again."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{name} now has {n} Bus channels."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "{name} now plays to {output} ({id})."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
+msgid "Removed Listen output {id} from {name}."
+msgstr ""
+
+#: crates/junc-cli/src/main.rs
+#, rust-format
 msgid "Delete {name}? Its routing stops."
 msgstr ""
 
@@ -577,26 +607,6 @@ msgid "{name} is now the default {role}."
 msgstr ""
 
 #: crates/junc-cli/src/main.rs
-#, rust-format
-msgid "{app} records from {name} now, whatever microphone it picked."
-msgstr ""
-
-#: crates/junc-cli/src/main.rs
-#, rust-format
-msgid "It no longer records from {other}."
-msgstr ""
-
-#: crates/junc-cli/src/main.rs
-#, rust-format
-msgid "{app} records from the microphone it picked again."
-msgstr ""
-
-#: crates/junc-cli/src/main.rs
-#, rust-format
-msgid "{name} now has {n} Bus channels."
-msgstr ""
-
-#: crates/junc-cli/src/main.rs
 msgid ""
 "A link goes from an Input channel to a Bus channel, or from a Bus channel to "
 "a Listen output channel."
@@ -610,16 +620,6 @@ msgstr ""
 #: crates/junc-cli/src/main.rs
 #, rust-format
 msgid "Put {from} → {to} back in {name}."
-msgstr ""
-
-#: crates/junc-cli/src/main.rs
-#, rust-format
-msgid "{name} now plays to {output} ({id})."
-msgstr ""
-
-#: crates/junc-cli/src/main.rs
-#, rust-format
-msgid "Removed Listen output {id} from {name}."
 msgstr ""
 
 #: crates/junc-cli/src/main.rs
