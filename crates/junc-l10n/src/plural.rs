@@ -78,6 +78,11 @@ enum Tok {
     Colon,
 }
 
+/// The most tokens an expression may have. Real rules have at most about
+/// 60 (Arabic); the cap bounds the parser's and `eval`'s recursion, so a
+/// corrupt catalog cannot overflow the stack.
+const MAX_TOKENS: usize = 256;
+
 fn lex(s: &str) -> Result<Vec<Tok>, String> {
     const OPS: [&str; 15] = [
         "<=", ">=", "==", "!=", "&&", "||", "<", ">", "!", "*", "/", "%", "+", "-", "=",
@@ -111,6 +116,9 @@ fn lex(s: &str) -> Result<Vec<Tok>, String> {
             rest = &rest[op.len()..];
         } else {
             return Err(format!("unexpected '{c}' in plural expression"));
+        }
+        if out.len() > MAX_TOKENS {
+            return Err("plural expression too long".into());
         }
         rest = rest.trim_start();
     }
@@ -270,5 +278,70 @@ mod tests {
             );
         }
         assert!(from_header("nplurals=2;").is_err());
+    }
+
+    #[test]
+    fn an_expression_too_deep_for_the_stack_is_refused() {
+        let deep = format!("{}n{}", "(".repeat(100_000), ")".repeat(100_000));
+        assert!(parse(&deep).is_err());
+        let long = vec!["n"; 100_000].join("+");
+        assert!(parse(&long).is_err());
+        let nots = format!("{}n", "!".repeat(100_000));
+        assert!(parse(&nots).is_err());
+    }
+
+    /// Every rule a shipped catalog uses picks a form it has, for any count.
+    #[test]
+    fn every_shipped_plural_rule_stays_within_its_forms() {
+        let po = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../po");
+        let mut rules = std::collections::BTreeSet::new();
+        for domain in std::fs::read_dir(&po).expect("po").flatten() {
+            for file in std::fs::read_dir(domain.path()).expect("domain").flatten() {
+                // The template (.pot) holds a placeholder, not a rule.
+                if file.path().extension().is_none_or(|e| e != "po") {
+                    continue;
+                }
+                let text = std::fs::read_to_string(file.path()).unwrap_or_default();
+                for line in text.lines() {
+                    if let Some(v) = line.strip_prefix("\"Plural-Forms: ") {
+                        rules.insert(v.trim_end_matches('"').trim_end_matches("\\n").to_owned());
+                    }
+                }
+            }
+        }
+        assert!(rules.len() >= 10, "found {} rules", rules.len());
+        for rule in &rules {
+            let (n, e) = from_header(rule).unwrap_or_else(|err| panic!("{rule}: {err}"));
+            let counts = (0..=1_000).chain([1_001, 10_001, 100_011, u64::MAX]);
+            for count in counts {
+                let form = e.eval(count);
+                assert!(form < n as u64, "{rule}: {count} gives form {form}");
+            }
+        }
+    }
+
+    proptest::proptest! {
+        #[test]
+        fn any_text_parses_or_is_refused_without_panicking(s in ".{0,300}") {
+            if let Ok(e) = parse(&s) {
+                let _ = e.eval(7);
+            }
+        }
+
+        #[test]
+        fn any_token_soup_parses_or_is_refused(
+            toks in proptest::collection::vec(
+                proptest::sample::select(vec![
+                    "n", "1", "0", "(", ")", "?", ":", "!", "%", "+", "==", "&&", "||", "<=",
+                ]),
+                0..120,
+            ),
+        ) {
+            if let Ok(e) = parse(&toks.join(" ")) {
+                for n in [0, 1, 2, 11, 101, u64::MAX] {
+                    let _ = e.eval(n);
+                }
+            }
+        }
     }
 }

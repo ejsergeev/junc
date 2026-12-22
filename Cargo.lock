@@ -2680,6 +2680,7 @@ dependencies = [
  "icu_decimal",
  "icu_locale_core",
  "inotify",
+ "proptest",
  "serde",
  "serde_json",
 ]

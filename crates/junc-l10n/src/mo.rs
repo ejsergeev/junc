@@ -25,7 +25,7 @@ impl Catalog {
     pub fn parse(bytes: &[u8]) -> Result<Self, String> {
         let word = |at: usize, big: bool| -> Result<u32, String> {
             let b: [u8; 4] = bytes
-                .get(at..at + 4)
+                .get(at..at.saturating_add(4))
                 .and_then(|s| s.try_into().ok())
                 .ok_or("truncated .mo file")?;
             Ok(if big {
@@ -43,11 +43,23 @@ impl Catalog {
         let count = at(word(8, big)?)?;
         let originals = at(word(12, big)?)?;
         let translations = at(word(16, big)?)?;
+        // Both tables (8 bytes an entry) must lie inside the file: a bad
+        // count must not size the map below, or the loop.
+        let fits = |table: usize| {
+            count
+                .checked_mul(8)
+                .and_then(|n| n.checked_add(table))
+                .is_some_and(|end| end <= bytes.len())
+        };
+        if !fits(originals) || !fits(translations) {
+            return Err("truncated .mo file".into());
+        }
         let string = |table: usize, i: usize| -> Result<&str, String> {
             let len = at(word(table + 8 * i, big)?)?;
             let off = at(word(table + 8 * i + 4, big)?)?;
-            let raw = bytes
-                .get(off..off + len)
+            let raw = off
+                .checked_add(len)
+                .and_then(|end| bytes.get(off..end))
                 .ok_or("string outside the .mo file")?;
             std::str::from_utf8(raw).map_err(|_| "catalog is not UTF-8".to_owned())
         };
@@ -221,5 +233,37 @@ mod tests {
         let mut bytes = ru();
         bytes.truncate(40);
         assert!(Catalog::parse(&bytes).is_err());
+    }
+
+    #[test]
+    fn a_corrupt_header_is_refused_without_allocating_it() {
+        let mut bytes = ru();
+        // The entry count, as if the file held four billion strings.
+        bytes[8..12].copy_from_slice(&u32::MAX.to_le_bytes());
+        assert_eq!(
+            Catalog::parse(&bytes).err().as_deref(),
+            Some("truncated .mo file")
+        );
+        let mut bytes = ru();
+        bytes[12..16].copy_from_slice(&u32::MAX.to_le_bytes());
+        assert!(Catalog::parse(&bytes).is_err());
+    }
+
+    proptest::proptest! {
+        #[test]
+        fn any_bytes_parse_or_are_refused_without_panicking(
+            bytes in proptest::collection::vec(proptest::num::u8::ANY, 0..512),
+        ) {
+            let _ = Catalog::parse(&bytes);
+        }
+
+        #[test]
+        fn a_damaged_catalog_parses_or_is_refused(at in 0usize..200, byte in proptest::num::u8::ANY) {
+            let mut bytes = ru();
+            if let Some(b) = bytes.get_mut(at) {
+                *b = byte;
+            }
+            let _ = Catalog::parse(&bytes);
+        }
     }
 }
