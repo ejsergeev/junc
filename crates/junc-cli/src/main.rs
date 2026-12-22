@@ -101,13 +101,6 @@ fn percent(text: &str) -> Result<u16> {
     })
 }
 
-/// Index of the Junction called `name`; its display name goes to `shown`.
-fn named(cfg: &junc_core::model::Config, name: &str, shown: &mut String) -> Result<usize> {
-    let i = edit::find(cfg, name)?;
-    shown.clone_from(&cfg.junction[i].name);
-    Ok(i)
-}
-
 /// Id and display name of the Junction called `name`.
 fn resolve(c: &Client, name: &str) -> Result<(String, String)> {
     let (config, _) = c.config()?;
@@ -500,9 +493,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             Ok(done(rev, json!({ "id": id, "name": new_name }), text))
         }
         Cmd::Duplicate { name, new_name } => {
-            let mut shown = String::new();
-            let (id, rev) = c.edit(|cfg| {
-                let i = named(cfg, &name, &mut shown)?;
+            let (id, rev, shown) = c.edit_junction(&name, |cfg, i| {
                 Ok(edit::duplicate(cfg, i, new_name.as_deref()))
             })?;
             let text = trf(
@@ -522,7 +513,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
                     )))
             {
                 return Err(ErrorBody::new(
-                    "E_NEEDS_CONFIRMATION",
+                    junc_ipc::codes::NEEDS_CONFIRMATION,
                     trf("Not deleting {name}.", &[("name", &display)]),
                     Some("Add --yes to delete without asking."),
                 ));
@@ -581,10 +572,8 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
         Cmd::Volume { name, args, listen } => volume(&c, &name, &args, listen.as_deref()),
         Cmd::Input(cmd) => input(&c, cmd),
         Cmd::MicFor(MicForCmd::Add { name, app, inputs }) => {
-            let mut shown = String::new();
             let inputs = (!inputs.is_empty()).then_some(inputs);
-            let ((id, from), rev) = c.edit(|cfg| {
-                let i = named(cfg, &name, &mut shown)?;
+            let ((id, from), rev, shown) = c.edit_junction(&name, |cfg, i| {
                 let prev = edit::mic_for_add(cfg, i, &app, inputs.clone())?;
                 Ok((
                     cfg.junction[i].id.clone(),
@@ -609,9 +598,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             ))
         }
         Cmd::MicFor(MicForCmd::Remove { name, app }) => {
-            let mut shown = String::new();
-            let (id, rev) = c.edit(|cfg| {
-                let i = named(cfg, &name, &mut shown)?;
+            let (id, rev, _) = c.edit_junction(&name, |cfg, i| {
                 edit::mic_for_remove(cfg, i, &app)?;
                 Ok(cfg.junction[i].id.clone())
             })?;
@@ -628,9 +615,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
         Cmd::Bus(BusCmd::Add { name, mono, count }) => {
             let per = if mono { 1 } else { 2 };
             let n = count.saturating_mul(per);
-            let mut shown = String::new();
-            let (channels, rev) = c.edit(|cfg| {
-                let i = named(cfg, &name, &mut shown)?;
+            let (channels, rev, shown) = c.edit_junction(&name, |cfg, i| {
                 edit::bus_add(cfg, i, n)?;
                 Ok(cfg.junction[i].bus.channels)
             })?;
@@ -641,9 +626,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             Ok(done(rev, json!({ "channels": channels }), text))
         }
         Cmd::Bus(BusCmd::Remove { name, channel }) => {
-            let mut shown = String::new();
-            let (channels, rev) = c.edit(|cfg| {
-                let i = named(cfg, &name, &mut shown)?;
+            let (channels, rev, shown) = c.edit_junction(&name, |cfg, i| {
                 edit::bus_remove(cfg, i, channel)?;
                 Ok(cfg.junction[i].bus.channels)
             })?;
@@ -703,9 +686,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             ))
         }
         Cmd::Listen(ListenCmd::Add { name, output, id }) => {
-            let mut shown = String::new();
-            let (id, rev) = c.edit(|cfg| {
-                let i = named(cfg, &name, &mut shown)?;
+            let (id, rev, shown) = c.edit_junction(&name, |cfg, i| {
                 edit::listen_add(cfg, i, &output, id.as_deref())
             })?;
             let text = trf(
@@ -715,11 +696,8 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             Ok(done(rev, json!({ "id": id }), text))
         }
         Cmd::Listen(ListenCmd::Remove { name, id }) => {
-            let mut shown = String::new();
-            let ((), rev) = c.edit(|cfg| {
-                let i = named(cfg, &name, &mut shown)?;
-                edit::listen_remove(cfg, i, &id)
-            })?;
+            let ((), rev, shown) =
+                c.edit_junction(&name, |cfg, i| edit::listen_remove(cfg, i, &id))?;
             let text = trf(
                 "Removed Listen output {id} from {name}.",
                 &[("id", &id), ("name", &shown)],
@@ -754,21 +732,14 @@ fn volume(c: &Client, name: &str, args: &[String], listen: Option<&str>) -> Resu
         }
         ([p], Some(l)) => {
             let p = percent(p)?;
-            let mut shown = String::new();
-            let ((), rev) = c.edit(|cfg| {
-                let i = named(cfg, name, &mut shown)?;
-                edit::listen_volume(cfg, i, l, p)
-            })?;
+            let ((), rev, _) = c.edit_junction(name, |cfg, i| edit::listen_volume(cfg, i, l, p))?;
             let text = trf("Listen output {id} volume {p}%.", &[("id", &l), ("p", &p)]);
             Ok(done(rev, json!({ "listen": l, "volume": p }), text))
         }
         ([input, p], None) => {
             let p = percent(p)?;
-            let mut shown = String::new();
-            let ((), rev) = c.edit(|cfg| {
-                let i = named(cfg, name, &mut shown)?;
-                edit::input_volume(cfg, i, input, p)
-            })?;
+            let ((), rev, _) =
+                c.edit_junction(name, |cfg, i| edit::input_volume(cfg, i, input, p))?;
             let text = trf("Input {id} volume {p}%.", &[("id", input), ("p", &p)]);
             Ok(done(rev, json!({ "input": input, "volume": p }), text))
         }
@@ -802,9 +773,7 @@ fn input(c: &Client, cmd: InputCmd) -> Result<Done> {
                 }),
                 _ => None,
             };
-            let mut shown = String::new();
-            let (id, rev) = c.edit(|cfg| {
-                let i = named(cfg, &name, &mut shown)?;
+            let (id, rev, shown) = c.edit_junction(&name, |cfg, i| {
                 let options = edit::InputOptions {
                     exclusive,
                     pro_audio,
@@ -841,11 +810,8 @@ fn input(c: &Client, cmd: InputCmd) -> Result<Done> {
             Ok(done(rev, data, text))
         }
         InputCmd::Remove { name, input } => {
-            let mut shown = String::new();
-            let ((), rev) = c.edit(|cfg| {
-                let i = named(cfg, &name, &mut shown)?;
-                edit::input_remove(cfg, i, &input)
-            })?;
+            let ((), rev, shown) =
+                c.edit_junction(&name, |cfg, i| edit::input_remove(cfg, i, &input))?;
             let text = trf(
                 "Removed Input {id} from {name}.",
                 &[("id", &input), ("name", &shown)],
@@ -856,11 +822,8 @@ fn input(c: &Client, cmd: InputCmd) -> Result<Done> {
         InputCmd::Disable { name, input } => input_enable(c, &name, &input, false),
         InputCmd::Exclusive { name, input, state } => {
             let on = state == "on";
-            let mut shown = String::new();
-            let ((), rev) = c.edit(|cfg| {
-                let i = named(cfg, &name, &mut shown)?;
-                edit::input_exclusive(cfg, i, &input, on)
-            })?;
+            let ((), rev, _) =
+                c.edit_junction(&name, |cfg, i| edit::input_exclusive(cfg, i, &input, on))?;
             let text = if on {
                 trf("Input {id} is exclusive now.", &[("id", &input)])
             } else {
@@ -872,11 +835,7 @@ fn input(c: &Client, cmd: InputCmd) -> Result<Done> {
 }
 
 fn input_enable(c: &Client, name: &str, input: &str, on: bool) -> Result<Done> {
-    let mut shown = String::new();
-    let ((), rev) = c.edit(|cfg| {
-        let i = named(cfg, name, &mut shown)?;
-        edit::input_enable(cfg, i, input, on)
-    })?;
+    let ((), rev, _) = c.edit_junction(name, |cfg, i| edit::input_enable(cfg, i, input, on))?;
     let text = if on {
         trf("Turned Input {id} on.", &[("id", &input)])
     } else {
@@ -889,12 +848,10 @@ fn links(c: &Client, name: &str, from: &str, to: &str, add: bool) -> Result<Done
     let (from_end, to_end): (End, End) = (from.parse()?, to.parse()?);
     // The mapping in use, for Inputs and Listen outputs on the default one.
     let d = c.describe()?;
-    let mut shown = String::new();
     // Set when an entry on the default mapping has no mapping in use yet
     // (its source or output is missing): it now has only the links given.
     let mut unknown_mapping = false;
-    let (changed, rev) = c.edit(|cfg| {
-        let i = named(cfg, name, &mut shown)?;
+    let (changed, rev, _) = c.edit_junction(name, |cfg, i| {
         let view = d.junctions.iter().find(|v| v.id == cfg.junction[i].id);
         let entry = match (&from_end, &to_end) {
             (End::Entry(id, _), _) | (_, End::Entry(id, _)) => Some(id),
@@ -1032,7 +989,7 @@ fn import(c: &Client, ids: &[String], kind: Option<junc_cli::args::ImportAs>) ->
         .map(|id| {
             found.iter().find(|i| &i.id == id).ok_or_else(|| {
                 ErrorBody::new(
-                    "E_NOT_FOUND",
+                    junc_ipc::codes::NOT_FOUND,
                     trf("No setup '{id}' to import.", &[("id", id)]),
                     Some("List them with: junc import scan"),
                 )
@@ -1081,7 +1038,7 @@ fn teardown(yes: bool, json_mode: bool) -> Result<Done> {
             )))
     {
         return Err(ErrorBody::new(
-            "E_NEEDS_CONFIRMATION",
+            junc_ipc::codes::NEEDS_CONFIRMATION,
             tr("Nothing removed.").into_owned(),
             Some("Add --yes to remove without asking."),
         ));
@@ -1089,7 +1046,7 @@ fn teardown(yes: bool, json_mode: bool) -> Result<Done> {
     // 1. The daemon must not run, or it would build everything again.
     let service = match service::disable_and_stop() {
         Ok(()) => "disabled",
-        Err(e) if e.code == "E_NOT_FOUND" => "not_installed",
+        Err(e) if e.code == junc_ipc::codes::NOT_FOUND => "not_installed",
         Err(e) if e.code == "E_NO_SYSTEMD" => "no_systemd",
         Err(e) => return Err(e),
     };

@@ -157,6 +157,22 @@ impl Client {
 
     /// Reads the config, lets `f` change it, and applies the result with
     /// the user's comments kept; see [`junc_ipc::edit_config`].
+    /// [`Client::edit`] of the Junction called `name` (id or name, any
+    /// case): `f` gets its index; the result carries its name as shown.
+    pub fn edit_junction<T>(
+        &self,
+        name: &str,
+        mut f: impl FnMut(&mut Config, usize) -> Result<T>,
+    ) -> Result<(T, u64, String)> {
+        let mut shown = String::new();
+        let (t, rev) = self.edit(|cfg| {
+            let i = crate::edit::find(cfg, name)?;
+            shown.clone_from(&cfg.junction[i].name);
+            f(cfg, i)
+        })?;
+        Ok((t, rev, shown))
+    }
+
     pub fn edit<T>(&self, f: impl FnMut(&mut Config) -> Result<T>) -> Result<(T, u64)> {
         zbus::block_on(edit_config(&self.daemon, f)).map_err(|e| match e {
             EditFailed::Edit(e) => e,
