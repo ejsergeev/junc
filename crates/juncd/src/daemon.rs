@@ -88,6 +88,10 @@ fn fill_widths(widths: &std::collections::BTreeMap<String, u8>, junctions: &mut 
 /// `path`, so neither a crash nor a power cut leaves half a file or an
 /// empty one behind: the user's config is either the old text or the new.
 pub(crate) fn write_atomic(path: &Path, text: &str) -> std::io::Result<()> {
+    // A config kept in a dotfiles repository is a symlink: write where it
+    // points, or the rename would put a plain file in place of the link.
+    let resolved = std::fs::canonicalize(path).ok();
+    let path = resolved.as_deref().unwrap_or(path);
     let tmp = path.with_extension("tmp");
     let dir = path.parent().filter(|d| !d.as_os_str().is_empty());
     if let Some(dir) = dir {
@@ -95,6 +99,10 @@ pub(crate) fn write_atomic(path: &Path, text: &str) -> std::io::Result<()> {
     }
     let mut file = std::fs::File::create(&tmp)?;
     file.write_all(text.as_bytes())?;
+    // The file keeps its mode (a config the user made private stays so).
+    if let Ok(meta) = std::fs::metadata(path) {
+        file.set_permissions(meta.permissions())?;
+    }
     file.sync_all()?;
     std::fs::rename(&tmp, path)?;
     // The rename itself is durable once the directory is: best effort, as
@@ -1134,5 +1142,27 @@ target = "default"
             .map(|e| e.expect("entry").file_name())
             .collect();
         assert_eq!(names, ["junctions.toml"]);
+    }
+
+    #[test]
+    fn write_atomic_writes_through_a_symlink_and_keeps_the_mode() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = tempdir::Dir::new();
+        let real = dir.path().join("dotfiles/junctions.toml");
+        std::fs::create_dir_all(real.parent().expect("dir")).expect("mkdir");
+        std::fs::write(&real, "a").expect("write");
+        std::fs::set_permissions(&real, std::fs::Permissions::from_mode(0o600)).expect("chmod");
+        let link = dir.path().join("junctions.toml");
+        std::os::unix::fs::symlink(&real, &link).expect("symlink");
+        write_atomic(&link, "b").expect("write");
+        assert!(
+            std::fs::symlink_metadata(&link)
+                .expect("meta")
+                .file_type()
+                .is_symlink()
+        );
+        assert_eq!(std::fs::read_to_string(&real).expect("read"), "b");
+        let mode = std::fs::metadata(&real).expect("meta").permissions().mode();
+        assert_eq!(mode & 0o777, 0o600);
     }
 }
