@@ -18,7 +18,7 @@ use crate::backend::{Action, JackPortSpec, LinkSpec, NodeSpec, Role};
 use crate::edit::{LinkRef, Part};
 use crate::graph::{Direction, Graph, Node};
 use crate::matcher::{Use, junction_node_name, resolve, resolve_output};
-use crate::model::{Config, Junction, Kind, Match};
+use crate::model::{Config, Input, Junction, Kind, Listen, Match};
 use std::collections::{BTreeMap, HashSet};
 
 /// Links the daemon must not (re)create right now, e.g. a link another tool
@@ -654,10 +654,189 @@ fn junction_nodes(j: &Junction) -> Vec<NodeSpec> {
     v
 }
 
-#[expect(
-    clippy::too_many_lines,
-    reason = "one pass over a Junction's parts; split in the planner rework"
-)]
+/// Enabled entries are Active when what they name is there, else Waiting.
+fn presence(enabled: bool, found: bool) -> Status {
+    match (enabled, found) {
+        (false, _) => Status::Disabled,
+        (true, false) => Status::Waiting,
+        (true, true) => Status::Active,
+    }
+}
+
+/// The links and statuses of one Junction, as they are planned.
+struct Wiring<'a> {
+    j: &'a Junction,
+    graph: &'a Graph,
+    held: &'a Held,
+    want: &'a mut BTreeMap<(u32, u32), LinkSpec>,
+    status: &'a mut Vec<EntityStatus>,
+}
+
+impl Wiring<'_> {
+    /// Wants the link from `out_ch` of `out_node` to `in_ch` of `in_node`,
+    /// unless it is held or a port is missing.
+    fn add(&mut self, out_node: u32, out_ch: u8, in_node: u32, in_ch: u8, reference: String) {
+        if self.held.contains(&(self.j.id.clone(), reference.clone())) {
+            return;
+        }
+        let (Some(o), Some(i)) = (
+            self.graph.channel_port(out_node, Direction::Out, out_ch),
+            self.graph.channel_port(in_node, Direction::In, in_ch),
+        ) else {
+            return;
+        };
+        self.want.insert(
+            (o.id, i.id),
+            LinkSpec {
+                output_node: out_node,
+                output_port: o.id,
+                input_node: in_node,
+                input_port: i.id,
+                junction: self.j.id.clone(),
+                reference,
+            },
+        );
+    }
+
+    fn report(&mut self, entity: Entity, status: Status, nodes: Vec<u32>) {
+        self.status.push(EntityStatus {
+            junction: self.j.id.clone(),
+            entity,
+            status,
+            nodes,
+        });
+    }
+
+    /// The Junction's nodes are being created; links follow on the next
+    /// round. An entry whose source or output is already there reports it:
+    /// "waiting" means the app or device is missing, not that JUNC is busy.
+    fn pending(&mut self) {
+        let (j, graph) = (self.j, self.graph);
+        for i in &j.input {
+            let on = j.enabled && i.enabled;
+            let matched = if on {
+                resolve(&i.matcher, Use::Input, graph)
+            } else {
+                Vec::new()
+            };
+            self.report(
+                Entity::Input(i.id.clone()),
+                presence(on, !matched.is_empty()),
+                matched,
+            );
+        }
+        for l in &j.listen {
+            let on = j.enabled && l.enabled;
+            let output = on.then(|| resolve_output(&l.target, graph)).flatten();
+            self.report(
+                Entity::Listen(l.id.clone()),
+                presence(on, output.is_some()),
+                output.into_iter().collect(),
+            );
+        }
+    }
+
+    /// An Input's apps or device into its gain node, and the gain node into
+    /// the Bus.
+    fn input(&mut self, input: &Input, source: u32, gain: Option<u32>) {
+        let (j, graph, bus) = (self.j, self.graph, self.j.bus.channels);
+        let entity = Entity::Input(input.id.clone());
+        if !j.enabled {
+            self.report(entity, Status::Disabled, vec![]);
+            return;
+        }
+        // An Input turned off keeps its links and is silenced instead (its
+        // gain node at 0 %, see `Reconciler::track_volumes`): nothing in the
+        // graph changes, so the app plays on, and on the speakers it also
+        // plays without a click. Asahi's speaker DSP clicked whenever the
+        // app's links into the Junction came or went (owner, 2026-12-13).
+        let matched = resolve(&input.matcher, Use::Input, graph);
+        if let Some(gain) = gain {
+            for ch in 1..=bus {
+                self.add(gain, ch, source, ch, format!("gain/{}/{ch}", input.id));
+            }
+            for &src in &matched {
+                let n_src = graph.ports_of(src, Direction::Out).count();
+                let pairs = input
+                    .links
+                    .clone()
+                    .unwrap_or_else(|| default_map(n_src, usize::from(bus)));
+                for pair in pairs {
+                    if !input.suppressed.contains(&pair) {
+                        let reference = LinkRef {
+                            part: Part::Input(input.id.clone()),
+                            pair,
+                        };
+                        self.add(src, pair[0], gain, pair[1], reference.to_string());
+                    }
+                }
+            }
+        }
+        let s = presence(input.enabled, !matched.is_empty());
+        let nodes = if input.enabled { matched } else { vec![] };
+        self.report(entity, s, nodes);
+    }
+
+    /// The Bus into a Listen output's node, and that node into the output.
+    fn listen(&mut self, listen: &Listen, source: u32, node: Option<u32>) {
+        let (j, graph, bus) = (self.j, self.graph, self.j.bus.channels);
+        let entity = Entity::Listen(listen.id.clone());
+        if !j.enabled || !listen.enabled {
+            self.report(entity, Status::Disabled, vec![]);
+            return;
+        }
+        let output = resolve_output(&listen.target, graph);
+        if let (Some(lg), Some(out)) = (node, output) {
+            for ch in 1..=bus {
+                self.add(source, ch, lg, ch, format!("listen/{}/bus/{ch}", listen.id));
+            }
+            let n_out = graph.ports_of(out, Direction::In).count();
+            let pairs = listen
+                .links
+                .clone()
+                .unwrap_or_else(|| default_map(usize::from(bus), n_out));
+            for pair in pairs {
+                if !listen.suppressed.contains(&pair) {
+                    let reference = LinkRef {
+                        part: Part::Listen(listen.id.clone()),
+                        pair,
+                    };
+                    self.add(lg, pair[0], out, pair[1], reference.to_string());
+                }
+            }
+        }
+        self.report(
+            entity,
+            presence(true, output.is_some()),
+            output.into_iter().collect(),
+        );
+    }
+
+    /// A JACK app that `target` names, linked from the Bus by JUNC; other
+    /// apps WirePlumber links once `stream_targets` points them here (spike
+    /// S11), as JUNC links of its own would mix with its default routing.
+    fn targets(
+        &mut self,
+        target: &Match,
+        using: Use,
+        source: u32,
+        name: impl Fn(u8, u8) -> String,
+    ) -> Vec<u32> {
+        let (j, graph, bus) = (self.j, self.graph, self.j.bus.channels);
+        let found = if j.enabled {
+            resolve(target, using, graph)
+        } else {
+            Vec::new()
+        };
+        for &t in &found {
+            for [from, to] in jack_pairs(target, graph, t, bus) {
+                self.add(source, from, t, to, name(from, to));
+            }
+        }
+        found
+    }
+}
+
 fn junction_links(
     j: &Junction,
     graph: &Graph,
@@ -666,39 +845,16 @@ fn junction_links(
     want: &mut BTreeMap<(u32, u32), LinkSpec>,
     status: &mut Vec<EntityStatus>,
 ) {
-    let st = |entity, status, nodes| EntityStatus {
-        junction: j.id.clone(),
-        entity,
+    let mut w = Wiring {
+        j,
+        graph,
+        held,
+        want,
         status,
-        nodes,
     };
     let source = ready.get(&junction_node_name(&j.id)).copied();
     let sink = ready.get(&sink_node_name(&j.id)).copied();
-    let bus = j.bus.channels;
-    let mut add = |out_node: u32, out_ch: u8, in_node: u32, in_ch: u8, reference: String| {
-        if held.contains(&(j.id.clone(), reference.clone())) {
-            return;
-        }
-        let (Some(o), Some(i)) = (
-            graph.channel_port(out_node, Direction::Out, out_ch),
-            graph.channel_port(in_node, Direction::In, in_ch),
-        ) else {
-            return;
-        };
-        want.insert(
-            (o.id, i.id),
-            LinkSpec {
-                output_node: out_node,
-                output_port: o.id,
-                input_node: in_node,
-                input_port: i.id,
-                junction: j.id.clone(),
-                reference,
-            },
-        );
-    };
-
-    status.push(st(
+    w.report(
         Entity::Junction,
         if j.enabled {
             Status::Active
@@ -706,174 +862,41 @@ fn junction_links(
             Status::Disabled
         },
         source.into_iter().chain(sink).collect(),
-    ));
+    );
     let (Some(source), Some(sink)) = (source, sink) else {
-        // Nodes are being created; links follow on the next round. An entry
-        // whose source or output is already there reports it: "waiting"
-        // means the app or device is missing, not that JUNC is busy.
-        for i in &j.input {
-            let matched = if j.enabled && i.enabled {
-                resolve(&i.matcher, Use::Input, graph)
-            } else {
-                Vec::new()
-            };
-            let s = match (j.enabled && i.enabled, matched.is_empty()) {
-                (false, _) => Status::Disabled,
-                (true, true) => Status::Waiting,
-                (true, false) => Status::Active,
-            };
-            status.push(st(Entity::Input(i.id.clone()), s, matched));
-        }
-        for l in &j.listen {
-            let output = (j.enabled && l.enabled)
-                .then(|| resolve_output(&l.target, graph))
-                .flatten();
-            let s = match (j.enabled && l.enabled, output) {
-                (false, _) => Status::Disabled,
-                (true, None) => Status::Waiting,
-                (true, Some(_)) => Status::Active,
-            };
-            status.push(st(
-                Entity::Listen(l.id.clone()),
-                s,
-                output.into_iter().collect(),
-            ));
-        }
+        w.pending();
         return;
     };
     // Whatever is played into the Junction sink reaches the Bus.
-    for ch in 1..=bus {
-        add(sink, ch, source, ch, format!("sink/{ch}"));
+    for ch in 1..=j.bus.channels {
+        w.add(sink, ch, source, ch, format!("sink/{ch}"));
     }
-
     for input in &j.input {
-        let entity = Entity::Input(input.id.clone());
-        if !j.enabled {
-            status.push(st(entity, Status::Disabled, vec![]));
-            continue;
-        }
-        // An Input turned off keeps its links and is silenced instead (its
-        // gain node at 0 %, see `Reconciler::track_volumes`): nothing in the
-        // graph changes, so the app plays on, and on the speakers it also
-        // plays without a click. Asahi's speaker DSP clicked whenever the
-        // app's links into the Junction came or went (owner, 2026-12-13).
-        let matched = resolve(&input.matcher, Use::Input, graph);
         let gain = ready.get(&gain_node_name(&j.id, &input.id)).copied();
-        if let Some(gain) = gain {
-            for ch in 1..=bus {
-                add(gain, ch, source, ch, format!("gain/{}/{ch}", input.id));
-            }
-            for &src in &matched {
-                let n_src = graph.ports_of(src, Direction::Out).count();
-                let pairs = input
-                    .links
-                    .clone()
-                    .unwrap_or_else(|| default_map(n_src, usize::from(bus)));
-                for [from, to] in pairs {
-                    if !input.suppressed.contains(&[from, to]) {
-                        let reference = LinkRef {
-                            part: Part::Input(input.id.clone()),
-                            pair: [from, to],
-                        };
-                        add(src, from, gain, to, reference.to_string());
-                    }
-                }
-            }
-        }
-        if !input.enabled {
-            status.push(st(entity, Status::Disabled, vec![]));
-            continue;
-        }
-        let s = if matched.is_empty() {
-            Status::Waiting
-        } else {
-            Status::Active
-        };
-        status.push(st(entity, s, matched));
+        w.input(input, source, gain);
     }
-
     for listen in &j.listen {
-        let entity = Entity::Listen(listen.id.clone());
-        if !j.enabled || !listen.enabled {
-            status.push(st(entity, Status::Disabled, vec![]));
-            continue;
-        }
-        let output = resolve_output(&listen.target, graph);
-        if let (Some(lg), Some(out)) = (
-            ready.get(&listen_node_name(&j.id, &listen.id)).copied(),
-            output,
-        ) {
-            for ch in 1..=bus {
-                add(source, ch, lg, ch, format!("listen/{}/bus/{ch}", listen.id));
-            }
-            let n_out = graph.ports_of(out, Direction::In).count();
-            let pairs = listen
-                .links
-                .clone()
-                .unwrap_or_else(|| default_map(usize::from(bus), n_out));
-            for [from, to] in pairs {
-                if !listen.suppressed.contains(&[from, to]) {
-                    let reference = LinkRef {
-                        part: Part::Listen(listen.id.clone()),
-                        pair: [from, to],
-                    };
-                    add(lg, from, out, to, reference.to_string());
-                }
-            }
-        }
-        let s = if output.is_some() {
-            Status::Active
-        } else {
-            Status::Waiting
-        };
-        status.push(st(entity, s, output.into_iter().collect()));
+        let node = ready.get(&listen_node_name(&j.id, &listen.id)).copied();
+        w.listen(listen, source, node);
     }
-
     if j.kind == Kind::Cable
         && let Some(cable) = &j.cable
     {
-        let targets = if j.enabled {
-            resolve(&cable.to, Use::CableTarget, graph)
-        } else {
-            Vec::new()
-        };
-        // WirePlumber links the target app to the Cable once its stream's
-        // `target.object` names the Cable (spike S11, `stream_targets`);
-        // JUNC links of its own would mix with WirePlumber's default
-        // routing instead. A JACK app is the exception: JUNC links it.
-        for &t in &targets {
-            for [from, to] in jack_pairs(&cable.to, graph, t, bus) {
-                add(source, from, t, to, format!("cable/{from}->{to}"));
-            }
-        }
-        let s = match (j.enabled, targets.is_empty()) {
-            (false, _) => Status::Disabled,
-            (true, true) => Status::Waiting,
-            (true, false) => Status::Active,
-        };
-        status.push(st(Entity::CableTarget, s, targets));
+        let targets = w.targets(&cable.to, Use::CableTarget, source, |from, to| {
+            format!("cable/{from}->{to}")
+        });
+        let s = presence(j.enabled, !targets.is_empty());
+        w.report(Entity::CableTarget, s, targets);
     }
-
-    // Like a Cable's app: WirePlumber links the app's capture streams here
-    // once `stream_targets` names this Junction as their target.
+    // Like a Cable's app: an app's capture streams come here once
+    // `stream_targets` names this Junction as their target.
     if j.kind == Kind::Junction {
         for (n, app) in j.mic_for.iter().enumerate() {
-            let streams = if j.enabled {
-                resolve(app, Use::MicFor, graph)
-            } else {
-                Vec::new()
-            };
-            for &t in &streams {
-                for [from, to] in jack_pairs(app, graph, t, bus) {
-                    add(source, from, t, to, format!("mic/{n}/{from}->{to}"));
-                }
-            }
-            let s = match (j.enabled, streams.is_empty()) {
-                (false, _) => Status::Disabled,
-                (true, true) => Status::Waiting,
-                (true, false) => Status::Active,
-            };
-            status.push(st(Entity::MicFor(n), s, streams));
+            let streams = w.targets(app, Use::MicFor, source, |from, to| {
+                format!("mic/{n}/{from}->{to}")
+            });
+            let s = presence(j.enabled, !streams.is_empty());
+            w.report(Entity::MicFor(n), s, streams);
         }
     }
 }
