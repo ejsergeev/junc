@@ -181,6 +181,11 @@ msgid "'{j}' needs at least one Bus channel."
 msgstr "'{j}' को कम से कम एक Bus चैनल चाहिए।"
 
 #: crates/junc-cli/src/edit.rs
+#, rust-format
+msgid "'{j}' can have at most {max} Bus channels, not {n}."
+msgstr "'{j}' में अधिकतम {max} Bus चैनल हो सकते हैं, {n} नहीं।"
+
+#: crates/junc-cli/src/edit.rs
 msgid "'{t}' is not a channel number."
 msgstr "'{t}' कोई चैनल संख्या नहीं है।"
 
