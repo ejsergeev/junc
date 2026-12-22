@@ -303,7 +303,7 @@ enum Picking {
 /// window keeps the elements (and the focus) it made for them; else sets a
 /// new model.
 fn update<T: Clone + PartialEq + 'static>(
-    current: ModelRc<T>,
+    current: &ModelRc<T>,
     rows: Vec<T>,
     set: impl FnOnce(ModelRc<T>),
 ) {
@@ -547,7 +547,7 @@ pub fn install(
         view.on_mic_toggled(move |k| c(&|a| a.toggle_mic(k)));
         let c = call.clone();
         view.on_follow_language_changed(move |on| {
-            c(&|a| a.choose_language((!on).then(ui::language)));
+            c(&|a| a.choose_language((!on).then(ui::language).as_deref()));
         });
         let c = call.clone();
         view.on_open_language_picker(move || c(&App::open_language_picker));
@@ -561,7 +561,7 @@ pub fn install(
                     .and_then(|i| a.languages.get(i))
                     .map(|r| r.code.clone());
                 if let Some(code) = code {
-                    a.choose_language(Some(code));
+                    a.choose_language(Some(&code));
                 }
             });
         });
@@ -1480,7 +1480,7 @@ impl App {
                 .collect::<Vec<_>>()
                 .join(", ")
         };
-        let groups: Vec<SharedString> = m
+        let bus = m
             .bus
             .iter()
             .map(|g| {
@@ -1490,9 +1490,6 @@ impl App {
                     words.invoke_bus_channel(i32::from(g.first))
                 }
             })
-            .collect();
-        let bus = groups
-            .into_iter()
             .reduce(|a, b| words.invoke_list_comma(a, b))
             .unwrap_or_default();
         let rows = vec![
@@ -1734,15 +1731,20 @@ impl App {
 
     /// Board 31: the UI in `explicit`, or Omarchy's language (`None`);
     /// kept in the GUI's state file.
-    pub fn choose_language(&mut self, explicit: Option<String>) {
+    pub fn choose_language(&mut self, explicit: Option<&str>) {
         if let Some(file) = &self.state_file
-            && let Err(e) = onboarding::set_text(file, "language", explicit.as_deref())
+            && let Err(e) = onboarding::set_text(file, "language", explicit)
         {
             eprintln!("junc-gui: {}: {e}", file.display());
         }
-        let hooked = LANGUAGE.with(|l| l.borrow().as_ref().map(|f| f(explicit.clone())).is_some());
+        let hooked = LANGUAGE.with(|l| {
+            l.borrow()
+                .as_ref()
+                .map(|f| f(explicit.map(str::to_owned)))
+                .is_some()
+        });
         if !hooked {
-            ui::set_language(explicit.as_deref().unwrap_or("en"));
+            ui::set_language(explicit.unwrap_or("en"));
         }
         if let Some(w) = self.window.upgrade() {
             let view = w.global::<View>();
@@ -1867,7 +1869,7 @@ impl App {
 
     /// What juncd found to import: a setup something is connected to
     /// starts checked, one app into another as a Cable.
-    pub fn set_importables(&mut self, found: Vec<junc_core::import::Importable>) {
+    pub fn set_importables(&mut self, found: &[junc_core::import::Importable]) {
         let Some(w) = self.window.upgrade() else {
             return;
         };
@@ -2592,9 +2594,9 @@ impl App {
         view.set_empty_h(l.empty_inputs.or(l.empty_listens).map_or(0.0, |r| r.h));
         // In place: a port keeps its element, so a drag that started on it
         // keeps the pointer while the canvas changes under it.
-        update(view.get_cards(), c.cards, |m| view.set_cards(m));
-        update(view.get_ports(), c.ports, |m| view.set_ports(m));
-        update(view.get_links(), c.links, |m| view.set_links(m));
+        update(&view.get_cards(), c.cards, |m| view.set_cards(m));
+        update(&view.get_ports(), c.ports, |m| view.set_ports(m));
+        update(&view.get_links(), c.links, |m| view.set_links(m));
         if let Some(r) = self.options.and_then(|i| l.inputs.get(i)) {
             view.set_options_x(r.x);
             view.set_options_y(r.y);
@@ -2648,8 +2650,8 @@ impl App {
                 }
             })
             .collect();
-        update(view.get_cable_outputs(), names, |m| {
-            view.set_cable_outputs(m)
+        update(&view.get_cable_outputs(), names, |m| {
+            view.set_cable_outputs(m);
         });
         let from = m.inputs.first();
         view.set_cable_from(from.map_or_else(String::new, |c| c.title.clone()).into());
@@ -2958,19 +2960,21 @@ impl App {
             .sum();
         let mut options = vec![words.invoke_no_bus()];
         options.extend((1..=bus).map(|ch| words.invoke_bus_channel(i32::from(ch))));
-        update(view.get_bus_options(), options, |m| view.set_bus_options(m));
+        update(&view.get_bus_options(), options, |m| {
+            view.set_bus_options(m);
+        });
         view.set_options_title(card.title.as_str().into());
         view.set_options_app(card.icon.is_app());
         view.set_options_exclusive(card.exclusive);
         view.set_options_feedback(card.feedback);
         update(
-            view.get_options_channels(),
+            &view.get_options_channels(),
             ui::option_channels(card),
             |m| {
                 view.set_options_channels(m);
             },
         );
-        update(view.get_options_feeds(), main_view::feeds(m, i), |m| {
+        update(&view.get_options_feeds(), main_view::feeds(m, i), |m| {
             view.set_options_feeds(m);
         });
         view.set_options_index(i32::try_from(i).unwrap_or(-1));
@@ -3082,7 +3086,7 @@ impl App {
         // In place: a new model remade every row, and the focus of a
         // switch just turned went back to the window (V4, Orca).
         update(
-            view.get_junctions(),
+            &view.get_junctions(),
             ui::sidebar(rows, selected.as_deref()),
             |m| view.set_junctions(m),
         );
@@ -3469,7 +3473,7 @@ pub fn exported_current(result: Result<String, String>) {
 }
 
 /// Gives the current controller what juncd found to import.
-pub fn importables_current(found: Vec<junc_core::import::Importable>) {
+pub fn importables_current(found: &[junc_core::import::Importable]) {
     let app = CURRENT.with(|c| c.borrow().clone());
     if let Some(a) = app {
         a.borrow_mut().set_importables(found);
@@ -3506,7 +3510,7 @@ pub fn refresh_current() {
 /// UI language.
 fn removal_words(words: &Words, r: &main_view::Removal) -> (Vec<SharedString>, SharedString) {
     let count = |n: usize| i32::try_from(n).unwrap_or(i32::MAX);
-    let groups: Vec<SharedString> = r
+    let bus = r
         .bus
         .iter()
         .map(|&(first, stereo)| {
@@ -3516,16 +3520,11 @@ fn removal_words(words: &Words, r: &main_view::Removal) -> (Vec<SharedString>, S
                 words.invoke_bus_channel(i32::from(first))
             }
         })
-        .collect();
+        .reduce(|a, b| words.invoke_list_comma(a, b))
+        .unwrap_or_default();
     let lines = vec![
         words.invoke_inputs_links(count(r.inputs), count(r.links)),
-        words.invoke_bus_listens(
-            groups
-                .into_iter()
-                .reduce(|a, b| words.invoke_list_comma(a, b))
-                .unwrap_or_default(),
-            count(r.listens),
-        ),
+        words.invoke_bus_listens(bus, count(r.listens)),
     ];
     let names: Vec<SharedString> = r.names.iter().map(|n| n.as_str().into()).collect();
     let note = if names.is_empty() {

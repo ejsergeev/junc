@@ -330,7 +330,7 @@ fn serve(
             mainloop.downgrade(),
             on_event.clone(),
             core.clone(),
-            registry.clone(),
+            registry,
         );
         rx.attach(mainloop.loop_(), move |cmd| match cmd {
             Command::Shutdown => {

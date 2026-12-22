@@ -119,10 +119,11 @@ pub(crate) fn private_bus_with(config: &Path) -> Result<(Kill, String), String> 
 
 pub(crate) fn percentile(v: &mut [f64], p: f64) -> f64 {
     v.sort_by(f64::total_cmp);
-    #[allow(
+    #[expect(
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
-        clippy::cast_precision_loss
+        clippy::cast_precision_loss,
+        reason = "the index is clamped to the slice"
     )]
     let i = ((v.len() as f64 * p).ceil() as usize).clamp(1, v.len()) - 1;
     v[i]
@@ -223,7 +224,8 @@ fn noise(frames: usize) -> Vec<i16> {
     (0..frames * 2)
         .map(|_| {
             x = x.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
-            i16::from_le_bytes([(x >> 16) as u8, (x >> 24) as u8]) | 1
+            let [_, _, lo, hi] = x.to_le_bytes();
+            i16::from_le_bytes([lo, hi]) | 1
         })
         .collect()
 }
@@ -324,7 +326,10 @@ fn bit_exact(dir: &Path) -> Result<f64, String> {
         .windows(window.len())
         .position(|w| w == window)
         .ok_or("the audio through the Junction does not match the direct audio")?;
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "sample offsets stay far below 2^52"
+    )]
     let shift = at as f64 - start as f64;
     let n = (direct.len() - start).min(via.len() - at);
     let same = direct[start..start + n]
@@ -394,7 +399,10 @@ pub fn run(o: &Opts) -> Result<Metrics, String> {
     let size = std::fs::metadata(&juncd)
         .map_err(|e| format!("{}: {e}", juncd.display()))?
         .len();
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "binary sizes stay far below 2^52"
+    )]
     m.insert("binary_size_bytes".into(), size as f64);
 
     let dir = std::env::temp_dir().join(format!("junc-bench-{}", std::process::id()));
@@ -492,7 +500,10 @@ pub fn run(o: &Opts) -> Result<Metrics, String> {
     log("phase: idle");
     let before = switches(pid);
     std::thread::sleep(Duration::from_secs(o.idle_secs));
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "switch counts stay far below 2^52"
+    )]
     let rate = (switches(pid) - before) as f64 / o.idle_secs as f64;
     m.insert("idle_wakeups_per_s".into(), rate);
 
@@ -513,13 +524,14 @@ pub fn run(o: &Opts) -> Result<Metrics, String> {
             // it is, and what it logged.
             let alive = std::fs::metadata(format!("/proc/{pid}")).is_ok();
             let juncd_log = std::fs::read_to_string(dir.join("juncd.log")).unwrap_or_default();
-            let tail: Vec<&str> = juncd_log.lines().rev().take(30).collect();
+            let lines: Vec<&str> = juncd_log.lines().collect();
+            let tail = lines[lines.len().saturating_sub(30)..].join("\n");
             return Err(format!(
                 "junc enable/disable failed (call {i}, {}): {}\njuncd (pid {pid}) {}; its log ends:\n{}",
                 out.status,
                 String::from_utf8_lossy(&out.stderr).trim(),
                 if alive { "is running" } else { "is gone" },
-                tail.into_iter().rev().collect::<Vec<_>>().join("\n")
+                tail
             ));
         }
         cli.push(ms(t.elapsed()));

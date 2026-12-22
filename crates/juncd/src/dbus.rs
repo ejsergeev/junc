@@ -139,6 +139,10 @@ fn unexpected() -> Error {
     ))
 }
 
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "a step in and_then chains like text and config, which consume"
+)]
 fn revision(r: Resp) -> Result<u64, Error> {
     match r {
         Resp::Revision(rev) => Ok(rev),

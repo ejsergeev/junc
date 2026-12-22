@@ -786,11 +786,11 @@ mod tests {
             .collect();
         assert_eq!(apps, ["Discord", "mpv Media Player", "Spotify"]);
         // The groups: Chrome waits behind "Select application…".
-        let shown: Vec<&str> = filter(&e, "", false)
-            .into_iter()
-            .map(|i| e[i].label.as_str())
-            .collect();
-        assert!(!shown.contains(&"Google Chrome"));
+        assert!(
+            !filter(&e, "", false)
+                .into_iter()
+                .any(|i| e[i].label == "Google Chrome")
+        );
         assert_eq!(e[filter(&e, "", false)[0]].pick, Pick::Browse);
         // A search finds it, and drops the Browse row.
         let hits: Vec<&str> = filter(&e, "chrome", false)

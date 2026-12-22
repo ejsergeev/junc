@@ -175,6 +175,10 @@ pub fn unique_id<'a>(text: &str, taken: impl IntoIterator<Item = &'a str> + Clon
 }
 
 /// `base`, or `base-2`, `base-3`, … whichever is not taken.
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "a cheap iterator over borrowed ids, cloned per candidate"
+)]
 fn free_id<'a>(base: String, taken: impl IntoIterator<Item = &'a str> + Clone) -> String {
     let free = |id: &str| taken.clone().into_iter().all(|t| t != id);
     if free(&base) {

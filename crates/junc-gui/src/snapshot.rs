@@ -177,7 +177,10 @@ pub fn difference(a: &[u8], b: &[u8], threshold: u8) -> f64 {
         })
         .count();
     // Pixel counts are far below 2^52.
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "pixel counts stay far below 2^52"
+    )]
     let share = differing as f64 / (a.len() / 3) as f64;
     share
 }

@@ -143,7 +143,7 @@ fn fill_refuses_missing_and_unknown_slots() {
     let e = p.fill(&only_mic).expect_err("out missing");
     assert_eq!(e.code, "E_PRESET_FILL");
     assert!(e.message.contains("'out'"), "{e}");
-    let mut extra = only_mic.clone();
+    let mut extra = only_mic;
     extra.insert("out".into(), Fill::value("default"));
     extra.insert("guitar".into(), Fill::value("g"));
     let e = p.fill(&extra).expect_err("no such slot");

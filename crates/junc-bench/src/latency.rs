@@ -68,7 +68,10 @@ pub fn added_frames(into: &str, out_of: &str, secs: u64) -> Result<(f64, u32), S
             if let Some(i) = data.iter().position(|s| s.abs() > 0.05)
                 && let Ok(mut v) = sink.try_lock()
             {
-                #[allow(clippy::cast_possible_truncation)]
+                #[expect(
+                    clippy::cast_possible_truncation,
+                    reason = "a period has far fewer than 2^32 frames"
+                )]
                 v.push((port, f0.wrapping_add(i as u32)));
             }
         }

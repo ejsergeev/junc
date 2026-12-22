@@ -99,6 +99,10 @@ struct Menu {
     events: Arc<dyn Fn(Event) + Send + Sync>,
 }
 
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "D-Bus methods take their arguments by value"
+)]
 #[interface(name = "com.canonical.dbusmenu")]
 impl Menu {
     fn get_layout(&self, _parent: i32, _depth: i32, _names: Vec<String>) -> (u32, Node) {

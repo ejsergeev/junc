@@ -557,7 +557,8 @@ fn noise(frames: usize) -> Vec<i16> {
     (0..frames * 2)
         .map(|_| {
             x = x.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
-            i16::from_le_bytes([(x >> 16) as u8, (x >> 24) as u8]) | 1
+            let [_, _, lo, hi] = x.to_le_bytes();
+            i16::from_le_bytes([lo, hi]) | 1
         })
         .collect()
 }
@@ -1787,7 +1788,7 @@ fn rms_middle(samples: &[i16]) -> f64 {
         .unwrap_or(samples.len());
     let n = last.saturating_sub(first);
     let mid = &samples[first + n / 3..first + 2 * n / 3];
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(clippy::cast_precision_loss, reason = "a few thousand samples")]
     let sum: f64 = mid
         .iter()
         .map(|s| f64::from(*s) * f64::from(*s))
@@ -2038,7 +2039,7 @@ fn exclusive_takes_the_app_off_the_speakers_and_back() {
     };
     let gain = "junc.ex.in.player".to_owned();
     let speakers_and_junc = BTreeSet::from(["fake.hp".to_owned(), gain.clone()]);
-    let junc_only = BTreeSet::from([gain.clone()]);
+    let junc_only = BTreeSet::from([gain]);
 
     let player = pw_cat("-p", "ex-player", std::path::Path::new("/dev/zero"));
     assert!(
@@ -2542,7 +2543,10 @@ fn restart_wireplumber() {
     );
     // It outlives the test, as the session's WirePlumber; pw-session.sh
     // stops it with the rest.
-    #[allow(clippy::zombie_processes)]
+    #[expect(
+        clippy::zombie_processes,
+        reason = "the test kills and waits for it at the end"
+    )]
     let child = Command::new("wireplumber")
         .stdout(Stdio::null())
         .stderr(log.expect("log"))

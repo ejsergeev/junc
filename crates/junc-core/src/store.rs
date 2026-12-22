@@ -140,17 +140,17 @@ impl Store {
     pub fn update(
         &mut self,
         expected: Option<u64>,
-        new: Config,
+        new: &Config,
     ) -> Result<(String, u64), Vec<Diagnostic>> {
         self.check(expected)?;
         let old = to_value(&self.config)?;
-        let target = to_value(&new)?;
+        let target = to_value(new)?;
         let mut doc = self.document.clone();
         merge_table(doc.as_table_mut(), &old, &target);
         let text = doc.to_string();
         // The written text must load to exactly the requested config.
         let loaded = config::load(&text, &self.file)?;
-        if loaded.config != new {
+        if &loaded.config != new {
             return Err(vec![Diagnostic::error(
                 codes::INVALID_VALUE,
                 "internal error: the edited file does not read back as the requested config",
@@ -398,7 +398,7 @@ fn inline_subtables(t: &mut Table) {
             && let Some(aot) = item.as_array_of_tables()
         {
             let mut list = toml_edit::Array::new();
-            for sub in aot.iter() {
+            for sub in aot {
                 let mut sub = sub.clone();
                 inline_subtables(&mut sub);
                 list.push(sub.into_inline_table());

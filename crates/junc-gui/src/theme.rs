@@ -83,7 +83,11 @@ impl Color {
 
 fn to_byte(v: f64) -> u8 {
     // Clamped first, so the cast cannot truncate.
-    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "rounded and clamped to 0..=255 first"
+    )]
     let b = v.round().clamp(0.0, 255.0) as u8;
     b
 }
@@ -342,6 +346,7 @@ pub fn shell_from(text: &str) -> Shell {
     };
     let num = |section: &str, key: &str| {
         let v = t.get(section)?.get(key)?;
+        #[expect(clippy::cast_precision_loss, reason = "theme numbers are small")]
         v.as_float().or_else(|| v.as_integer().map(|i| i as f64))
     };
     let set = |field: &mut f64, section: &str, key: &str| {

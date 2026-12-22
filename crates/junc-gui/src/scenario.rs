@@ -26,7 +26,7 @@ use std::rc::{Rc, Weak};
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Fixture {
-    #[allow(dead_code)] // documents the design board
+    #[expect(dead_code, reason = "documents the design board")]
     board: u32,
     title: String,
     /// Another scenario this one starts from (bases nest): its config,
@@ -670,7 +670,7 @@ impl Mock {
             std::mem::take(&mut s.import_asked).then(|| s.importables.clone())
         };
         if let (Some(a), Some(found)) = (&app, found) {
-            a.borrow_mut().set_importables(found);
+            a.borrow_mut().set_importables(&found);
         }
     }
 
@@ -897,6 +897,10 @@ fn used_inputs(backend: &mut MockBackend, app: u32, used: u8) {
         return;
     };
     let outs: Vec<u32> = g.ports_of(card.id, Direction::Out).map(|p| p.id).collect();
+    #[expect(
+        clippy::needless_collect,
+        reason = "ends the borrow of the backend's graph before linking"
+    )]
     let ins: Vec<u32> = g
         .ports_of(app, Direction::In)
         .take(usize::from(used))
@@ -1090,7 +1094,7 @@ pub fn open(
     }
     if s.lang_picker {
         let lang = crate::ui::language();
-        app.borrow_mut().choose_language(Some(lang));
+        app.borrow_mut().choose_language(Some(&lang));
         app.borrow_mut().open_language_picker();
         // Board 31: the cursor on the language `cursor_on` names.
         let view = window.global::<crate::ui::View>();
@@ -1248,6 +1252,10 @@ fn spilling(w: &crate::ui::AppWindow) -> Vec<String> {
                 b.type_name().unwrap_or_default(),
                 b.id().unwrap_or_default()
             );
+            #[expect(
+                clippy::cast_possible_truncation,
+                reason = "screen coordinates, rounded down on purpose"
+            )]
             let key = (shown, p.x as i64, p.y as i64);
             if out.get(&key).is_none_or(|(w, _)| bw < *w) {
                 out.insert(key, (bw, line));

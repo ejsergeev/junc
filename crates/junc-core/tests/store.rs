@@ -37,7 +37,7 @@ fn write(s: &mut Store, f: impl FnOnce(&mut Config)) -> String {
     let mut c = s.config().clone();
     f(&mut c);
     let rev = s.revision();
-    let (text, new_rev) = s.update(Some(rev), c.clone()).expect("update");
+    let (text, new_rev) = s.update(Some(rev), &c).expect("update");
     assert_eq!(new_rev, rev + 1);
     assert_eq!(s.config(), &c);
     text
@@ -149,7 +149,7 @@ fn stale_revisions_conflict() {
     let mut c = s.config().clone();
     c.junction[1].name = "A".into();
     s.reload(&FILE.replace("volume = 70", "volume = 10")); // someone edits meanwhile
-    let err = s.update(Some(1), c).expect_err("conflict");
+    let err = s.update(Some(1), &c).expect_err("conflict");
     assert_eq!(err[0].code, CONFLICT);
     assert_eq!(s.config().junction[1].name, "OBS Mix");
 }

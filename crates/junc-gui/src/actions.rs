@@ -335,7 +335,7 @@ async fn run(conn: &zbus::Connection, command: &Command) -> Result<(), String> {
             let found: Vec<junc_core::import::Importable> =
                 serde_json::from_str(&found).map_err(|e| e.to_string())?;
             let _ = slint::invoke_from_event_loop(move || {
-                crate::app::importables_current(found);
+                crate::app::importables_current(&found);
             });
         }
         Command::Edit { junction: id, edit } => {

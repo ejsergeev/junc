@@ -237,7 +237,7 @@ fn scenario(name: &str, args: &[String]) -> Result<(), slint::PlatformError> {
         Some(_) => {
             let o = snapshot::install(pixels.0, pixels.1)?;
             if scale > 1 {
-                #[allow(clippy::cast_precision_loss)]
+                #[expect(clippy::cast_precision_loss, reason = "scale factors are small")]
                 o.dispatch_event(slint::platform::WindowEvent::ScaleFactorChanged {
                     scale_factor: scale as f32,
                 });
@@ -313,8 +313,10 @@ fn scenario(name: &str, args: &[String]) -> Result<(), slint::PlatformError> {
         }
         _ => {
             if let Some(w) = &window {
-                w.window()
-                    .set_size(slint::LogicalSize::new(size.0 as f32, size.1 as f32));
+                w.window().set_size(slint::LogicalSize::new(
+                    f32::from(u16::try_from(size.0).unwrap_or(u16::MAX)),
+                    f32::from(u16::try_from(size.1).unwrap_or(u16::MAX)),
+                ));
             }
             let run = slint::run_event_loop();
             drop((controller, meters));

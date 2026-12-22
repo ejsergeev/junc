@@ -25,8 +25,8 @@ fn v0_to_v1(doc: &mut DocumentMut) {
 pub fn migrate(doc: &mut DocumentMut) -> Result<Option<u32>, Diagnostic> {
     let from = match doc.get("schema") {
         None => 0,
-        Some(item) => match item.as_integer() {
-            Some(n) if (0..=i64::from(u32::MAX)).contains(&n) => n as u32,
+        Some(item) => match item.as_integer().map(u32::try_from) {
+            Some(Ok(n)) => n,
             _ => {
                 return Err(Diagnostic::error(
                     codes::SCHEMA_INVALID,

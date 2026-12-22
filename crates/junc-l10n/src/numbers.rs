@@ -45,7 +45,10 @@ pub fn format_in(code: &str, value: f64, decimals: u8) -> String {
         return fallback();
     }
     // Checked above: whole, finite and well inside i64.
-    #[allow(clippy::cast_possible_truncation)]
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "callers pass display values far below 2^63"
+    )]
     let mut d = Decimal::from(scaled as i64);
     let position = -i16::from(decimals);
     d.multiply_pow10(position);
@@ -65,7 +68,10 @@ pub fn format(value: f64, decimals: u8) -> String {
 /// A whole number in the language in use.
 pub fn count(n: u64) -> String {
     // u64 → f64 is exact up to 2^53, far beyond any count JUNC shows.
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "counts shown to people stay far below 2^52"
+    )]
     format(n as f64, 0)
 }
 

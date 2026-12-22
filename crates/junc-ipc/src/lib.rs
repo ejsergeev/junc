@@ -302,7 +302,7 @@ pub async fn edit_config<T, E>(
         let mut store = Store::open(&text, "junctions.toml").map_err(EditFailed::Config)?;
         let mut config = store.config().clone();
         let out = edit(&mut config).map_err(EditFailed::Edit)?;
-        let (next, _) = store.update(None, config).map_err(EditFailed::Config)?;
+        let (next, _) = store.update(None, &config).map_err(EditFailed::Config)?;
         match daemon.apply(&next, revision).await {
             Ok((revision, _plan)) => return Ok((out, revision)),
             Err(e) if error_body(&e).code == codes::CONFLICT => last = Some(e),

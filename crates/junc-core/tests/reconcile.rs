@@ -669,7 +669,7 @@ fn mic_for_sends_the_apps_capture_to_the_junction_and_back() {
 #[test]
 fn a_link_asked_to_go_is_not_asked_again() {
     let (mut b, cfg, mut r) = setup();
-    let mut without = cfg.clone();
+    let mut without = cfg;
     without.junction[0].input.retain(|i| i.id != "firefox");
     let destroys = |s: &Step| {
         s.actions

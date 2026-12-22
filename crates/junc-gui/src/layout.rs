@@ -135,7 +135,10 @@ pub struct Layout {
 /// Height of a card with `rows` channels.
 pub fn card_height(rows: usize, footer: bool) -> f32 {
     // At most 64 channels: exact in f32.
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "a card has far fewer than 2^24 rows"
+    )]
     let n = rows.max(1) as f32;
     2.0 * BORDER
         + HEADER
@@ -175,7 +178,7 @@ pub fn height_of(c: &crate::main_view::Card) -> f32 {
         .map(|g| {
             GROUP_ROW
                 + if g.expanded {
-                    group_rows(g) * CHANNEL_ROW
+                    group_rows(*g) * CHANNEL_ROW
                 } else {
                     0.0
                 }
@@ -184,7 +187,7 @@ pub fn height_of(c: &crate::main_view::Card) -> f32 {
     2.0 * BORDER + HEADER + PAD + INFO + rows + PAD + FOOTER
 }
 
-fn group_rows(g: &crate::main_view::ChannelGroup) -> f32 {
+fn group_rows(g: crate::main_view::ChannelGroup) -> f32 {
     f32::from(g.last - g.first + 1)
 }
 
@@ -205,7 +208,7 @@ pub fn channel_centre(c: &crate::main_view::Card, ch: u8) -> f32 {
         }
         y += GROUP_ROW
             + if g.expanded {
-                group_rows(g) * CHANNEL_ROW
+                group_rows(*g) * CHANNEL_ROW
             } else {
                 0.0
             };
@@ -215,7 +218,10 @@ pub fn channel_centre(c: &crate::main_view::Card, ch: u8) -> f32 {
 
 /// Centre of row `i` (0-based) from the card's top.
 pub fn row_centre(i: usize) -> f32 {
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "a card has far fewer than 2^24 rows"
+    )]
     let i = i as f32;
     BORDER + HEADER + PAD + ROW / 2.0 + i * (ROW + ROW_GAP)
 }

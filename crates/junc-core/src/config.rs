@@ -246,7 +246,7 @@ pub fn validate(config: &Config, flavor: Flavor) -> Vec<Finding> {
         out.push(Finding {
             path,
             diagnostic: d,
-        })
+        });
     };
     let jp = |j: usize| vec![Seg::Key("junction"), Seg::Index(j)];
 

@@ -162,9 +162,15 @@ fn cpu(pid: u32, secs: u64) -> Result<(f64, f64), String> {
     let (t0, s0) = (ticks(pid).ok_or("junc-gui exited")?, switches(pid));
     std::thread::sleep(Duration::from_secs(secs));
     let (t1, s1) = (ticks(pid).ok_or("junc-gui exited")?, switches(pid));
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "tick counts stay far below 2^52"
+    )]
     let pct = (t1 - t0) as f64 / clock_ticks_per_s() / secs as f64 * 100.0;
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "switch counts stay far below 2^52"
+    )]
     let wakeups = (s1 - s0) as f64 / secs as f64;
     Ok((pct, wakeups))
 }
@@ -370,7 +376,7 @@ pub fn run(o: &Opts) -> Result<Metrics, String> {
         .duration_since(UNIX_EPOCH)
         .map_err(|e| e.to_string())?;
     let env = vec![
-        ("DBUS_SESSION_BUS_ADDRESS".into(), address.clone()),
+        ("DBUS_SESSION_BUS_ADDRESS".into(), address),
         ("PIPEWIRE_RUNTIME_DIR".into(), pipewire),
         (
             "XDG_STATE_HOME".into(),

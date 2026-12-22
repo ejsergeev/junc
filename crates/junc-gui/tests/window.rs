@@ -40,7 +40,7 @@ fn the_window_retints_and_resizes() {
     assert_eq!(g.get_accent(), slint::Color::from_rgb_u8(0x20, 0x5e, 0xa6));
     assert!(!g.get_dark());
     // Spacing and type follow [spacing] scale and [font] base-size.
-    let mut big = fx.clone();
+    let mut big = fx;
     big.scale = 1.5;
     big.font_size = 16.0;
     ui::apply(&w, &big);

@@ -498,7 +498,7 @@ impl Daemon {
         if let Some(config) = new_config {
             // The user picked another device profile elsewhere (F15): save
             // it like any edit, which also routes the new config.
-            if let Err(e) = self.write(config, backend) {
+            if let Err(e) = self.write(&config, backend) {
                 log(&format!("cannot save the profile the user picked: {e:?}"));
             }
         }
@@ -642,7 +642,7 @@ impl Daemon {
 
     /// Makes `config` the config (merged into the file, comments kept), on
     /// disk and in the graph; returns the new revision.
-    fn write(&mut self, config: Config, backend: &impl Routing) -> Result<u64, ErrorBody> {
+    fn write(&mut self, config: &Config, backend: &impl Routing) -> Result<u64, ErrorBody> {
         let before = self.store.clone();
         self.store.update(None, config).map_err(|d| diags(&d))?;
         self.commit(before, backend)?;
@@ -742,7 +742,7 @@ impl Daemon {
             Req::Create { name } => {
                 let mut config = self.store.config().clone();
                 let id = junc_core::edit::add_named(&mut config, &name);
-                let rev = self.write(config, backend)?;
+                let rev = self.write(&config, backend)?;
                 Ok(Resp::Created(junc_ipc::junction_path(&id), rev))
             }
             Req::ResolveLink {
@@ -768,7 +768,7 @@ impl Daemon {
                 }
                 let config = self.store.config().clone();
                 match self.reconciler.resolve(&config, &junction, &reference, how) {
-                    Some(new) => self.write(new, backend).map(Resp::Revision),
+                    Some(new) => self.write(&new, backend).map(Resp::Revision),
                     // Restore, or a stream target, which is held in memory.
                     None => {
                         self.reconcile(backend);
@@ -813,7 +813,7 @@ impl Daemon {
                         config.junction.remove(pos);
                     }
                 }
-                self.write(config, backend).map(Resp::Revision)
+                self.write(&config, backend).map(Resp::Revision)
             }
         }
     }

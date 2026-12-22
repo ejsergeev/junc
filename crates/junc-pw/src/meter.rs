@@ -324,7 +324,7 @@ fn session(control: &Arc<Control>, levels: &Arc<Levels>) -> bool {
     let (tx, rx) = pw::channel::channel::<()>();
     *lock(&control.wake) = Some(tx);
     let attached = {
-        let (st, ml, core, taps) = (st.clone(), mainloop.downgrade(), core.clone(), taps.clone());
+        let (st, ml, core, taps) = (st.clone(), mainloop.downgrade(), core.clone(), taps);
         let control = control.clone();
         rx.attach(mainloop.loop_(), move |()| {
             let now = lock(&control.taps).clone();
@@ -572,7 +572,10 @@ fn capture(
     let mut info = spa::param::audio::AudioInfoRaw::new();
     info.set_format(spa::param::audio::AudioFormat::F32LE);
     // At most MAX_CHANNELS (64): fits u32.
-    #[allow(clippy::cast_possible_truncation)]
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "at most MAX_CHANNELS channels"
+    )]
     info.set_channels(channels as u32);
     let mut position = [0u32; MAX_CHANNELS];
     for (k, p) in (0u32..).zip(position.iter_mut().take(channels)) {

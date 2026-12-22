@@ -13,6 +13,10 @@ use slint::{ModelRc, SharedString, VecModel};
 
 /// The code Slint generates from `ui/app.slint`; the workspace lints do
 /// not apply to it.
+#[expect(
+    clippy::allow_attributes,
+    reason = "which lints generated code trips depends on the UI, so expect would break"
+)]
 #[allow(
     unsafe_code,
     unused_qualifications,
@@ -20,7 +24,8 @@ use slint::{ModelRc, SharedString, VecModel};
     clippy::all,
     clippy::unwrap_used,
     clippy::todo,
-    clippy::dbg_macro
+    clippy::dbg_macro,
+    reason = "generated code"
 )]
 mod generated {
     slint::include_modules!();
@@ -71,7 +76,10 @@ pub fn apply_to(g: &Tokens<'_>, t: &theme::Tokens) {
     g.set_halo(color(t.halo));
     g.set_font_family(t.font_family.as_str().into());
     // Slint lengths are f32; theme values are small (1.0, 12.0).
-    #[allow(clippy::cast_possible_truncation)]
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "theme scale and font size are small"
+    )]
     {
         g.set_scale(t.scale as f32);
         g.set_font_base(t.font_size as f32);
@@ -502,7 +510,7 @@ pub fn canvas(m: &Main, l: &Layout, hovered: Option<usize>, meter_base: usize) -
                 .find(|g| !g.expanded && (g.first..=g.last).contains(&ch))
         };
         for ch in &c.channels {
-            let members = match closed(ch.number) {
+            let mut members = match closed(ch.number) {
                 Some(g) if g.first != ch.number => continue,
                 Some(g) => g.first..=g.last,
                 None => ch.number..=ch.number,
@@ -513,11 +521,7 @@ pub fn canvas(m: &Main, l: &Layout, hovered: Option<usize>, meter_base: usize) -
                 "offline"
             } else if c.state == CardState::NotRunning {
                 "waiting"
-            } else if c.enabled
-                && members
-                    .clone()
-                    .any(|n| linked(End::Input { card: i, ch: n }))
-            {
+            } else if c.enabled && members.any(|n| linked(End::Input { card: i, ch: n })) {
                 "linked"
             } else {
                 "free"

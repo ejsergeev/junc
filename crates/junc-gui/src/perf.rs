@@ -199,7 +199,7 @@ fn step() {
         }
         d.step += 1;
         // There and back: 0 → 1 → 0.
-        #[allow(clippy::cast_precision_loss)]
+        #[expect(clippy::cast_precision_loss, reason = "steps are few")]
         let t = 1.0 - (2.0 * d.step as f32 / STEPS as f32 - 1.0).abs();
         Some(Point {
             x: d.a.x + (d.b.x - d.a.x) * t,
@@ -222,10 +222,11 @@ fn percentile(v: &mut [f64], p: f64) -> f64 {
         return 0.0;
     }
     v.sort_by(f64::total_cmp);
-    #[allow(
+    #[expect(
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
-        clippy::cast_precision_loss
+        clippy::cast_precision_loss,
+        reason = "the index is clamped to the slice"
     )]
     let i = ((v.len() as f64 * p).ceil() as usize).clamp(1, v.len()) - 1;
     v[i]

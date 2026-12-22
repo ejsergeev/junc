@@ -130,9 +130,7 @@ pub fn plan(config: &Config, graph: &Graph, held: &Held) -> Plan {
     let mut ours: Vec<&Node> = graph
         .nodes
         .values()
-        .filter(|n| {
-            n.is_junc() && !matches!(n.props.get("junc.role"), Some("meter") | Some("jack-port"))
-        })
+        .filter(|n| n.is_junc() && !matches!(n.props.get("junc.role"), Some("meter" | "jack-port")))
         .collect();
     ours.sort_by_key(|n| (n.props.number("object.serial").unwrap_or(u32::MAX), n.id));
     for n in ours {
@@ -656,7 +654,10 @@ fn junction_nodes(j: &Junction) -> Vec<NodeSpec> {
     v
 }
 
-#[allow(clippy::too_many_lines)]
+#[expect(
+    clippy::too_many_lines,
+    reason = "one pass over a Junction's parts; split in the planner rework"
+)]
 fn junction_links(
     j: &Junction,
     graph: &Graph,

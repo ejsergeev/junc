@@ -17,8 +17,8 @@ pub fn usage(message: String, hint: &str) -> ErrorBody {
     ErrorBody::new("E_USAGE", message, Some(hint))
 }
 
-fn not_found(message: String, hint: String) -> ErrorBody {
-    ErrorBody::new("E_NOT_FOUND", message, Some(&hint))
+fn not_found(message: String, hint: &str) -> ErrorBody {
+    ErrorBody::new(junc_ipc::codes::NOT_FOUND, message, Some(hint))
 }
 
 /// Edit distance, for "did you mean".
@@ -85,7 +85,7 @@ pub fn find(config: &Config, name: &str) -> Result<usize> {
         [i] => Ok(*i),
         [] => Err(not_found(
             trf("No Junction called '{name}'.", &[("name", &name)]),
-            did_you_mean(
+            &did_you_mean(
                 name,
                 js.iter().flat_map(|j| [j.id.as_str(), j.name.as_str()]),
                 "See them with `junc list`.",
@@ -103,7 +103,7 @@ fn refused(j: &Junction, e: EditError) -> ErrorBody {
     match e {
         EditError::NoInput(id) => not_found(
             trf("'{j}' has no Input '{id}'.", &[("j", &j.name), ("id", &id)]),
-            did_you_mean(
+            &did_you_mean(
                 &id,
                 j.input.iter().map(|i| i.id.as_str()),
                 "See the Inputs with `junc status`.",
@@ -114,7 +114,7 @@ fn refused(j: &Junction, e: EditError) -> ErrorBody {
                 "'{j}' has no Listen output '{id}'.",
                 &[("j", &j.name), ("id", &id)],
             ),
-            did_you_mean(
+            &did_you_mean(
                 &id,
                 j.listen.iter().map(|l| l.id.as_str()),
                 "See the Listen outputs with `junc status`.",
@@ -158,7 +158,7 @@ fn refused(j: &Junction, e: EditError) -> ErrorBody {
         ),
         EditError::NoLink([a, b]) => not_found(
             trf("There is no link {a} → {b}.", &[("a", &a), ("b", &b)]),
-            "See the links with `junc status --json`.".to_owned(),
+            "See the links with `junc status --json`.",
         ),
         EditError::IsACable => usage(
             trf(
@@ -333,7 +333,7 @@ pub fn mic_for_remove(config: &mut Config, index: usize, binary: &str) -> Result
             "{name} is not the microphone of {app}.",
             &[("name", &j.name), ("app", &binary)],
         ),
-        hint,
+        &hint,
     ))
 }
 

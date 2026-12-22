@@ -49,6 +49,24 @@ all = { level = "warn", priority = -1 }
 dbg_macro = "warn"
 todo = "warn"
 unwrap_used = "warn"
+# A curated part of `pedantic`: lints that find extra work or lost data,
+# not style (docs/architecture.md §11).
+redundant_clone = "warn"
+needless_pass_by_value = "warn"
+needless_collect = "warn"
+implicit_clone = "warn"
+trivially_copy_pass_by_ref = "warn"
+explicit_iter_loop = "warn"
+manual_let_else = "warn"
+unnested_or_patterns = "warn"
+semicolon_if_nothing_returned = "warn"
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+cast_precision_loss = "warn"
+cast_lossless = "warn"
+# Exceptions say why, and say so only while they are needed.
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
 
 [profile.release]
 lto = "fat"

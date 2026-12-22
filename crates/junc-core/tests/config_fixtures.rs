@@ -63,12 +63,9 @@ fn invalid_fixtures_fail_where_expected() {
         let mut parts = expect.split_whitespace();
         let code = parts.next().expect("expected code");
         let pos = parts.next();
-        let diags = match config::load(&src, &name(&path)) {
-            Ok(_) => {
-                failures.push(format!("{}: loaded, expected {code}", name(&path)));
-                continue;
-            }
-            Err(d) => d,
+        let Err(diags) = config::load(&src, &name(&path)) else {
+            failures.push(format!("{}: loaded, expected {code}", name(&path)));
+            continue;
         };
         let hit = diags.iter().find(|d| d.code == code);
         match (hit, pos) {

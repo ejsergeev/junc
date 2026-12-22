@@ -49,7 +49,8 @@ fn noise(path: &Path, ch: u32, secs: u32) -> Result<(), String> {
     let mut bytes = Vec::with_capacity(n * 2);
     for _ in 0..n {
         x = x.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
-        bytes.extend_from_slice(&[(x >> 16) as u8, (x >> 24) as u8]);
+        let [_, _, lo, hi] = x.to_le_bytes();
+        bytes.extend_from_slice(&[lo, hi]);
     }
     std::fs::write(path, bytes).map_err(|e| format!("{}: {e}", path.display()))
 }
@@ -194,7 +195,10 @@ fn measure(
     std::thread::sleep(Duration::from_secs(SECONDS));
     let after = cpu_ticks(pw).unwrap_or(0);
     let busy_us = junc_busy_us();
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "tick counts stay far below 2^52"
+    )]
     let pipewire_cpu = (after - before) as f64 / clock_ticks() / SECONDS as f64 * 100.0;
     let pss_kb = rollup_kb(daemon.0.id(), "Pss").unwrap_or(0.0);
     drop(running);

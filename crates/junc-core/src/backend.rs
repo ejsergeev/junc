@@ -603,7 +603,7 @@ impl Backend for MockBackend {
                 play.set("pulse.module.id", module.clone());
                 let mut cap = spec.capture_props();
                 cap.set("media.class", "Stream/Input/Audio");
-                cap.set("pulse.module.id", module.clone());
+                cap.set("pulse.module.id", module);
                 self.add_node(play, spec.channels);
                 // juncd links the Junction into the capture node itself.
                 self.add_node(cap, spec.channels);

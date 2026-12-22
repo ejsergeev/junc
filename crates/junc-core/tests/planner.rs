@@ -887,7 +887,7 @@ fn duplicate_junc_nodes_are_removed() {
         .expect("node")
         .props
         .clone();
-    let mut later = props.clone();
+    let mut later = props;
     later.set("object.serial", "999999");
     let dup = b.add_node(later, 2);
     let p = plan(&c, b.graph(), &Held::new());
@@ -930,7 +930,7 @@ const FIXTURES: [&str; 6] = [
 fn arb_config(names: Vec<String>) -> impl Strategy<Value = String> {
     let target = proptest::sample::select(names);
     let input = (
-        target.clone(),
+        target,
         any::<bool>(),
         proptest::option::of((1u8..4, 1u8..8)),
     )
