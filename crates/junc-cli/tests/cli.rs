@@ -23,6 +23,20 @@ id = "obs"
 name = "OBS Mix" # streaming
 "#;
 
+/// `junc` in English whatever the machine running the tests speaks: the
+/// language comes from Omarchy's language file before `LANG`, so a
+/// developer's own `~/.config/omarchy/language` would translate the
+/// output the tests read. A test about languages sets its own.
+fn junc() -> Command {
+    let mut c = Command::new(env!("CARGO_BIN_EXE_junc"));
+    c.env("OMARCHY_LANGUAGE_FILE", "/nonexistent/junc-tests/language")
+        .env("LANG", "C.UTF-8")
+        .env_remove("LC_ALL")
+        .env_remove("LC_MESSAGES")
+        .env_remove("LANGUAGE");
+    c
+}
+
 struct Kill(Child);
 impl Drop for Kill {
     fn drop(&mut self) {
@@ -141,7 +155,7 @@ impl Out {
 
 impl Env {
     fn junc(&self, args: &[&str]) -> Out {
-        let out = Command::new(env!("CARGO_BIN_EXE_junc"))
+        let out = junc()
             .args(args)
             .env("DBUS_SESSION_BUS_ADDRESS", &self.address)
             .stdin(Stdio::null())
@@ -496,7 +510,7 @@ fn golden(path: &str, json: &str) {
 
 /// Runs junc in the repository root without a bus (offline commands).
 fn offline(args: &[&str]) -> Out {
-    let out = Command::new(env!("CARGO_BIN_EXE_junc"))
+    let out = junc()
         .args(args)
         .current_dir(repo())
         .env("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent")
@@ -775,7 +789,7 @@ esac
         std::env::var("PATH").unwrap_or_default()
     );
     let junc = |args: &[&str]| {
-        let out = Command::new(env!("CARGO_BIN_EXE_junc"))
+        let out = junc()
             .args(args)
             .env("PATH", &path)
             .env("JUNC_TEST_DIR", &dir)
@@ -1051,7 +1065,7 @@ fn teardown_leaves_no_junc_object() {
         .arg(fake.join("systemctl"))
         .status()
         .expect("chmod");
-    let out = Command::new(env!("CARGO_BIN_EXE_junc"))
+    let out = junc()
         .args(["--json", "teardown", "--yes"])
         .env(
             "PATH",
@@ -1184,7 +1198,7 @@ struct Watch {
 
 impl Env {
     fn watch(&self) -> Watch {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_junc"))
+        let mut child = junc()
             .args(["--json", "watch"])
             .env("DBUS_SESSION_BUS_ADDRESS", &self.address)
             .stdout(Stdio::piped())
@@ -1457,7 +1471,7 @@ fn messages_follow_the_language_and_json_stays_english() {
         } else {
             let _ = std::fs::remove_file(&lang_file);
         }
-        let out = Command::new(env!("CARGO_BIN_EXE_junc"))
+        let out = junc()
             .args(args)
             .env("JUNC_LOCALEDIR", dir.join("locale"))
             .env("OMARCHY_LANGUAGE_FILE", &lang_file)
