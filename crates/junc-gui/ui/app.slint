@@ -135,7 +135,11 @@ component SidebarRow inherits Rectangle {
                 color: Tokens.text-subtle;
                 font-size: Tokens.type-body-small;
                 overflow: elide;
-                horizontal-stretch: 1;
+                // As wide as its text: "· 1 waiting" follows it, not the
+                // row's right edge (a lone "·" floated there; owner,
+                // 2026-12-22).
+                min-width: 0;
+                horizontal-stretch: 0;
             }
             if root.item.offline > 0: JText {
                 text: "· " + @tr("{0} offline", root.item.offline);
@@ -147,6 +151,7 @@ component SidebarRow inherits Rectangle {
                 color: Tokens.text-subtle;
                 font-size: Tokens.type-body-small;
             }
+            Rectangle { horizontal-stretch: 1; }
         }
         JMeter {
             height: 4px;
