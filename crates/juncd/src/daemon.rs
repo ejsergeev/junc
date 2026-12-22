@@ -416,7 +416,12 @@ impl Daemon {
         self.shown.clear();
         self.phase = "waiting_for_pipewire";
         self.converged = false;
+        // Every wait belonged to the server that went: a new one starts
+        // with none.
         self.wake_at = None;
+        self.drained = None;
+        self.jack_due = None;
+        self.jack_logged = false;
         self.notifier.status("waiting for PipeWire");
         self.publish();
         self.signal(Server::graph_changed);
