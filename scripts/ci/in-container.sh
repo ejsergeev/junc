@@ -11,6 +11,8 @@ for i in 1 2 3; do
     libx11 libxext libxcursor libxrandr libxi libxkbcommon-x11 mesa >/dev/null && break
   (( i == 3 )) && exit 1; sleep 20; pacman -Syy >/dev/null || true
 done
+# Packaged for x86_64; check.sh requires it there only.
+pacman -S --noconfirm --needed cargo-machete >/dev/null 2>&1 || true
 id builder >/dev/null 2>&1 || useradd -m builder
 chown -R builder: /src
 exec su builder -c 'export CARGO_HOME=/src/.ci-cache/cargo CARGO_TARGET_DIR=/src/.ci-cache/target; \
