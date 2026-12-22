@@ -2622,7 +2622,6 @@ dependencies = [
  "junc-l10n",
  "serde",
  "serde_json",
- "toml",
  "zbus 6.5.0",
 ]
 
@@ -2676,7 +2675,6 @@ dependencies = [
 name = "junc-l10n"
 version = "1.0.1"
 dependencies = [
- "fixed_decimal",
  "icu_decimal",
  "icu_locale_core",
  "inotify",
@@ -6203,7 +6201,6 @@ dependencies = [
  "junc-cli",
  "junc-core",
  "junc-l10n",
- "serde_json",
 ]
 
 [[package]]
