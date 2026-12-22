@@ -19,6 +19,7 @@ use junc_core::reconcile::{Notice, Reconciler, Resolution};
 use junc_core::store::{Reload, Store};
 use junc_ipc::{ErrorBody, view};
 use serde_json::json;
+use std::io::Write as _;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
@@ -68,15 +69,27 @@ fn width_key(junction: &str, input: &str) -> String {
     format!("{junction}/{input}")
 }
 
-/// Writes to a temporary file and renames it, so a crash never leaves half a
-/// file behind.
+/// Writes to a temporary file, flushes it to disk and renames it over
+/// `path`, so neither a crash nor a power cut leaves half a file or an
+/// empty one behind: the user's config is either the old text or the new.
 pub(crate) fn write_atomic(path: &Path, text: &str) -> std::io::Result<()> {
     let tmp = path.with_extension("tmp");
-    if let Some(dir) = path.parent() {
+    let dir = path.parent().filter(|d| !d.as_os_str().is_empty());
+    if let Some(dir) = dir {
         std::fs::create_dir_all(dir)?;
     }
-    std::fs::write(&tmp, text)?;
-    std::fs::rename(&tmp, path)
+    let mut file = std::fs::File::create(&tmp)?;
+    file.write_all(text.as_bytes())?;
+    file.sync_all()?;
+    std::fs::rename(&tmp, path)?;
+    // The rename itself is durable once the directory is: best effort, as
+    // the new text is in place either way.
+    if let Some(d) = dir.and_then(|d| std::fs::File::open(d).ok())
+        && let Err(e) = d.sync_all()
+    {
+        log(&format!("cannot flush {}: {e}", path.display()));
+    }
+    Ok(())
 }
 
 pub(crate) fn load_state(path: &Path) -> State {
@@ -1061,5 +1074,19 @@ target = "default"
         f.d.disconnected();
         assert_eq!(f.d.wake_at(), None, "nothing to wake for without PipeWire");
         assert_eq!(f.d.phase, "waiting_for_pipewire");
+    }
+
+    #[test]
+    fn write_atomic_replaces_the_file_and_leaves_no_temporary() {
+        let dir = tempdir::Dir::new();
+        let p = dir.path().join("sub/junctions.toml");
+        write_atomic(&p, "a").expect("first");
+        write_atomic(&p, "b").expect("second");
+        assert_eq!(std::fs::read_to_string(&p).expect("read"), "b");
+        let names: Vec<_> = std::fs::read_dir(p.parent().expect("dir"))
+            .expect("list")
+            .map(|e| e.expect("entry").file_name())
+            .collect();
+        assert_eq!(names, ["junctions.toml"]);
     }
 }
