@@ -345,6 +345,7 @@ impl Reconciler {
         self.confirmed.retain(|(j, r)| {
             known.contains(j.as_str())
                 && crate::plan::stream_target_serial(r).is_none_or(|s| serials.contains(s))
+                && entry_exists(config, j, r)
         });
 
         let p = plan(config, graph, &self.held());
@@ -692,8 +693,32 @@ impl Reconciler {
             self.confirmed.insert(key);
             return None;
         }
-        suppress(config, junction, reference)
+        let new = suppress(config, junction, reference);
+        if new.is_none() {
+            // No entry of the config names it (a Cable's or a mic's own
+            // link, or an Input removed meanwhile): left as the user asked
+            // while the daemon runs, instead of linked again.
+            self.confirmed.insert(key);
+        }
+        new
     }
+}
+
+/// Whether the Input or Listen output a user link names is still in the
+/// config (any other reference has no entry to lose): a hold on a removed
+/// one would keep a new entry of the same id from being linked.
+fn entry_exists(config: &Config, junction: &str, reference: &str) -> bool {
+    let Ok(LinkRef { part, .. }) = reference.parse::<LinkRef>() else {
+        return true;
+    };
+    config
+        .junction
+        .iter()
+        .filter(|j| j.id == junction)
+        .any(|j| match &part {
+            Part::Input(id) => j.input.iter().any(|i| &i.id == id),
+            Part::Listen(id) => j.listen.iter().any(|l| &l.id == id),
+        })
 }
 
 /// Internal wiring between JUNC's own nodes.

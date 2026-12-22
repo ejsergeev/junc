@@ -132,6 +132,27 @@ fn an_answer_not_saved_keeps_the_link_held() {
     assert!(r.is_held("zoom", "listen/hp/2->2"));
 }
 
+/// "Leave" on a link no entry of the config names (here its Listen output
+/// was removed meanwhile) keeps it held instead of linking it again.
+#[test]
+fn leave_without_a_config_entry_keeps_the_link_held() {
+    let (mut b, cfg, mut r) = setup();
+    b.remove_link(link_by_ref(&b, "listen/hp/2->2").expect("link"));
+    step(&mut b, &cfg, &mut r);
+    step(&mut b, &cfg, &mut r);
+    let mut gone = cfg.clone();
+    gone.junction[0].listen.clear();
+    assert_eq!(
+        r.resolve(&gone, "zoom", "listen/hp/2->2", Resolution::LeaveAsIs),
+        None
+    );
+    assert!(r.is_held("zoom", "listen/hp/2->2"));
+    // The Listen output's removal reaches the reconciler: the hold goes
+    // with it, so a new output under the same id is linked.
+    step(&mut b, &gone, &mut r);
+    assert!(!r.is_held("zoom", "listen/hp/2->2"));
+}
+
 #[test]
 fn an_app_quitting_is_not_an_override() {
     let (mut b, cfg, mut r) = setup();
