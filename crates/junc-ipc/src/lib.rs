@@ -255,6 +255,47 @@ pub trait Daemon {
     fn capture_apps(&self) -> zbus::Result<Vec<String>>;
 }
 
+/// How [`edit_config`] failed.
+#[derive(Debug)]
+pub enum EditFailed<E> {
+    /// A D-Bus call failed.
+    Daemon(zbus::Error),
+    /// The daemon's config, or the edited one, does not load.
+    Config(Vec<Diagnostic>),
+    /// The edit itself refused.
+    Edit(E),
+    /// Someone else changed the config at each of the three tries; the
+    /// last conflict.
+    KeptChanging(zbus::Error),
+}
+
+/// Reads the daemon's config, lets `edit` change it and applies the result
+/// with the user's comments kept; returns what `edit` returned and the new
+/// revision. A change that raced with another one is redone on the new
+/// config (three tries), since `edit` describes the change, not the file.
+pub async fn edit_config<T, E>(
+    daemon: &DaemonProxy<'_>,
+    mut edit: impl FnMut(&mut junc_core::model::Config) -> Result<T, E>,
+) -> Result<(T, u64), EditFailed<E>> {
+    use junc_core::store::{CONFLICT, Store};
+    let mut last = None;
+    for _ in 0..3 {
+        let (text, revision) = daemon.get_config().await.map_err(EditFailed::Daemon)?;
+        let mut store = Store::open(&text, "junctions.toml").map_err(EditFailed::Config)?;
+        let mut config = store.config().clone();
+        let out = edit(&mut config).map_err(EditFailed::Edit)?;
+        let (next, _) = store.update(None, config).map_err(EditFailed::Config)?;
+        match daemon.apply(&next, revision).await {
+            Ok((revision, _plan)) => return Ok((out, revision)),
+            Err(e) if error_body(&e).code == CONFLICT => last = Some(e),
+            Err(e) => return Err(EditFailed::Daemon(e)),
+        }
+    }
+    Err(EditFailed::KeptChanging(last.unwrap_or_else(|| {
+        zbus::Error::Failure("the config kept changing".into())
+    })))
+}
+
 /// Client proxy for one Junction object.
 #[zbus::proxy(
     interface = "io.github.ejsergeev.Junc1.Junction",

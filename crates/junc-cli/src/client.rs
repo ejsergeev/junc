@@ -4,9 +4,11 @@
 
 use crate::edit::Result;
 use junc_core::model::Config;
-use junc_core::store::{CONFLICT, Store};
+use junc_core::store::Store;
 use junc_ipc::view::Describe;
-use junc_ipc::{DaemonProxy, ErrorBody, JunctionProxy, error_body, junction_path};
+use junc_ipc::{
+    DaemonProxy, EditFailed, ErrorBody, JunctionProxy, edit_config, error_body, junction_path,
+};
 use zbus::Connection;
 use zbus::proxy::CacheProperties;
 
@@ -163,26 +165,12 @@ impl Client {
     }
 
     /// Reads the config, lets `f` change it, and applies the result with
-    /// the user's comments kept. A change that raced with another one is
-    /// redone on the new config (up to three times), since `f` describes
-    /// the edit, not the whole file.
-    pub fn edit<T>(&self, mut f: impl FnMut(&mut Config) -> Result<T>) -> Result<(T, u64)> {
-        let mut last = None;
-        for _ in 0..3 {
-            let (text, rev) = self.get_config()?;
-            let mut store = Store::open(&text, "junctions.toml")
-                .map_err(|d| ErrorBody::from_diagnostics(&d))?;
-            let mut config = store.config().clone();
-            let out = f(&mut config)?;
-            let (new_text, _) = store
-                .update(None, config)
-                .map_err(|d| ErrorBody::from_diagnostics(&d))?;
-            match self.apply(&new_text, rev) {
-                Ok((rev, _plan)) => return Ok((out, rev)),
-                Err(e) if e.code == CONFLICT => last = Some(e),
-                Err(e) => return Err(e),
-            }
-        }
-        Err(last.unwrap_or_else(|| ErrorBody::new(CONFLICT, "config kept changing", None)))
+    /// the user's comments kept; see [`junc_ipc::edit_config`].
+    pub fn edit<T>(&self, f: impl FnMut(&mut Config) -> Result<T>) -> Result<(T, u64)> {
+        zbus::block_on(edit_config(&self.daemon, f)).map_err(|e| match e {
+            EditFailed::Edit(e) => e,
+            EditFailed::Config(d) => ErrorBody::from_diagnostics(&d),
+            EditFailed::Daemon(e) | EditFailed::KeptChanging(e) => failed(&e),
+        })
     }
 }

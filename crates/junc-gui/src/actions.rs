@@ -6,8 +6,8 @@
 //! `Describe`, or for the system check through [`crate::app::checks_current`].
 
 use crate::edits::{self, Edit};
-use junc_core::store::{CONFLICT, Store};
-use junc_ipc::{DaemonProxy, JunctionProxy, error_body};
+use junc_core::store::Store;
+use junc_ipc::{DaemonProxy, EditFailed, JunctionProxy, edit_config, error_body};
 use std::sync::mpsc;
 
 /// One request.
@@ -339,57 +339,42 @@ async fn run(conn: &zbus::Connection, command: &Command) -> Result<(), String> {
             });
         }
         Command::Edit { junction: id, edit } => {
-            let daemon = DaemonProxy::builder(conn)
-                .cache_properties(zbus::proxy::CacheProperties::No)
-                .build()
+            let daemon = config_proxy(conn).await?;
+            edit_config(&daemon, |config| edits::try_apply(config, id, edit))
                 .await
-                .map_err(text)?;
-            // Someone else may change the config between reading and
-            // writing it: read again and retry, as the CLI does.
-            for _ in 0..3 {
-                let (current, revision) = daemon.get_config().await.map_err(text)?;
-                let mut store = Store::open(&current, "junctions.toml")
-                    .map_err(|d| format!("{} diagnostics", d.len()))?;
-                let mut config = store.config().clone();
-                if let Err(e) = edits::try_apply(&mut config, id, edit) {
-                    return Err(format!("{id} changed meanwhile: {e}"));
-                }
-                let (next, _) = store
-                    .update(None, config)
-                    .map_err(|d| format!("{} diagnostics", d.len()))?;
-                match daemon.apply(&next, revision).await {
-                    Ok(_) => return Ok(()),
-                    Err(e) if error_body(&e).code == CONFLICT => {}
-                    Err(e) => return Err(text(e)),
-                }
-            }
-            return Err("the config kept changing".to_owned());
+                .map_err(|e| edit_failed(id, e))?;
         }
         Command::JackPorts(on) => {
-            let daemon = DaemonProxy::builder(conn)
-                .cache_properties(zbus::proxy::CacheProperties::No)
-                .build()
-                .await
-                .map_err(text)?;
-            for _ in 0..3 {
-                let (current, revision) = daemon.get_config().await.map_err(text)?;
-                let mut store = Store::open(&current, "junctions.toml")
-                    .map_err(|d| format!("{} diagnostics", d.len()))?;
-                let mut config = store.config().clone();
+            let daemon = config_proxy(conn).await?;
+            edit_config(&daemon, |config| {
                 config.jack_ports = *on;
-                let (next, _) = store
-                    .update(None, config)
-                    .map_err(|d| format!("{} diagnostics", d.len()))?;
-                match daemon.apply(&next, revision).await {
-                    Ok(_) => return Ok(()),
-                    Err(e) if error_body(&e).code == CONFLICT => {}
-                    Err(e) => return Err(text(e)),
-                }
-            }
-            return Err("the config kept changing".to_owned());
+                Ok::<_, std::convert::Infallible>(())
+            })
+            .await
+            .map_err(|e| edit_failed("jack_ports", e))?;
         }
     }
     Ok(())
+}
+
+/// The daemon object, without cached properties: each edit reads the
+/// config afresh.
+async fn config_proxy(conn: &zbus::Connection) -> Result<DaemonProxy<'_>, String> {
+    DaemonProxy::builder(conn)
+        .cache_properties(zbus::proxy::CacheProperties::No)
+        .build()
+        .await
+        .map_err(|e| error_body(&e).message)
+}
+
+/// Why an edit of `what` did not reach the config, for the log.
+fn edit_failed(what: &str, e: EditFailed<impl std::fmt::Display>) -> String {
+    match e {
+        EditFailed::Edit(e) => format!("{what} changed meanwhile: {e}"),
+        EditFailed::Config(d) => format!("{} diagnostics", d.len()),
+        EditFailed::Daemon(e) => error_body(&e).message,
+        EditFailed::KeptChanging(_) => "the config kept changing".to_owned(),
+    }
 }
 
 /// Writes Junction `id` of config text `config` as a preset at `path`;
