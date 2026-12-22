@@ -243,9 +243,11 @@ export component AppWindow inherits Window {
                 View.options-remove();
                 return accept;
             }
-            // Board 18: Space turns the selected Junction back on.
-            if e.text == " " && View.selected != "" && !View.junction-on && !e.modifiers.control {
-                View.junction-toggled(View.selected, true);
+            // Board 18: Space turns the selected Junction back on, and off
+            // again (owner, 2026-12-22: it only ever turned it on). A focused
+            // switch or card takes Space first.
+            if e.text == " " && View.selected != "" && !e.modifiers.control {
+                View.junction-toggled(View.selected, !View.junction-on);
                 return accept;
             }
             // Del with the pointer on a link unlinks it (§7.4).

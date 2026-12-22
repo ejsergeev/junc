@@ -43,8 +43,13 @@ export component JEmptyState inherits JDashedBox {
         HorizontalLayout {
             alignment: center;
             button := JButton {
+                // Wrapped, as wide as the box allows: a long word of the
+                // action (Russian "прослушивания") ran out of a button
+                // squeezed to its shortest (owner, 2026-12-22).
+                min-width: min(self.preferred-width, root.width - 2 * Tokens.space-panel-pad);
                 text: root.action;
-                icon: Icons.plus;
+                // A narrow box gives the words the icon's room.
+                icon: root.width >= 240px * Tokens.scale ? Icons.plus : "";
                 shortcut: root.shortcut;
                 primary: true;
                 // A long language wraps the action, never cuts it.

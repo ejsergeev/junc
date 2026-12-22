@@ -1,0 +1,8 @@
+# GUI scenario: board 9 in a 1236×742 window (owner, 2026-12-22): in
+# Russian two cards wrap their example onto a third line, and the cards
+# must grow to hold it, padding included.
+board = 9
+title = "Onboarding · templates · narrow"
+base = "onboardCheck"
+onboarding = "templates"
+size = [1236, 742]

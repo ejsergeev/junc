@@ -806,14 +806,6 @@ export component MainScreen inherits Rectangle {
     in property <int> mic-on;
     in property <string> jack-hint;
     callback mic-toggled(int);
-    // Where the Default button sits: after the title and the pencil.
-    property <length> defaults-x: root.pad + title-width.preferred-width + 2 * Tokens.space-row-gap + Tokens.size-control;
-    title-width := JQuietText {
-        visible: false;
-        text: root.title;
-        font-size: Tokens.type-display;
-        accessible-role: none;
-    }
     callback set-default(string);
     callback defaults-closed();
     // Board 39: a link another tool removed (its text), the answers.
@@ -856,7 +848,8 @@ export component MainScreen inherits Rectangle {
     // The header: 18 px down, a 32 px row (design).
     property <length> head-top: 18px * Tokens.scale;
     property <length> head-row: 32px * Tokens.scale;
-    property <length> head-h: root.head-top + root.head-row;
+    property <length> head-meta: 18px * Tokens.scale;
+    property <length> head-h: root.head-top + root.head-row + root.head-meta;
     // A banner adds 50 px; the column headings start 14 px under that.
     property <length> heading-top: root.head-h + (root.banner ? 50px * Tokens.scale : 0) + 14px * Tokens.scale;
     // Where the canvas starts: under the 40 px headings and 14 px.
@@ -887,10 +880,14 @@ export component MainScreen inherits Rectangle {
         // Header: name, rename, default role; node and channels.
         Rectangle {
             height: root.head-h;
-            HorizontalLayout {
-                padding-left: root.pad;
-                padding-right: root.pad;
-                padding-top: root.head-top;
+            VerticalLayout {
+              padding-left: root.pad;
+              // The menu's right edge on the columns', as the footer's:
+              // stacked, they leave a strip for the scroll bar.
+              padding-right: root.pad + (root.stacked ? 20px : 0px);
+              padding-top: root.head-top;
+              HorizontalLayout {
+                height: root.head-row;
                 spacing: Tokens.space-row-gap;
                 if !root.renaming: JQuietText {
                     may-elide: true;
@@ -899,19 +896,20 @@ export component MainScreen inherits Rectangle {
                     font-size: Tokens.type-display;
                     vertical-alignment: center;
                     overflow: elide;
-                    accessible-role: none;
-                }
-                // Centred on the title's row.
-                if !root.renaming: JIconButton {
-                    y: root.head-top + (root.head-row - self.height) / 2;
-                    icon: Icons.pencil;
-                    tooltip: @tr("Rename");
-                    shortcut: "F2";
-                    clicked => { root.renaming = true; }
+                    accessible-role: button;
+                    accessible-label: root.title;
+                    accessible-description: @tr("Double-click to rename");
+                    accessible-action-default => { root.renaming = true; }
+                    // The owner, 2026-12-22: no pencil; a double click (or F2)
+                    // renames.
+                    TouchArea {
+                        mouse-cursor: text;
+                        double-clicked => { root.renaming = true; }
+                    }
                 }
                 // Board 26: the name in place, Enter saves, Esc cancels.
                 if root.renaming: JInlineField {
-                    y: root.head-top + (root.head-row - self.height) / 2;
+                    y: (root.head-row - self.height) / 2;
                     height: self.preferred-height;
                     label: @tr("Name");
                     original: root.title;
@@ -927,11 +925,14 @@ export component MainScreen inherits Rectangle {
                         root.rename(root.title);
                     }
                 }
+                // The Default menu on the right edge, in line with the
+                // columns' + buttons (owner, 2026-12-22).
+                Rectangle { horizontal-stretch: 1; }
                 // Board 11 has no Default menu until something feeds it.
                 // Never narrower than its label: the title elides first.
                 if root.apps + root.devices > 0: JButton {
                     min-width: self.preferred-width;
-                    y: root.head-top + (root.head-row - self.height) / 2;
+                    y: (root.head-row - self.height) / 2;
                     text: root.default-role == "input" ? @tr("Default input")
                         : root.default-role == "output" ? @tr("Default output")
                         : root.mic-on > 0 ? @tr("App microphone") : @tr("Default");
@@ -941,17 +942,18 @@ export component MainScreen inherits Rectangle {
                     refocus-key: "defaults";
                     clicked => { root.defaults-open = true; }
                 }
-                JText {
+              }
+              // What it is under the name: node and channels (owner,
+              // 2026-12-22: beside the menu it broke the header's line).
+              JText {
                     may-elide: true;
+                    height: root.head-meta;
                     text: root.node + " · " + @tr("{0} ch", root.bus-channels);
                     color: Tokens.text-subtle;
                     font-size: Tokens.type-body-small;
                     vertical-alignment: center;
-                    horizontal-alignment: right;
                     overflow: elide;
-                    min-width: 0;
-                    horizontal-stretch: 1;
-                }
+              }
             }
         }
         // Board 47: the file on disk does not validate.
@@ -1567,7 +1569,8 @@ export component MainScreen inherits Rectangle {
         DefaultMenu {
             // Under its button, but inside the screen when the title is long
             // or the window narrow (900 px).
-            x: Math.max(0, Math.min(root.defaults-x, root.width - self.width - 8px * Tokens.scale));
+            // Under the Default button, its right edge on the header's.
+            x: Math.max(0, root.width - root.pad - self.width);
             // 34 px under the button's top (design).
             y: root.head-top + (root.head-row - Tokens.size-control) / 2 + 34px * Tokens.scale;
             height: self.preferred-height;

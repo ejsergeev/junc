@@ -72,7 +72,7 @@ msgstr ""
 msgid "Commands"
 msgstr ""
 
-#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
+#: crates/junc-gui/ui/app.slint crates/junc-gui/ui/view.slint
 msgid "Rename"
 msgstr ""
 
@@ -302,14 +302,6 @@ msgstr ""
 msgid "Import {0}"
 msgstr ""
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr ""
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr ""
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr ""
@@ -400,6 +392,10 @@ msgstr ""
 
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
+msgstr ""
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
 msgstr ""
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
@@ -856,6 +852,10 @@ msgstr ""
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
+msgstr ""
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
 msgstr ""
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint

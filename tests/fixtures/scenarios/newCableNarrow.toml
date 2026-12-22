@@ -1,0 +1,13 @@
+# GUI scenario: newCable in a narrow window (owner, 2026-12-22): in Russian
+# the empty sides wrap their text, and each box grows to hold its button.
+board = 27
+title = "New Cable · Narrow"
+base = "default"
+size = [700, 850]
+new_cable = true
+
+[[node]]
+name = "discord"
+class = "Stream/Output/Audio"
+app = "Discord"
+binary = "discord"

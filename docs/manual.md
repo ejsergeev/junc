@@ -251,7 +251,7 @@ every shortcut.
 | --- | --- |
 | Ctrl+Shift+J / Ctrl+Shift+K | New Junction / New Cable |
 | Ctrl+1 … 9 | Switch to the first nine Junctions |
-| Space | Turn the focused switch on or off |
+| Space | Turn the focused switch on or off; with nothing focused, the selected Junction |
 | F2 | Rename |
 | Ctrl+N / Ctrl+Shift+N / Ctrl+M | Add input / Bus channel / Listen output |
 | Ctrl+Shift+M | Show or hide Listen |

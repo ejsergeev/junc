@@ -175,7 +175,9 @@ export component CableScreen inherits Rectangle {
     property <length> card-w: min(300px * Tokens.scale, (root.room - root.gap) / 2);
     property <length> head-top: 18px * Tokens.scale;
     property <length> head-row: 32px * Tokens.scale;
-    property <length> cards-y: 118px * Tokens.scale;
+    property <length> head-meta: 18px * Tokens.scale;
+    property <length> head-h: root.head-top + root.head-row + root.head-meta;
+    property <length> cards-y: 118px * Tokens.scale + root.head-meta;
     property <bool> live: root.from-running && root.to-running;
     property <CardItem> from-card: root.cards.length > 0 ? root.cards[0] : { };
     property <CardItem> to-card: root.cards.length > 1 ? root.cards[1] : { };
@@ -187,11 +189,13 @@ export component CableScreen inherits Rectangle {
     VerticalLayout {
         // Header: name and rename; what it is, its node and channels.
         Rectangle {
-            height: root.head-top + root.head-row;
-            HorizontalLayout {
-                padding-left: root.pad;
-                padding-right: root.pad;
-                padding-top: root.head-top;
+            height: root.head-h;
+            VerticalLayout {
+              padding-left: root.pad;
+              padding-right: root.pad;
+              padding-top: root.head-top;
+              HorizontalLayout {
+                height: root.head-row;
                 spacing: Tokens.space-row-gap;
                 if !root.renaming: JQuietText {
                     may-elide: true;
@@ -200,18 +204,20 @@ export component CableScreen inherits Rectangle {
                     font-size: Tokens.type-display;
                     vertical-alignment: center;
                     overflow: elide;
-                    accessible-role: none;
-                }
-                if !root.renaming: JIconButton {
-                    y: root.head-top + (root.head-row - self.height) / 2;
-                    icon: Icons.pencil;
-                    tooltip: @tr("Rename");
-                    shortcut: "F2";
-                    clicked => { root.renaming = true; }
+                    accessible-role: button;
+                    accessible-label: root.title;
+                    accessible-description: @tr("Double-click to rename");
+                    accessible-action-default => { root.renaming = true; }
+                    // The owner, 2026-12-22: no pencil; a double click (or F2)
+                    // renames.
+                    TouchArea {
+                        mouse-cursor: text;
+                        double-clicked => { root.renaming = true; }
+                    }
                 }
                 // Board 26: the name in place, Enter saves, Esc cancels.
                 if root.renaming: JInlineField {
-                    y: root.head-top + (root.head-row - self.height) / 2;
+                    y: (root.head-row - self.height) / 2;
                     height: self.preferred-height;
                     label: @tr("Name");
                     original: root.title;
@@ -227,17 +233,19 @@ export component CableScreen inherits Rectangle {
                         root.rename(root.title);
                     }
                 }
-                JText {
+                Rectangle { horizontal-stretch: 1; }
+              }
+              // What it is under the name: node and channels (owner,
+              // 2026-12-22: beside the menu it broke the header's line).
+              JText {
                     may-elide: true;
+                    height: root.head-meta;
                     text: @tr("Cable") + " · " + root.node + " · " + @tr("{0} ch", root.bus-channels);
                     color: Tokens.text-subtle;
                     font-size: Tokens.type-body-small;
                     vertical-alignment: center;
-                    horizontal-alignment: right;
                     overflow: elide;
-                    min-width: 0;
-                    horizontal-stretch: 1;
-                }
+              }
             }
         }
         Rectangle {
@@ -260,9 +268,11 @@ export component CableScreen inherits Rectangle {
             }
             if root.from == "": JEmptyState {
                 x: root.pad;
-                y: root.cards-y - root.head-top - root.head-row;
+                y: root.cards-y - root.head-h;
                 width: root.card-w;
-                height: 144px * Tokens.scale;
+                // Taller when a long language wraps its lines (Russian in a
+                // narrow window put the button below the box, 2026-12-22).
+                height: max(144px * Tokens.scale, self.preferred-height);
                 title: @tr("No app yet");
                 text: @tr("The app whose sound goes in.");
                 action: @tr("Choose app");
@@ -270,9 +280,11 @@ export component CableScreen inherits Rectangle {
             }
             if root.to == "": JEmptyState {
                 x: root.pad + root.card-w + root.gap;
-                y: root.cards-y - root.head-top - root.head-row;
+                y: root.cards-y - root.head-h;
                 width: root.card-w;
-                height: 144px * Tokens.scale;
+                // Taller when a long language wraps its lines (Russian in a
+                // narrow window put the button below the box, 2026-12-22).
+                height: max(144px * Tokens.scale, self.preferred-height);
                 title: @tr("No app yet");
                 text: @tr("Pick the app that should hear it.");
                 action: @tr("Choose app");
@@ -281,7 +293,7 @@ export component CableScreen inherits Rectangle {
             // Until both apps are chosen, a dashed line between them.
             if root.draft: Rectangle {
                 x: root.pad + root.card-w;
-                y: root.cards-y - root.head-top - root.head-row + 72px * Tokens.scale;
+                y: root.cards-y - root.head-h + 72px * Tokens.scale;
                 width: root.gap;
                 height: 1px;
                 for i in max(1, floor(self.width / 8px)): Rectangle {
@@ -293,7 +305,7 @@ export component CableScreen inherits Rectangle {
             from-app := AppCard {
                 visible: root.from != "";
                 x: root.pad;
-                y: root.cards-y - root.head-top - root.head-row;
+                y: root.cards-y - root.head-h;
                 width: root.card-w;
                 title: root.from;
                 role: @tr("output");
@@ -307,7 +319,7 @@ export component CableScreen inherits Rectangle {
             to-app := AppCard {
                 visible: root.to != "";
                 x: root.pad + root.card-w + root.gap;
-                y: root.cards-y - root.head-top - root.head-row;
+                y: root.cards-y - root.head-h;
                 width: root.card-w;
                 title: root.to;
                 role: @tr("input");
@@ -324,20 +336,20 @@ export component CableScreen inherits Rectangle {
                 // A straight 2 px line, dim while either app is away.
                 Rectangle {
                     x: root.pad + root.card-w;
-                    y: root.row-y(k) - root.head-top - root.head-row - 1px;
+                    y: root.row-y(k) - root.head-h - 1px;
                     width: root.gap;
                     height: 2px;
                     background: root.live ? Tokens.accent : Tokens.mark-dim;
                 }
                 JPort {
                     x: root.pad + root.card-w - self.width / 2;
-                    y: root.row-y(k) - root.head-top - root.head-row - self.height / 2;
+                    y: root.row-y(k) - root.head-h - self.height / 2;
                     state: root.live ? "linked" : "offline";
                     label: @tr("{0} channel {1}", root.from, ch.number);
                 }
                 JPort {
                     x: root.pad + root.card-w + root.gap - self.width / 2;
-                    y: root.row-y(k) - root.head-top - root.head-row - self.height / 2;
+                    y: root.row-y(k) - root.head-h - self.height / 2;
                     state: root.live ? "linked" : "offline";
                     label: @tr("{0} channel {1}", root.to, ch.number);
                 }

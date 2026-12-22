@@ -2,12 +2,11 @@
 // Inline text field (Spec: rename): the picker search's chrome (hover
 // fill, padding 10) with a 1px accent border while editing, in the type of
 // the text it replaces. The current text starts selected (fg 35 %). Enter
-// saves, Esc restores, leaving it saves (or, unchanged, just closes). Hint chips sit beside it. A11y
+// saves, Esc restores, leaving it saves (or, unchanged, just closes). No hint chips: the
+// owner found them obvious (2026-12-22). A11y
 // fix: it is labelled.
 
 import { Tokens } from "../tokens.slint";
-import { JKbd } from "kbd.slint";
-import { JText } from "text.slint";
 
 export component JInlineField inherits HorizontalLayout {
     in property <string> label;
@@ -77,13 +76,5 @@ export component JInlineField inherits HorizontalLayout {
                 }
             }
         }
-    }
-    // The hints: 6 px apart, the keys in text.default (design).
-    HorizontalLayout {
-        spacing: 6px * Tokens.scale;
-        JKbd { text: "Enter"; ink: Tokens.text-default; y: (parent.height - self.height) / 2; }
-        JText { text: @tr("save"); color: Tokens.text-subtle; vertical-alignment: center; font-size: Tokens.type-body-small; }
-        JKbd { text: "Esc"; ink: Tokens.text-default; y: (parent.height - self.height) / 2; }
-        JText { text: @tr("cancel"); color: Tokens.text-subtle; vertical-alignment: center; font-size: Tokens.type-body-small; }
     }
 }

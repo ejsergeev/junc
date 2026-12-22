@@ -137,6 +137,13 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     assert!(view.get_junction_on());
     assert!(!has(&w, "Junction is off — apps see silence"));
     assert!(view.get_links().row_count() > 0);
+    // Space again turns it off, and on once more.
+    key(&w, " ");
+    settle();
+    assert!(!on(&mock) && !view.get_junction_on());
+    key(&w, " ");
+    settle();
+    assert!(on(&mock));
     // Off from its sidebar switch, on again from the banner's button.
     view.invoke_junction_toggled("virtual-mic-for-zoom".into(), false);
     settle();
@@ -552,7 +559,7 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     drop((w, app, mock));
 
     // Board 26: F2 opens the name selected; typing replaces it, Enter
-    // saves. F2 again, Esc: the name stays. The pencil opens it too.
+    // saves. F2 again, Esc: the name stays. A double click on the title opens it too.
     let (w, _app, mock) = open("default");
     let view = w.global::<View>();
     let name = |m: &Mock| m.config().expect("config").junction[0].name.clone();
@@ -578,9 +585,12 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     settle();
     assert!(!view.get_renaming());
     assert_eq!(name(&mock), "Zoom Mic");
-    ElementHandle::find_by_accessible_label(&w, "Rename")
-        .next()
-        .expect("pencil")
+    ElementHandle::find_by_accessible_label(&w, "Zoom Mic")
+        .find(|e| {
+            e.accessible_description()
+                .is_some_and(|d| d.contains("rename"))
+        })
+        .expect("title")
         .invoke_accessible_default_action();
     settle();
     assert!(view.get_renaming());
@@ -607,9 +617,12 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
         }
         key(&w, "\n");
         settle();
-        ElementHandle::find_by_accessible_label(&w, "Rename")
-            .next()
-            .expect("pencil")
+        ElementHandle::find_by_accessible_label(&w, "Zoom Mic")
+            .find(|e| {
+                e.accessible_description()
+                    .is_some_and(|d| d.contains("rename"))
+            })
+            .expect("title")
             .invoke_accessible_default_action();
         settle();
     }
@@ -918,7 +931,7 @@ fn the_main_screen_states_work_from_the_keyboard_and_pointer() {
     };
     ui::set_language(&junc_l10n::resolve(&sources));
     let (w, _app, _mock) = open_in("default", None);
-    assert!(has(&w, "Rename"), "Arabic shows English");
+    assert!(has(&w, "Delete"), "Arabic shows English");
     drop((w, _app, _mock));
 
     // Board 37: Virtual Mic for Zoom is the default input; ↓ Space makes

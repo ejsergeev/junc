@@ -162,7 +162,11 @@ component TemplateCard inherits Rectangle {
         clicked => { root.chosen(); }
         double-clicked => { root.chosen(); root.activated(); }
     }
-    HorizontalLayout {
+    // As tall as its text wrapped at the card's own width, padding
+    // included: the grid measured it unwrapped, and a long language's
+    // example ran into the border (owner, 2026-12-22).
+    min-height: max(132px * Tokens.scale, lay.preferred-height);
+    lay := HorizontalLayout {
         padding: 18px * Tokens.scale;
         spacing: 14px * Tokens.scale;
         alignment: start;
@@ -284,7 +288,6 @@ export component OnboardingTemplates inherits Rectangle {
             for t[i] in root.templates: TemplateCard {
                 row: i / 2;
                 col: mod(i, 2);
-                min-height: 132px * Tokens.scale;
                 item: t;
                 current: i == root.cursor;
                 chosen => { root.cursor = i; keys.focus(); }
