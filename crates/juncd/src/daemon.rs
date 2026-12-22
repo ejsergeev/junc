@@ -585,20 +585,23 @@ impl Daemon {
         }
     }
 
-    /// After the store accepted a change: write the file, then route.
-    fn committed(&mut self, backend: &impl Routing) -> Result<Option<Plan>, ErrorBody> {
-        let rev = self.store.revision();
-        log(&format!(
-            "config revision {rev} via D-Bus: {} Junction(s)",
-            self.store.config().junction.len()
-        ));
-        write_atomic(&self.config_path, self.store.good_text()).map_err(|e| {
-            ErrorBody::new(
+    /// After the store accepted a change: write the file, then route. If
+    /// the file cannot be written the store goes back to `before`, so
+    /// memory, disk and graph never disagree: the change did not happen.
+    fn commit(&mut self, before: Store, backend: &impl Routing) -> Result<Option<Plan>, ErrorBody> {
+        if let Err(e) = write_atomic(&self.config_path, self.store.good_text()) {
+            self.store = before;
+            return Err(ErrorBody::new(
                 "E_WRITE_FAILED",
                 format!("cannot write {}: {e}", self.config_path.display()),
                 Some("Check that the config directory is writable."),
-            )
-        })?;
+            ));
+        }
+        log(&format!(
+            "config revision {} via D-Bus: {} Junction(s)",
+            self.store.revision(),
+            self.store.config().junction.len()
+        ));
         self.save_last_good();
         self.converged = false;
         self.started = Instant::now();
@@ -610,8 +613,9 @@ impl Daemon {
     /// Makes `config` the config (merged into the file, comments kept), on
     /// disk and in the graph; returns the new revision.
     fn write(&mut self, config: Config, backend: &impl Routing) -> Result<u64, ErrorBody> {
+        let before = self.store.clone();
         self.store.update(None, config).map_err(|d| diags(&d))?;
-        self.committed(backend)?;
+        self.commit(before, backend)?;
         Ok(self.store.revision())
     }
 
@@ -704,9 +708,10 @@ impl Daemon {
             }
             Req::Apply { text, expected } => {
                 let expected = (expected != 0).then_some(expected);
-                let old = self.store.config().clone();
+                let before = self.store.clone();
+                let old = before.config().clone();
                 self.store.replace(expected, &text).map_err(|d| diags(&d))?;
-                let plan = self.committed(backend)?.unwrap_or_default();
+                let plan = self.commit(before, backend)?.unwrap_or_default();
                 Ok(Resp::Applied(
                     self.store.revision(),
                     plan_json(&old, self.store.config(), &plan, self.graph.as_ref()),
@@ -982,6 +987,38 @@ target = "default"
         }
         assert!(f.d.torn_down(), "left: {:?}", f.junc_nodes());
         assert_eq!(f.d.junc_objects(), Some(0));
+    }
+
+    #[test]
+    fn a_config_that_cannot_be_written_changes_nothing() {
+        let mut f = daemon(ZOOM);
+        f.settle();
+        let before = (f.d.store.revision(), f.d.store.good_text().to_owned());
+        let nodes = f.junc_nodes();
+        // A directory where the file should be: the rename fails.
+        let path = f.d.config_path.clone();
+        std::fs::remove_file(&path).expect("remove");
+        std::fs::create_dir(&path).expect("dir");
+        // A new id: every node of the Junction would be renamed, so the
+        // graph shows which config it follows.
+        let renamed = ZOOM.replace("id = \"zoom\"", "id = \"meeting\"");
+        assert_ne!(renamed, ZOOM);
+        let Err(e) = f.apply(&renamed) else {
+            panic!("the write cannot have succeeded");
+        };
+        assert_eq!(e.code, "E_WRITE_FAILED");
+        assert_eq!(
+            (f.d.store.revision(), f.d.store.good_text().to_owned()),
+            before,
+            "the store went back to what is on disk"
+        );
+        f.d.on_graph(f.pw.graph(), &f.pw);
+        assert_eq!(f.junc_nodes(), nodes, "the graph follows the old config");
+        // The same edit goes through once the file can be written again,
+        // with the revision the client read before.
+        std::fs::remove_dir(&path).expect("rmdir");
+        assert!(matches!(f.apply(&renamed), Ok(Resp::Applied(..))));
+        assert_eq!(std::fs::read_to_string(&path).expect("read"), renamed);
     }
 
     #[test]

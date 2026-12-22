@@ -36,7 +36,7 @@ pub enum Reload {
 }
 
 /// Current config plus what is needed to edit the file safely.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Store {
     file: String,
     config: Config,
