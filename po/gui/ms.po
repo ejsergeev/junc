@@ -301,14 +301,6 @@ msgstr "Tiada null sink atau loopback untuk diimport."
 msgid "Import {0}"
 msgstr "Import {0}"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "simpan"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "batal"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Ikut Omarchy (Setup > Language)"
@@ -400,6 +392,10 @@ msgstr "hidup"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "Tukar apl…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "Klik dua kali untuk menamakan semula"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -832,6 +828,10 @@ msgstr "sasaran"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "sambung"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "batal"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

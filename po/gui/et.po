@@ -302,14 +302,6 @@ msgstr "Pole null-sink'e ega loopback'e, mida importida."
 msgid "Import {0}"
 msgstr "Impordi {0}"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "salvesta"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "loobu"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Järgi Omarchyt (Setup > Language)"
@@ -401,6 +393,10 @@ msgstr "sees"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "Vaheta rakendust…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "Topeltklõps nime muutmiseks"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -837,6 +833,10 @@ msgstr "siht"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "ühenda"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "loobu"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

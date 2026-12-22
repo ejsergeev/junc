@@ -301,14 +301,6 @@ msgstr "没有可导入的 null-sink 或环回。"
 msgid "Import {0}"
 msgstr "导入 {0}"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "保存"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "取消"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "跟随 Omarchy（Setup > Language）"
@@ -400,6 +392,10 @@ msgstr "开"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "更换应用…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "点按两次以重命名"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -832,6 +828,10 @@ msgstr "目标"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "连接"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "取消"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

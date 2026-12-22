@@ -302,14 +302,6 @@ msgstr "Import qilish uchun null sink yoki loopback yoʻq."
 msgid "Import {0}"
 msgstr "{0} ni import qilish"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "saqlash"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "bekor qilish"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Omarchy’ga ergashish (Setup > Language)"
@@ -401,6 +393,10 @@ msgstr "yoqiq"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "Ilovani almashtirish…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "Nomini o‘zgartirish uchun ikki marta bosing"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -837,6 +833,10 @@ msgstr "nishon"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "ulash"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "bekor qilish"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

@@ -302,14 +302,6 @@ msgstr "Ei tuotavia null-sinkkejä tai loopbackeja."
 msgid "Import {0}"
 msgstr "Tuo {0}"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "tallenna"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "peruuta"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Seuraa Omarchya (Setup > Language)"
@@ -401,6 +393,10 @@ msgstr "päällä"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "Vaihda sovellus…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "Nimeä uudelleen kaksoisnapsauttamalla"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -837,6 +833,10 @@ msgstr "kohde"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "yhdistä"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "peruuta"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

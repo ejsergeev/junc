@@ -301,14 +301,6 @@ msgstr "ไม่มี null-sink หรือลูปแบ็กให้น�
 msgid "Import {0}"
 msgstr "นำเข้า {0}"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "บันทึก"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "ยกเลิก"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "ตาม Omarchy (Setup > Language)"
@@ -400,6 +392,10 @@ msgstr "เปิด"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "เปลี่ยนแอป…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "ดับเบิลคลิกเพื่อเปลี่ยนชื่อ"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -832,6 +828,10 @@ msgstr "เป้าหมาย"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "เชื่อมต่อ"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "ยกเลิก"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

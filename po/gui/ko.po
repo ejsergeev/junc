@@ -301,14 +301,6 @@ msgstr "가져올 null-sink나 루프백이 없습니다."
 msgid "Import {0}"
 msgstr "{0} 가져오기"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "저장"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "취소"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Omarchy 따르기 (Setup > Language)"
@@ -400,6 +392,10 @@ msgstr "켜짐"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "앱 변경…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "두 번 클릭하여 이름 바꾸기"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -832,6 +828,10 @@ msgstr "대상"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "연결"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "취소"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

@@ -303,14 +303,6 @@ msgstr "Žiadne null sinky ani loopbacky na import."
 msgid "Import {0}"
 msgstr "Importovať {0}"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "uložiť"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "zrušiť"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Podľa Omarchy (Setup > Language)"
@@ -402,6 +394,10 @@ msgstr "zap."
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "Zmeniť aplikáciu…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "Dvojitým kliknutím premenujete"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -842,6 +838,10 @@ msgstr "cieľ"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "pripojiť"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "zrušiť"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

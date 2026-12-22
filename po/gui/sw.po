@@ -302,14 +302,6 @@ msgstr "Hakuna null sink wala loopback za kuleta."
 msgid "Import {0}"
 msgstr "Leta {0}"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "hifadhi"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "ghairi"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Fuata Omarchy (Setup > Language)"
@@ -401,6 +393,10 @@ msgstr "imewashwa"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "Badilisha programu…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "Bofya mara mbili ili kubadilisha jina"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -837,6 +833,10 @@ msgstr "lengo"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "unganisha"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "ghairi"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

@@ -302,14 +302,6 @@ msgstr "Inga null-sinks eller loopbacks att importera."
 msgid "Import {0}"
 msgstr "Importera {0}"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "spara"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "avbryt"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Följ Omarchy (Setup > Language)"
@@ -401,6 +393,10 @@ msgstr "på"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "Byt app…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "Dubbelklicka för att byta namn"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -837,6 +833,10 @@ msgstr "mål"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "anslut"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "avbryt"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

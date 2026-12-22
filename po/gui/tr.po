@@ -302,14 +302,6 @@ msgstr "İçe aktarılacak null sink veya loopback yok."
 msgid "Import {0}"
 msgstr "{0} içe aktar"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "kaydet"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "iptal"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Omarchy'yi izle (Setup > Language)"
@@ -401,6 +393,10 @@ msgstr "açık"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "Uygulamayı değiştir…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "Yeniden adlandırmak için çift tıklayın"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -837,6 +833,10 @@ msgstr "hedef"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "bağla"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "iptal"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

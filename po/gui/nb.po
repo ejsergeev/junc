@@ -302,14 +302,6 @@ msgstr "Ingen null-sinks eller loopbacks å importere."
 msgid "Import {0}"
 msgstr "Importer {0}"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "lagre"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "avbryt"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Følg Omarchy (Setup > Language)"
@@ -401,6 +393,10 @@ msgstr "på"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "Bytt app…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "Dobbeltklikk for å gi nytt navn"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -837,6 +833,10 @@ msgstr "mål"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "koble til"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "avbryt"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

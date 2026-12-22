@@ -303,14 +303,6 @@ msgstr "Нема null-sink-ова ни loopback-ова за увоз."
 msgid "Import {0}"
 msgstr "Увези {0}"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "сачувај"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "откажи"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Прати Omarchy (Setup > Language)"
@@ -402,6 +394,10 @@ msgstr "укљ."
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "Промени апликацију…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "Двапут кликните да преименујете"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -842,6 +838,10 @@ msgstr "циљ"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "споји"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "откажи"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

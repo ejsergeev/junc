@@ -303,14 +303,6 @@ msgstr "Nav null-sink vai loopback, ko importēt."
 msgid "Import {0}"
 msgstr "Importēt {0}"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "saglabāt"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "atcelt"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Sekot Omarchy (Setup > Language)"
@@ -402,6 +394,10 @@ msgstr "ieslēgts"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "Mainīt lietotni…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "Veiciet dubultklikšķi, lai pārdēvētu"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -842,6 +838,10 @@ msgstr "mērķis"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "savienot"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "atcelt"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

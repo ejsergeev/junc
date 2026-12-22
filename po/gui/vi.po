@@ -301,14 +301,6 @@ msgstr "Không có null-sink hay loopback nào để nhập."
 msgid "Import {0}"
 msgstr "Nhập {0}"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "lưu"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "hủy"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Theo Omarchy (Setup > Language)"
@@ -400,6 +392,10 @@ msgstr "bật"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "Đổi ứng dụng…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "Nhấp đúp để đổi tên"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -832,6 +828,10 @@ msgstr "đích"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "kết nối"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "hủy"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

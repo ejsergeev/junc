@@ -302,14 +302,6 @@ msgstr "আমদানি করার মতো কোনো null sink বা 
 msgid "Import {0}"
 msgstr "{0} আমদানি করুন"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "সংরক্ষণ"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "বাতিল"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Omarchy অনুসরণ করুন (Setup > Language)"
@@ -401,6 +393,10 @@ msgstr "চালু"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "অ্যাপ বদলান…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "নাম বদলাতে ডাবল-ক্লিক করুন"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -837,6 +833,10 @@ msgstr "লক্ষ্য"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "সংযুক্ত করুন"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "বাতিল"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

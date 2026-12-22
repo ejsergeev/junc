@@ -303,14 +303,6 @@ msgstr "Niciun null-sink sau loopback de importat."
 msgid "Import {0}"
 msgstr "Importă {0}"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "salvează"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "renunță"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Urmează Omarchy (Setup > Language)"
@@ -402,6 +394,10 @@ msgstr "pornit"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "Schimbă aplicația…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "Faceți dublu clic pentru a redenumi"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -842,6 +838,10 @@ msgstr "țintă"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "conectează"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "renunță"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"

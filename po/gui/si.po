@@ -302,14 +302,6 @@ msgstr "ආයාත කිරීමට null sink හෝ loopback නැත."
 msgid "Import {0}"
 msgstr "{0} ආයාත කරන්න"
 
-#: crates/junc-gui/ui/components/inline-field.slint
-msgid "save"
-msgstr "සුරකින්න"
-
-#: crates/junc-gui/ui/components/inline-field.slint crates/junc-gui/ui/screens/main.slint
-msgid "cancel"
-msgstr "අවලංගු කරන්න"
-
 #: crates/junc-gui/ui/components/language-row.slint crates/junc-gui/ui/screens/settings.slint
 msgid "Follow Omarchy (Setup > Language)"
 msgstr "Omarchy අනුගමනය කරන්න (Setup > Language)"
@@ -401,6 +393,10 @@ msgstr "සක්‍රිය"
 #: crates/junc-gui/ui/screens/cable.slint
 msgid "Change app…"
 msgstr "යෙදුම වෙනස් කරන්න…"
+
+#: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
+msgid "Double-click to rename"
+msgstr "නම වෙනස් කිරීමට දෙවරක් ක්ලික් කරන්න"
 
 #: crates/junc-gui/ui/screens/cable.slint crates/junc-gui/ui/screens/main.slint
 msgid "Name"
@@ -837,6 +833,10 @@ msgstr "ඉලක්කය"
 #: crates/junc-gui/ui/screens/main.slint
 msgid "connect"
 msgstr "සම්බන්ධ කරන්න"
+
+#: crates/junc-gui/ui/screens/main.slint
+msgid "cancel"
+msgstr "අවලංගු කරන්න"
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Show Listen"
