@@ -555,14 +555,15 @@ pub fn import(
     item: &junc_core::import::Importable,
     as_cable: bool,
 ) -> Result<String> {
-    core::import(config, item, as_cable).map_err(|_| {
-        usage(
+    core::import(config, item, as_cable).map_err(|e| match e {
+        EditError::NotOneAppIntoAnother => usage(
             trf(
                 "'{id}' is not one app into another, so it cannot be a Cable.",
                 &[("id", &item.id)],
             ),
             "Import it as a Junction: --as junction",
-        )
+        ),
+        other => ErrorBody::new(junc_ipc::codes::INTERNAL, other.to_string(), None),
     })
 }
 
@@ -764,13 +765,13 @@ name = "OBS Mix"
             e.message,
             "'Zoom Mic' can have at most 64 Bus channels, not 65."
         );
-        assert_eq!(c.junction[0].bus.channels, 5, "unchanged");
         assert_eq!(e.code, "E_CONFIG_RANGE", "exit code 3, as juncd answered");
         let e = bus_add(&mut c, 0, 256).expect_err("far past 64");
         assert_eq!(
             e.message,
             "'Zoom Mic' can have at most 64 Bus channels, not 261."
         );
+        assert_eq!(c.junction[0].bus.channels, 5, "unchanged");
         c.junction[1].bus.channels = 1;
         let e = bus_remove(&mut c, 1, 1).expect_err("last channel");
         assert_eq!(e.message, "'OBS Mix' needs at least one Bus channel.");

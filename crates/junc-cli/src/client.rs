@@ -155,8 +155,6 @@ impl Client {
         .map_err(|e| failed(&e))
     }
 
-    /// Reads the config, lets `f` change it, and applies the result with
-    /// the user's comments kept; see [`junc_ipc::edit_config`].
     /// [`Client::edit`] of the Junction called `name` (id or name, any
     /// case): `f` gets its index; the result carries its name as shown.
     pub fn edit_junction<T>(
@@ -173,6 +171,8 @@ impl Client {
         Ok((t, rev, shown))
     }
 
+    /// Reads the config, lets `f` change it, and applies the result with
+    /// the user's comments kept; see [`junc_ipc::edit_config`].
     pub fn edit<T>(&self, f: impl FnMut(&mut Config) -> Result<T>) -> Result<(T, u64)> {
         zbus::block_on(edit_config(&self.daemon, f)).map_err(|e| match e {
             EditFailed::Edit(e) => e,
