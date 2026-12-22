@@ -4,8 +4,8 @@
 //! caller reads the config, applies one of these, and sends the result back
 //! with the revision it read, so concurrent changes are detected.
 
-use junc_core::config::slugify;
-use junc_core::model::{Cable, Config, DefaultRole, Input, Junction, Kind, Listen, Match};
+use junc_core::edit::{self as core, EditError, Kept, Part};
+use junc_core::model::{Config, DefaultRole, Junction, MAX_BUS_CHANNELS, Match};
 use junc_ipc::ErrorBody;
 use junc_ipc::view::JunctionView;
 use junc_l10n::{tr, trf};
@@ -98,61 +98,91 @@ pub fn find(config: &Config, name: &str) -> Result<usize> {
     }
 }
 
-fn input_index(j: &Junction, id: &str) -> Result<usize> {
-    j.input.iter().position(|i| i.id == id).ok_or_else(|| {
-        not_found(
+/// The CLI's words for a refused edit of Junction `j`.
+fn refused(j: &Junction, e: EditError) -> ErrorBody {
+    match e {
+        EditError::NoInput(id) => not_found(
             trf("'{j}' has no Input '{id}'.", &[("j", &j.name), ("id", &id)]),
             did_you_mean(
-                id,
+                &id,
                 j.input.iter().map(|i| i.id.as_str()),
                 "See the Inputs with `junc status`.",
             ),
-        )
-    })
-}
-
-fn listen_index(j: &Junction, id: &str) -> Result<usize> {
-    j.listen.iter().position(|l| l.id == id).ok_or_else(|| {
-        not_found(
+        ),
+        EditError::NoListen(id) => not_found(
             trf(
                 "'{j}' has no Listen output '{id}'.",
                 &[("j", &j.name), ("id", &id)],
             ),
             did_you_mean(
-                id,
+                &id,
                 j.listen.iter().map(|l| l.id.as_str()),
                 "See the Listen outputs with `junc status`.",
             ),
-        )
-    })
+        ),
+        EditError::InputExists(id) => usage(
+            trf(
+                "'{j}' already has an Input '{id}'.",
+                &[("j", &j.name), ("id", &id)],
+            ),
+            "Pick another --id.",
+        ),
+        EditError::ListenExists(id) => usage(
+            trf(
+                "'{j}' already has a Listen output '{id}'.",
+                &[("j", &j.name), ("id", &id)],
+            ),
+            "Pick another --id.",
+        ),
+        EditError::NoBusChannel { ch, channels } => usage(
+            trf(
+                "'{j}' has Bus channels 1 to {n}; there is no channel {b}.",
+                &[("j", &j.name), ("n", &channels), ("b", &ch)],
+            ),
+            "Add channels with `junc bus add`.",
+        ),
+        EditError::LastBusChannel => usage(
+            trf("'{j}' needs at least one Bus channel.", &[("j", &j.name)]),
+            "Delete the Junction instead: `junc delete`.",
+        ),
+        EditError::BusFull { channels } => usage(
+            trf(
+                "'{j}' can have at most {max} Bus channels, not {n}.",
+                &[("j", &j.name), ("max", &MAX_BUS_CHANNELS), ("n", &channels)],
+            ),
+            "See the Bus with `junc status`.",
+        ),
+        EditError::LinkDirection => usage(
+            "A link goes from an Input to the Bus, or from the Bus to a Listen output.".into(),
+            LINK_HINT,
+        ),
+        EditError::NoLink([a, b]) => not_found(
+            trf("There is no link {a} → {b}.", &[("a", &a), ("b", &b)]),
+            "See the links with `junc status --json`.".to_owned(),
+        ),
+        EditError::IsACable => usage(
+            trf(
+                "{name} is a Cable; it already delivers to its app.",
+                &[("name", &j.name)],
+            ),
+            "Make a Junction the microphone of an app instead.",
+        ),
+        // No command edits a Cable's apps or imports through here.
+        e @ (EditError::NotACable | EditError::NotOneAppIntoAnother) => {
+            ErrorBody::new("E_USAGE", e.to_string(), None)
+        }
+    }
 }
 
-/// An id from `text` that is not in `taken`: `slugify`, at most 63
-/// characters, then `-2`, `-3`, … as needed.
-pub fn unique_id<'a>(text: &str, taken: impl IntoIterator<Item = &'a str> + Clone) -> String {
-    let mut base = slugify(text);
-    base.truncate(56);
-    let base = base.trim_end_matches('-').to_owned();
-    (1..)
-        .map(|n| {
-            if n == 1 {
-                base.clone()
-            } else {
-                format!("{base}-{n}")
-            }
-        })
-        .find(|id| taken.clone().into_iter().all(|t| t != id))
-        .unwrap_or(base)
-}
-
-fn junction(id: String, name: String) -> Junction {
-    let mut t = toml::Table::new();
-    t.insert("id".into(), id.into());
-    t.insert("name".into(), name.into());
-    // Deserializing fills in the model's defaults.
-    toml::Value::Table(t)
-        .try_into()
-        .unwrap_or_else(|e| unreachable!("a minimal Junction always parses: {e}"))
+/// Runs `f` on Junction `index`, wording a refusal for the CLI.
+fn on<T>(
+    config: &mut Config,
+    index: usize,
+    f: impl FnOnce(&mut Junction) -> core::Result<T>,
+) -> Result<T> {
+    // An edit that fails changes nothing, so the Junction words it as is.
+    let j = &mut config.junction[index];
+    f(j).map_err(|e| refused(j, e))
 }
 
 fn app(binary: &str) -> Match {
@@ -168,43 +198,16 @@ pub fn create_cable(config: &mut Config, from: &str, to: &str, name: Option<&str
         || trf("{from} to {to}", &[("from", &from), ("to", &to)]),
         str::to_owned,
     );
-    let id = unique_id(&name, config.junction.iter().map(|j| j.id.as_str()));
-    let mut j = junction(id.clone(), name);
-    j.kind = Kind::Cable;
-    j.input.push(input(unique_id(from, []), app(from), false));
-    j.cable = Some(Cable { to: app(to) });
-    config.junction.push(j);
-    id
+    core::add_cable(config, &name, app(from), from, app(to))
 }
 
 /// Copies a Junction under a new name; the copy is not a default device.
 pub fn duplicate(config: &mut Config, index: usize, name: Option<&str>) -> String {
-    let mut copy = config.junction[index].clone();
-    copy.name = name.map_or_else(
-        || trf("{name} copy", &[("name", &copy.name)]),
+    let name = name.map_or_else(
+        || trf("{name} copy", &[("name", &config.junction[index].name)]),
         str::to_owned,
     );
-    copy.id = unique_id(&copy.name, config.junction.iter().map(|j| j.id.as_str()));
-    copy.default = DefaultRole::None;
-    // An app records from one Junction: the original keeps its apps.
-    copy.mic_for.clear();
-    let id = copy.id.clone();
-    config.junction.insert(index + 1, copy);
-    id
-}
-
-fn input(id: String, matcher: Match, exclusive: bool) -> Input {
-    let mut t = toml::Table::new();
-    t.insert("id".into(), id.into());
-    t.insert(
-        "match".into(),
-        toml::Value::try_from(&matcher).unwrap_or_else(|e| unreachable!("{e}")),
-    );
-    let mut i: Input = toml::Value::Table(t)
-        .try_into()
-        .unwrap_or_else(|e| unreachable!("a minimal Input always parses: {e}"));
-    i.exclusive = exclusive;
-    i
+    core::duplicate(config, index, &name)
 }
 
 /// What an Input takes audio from.
@@ -235,64 +238,59 @@ impl Source {
     }
 }
 
+/// How an Input is added: `junc input add`'s options.
+#[derive(Debug, Clone, Default)]
+pub struct InputOptions<'a> {
+    /// Take the app off the default output while it is captured (F11).
+    pub exclusive: bool,
+    /// Wait for the device's Pro Audio profile (F15).
+    pub pro_audio: bool,
+    /// The Input's id; made from the source when not given.
+    pub id: Option<&'a str>,
+    /// The name to show for it, e.g. a device's description.
+    pub name: Option<&'a str>,
+}
+
 /// Adds an Input; returns its id. A nested Junction may be named by id or
 /// name; the config always stores its id.
 pub fn input_add(
     config: &mut Config,
     index: usize,
     source: &Source,
-    exclusive: bool,
-    pro_audio: bool,
-    id: Option<&str>,
+    options: &InputOptions<'_>,
 ) -> Result<String> {
     let source = match source {
         Source::Junction(name) => Source::Junction(config.junction[find(config, name)?].id.clone()),
         other => other.clone(),
     };
-    let j = &mut config.junction[index];
-    let id = match id {
-        Some(id) if j.input.iter().any(|i| i.id == id) => {
-            return Err(usage(
-                trf(
-                    "'{j}' already has an Input '{id}'.",
-                    &[("j", &j.name), ("id", &id)],
-                ),
-                "Pick another --id.",
-            ));
-        }
-        Some(id) => id.to_owned(),
-        None => unique_id(source.label(), j.input.iter().map(|i| i.id.as_str())),
-    };
     let mut matcher = source.matcher();
-    if pro_audio {
+    if options.pro_audio {
         matcher.profile = Some(junc_core::proaudio::PRO_AUDIO.to_owned());
     }
-    j.input.push(input(id.clone(), matcher, exclusive));
-    Ok(id)
+    on(config, index, |j| {
+        let id = core::add_input(j, matcher, source.label(), options.id, options.name)?;
+        core::set_exclusive(j, &id, options.exclusive)?;
+        Ok(id)
+    })
 }
 
 /// Removes an Input.
 pub fn input_remove(config: &mut Config, index: usize, id: &str) -> Result<()> {
-    let j = &mut config.junction[index];
-    let i = input_index(j, id)?;
-    j.input.remove(i);
-    Ok(())
+    on(config, index, |j| {
+        core::remove(j, &Part::Input(id.to_owned()))
+    })
 }
 
 /// Turns an Input on or off.
-pub fn input_enable(config: &mut Config, index: usize, id: &str, on: bool) -> Result<()> {
-    let j = &mut config.junction[index];
-    let i = input_index(j, id)?;
-    j.input[i].enabled = on;
-    Ok(())
+pub fn input_enable(config: &mut Config, index: usize, id: &str, enabled: bool) -> Result<()> {
+    on(config, index, |j| {
+        core::set_enabled(j, &Part::Input(id.to_owned()), enabled)
+    })
 }
 
 /// Sets whether an Input takes its app away from the default output.
-pub fn input_exclusive(config: &mut Config, index: usize, id: &str, on: bool) -> Result<()> {
-    let j = &mut config.junction[index];
-    let i = input_index(j, id)?;
-    j.input[i].exclusive = on;
-    Ok(())
+pub fn input_exclusive(config: &mut Config, index: usize, id: &str, exclusive: bool) -> Result<()> {
+    on(config, index, |j| core::set_exclusive(j, id, exclusive))
 }
 
 /// Makes Junction `index` the microphone of app `binary` (for a JACK
@@ -304,68 +302,53 @@ pub fn mic_for_add(
     binary: &str,
     inputs: Option<Vec<u8>>,
 ) -> Result<Option<usize>> {
-    if config.junction[index].kind == Kind::Cable {
-        return Err(usage(
-            trf(
-                "{name} is a Cable; it already delivers to its app.",
-                &[("name", &config.junction[index].name)],
-            ),
-            "Make a Junction the microphone of an app instead.",
-        ));
-    }
-    Ok(config.set_mic_for(
-        index,
-        Match {
-            inputs,
-            ..app(binary)
-        },
-    ))
+    let app = Match {
+        inputs,
+        ..app(binary)
+    };
+    core::set_mic_for(config, index, app).map_err(|e| refused(&config.junction[index], e))
 }
 
 /// The app records from its own microphone choice again.
 pub fn mic_for_remove(config: &mut Config, index: usize, binary: &str) -> Result<()> {
     let j = &mut config.junction[index];
-    let before = j.mic_for.len();
-    j.mic_for.retain(|m| m.binary.as_deref() != Some(binary));
-    if j.mic_for.len() == before {
-        let listed: Vec<&str> = j
-            .mic_for
-            .iter()
-            .filter_map(|m| m.binary.as_deref())
-            .collect();
-        let hint = if listed.is_empty() {
-            tr("It is not the microphone of any app.").to_string()
-        } else {
-            trf(
-                "It is the microphone of: {apps}.",
-                &[("apps", &listed.join(", "))],
-            )
-        };
-        return Err(not_found(
-            trf(
-                "{name} is not the microphone of {app}.",
-                &[("name", &j.name), ("app", &binary)],
-            ),
-            hint,
-        ));
+    if core::remove_mic_for(j, |m| m.binary.as_deref() == Some(binary)) > 0 {
+        return Ok(());
     }
-    Ok(())
+    let listed: Vec<&str> = j
+        .mic_for
+        .iter()
+        .filter_map(|m| m.binary.as_deref())
+        .collect();
+    let hint = if listed.is_empty() {
+        tr("It is not the microphone of any app.").to_string()
+    } else {
+        trf(
+            "It is the microphone of: {apps}.",
+            &[("apps", &listed.join(", "))],
+        )
+    };
+    Err(not_found(
+        trf(
+            "{name} is not the microphone of {app}.",
+            &[("name", &j.name), ("app", &binary)],
+        ),
+        hint,
+    ))
 }
 
 /// Sets an Input's volume.
 pub fn input_volume(config: &mut Config, index: usize, id: &str, percent: u16) -> Result<()> {
-    let j = &mut config.junction[index];
-    let i = input_index(j, id)?;
-    j.input[i].volume = percent;
-    Ok(())
+    on(config, index, |j| {
+        core::set_volume(j, &Part::Input(id.to_owned()), percent)
+    })
 }
 
 /// Sets a Listen output's volume.
 pub fn listen_volume(config: &mut Config, index: usize, id: &str, percent: u16) -> Result<()> {
-    let j = &mut config.junction[index];
-    let i = listen_index(j, id)?;
-    j.listen[i].volume = percent;
-    Ok(())
+    on(config, index, |j| {
+        core::set_volume(j, &Part::Listen(id.to_owned()), percent)
+    })
 }
 
 /// Adds a Listen output to `target` (`default` or an output node name);
@@ -376,65 +359,37 @@ pub fn listen_add(
     target: &str,
     id: Option<&str>,
 ) -> Result<String> {
-    let j = &mut config.junction[index];
-    let id = match id {
-        Some(id) if j.listen.iter().any(|l| l.id == id) => {
-            return Err(usage(
-                trf(
-                    "'{j}' already has a Listen output '{id}'.",
-                    &[("j", &j.name), ("id", &id)],
-                ),
-                "Pick another --id.",
-            ));
-        }
-        Some(id) => id.to_owned(),
-        None => unique_id(target, j.listen.iter().map(|l| l.id.as_str())),
-    };
-    let mut t = toml::Table::new();
-    t.insert("id".into(), id.clone().into());
-    t.insert("target".into(), target.into());
-    let listen: Listen = toml::Value::Table(t)
-        .try_into()
-        .unwrap_or_else(|e| unreachable!("a minimal Listen always parses: {e}"));
-    j.listen.push(listen);
-    Ok(id)
+    on(config, index, |j| core::add_listen(j, target, target, id))
 }
 
 /// Removes a Listen output.
 pub fn listen_remove(config: &mut Config, index: usize, id: &str) -> Result<()> {
-    let j = &mut config.junction[index];
-    let i = listen_index(j, id)?;
-    j.listen.remove(i);
-    Ok(())
+    on(config, index, |j| {
+        core::remove(j, &Part::Listen(id.to_owned()))
+    })
 }
 
 /// Adds `count` channels to the Bus.
-pub fn bus_add(config: &mut Config, index: usize, count: u8) {
-    let bus = &mut config.junction[index].bus;
-    bus.channels = bus.channels.saturating_add(count);
+pub fn bus_add(config: &mut Config, index: usize, count: u8) -> Result<()> {
+    on(config, index, |j| core::add_bus(j, count))
 }
 
 /// Removes Bus channel `ch` (1-based). Links to later channels move down
 /// one so they keep pointing at the same audio.
 pub fn bus_remove(config: &mut Config, index: usize, ch: u8) -> Result<()> {
     let j = &mut config.junction[index];
-    if ch == 0 || ch > j.bus.channels {
-        return Err(usage(
+    match core::remove_bus(j, ch, 1) {
+        Ok(()) => Ok(()),
+        // Naming a channel to remove is not asking for more of them.
+        Err(EditError::NoBusChannel { channels, .. }) => Err(usage(
             trf(
                 "'{j}' has channels 1 to {n}; there is no channel {ch}.",
-                &[("j", &j.name), ("n", &j.bus.channels), ("ch", &ch)],
+                &[("j", &j.name), ("n", &channels), ("ch", &ch)],
             ),
             "See the Bus with `junc status`.",
-        ));
+        )),
+        Err(e) => Err(refused(j, e)),
     }
-    if j.bus.channels == 1 {
-        return Err(usage(
-            trf("'{j}' needs at least one Bus channel.", &[("j", &j.name)]),
-            "Delete the Junction instead: `junc delete`.",
-        ));
-    }
-    j.remove_bus_channel(ch);
-    Ok(())
 }
 
 /// One end of a link: a Bus channel, or a channel of an Input or Listen
@@ -468,27 +423,31 @@ impl std::str::FromStr for End {
 const LINK_HINT: &str = "Link an Input channel to a Bus channel (`junc link NAME mic:1 2`) \
 or a Bus channel to a Listen output channel (`junc link NAME 1 speakers:2`).";
 
-/// Which list a link belongs to and the pair in it.
-enum Target {
-    Input(usize, [u8; 2]),
-    Listen(usize, [u8; 2]),
-}
-
-fn target(j: &Junction, from: &End, to: &End) -> Result<Target> {
+/// The part a link from `from` to `to` belongs to, the pair in its list,
+/// and the pairs in use now (from the daemon's view) for a part on the
+/// default mapping.
+fn target(
+    j: &Junction,
+    view: Option<&JunctionView>,
+    from: &End,
+    to: &End,
+) -> core::Result<(Part, [u8; 2], Vec<[u8; 2]>)> {
+    let in_use = |links: Option<&Vec<[u8; 2]>>| links.cloned().unwrap_or_default();
     match (from, to) {
-        (End::Entry(id, c), End::Bus(b)) => Ok(Target::Input(input_index(j, id)?, [*c, *b])),
-        (End::Bus(b), End::Entry(id, c)) => Ok(Target::Listen(listen_index(j, id)?, [*b, *c])),
-        _ => Err(usage(
-            "A link goes from an Input to the Bus, or from the Bus to a Listen output.".into(),
-            LINK_HINT,
-        )),
+        (End::Entry(id, c), End::Bus(b)) => {
+            let i = j.input.iter().position(|x| &x.id == id);
+            let i = i.ok_or_else(|| EditError::NoInput(id.clone()))?;
+            let used = in_use(view.and_then(|v| v.inputs.get(i)).map(|v| &v.links));
+            Ok((Part::Input(id.clone()), [*c, *b], used))
+        }
+        (End::Bus(b), End::Entry(id, c)) => {
+            let i = j.listen.iter().position(|x| &x.id == id);
+            let i = i.ok_or_else(|| EditError::NoListen(id.clone()))?;
+            let used = in_use(view.and_then(|v| v.listens.get(i)).map(|v| &v.links));
+            Ok((Part::Listen(id.clone()), [*b, *c], used))
+        }
+        _ => Err(EditError::LinkDirection),
     }
-}
-
-/// The pairs to edit: the config's own list, or the mapping in use (from the
-/// daemon's view) turned into an explicit list.
-fn pairs<'a>(links: &'a mut Option<Vec<[u8; 2]>>, in_use: &[[u8; 2]]) -> &'a mut Vec<[u8; 2]> {
-    links.get_or_insert_with(|| in_use.to_vec())
 }
 
 /// Adds a link. Returns false if it was already there.
@@ -499,54 +458,10 @@ pub fn link(
     from: &End,
     to: &End,
 ) -> Result<bool> {
-    let j = &mut config.junction[index];
-    for end in [from, to] {
-        if let End::Bus(b) = end
-            && *b > j.bus.channels
-        {
-            return Err(bus_range(j, *b));
-        }
-    }
-    let added = match target(j, from, to)? {
-        Target::Input(i, pair) => {
-            let in_use = view
-                .and_then(|v| v.inputs.get(i))
-                .map(|v| v.links.clone())
-                .unwrap_or_default();
-            let input = &mut j.input[i];
-            input.suppressed.retain(|p| *p != pair);
-            add_pair(pairs(&mut input.links, &in_use), pair)
-        }
-        Target::Listen(i, pair) => {
-            let in_use = view
-                .and_then(|v| v.listens.get(i))
-                .map(|v| v.links.clone())
-                .unwrap_or_default();
-            let listen = &mut j.listen[i];
-            listen.suppressed.retain(|p| *p != pair);
-            add_pair(pairs(&mut listen.links, &in_use), pair)
-        }
-    };
-    Ok(added)
-}
-
-fn add_pair(list: &mut Vec<[u8; 2]>, pair: [u8; 2]) -> bool {
-    if list.contains(&pair) {
-        return false;
-    }
-    list.push(pair);
-    list.sort_unstable();
-    true
-}
-
-fn bus_range(j: &Junction, b: u8) -> ErrorBody {
-    usage(
-        trf(
-            "'{j}' has Bus channels 1 to {n}; there is no channel {b}.",
-            &[("j", &j.name), ("n", &j.bus.channels), ("b", &b)],
-        ),
-        "Add channels with `junc bus add`.",
-    )
+    on(config, index, |j| {
+        let (part, pair, in_use) = target(j, view, from, to)?;
+        core::link(j, &part, pair, &in_use)
+    })
 }
 
 /// Removes a link.
@@ -557,41 +472,19 @@ pub fn unlink(
     from: &End,
     to: &End,
 ) -> Result<()> {
-    let j = &mut config.junction[index];
-    let (list, pair) = match target(j, from, to)? {
-        Target::Input(i, pair) => {
-            let in_use = view
-                .and_then(|v| v.inputs.get(i))
-                .map(|v| v.links.clone())
-                .unwrap_or_default();
-            (pairs(&mut j.input[i].links, &in_use), pair)
+    on(config, index, |j| {
+        let (part, pair, in_use) = target(j, view, from, to)?;
+        match core::unlink(j, &part, &[pair], &in_use)? {
+            0 => Err(EditError::NoLink(pair)),
+            _ => Ok(()),
         }
-        Target::Listen(i, pair) => {
-            let in_use = view
-                .and_then(|v| v.listens.get(i))
-                .map(|v| v.links.clone())
-                .unwrap_or_default();
-            (pairs(&mut j.listen[i].links, &in_use), pair)
-        }
-    };
-    let before = list.len();
-    list.retain(|p| *p != pair);
-    if list.len() == before {
-        return Err(not_found(
-            trf(
-                "There is no link {a} → {b}.",
-                &[("a", &pair[0]), ("b", &pair[1])],
-            ),
-            "See the links with `junc status --json`.".to_owned(),
-        ));
-    }
-    Ok(())
+    })
 }
 
 /// Adds a Junction made from a preset or template (F22, F24), named `name`
 /// or as the preset says, with an id made unique from the name. Returns
-/// its id and notes for the user: a default role another Junction already
-/// has is dropped.
+/// its id and notes for the user: a default role or an app another
+/// Junction already has stays with it.
 pub fn add_junction(
     config: &mut Config,
     mut j: Junction,
@@ -600,43 +493,41 @@ pub fn add_junction(
     if let Some(n) = name {
         n.clone_into(&mut j.name);
     }
-    j.id = unique_id(&j.name, config.junction.iter().map(|j| j.id.as_str()));
-    let mut notes = Vec::new();
-    if j.default != DefaultRole::None
-        && let Some(other) = config.junction.iter().find(|o| o.default == j.default)
-    {
-        let role = match j.default {
-            DefaultRole::Output => "output",
-            _ => "input",
-        };
-        notes.push(trf(
-            "{other} stays the default {role}; make this one the default with: junc switch {id}",
-            &[("other", &other.name), ("role", &role), ("id", &j.id)],
-        ));
-        j.default = DefaultRole::None;
-    }
-    // An app another Junction is the microphone of stays with that one.
-    j.mic_for.retain(|app| {
-        let Some(other) = config.mic_of(app) else {
-            return true;
-        };
-        let shown = app
-            .app
-            .as_deref()
-            .or(app.binary.as_deref())
-            .unwrap_or_default();
-        notes.push(trf(
-            "{app} keeps recording from {other}; move it with: junc mic-for add {id} {app}",
-            &[
-                ("app", &shown),
-                ("other", &config.junction[other].name),
-                ("id", &j.id),
-            ],
-        ));
-        false
-    });
-    let id = j.id.clone();
-    config.junction.push(j);
+    let (id, kept) = core::add_junction(config, j);
+    let notes = kept
+        .into_iter()
+        .map(|k| match k {
+            Kept::Default { other, role } => {
+                let role = match role {
+                    DefaultRole::Output => "output",
+                    _ => "input",
+                };
+                trf(
+                    "{other} stays the default {role}; make this one the default with: junc switch {id}",
+                    &[
+                        ("other", &config.junction[other].name),
+                        ("role", &role),
+                        ("id", &id),
+                    ],
+                )
+            }
+            Kept::Mic { app, other } => {
+                let shown = app
+                    .app
+                    .as_deref()
+                    .or(app.binary.as_deref())
+                    .unwrap_or_default();
+                trf(
+                    "{app} keeps recording from {other}; move it with: junc mic-for add {id} {app}",
+                    &[
+                        ("app", &shown),
+                        ("other", &config.junction[other].name),
+                        ("id", &id),
+                    ],
+                )
+            }
+        })
+        .collect();
     (id, notes)
 }
 
@@ -649,50 +540,15 @@ pub fn import(
     item: &junc_core::import::Importable,
     as_cable: bool,
 ) -> Result<String> {
-    let id = unique_id(&item.name, config.junction.iter().map(|j| j.id.as_str()));
-    let mut j = junction(id.clone(), item.name.clone());
-    if as_cable {
-        let Some(c) = &item.cable else {
-            return Err(usage(
-                trf(
-                    "'{id}' is not one app into another, so it cannot be a Cable.",
-                    &[("id", &item.id)],
-                ),
-                "Import it as a Junction: --as junction",
-            ));
-        };
-        j.kind = Kind::Cable;
-        let label = c
-            .from
-            .binary
-            .as_deref()
-            .or(c.from.app.as_deref())
-            .unwrap_or("app");
-        j.input
-            .push(input(unique_id(label, []), c.from.clone(), false));
-        j.cable = Some(Cable { to: c.to.clone() });
-    } else {
-        j.bus.channels = item.channels.clamp(1, junc_core::model::MAX_BUS_CHANNELS);
-        for m in &item.inputs {
-            let label = m
-                .binary
-                .as_deref()
-                .or(m.app.as_deref())
-                .or(m.device.as_deref())
-                .or(m.monitor.as_deref())
-                .unwrap_or("input");
-            let iid = unique_id(label, j.input.iter().map(|i| i.id.as_str()));
-            j.input.push(input(iid, m.clone(), false));
-        }
-        config.junction.push(j);
-        let index = config.junction.len() - 1;
-        for target in &item.listens {
-            listen_add(config, index, target, None)?;
-        }
-        return Ok(id);
-    }
-    config.junction.push(j);
-    Ok(id)
+    core::import(config, item, as_cable).map_err(|_| {
+        usage(
+            trf(
+                "'{id}' is not one app into another, so it cannot be a Cable.",
+                &[("id", &item.id)],
+            ),
+            "Import it as a Junction: --as junction",
+        )
+    })
 }
 
 #[cfg(test)]
@@ -746,17 +602,6 @@ name = "OBS Mix"
     }
 
     #[test]
-    fn ids_are_unique_and_valid() {
-        assert_eq!(unique_id("Zoom Mic", ["zoom-mic"]), "zoom-mic-2");
-        assert_eq!(
-            unique_id("alsa_input.usb-Blue_Yeti", []),
-            "alsa-input-usb-blue-yeti"
-        );
-        let long = "x".repeat(100);
-        assert!(unique_id(&long, []).len() <= 63);
-    }
-
-    #[test]
     fn cables_and_duplicates_validate() {
         let mut c = cfg();
         let id = create_cable(&mut c, "spotify", "obs", None);
@@ -771,38 +616,58 @@ name = "OBS Mix"
     fn inputs_and_listens_are_added_and_removed() {
         let mut c = cfg();
         assert_eq!(
-            input_add(&mut c, 1, &Source::App("firefox".into()), true, false, None)
-                .ok()
-                .as_deref(),
-            Some("firefox")
-        );
-        assert_eq!(
             input_add(
                 &mut c,
                 1,
-                &Source::Junction("Zoom Mic".into()),
-                false,
-                false,
-                None
+                &Source::App("firefox".into()),
+                &InputOptions {
+                    exclusive: true,
+                    ..InputOptions::default()
+                }
             )
             .ok()
             .as_deref(),
+            Some("firefox")
+        );
+        assert!(c.junction[1].input[0].exclusive);
+        let plain = InputOptions::default();
+        assert_eq!(
+            input_add(&mut c, 1, &Source::Junction("Zoom Mic".into()), &plain)
+                .ok()
+                .as_deref(),
             Some("zoom")
         );
         assert_eq!(
             c.junction[1].input[1].matcher.junction.as_deref(),
             Some("zoom")
         );
-        assert!(
-            input_add(
-                &mut c,
-                1,
-                &Source::App("x".into()),
-                false,
-                false,
-                Some("firefox")
-            )
-            .is_err()
+        let taken = InputOptions {
+            id: Some("firefox"),
+            ..InputOptions::default()
+        };
+        let e = input_add(&mut c, 1, &Source::App("x".into()), &taken).expect_err("taken");
+        assert_eq!(e.message, "'OBS Mix' already has an Input 'firefox'.");
+        let device = InputOptions {
+            name: Some("Blue Yeti"),
+            pro_audio: true,
+            ..InputOptions::default()
+        };
+        let id = input_add(
+            &mut c,
+            1,
+            &Source::Device("alsa_input.usb-yeti".into()),
+            &device,
+        )
+        .expect("device");
+        let added = c.junction[1]
+            .input
+            .iter()
+            .find(|i| i.id == id)
+            .expect("added");
+        assert_eq!(added.name.as_deref(), Some("Blue Yeti"));
+        assert_eq!(
+            added.matcher.profile.as_deref(),
+            Some(junc_core::proaudio::PRO_AUDIO)
         );
         assert_eq!(
             listen_add(&mut c, 1, "default", None).ok().as_deref(),
@@ -821,6 +686,49 @@ name = "OBS Mix"
     }
 
     #[test]
+    fn mic_for_moves_an_app_and_never_lands_on_a_cable() {
+        let mut c = cfg();
+        assert_eq!(mic_for_add(&mut c, 0, "discord", None).ok(), Some(None));
+        assert_eq!(
+            mic_for_add(&mut c, 1, "discord", Some(vec![1])).ok(),
+            Some(Some(0))
+        );
+        let cable = create_cable(&mut c, "spotify", "obs", None);
+        let i = find(&c, &cable).expect("cable");
+        let e = mic_for_add(&mut c, i, "zoom", None).expect_err("a Cable");
+        assert_eq!(
+            e.message,
+            "spotify to obs is a Cable; it already delivers to its app."
+        );
+        let e = mic_for_remove(&mut c, 0, "discord").expect_err("moved away");
+        assert_eq!(
+            e.hint.as_deref(),
+            Some("It is not the microphone of any app.")
+        );
+        mic_for_remove(&mut c, 1, "discord").expect("remove");
+        valid(&c);
+    }
+
+    #[test]
+    fn a_preset_leaves_taken_roles_and_apps_with_a_note() {
+        let mut c = cfg();
+        c.junction[0].default = DefaultRole::Output;
+        mic_for_add(&mut c, 0, "discord", None).expect("mic");
+        let mut j = c.junction[0].clone();
+        j.mic_for = vec![app("discord")];
+        let (id, notes) = add_junction(&mut c, j, Some("Podcast"));
+        assert_eq!(id, "podcast");
+        assert_eq!(
+            notes,
+            [
+                "Zoom Mic stays the default output; make this one the default with: junc switch podcast",
+                "discord keeps recording from Zoom Mic; move it with: junc mic-for add podcast discord",
+            ]
+        );
+        valid(&c);
+    }
+
+    #[test]
     fn removing_a_bus_channel_shifts_later_links() {
         let mut c = cfg();
         bus_remove(&mut c, 0, 2).expect("remove");
@@ -828,9 +736,23 @@ name = "OBS Mix"
         assert_eq!(j.bus.channels, 3);
         assert_eq!(j.input[0].links.as_deref(), Some(&[[1, 1], [1, 2]][..]));
         assert_eq!(j.listen[0].links.as_deref(), Some(&[[1, 1], [3, 2]][..]));
-        assert!(bus_remove(&mut c, 0, 9).is_err());
-        bus_add(&mut c, 0, 2);
+        let e = bus_remove(&mut c, 0, 9).expect_err("no channel 9");
+        assert_eq!(
+            e.message,
+            "'Zoom Mic' has channels 1 to 3; there is no channel 9."
+        );
+        assert_eq!(e.hint.as_deref(), Some("See the Bus with `junc status`."));
+        bus_add(&mut c, 0, 2).expect("add");
         assert_eq!(c.junction[0].bus.channels, 5);
+        let e = bus_add(&mut c, 0, 60).expect_err("past 64");
+        assert_eq!(
+            e.message,
+            "'Zoom Mic' can have at most 64 Bus channels, not 65."
+        );
+        assert_eq!(c.junction[0].bus.channels, 5, "unchanged");
+        c.junction[1].bus.channels = 1;
+        let e = bus_remove(&mut c, 1, 1).expect_err("last channel");
+        assert_eq!(e.message, "'OBS Mix' needs at least one Bus channel.");
         valid(&c);
     }
 
@@ -849,20 +771,22 @@ name = "OBS Mix"
             c.junction[0].input[0].links.as_deref(),
             Some(&[[1, 2], [1, 3], [1, 4]][..])
         );
-        assert!(
-            link(&mut c, 0, None, &from, &"9".parse().expect("end")).is_err(),
-            "no bus ch 9"
+        let e = link(&mut c, 0, None, &from, &"9".parse().expect("end")).expect_err("no bus ch 9");
+        assert_eq!(
+            e.message,
+            "'Zoom Mic' has Bus channels 1 to 4; there is no channel 9."
         );
-        assert!(
-            link(
-                &mut c,
-                0,
-                None,
-                &"1".parse().expect("end"),
-                &"2".parse().expect("end")
-            )
-            .is_err()
+        let bus = |s: &str| s.parse::<End>().expect("end");
+        let e = link(&mut c, 0, None, &bus("1"), &bus("2")).expect_err("bus to bus");
+        assert_eq!(e.code, "E_USAGE");
+        let e = unlink(&mut c, 0, None, &from, &bus("1")).expect_err("gone");
+        assert_eq!(
+            (e.code.as_str(), e.message.as_str()),
+            ("E_NOT_FOUND", "There is no link 1 → 1.")
         );
+        let e = link(&mut c, 0, None, &bus("1"), &"hq:1".parse().expect("end")).expect_err("no hq");
+        assert_eq!(e.message, "'Zoom Mic' has no Listen output 'hq'.");
+        assert_eq!(e.hint.as_deref(), Some("Did you mean 'hp'?"));
         assert_eq!("mic:0".parse::<End>().expect_err("ch 0").code, "E_USAGE");
 
         // An Input on the default mapping: the mapping in use becomes explicit.

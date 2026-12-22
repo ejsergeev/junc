@@ -596,7 +596,7 @@ fn run(cmd: Cmd, json_mode: bool) -> Result<Done> {
             let mut shown = String::new();
             let (channels, rev) = c.edit(|cfg| {
                 let i = named(cfg, &name, &mut shown)?;
-                edit::bus_add(cfg, i, n);
+                edit::bus_add(cfg, i, n)?;
                 Ok(cfg.junction[i].bus.channels)
             })?;
             let text = trf(
@@ -762,13 +762,13 @@ fn input(c: &Client, cmd: InputCmd) -> Result<Done> {
             let mut shown = String::new();
             let (id, rev) = c.edit(|cfg| {
                 let i = named(cfg, &name, &mut shown)?;
-                let id = edit::input_add(cfg, i, &source, exclusive, pro_audio, id.as_deref())?;
-                if let Some(label) = &label
-                    && let Some(input) = cfg.junction[i].input.iter_mut().find(|x| x.id == id)
-                {
-                    input.name = Some(label.clone());
-                }
-                Ok(id)
+                let options = edit::InputOptions {
+                    exclusive,
+                    pro_audio,
+                    id: id.as_deref(),
+                    name: label.as_deref(),
+                };
+                edit::input_add(cfg, i, &source, &options)
             })?;
             let mut text = trf(
                 "Added Input {id} to {name}.",
