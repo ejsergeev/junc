@@ -405,6 +405,9 @@ impl Daemon {
     /// Reconciles and publishes; returns the plan that ran, if any.
     pub(crate) fn reconcile(&mut self, backend: &impl Routing) -> Option<Plan> {
         let graph = self.graph.as_ref()?;
+        // This plan is the wake-up any earlier one asked for; it asks again
+        // below if it still holds something back.
+        self.wake_at = None;
         let mut step = self.reconciler.on_graph(self.store.config(), graph);
         let shown = graph_shown(graph);
         for n in &step.notices {
@@ -1041,6 +1044,24 @@ target = "default"
         std::fs::remove_dir(&path).expect("rmdir");
         assert!(matches!(f.apply(&renamed), Ok(Resp::Applied(..))));
         assert_eq!(std::fs::read_to_string(&path).expect("read"), renamed);
+    }
+
+    /// A plan made for any reason is the wake-up an earlier one asked
+    /// for: a deadline left behind would plan the same snapshot again.
+    #[test]
+    fn a_plan_clears_a_wake_up_it_has_no_use_for() {
+        let mut f = daemon(ZOOM);
+        f.settle();
+        let stale = Instant::now();
+        f.d.wake_at = Some(stale);
+        f.d.on_graph(f.pw.graph(), &f.pw);
+        // What this plan holds back may ask again (JACK's delay), but for
+        // a time after the plan, not the passed one.
+        assert!(
+            f.d.wake_at().is_none_or(|at| at > stale),
+            "{:?}",
+            f.d.wake_at()
+        );
     }
 
     #[test]

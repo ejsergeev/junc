@@ -58,6 +58,23 @@ enum Msg {
 /// How long `--teardown` waits for every JUNC object to go.
 const TEARDOWN_LIMIT: Duration = Duration::from_secs(10);
 
+/// `--teardown` ran out of time: success only if PipeWire is not there.
+fn teardown_timed_out(d: &Daemon) -> ExitCode {
+    match d.junc_objects() {
+        None => {
+            log("teardown: PipeWire is not running; nothing to remove");
+            ExitCode::SUCCESS
+        }
+        Some(n) => {
+            log(&format!(
+                "teardown: JUNC objects still there after {} s: {n}",
+                TEARDOWN_LIMIT.as_secs()
+            ));
+            ExitCode::FAILURE
+        }
+    }
+}
+
 fn xdg(var: &str, fallback: &str, rest: &str) -> Option<PathBuf> {
     let base = std::env::var_os(var)
         .map(PathBuf::from)
@@ -249,33 +266,25 @@ fn main() -> ExitCode {
     // on the channel, up to the daemon's next wake-up or teardown's limit.
     let give_up = teardown.then(|| Instant::now() + TEARDOWN_LIMIT);
     loop {
+        // Deadlines first, whatever arrived: a steady stream of events must
+        // neither hold off a wake-up nor keep --teardown running forever.
+        let now = Instant::now();
+        if give_up.is_some_and(|t| now >= t) {
+            return teardown_timed_out(&d);
+        }
+        if d.wake_at().is_some_and(|t| now >= t) {
+            d.wake(&backend);
+            continue;
+        }
         let deadline = [d.wake_at(), give_up].into_iter().flatten().min();
         let msg = match deadline {
             None => rx.recv().map_err(|_| RecvTimeoutError::Disconnected),
-            Some(at) => rx.recv_timeout(at.saturating_duration_since(Instant::now())),
+            Some(at) => rx.recv_timeout(at.saturating_duration_since(now)),
         };
         let msg = match msg {
             Ok(m) => m,
             Err(RecvTimeoutError::Disconnected) => return ExitCode::SUCCESS,
-            Err(RecvTimeoutError::Timeout) if give_up.is_some_and(|t| Instant::now() >= t) => {
-                return match d.junc_objects() {
-                    None => {
-                        log("teardown: PipeWire is not running; nothing to remove");
-                        ExitCode::SUCCESS
-                    }
-                    Some(n) => {
-                        log(&format!(
-                            "teardown: JUNC objects still there after {} s: {n}",
-                            TEARDOWN_LIMIT.as_secs()
-                        ));
-                        ExitCode::FAILURE
-                    }
-                };
-            }
-            Err(RecvTimeoutError::Timeout) => {
-                d.wake(&backend);
-                continue;
-            }
+            Err(RecvTimeoutError::Timeout) => continue,
         };
         match msg {
             Msg::Request(req, reply) => reply.send(d.handle(req, &backend)),
