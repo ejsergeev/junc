@@ -127,6 +127,25 @@ pub struct Junction {
 }
 
 impl Junction {
+    /// A Junction with everything but its id and name at the defaults a
+    /// config gives it.
+    pub fn new(id: String, name: String) -> Self {
+        Self {
+            id,
+            name,
+            kind: Kind::default(),
+            enabled: true,
+            volume: full(),
+            default: DefaultRole::default(),
+            mic_for: Vec::new(),
+            rate: Rate::default(),
+            bus: Bus::default(),
+            input: Vec::new(),
+            listen: Vec::new(),
+            cable: None,
+        }
+    }
+
     /// Removes Bus channel `ch` (1-based): links to it go, links to later
     /// channels move down one so they keep pointing at the same audio.
     /// False, and nothing changes, when there is no such channel or it is
@@ -258,6 +277,22 @@ pub struct Input {
     pub suppressed: Vec<[u8; 2]>,
 }
 
+impl Input {
+    /// An Input taking `matcher`, on, at full volume, on the default mapping.
+    pub fn new(id: String, matcher: Match) -> Self {
+        Self {
+            id,
+            matcher,
+            name: None,
+            enabled: true,
+            volume: full(),
+            exclusive: false,
+            links: None,
+            suppressed: Vec::new(),
+        }
+    }
+}
+
 /// How an Input or Cable target is identified. Exactly one kind of key must be
 /// given: app keys (`app`, `binary`, `role`, `node`), `device`, `monitor`,
 /// `junction`, or `slot` (presets and templates only).
@@ -385,6 +420,21 @@ pub struct Listen {
     /// Links another tool removed that the user chose to leave as is (F17).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub suppressed: Vec<[u8; 2]>,
+}
+
+impl Listen {
+    /// A Listen output to `target`, on, at full volume, on the default
+    /// mapping.
+    pub fn new(id: String, target: String) -> Self {
+        Self {
+            id,
+            target,
+            enabled: true,
+            volume: full(),
+            links: None,
+            suppressed: Vec::new(),
+        }
+    }
 }
 
 /// Target of a Cable.

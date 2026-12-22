@@ -11,6 +11,7 @@ pub mod bluetooth;
 pub mod config;
 pub mod defaults;
 pub mod diag;
+pub mod edit;
 pub mod graph;
 pub mod import;
 pub mod launcher;
