@@ -760,7 +760,7 @@ msgstr "Hör den här Junction på en utgång."
 
 #: crates/junc-gui/ui/screens/main.slint crates/junc-gui/ui/view.slint
 msgid "Add listen output"
-msgstr "Lägg till medhörningsutgång"
+msgstr "Lägg till medhörning"
 
 #: crates/junc-gui/ui/screens/main.slint
 msgid "stereo"
