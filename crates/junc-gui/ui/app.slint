@@ -218,6 +218,12 @@ export component AppWindow inherits Window {
     // A Junction row was the last thing clicked: Del deletes it (asking
     // first), as Ctrl+Delete does anywhere.
     property <bool> sidebar-active;
+    // A New Junction, selected: its row is the sidebar's, as if clicked.
+    property <int> created: View.created;
+    changed created => {
+        shortcuts.focus();
+        root.sidebar-active = true;
+    }
     // A popover closed: back to the button that opened it, if one did
     // (`Refocus`, V4), else to the window.
     function back() {
@@ -280,6 +286,15 @@ export component AppWindow inherits Window {
             // Board 47: Esc dismisses a config error's banner.
             if e.text == Key.Escape && View.config-error != "" {
                 View.dismiss-config-error();
+                return accept;
+            }
+            // Esc with nothing open (a card or a button on the screen had
+            // the focus): the keys go back to the sidebar, so Del asks to
+            // delete the selected Junction, as after a click on its row.
+            if e.text == Key.Escape && View.selected != "" && root.layers == 0 && !View.new-menu
+                && View.menu-index < 0 && !View.adding-bus && View.linking == 0 {
+                shortcuts.focus();
+                root.sidebar-active = true;
                 return accept;
             }
             // Board 39: Enter puts a removed link back.

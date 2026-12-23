@@ -1677,6 +1677,52 @@ fn del_enter_deletes_down_the_sidebar() {
 }
 
 #[test]
+fn del_asks_for_a_new_junction_and_after_esc_on_the_canvas() {
+    i_slint_backend_testing::init_no_event_loop();
+    let (w, app, mock) = open("default");
+    let view = w.global::<View>();
+    let count = |m: &Mock| m.config().expect("config").junction.len();
+    let before = count(&mock);
+    // New, Enter: the new Junction is the sidebar's, so Del asks for it.
+    let new = ElementHandle::find_by_accessible_label(&w, "New")
+        .find(|e| e.accessible_role() == Some(AccessibleRole::Button))
+        .expect("New");
+    click(&w, &new);
+    settle();
+    key(&w, "\n");
+    settle();
+    assert_eq!(count(&mock), before + 1, "a new Junction");
+    let made = app.borrow().selected().map(str::to_owned);
+    key(&w, Key::Delete);
+    settle();
+    assert!(view.get_confirming(), "Del asks for the new Junction");
+    key(&w, Key::Escape);
+    settle();
+    assert!(!view.get_confirming());
+    assert_eq!(app.borrow().selected().map(str::to_owned), made);
+    assert_eq!(count(&mock), before + 1, "Esc kept it");
+    drop((w, app, mock));
+
+    // A card focused on the canvas: Esc gives the keys back to the sidebar,
+    // and Del asks for the selected Junction (not the card's Input).
+    let (w, _app, mock) = open("default");
+    let view = w.global::<View>();
+    let inputs = |m: &Mock| m.config().expect("config").junction[0].input.len();
+    let had = inputs(&mock);
+    let card = ElementHandle::find_by_accessible_label(&w, "Spotify")
+        .find(|e| e.accessible_role() == Some(AccessibleRole::ListItem))
+        .expect("card");
+    click(&w, &card);
+    settle();
+    key(&w, Key::Escape);
+    settle();
+    key(&w, Key::Delete);
+    settle();
+    assert!(view.get_confirming(), "Del asks for the Junction");
+    assert_eq!(inputs(&mock), had, "the card's Input stays");
+}
+
+#[test]
 fn open_options_hold_the_canvas_still() {
     i_slint_backend_testing::init_no_event_loop();
     // A short window: the canvas scrolls.

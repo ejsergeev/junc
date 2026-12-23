@@ -410,6 +410,9 @@ export global View {
     // Deleting the selected Junction (board 22): what goes with it, and
     // what stays as it was.
     in-out property <bool> confirming;
+    // A New Junction juncd now shows, selected: counts up each time, and the
+    // window gives the keys to the sidebar (Del asks to delete it).
+    in-out property <int> created;
     // Board 21: the context menu of this sidebar row (-1: closed), its
     // cursor; the selected row, for the Menu key.
     in-out property <int> menu-index: -1;

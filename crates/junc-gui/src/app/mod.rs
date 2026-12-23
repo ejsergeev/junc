@@ -384,6 +384,10 @@ impl App {
         {
             self.selected = Some((*new).to_owned());
             self.creating = None;
+            if let Some(w) = self.window.upgrade() {
+                let view = w.global::<View>();
+                view.set_created(view.get_created().wrapping_add(1));
+            }
         }
         if self.selected.as_deref().is_none_or(|s| !ids.contains(&s)) {
             self.selected = neighbour(&before, self.selected.as_deref(), &ids)
