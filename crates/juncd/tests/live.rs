@@ -1898,6 +1898,9 @@ fn volumes_scale_the_audio() {
         )
     };
     let (d, log) = run_juncd(&dir, "vol", &config(100, 100));
+    // JACK ports in place before any level is measured: their pactl
+    // loopbacks join the graph 250 ms after the routing.
+    jack_ports_in_place(&log);
     let (tx, rx) = channel();
     let _observer = PwBackend::spawn(move |e| {
         let _ = tx.send(e);
@@ -1950,6 +1953,9 @@ fn on_off_and_listen_channels() {
         )
     };
     let (d, log) = run_juncd(&dir, "oo", &config(true));
+    // JACK ports in place before any level is measured: their pactl
+    // loopbacks join the graph 250 ms after the routing.
+    jack_ports_in_place(&log);
     let (tx, rx) = channel();
     let _observer = PwBackend::spawn(move |e| {
         let _ = tx.send(e);
