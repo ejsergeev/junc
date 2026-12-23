@@ -2594,7 +2594,7 @@ dependencies = [
 
 [[package]]
 name = "junc-bench"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "jack",
  "junc-core",
@@ -2607,7 +2607,7 @@ dependencies = [
 
 [[package]]
 name = "junc-cli"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "clap",
  "futures-util",
@@ -2621,7 +2621,7 @@ dependencies = [
 
 [[package]]
 name = "junc-core"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "proptest",
  "schemars",
@@ -2634,7 +2634,7 @@ dependencies = [
 
 [[package]]
 name = "junc-gui"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "futures-util",
  "i-slint-backend-testing",
@@ -2655,7 +2655,7 @@ dependencies = [
 
 [[package]]
 name = "junc-ipc"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "junc-core",
  "junc-l10n",
@@ -2666,7 +2666,7 @@ dependencies = [
 
 [[package]]
 name = "junc-l10n"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "icu_decimal",
  "icu_locale_core",
@@ -2678,7 +2678,7 @@ dependencies = [
 
 [[package]]
 name = "junc-pw"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "inotify",
  "junc-core",
@@ -2689,7 +2689,7 @@ dependencies = [
 
 [[package]]
 name = "juncd"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "futures-util",
  "inotify",
@@ -6178,7 +6178,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "clap",
  "junc-cli",

@@ -8,7 +8,7 @@
 
 pkgbase=junc
 pkgname=(junc junc-gui)
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc='Audio routing for PipeWire: Junctions and Cables'
 arch=(x86_64 aarch64)
