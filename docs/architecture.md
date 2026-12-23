@@ -1608,7 +1608,11 @@ names the Inputs that keep playing. Focus starts on Delete and Enter
 deletes (owner, 2026-12-01); Ctrl+Enter deletes from Cancel too (a plain
 button lets Ctrl+Enter pass). The next row in the sidebar (the one
 before, after the last) is selected and keeps Del, so Del, Enter, Del,
-Enter… goes down the list; a cancelled dialog leaves Del working too. A Cable's dialog says which app goes back to its own input. Not
+Enter… goes down the list; a cancelled dialog leaves Del working too. A
+New Junction keeps Del too once juncd shows it (`View.created`), and Esc
+with nothing open gives the keys back to the sidebar from a card or a
+button of the screen, so Del asks for the selected Junction (owner,
+2026-12-23). A Cable's dialog says which app goes back to its own input. Not
 built: naming the apps that record from the Junction, as the board does
 ("Zoom uses this Junction…"); `Describe` does not say who records from
 it, so the lead says it of all such apps.
