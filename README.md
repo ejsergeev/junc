@@ -115,7 +115,7 @@ the others follow at once.
 ## Quick start
 
 > [!NOTE]
-> The current release is **1.0.1** ([`v1.0.1`](https://github.com/ejsergeev/junc/releases/tag/v1.0.1)),
+> The current release is **1.0.2** ([`v1.0.2`](https://github.com/ejsergeev/junc/releases/tag/v1.0.2)),
 > in the signed `junc` repository. `junc-testing` follows every change on
 > main; set it up the same way, with `[junc-testing]` in place of `[junc]`.
 
