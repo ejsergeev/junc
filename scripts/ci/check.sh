@@ -27,7 +27,13 @@ step "unused deps"
 if command -v cargo-machete >/dev/null; then cargo machete
 elif [[ $(uname -m) == x86_64 ]]; then echo "cargo-machete is missing"; exit 1
 else echo "cargo-machete not available on $(uname -m); x86_64 checks it"; fi
-step "deny";      cargo deny --locked check
+step "deny"
+# What the check reads comes from the network: the advisory database from
+# GitHub, and the sources of every package of the lock for every platform
+# (cargo metadata needs them; the builds above fetch only the host's). A
+# failed fetch is tried again, not taken for a finding.
+for i in 1 2 3; do cargo fetch --locked && cargo deny --locked fetch db && break; (( i == 3 )) && exit 1; sleep 20; done
+cargo deny --locked --offline check
 # What ships, built as PKGBUILD builds it (features unify across the
 # packages named, so the size is the shipped one's), then the benchmarks.
 step "release";   cargo build --release --locked -p juncd -p junc-cli -p junc-gui
