@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Every GUI scenario in all 46 languages (plan V2): no text that does not
 # fit. Too long for every PR (about 25 min on four cores); once a day, and
-# by hand. Also the scaling runs (plan V3), tracked, not gated.
+# by hand. Also the scaling runs (plan V3), tracked, not gated, and a
+# check that no crate of Cargo.lock was yanked since (PRs only warn).
 name: nightly
 
 on:
@@ -49,3 +50,10 @@ jobs:
           name: scale
           path: .ci-cache/scale-results.json
           if-no-files-found: ignore
+  yanked:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: No crate of Cargo.lock yanked since
+        timeout-minutes: 15
+        run: docker run --rm -v "$PWD:/src" -w /src docker.io/library/archlinux:base-devel scripts/ci/yanked.sh

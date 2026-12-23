@@ -843,7 +843,7 @@ decisions log once the owner answers.
 | 2026-11-25 | Alpha go: tag `v0.1.0-alpha` | owner |
 | 2026-11-25 | The PRD recovery target (< 1 s after a PipeWire restart) is JUNC's share, from PipeWire and the devices being back; the whole stack's return is tracked, not gated | owner |
 | 2026-11-25 | Cables deliver through `target.object` and WirePlumber's linking instead of JUNC links into the target app (spike S11) | developer |
-| 2026-11-25 | cargo-deny raises "unmaintained" for JUNC's direct dependencies only; vulnerabilities and yanked crates fail anywhere. Slint 1.19.1 brings unmaintained chrono, pin-utils, ttf-parser, zvariant and zbus_names | owner |
+| 2026-11-25 | cargo-deny raises "unmaintained" for JUNC's direct dependencies only; vulnerabilities and yanked crates fail anywhere (yanked: replaced on 2026-12-23). Slint 1.19.1 brings unmaintained chrono, pin-utils, ttf-parser, zvariant and zbus_names | owner |
 | 2026-11-25 | D-Bus carries structured values (Junction view, `Describe`, diagnostics, plans, notices) as JSON strings with the `--json` shapes instead of `a{sv}`; API v1.0 ships the calls the CLI needs, the rest arrive as minor versions | developer |
 | 2026-11-26 | The bench measures juncd's PSS with transparent huge pages disabled for juncd (runner THP moved the same binary between 5.8 and 7.5 MB); the gate's limits stay | owner |
 | 2026-11-27 | The debug-build latency tests (`enable_stays_fast`, `calls_answer_within_50_ms`) measure a slow round once more before failing (aarch64 runners stalled whole rounds); the gates stay | owner |
@@ -885,3 +885,4 @@ decisions log once the owner answers.
 | 2026-12-13 | Restarting WirePlumber (the fix for Asahi's silent speakers) is not the user unlinking: WirePlumber remakes every stream's ports when it starts, so JUNC tells ports apart by `object.serial` and links them again without a notice | owner |
 | 2026-12-12 | Settings' greyed "Default sample rate" row goes for v1: juncd has no default rate and nothing set it; Junctions follow PipeWire's rate unless their config sets `rate` | owner |
 | 2026-12-12 | JUNC's icon follows Omarchy 4.6's icon sets instead of being redrawn by the GUI: templates for papercraft and arcade, added by `junc omarchy install`; the GUI stops drawing where Omarchy's set draws JUNC (or is original) and draws on otherwise; templates go upstream in V11 | owner |
+| 2026-12-23 | A crate yanked from crates.io after `Cargo.lock` took it warns in the PR and `main` checks and fails the nightly workflow instead (it failed CI three times, twice on `main`, with no change of JUNC's); vulnerabilities still fail anywhere | owner |

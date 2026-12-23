@@ -5,7 +5,11 @@ all-features = true
 
 [advisories]
 version = 2
-yanked = "deny"
+# A crate yanked from crates.io after Cargo.lock took it failed CI with
+# no change of JUNC's (three times, twice on main): here a warning, and
+# the nightly workflow fails on it (`-D yanked`) until the lock moves on.
+# Owner decision, 2026-12-23.
+yanked = "warn"
 # Vulnerabilities fail anywhere in the tree. "Unmaintained" fails only for
 # crates JUNC depends on directly: Slint 1.19 (the GUI) brings unmaintained
 # crates of its own (chrono, pin-utils, ttf-parser, and zbus 5's zvariant
