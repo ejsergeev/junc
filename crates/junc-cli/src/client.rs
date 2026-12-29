@@ -21,26 +21,26 @@ fn unexpected_answer(e: &serde_json::Error) -> ErrorBody {
     )
 }
 
-/// An error from zbus, with "daemon not running" recognised.
+/// An error from zbus: "not running" when nobody owns juncd's name, the
+/// cause when juncd or the bus cannot be reached for another reason.
 fn failed(e: &zbus::Error) -> ErrorBody {
-    let unavailable = match e {
-        zbus::Error::MethodError(name, _, _) => matches!(
-            name.as_str(),
+    let message = match e {
+        zbus::Error::MethodError(name, _, _) => match name.as_str() {
             "org.freedesktop.DBus.Error.ServiceUnknown"
-                | "org.freedesktop.DBus.Error.NameHasNoOwner"
-                | "org.freedesktop.DBus.Error.NoReply"
-                | "org.freedesktop.DBus.Error.Spawn.ServiceNotFound"
-        ),
-        _ => true,
+            | "org.freedesktop.DBus.Error.NameHasNoOwner"
+            | "org.freedesktop.DBus.Error.Spawn.ServiceNotFound" => {
+                "the JUNC daemon is not running".to_owned()
+            }
+            "org.freedesktop.DBus.Error.NoReply" => format!("cannot reach the JUNC daemon: {e}"),
+            _ => return error_body(e),
+        },
+        _ => format!("cannot reach the JUNC daemon: {e}"),
     };
-    if unavailable {
-        return ErrorBody::new(
-            "E_DAEMON_UNAVAILABLE",
-            "the JUNC daemon is not running",
-            Some("Start it: systemctl --user start juncd"),
-        );
-    }
-    error_body(e)
+    ErrorBody::new(
+        "E_DAEMON_UNAVAILABLE",
+        message,
+        Some("Start it: systemctl --user start juncd"),
+    )
 }
 
 /// A session bus connection to juncd.
@@ -179,5 +179,42 @@ impl Client {
             EditFailed::Config(d) => ErrorBody::from_diagnostics(&d),
             EditFailed::Daemon(e) | EditFailed::KeptChanging(e) => failed(&e),
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn method_error(name: &'static str) -> zbus::Error {
+        let call = zbus::Message::method_call("/", "Ping")
+            .build(&())
+            .expect("a message");
+        let name = zbus::names::ErrorName::try_from(name).expect("a name");
+        zbus::Error::MethodError(name.into(), Some("why".into()), call)
+    }
+
+    #[test]
+    fn only_a_missing_daemon_reads_as_not_running() {
+        let gone = failed(&method_error("org.freedesktop.DBus.Error.ServiceUnknown"));
+        assert_eq!(gone.code, "E_DAEMON_UNAVAILABLE");
+        assert_eq!(gone.message, "the JUNC daemon is not running");
+
+        for e in [
+            method_error("org.freedesktop.DBus.Error.NoReply"),
+            zbus::Error::Failure("why".into()),
+        ] {
+            let body = failed(&e);
+            assert_eq!(body.code, "E_DAEMON_UNAVAILABLE");
+            assert!(
+                body.message.starts_with("cannot reach the JUNC daemon: ")
+                    && body.message.contains("why"),
+                "{}",
+                body.message
+            );
+        }
+
+        let other = failed(&method_error("org.freedesktop.DBus.Error.AccessDenied"));
+        assert_eq!(other.code, "org.freedesktop.DBus.Error.AccessDenied");
     }
 }
