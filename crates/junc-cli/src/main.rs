@@ -662,8 +662,8 @@ fn delete(c: &Client, name: &str, yes: bool, json_mode: bool) -> Result<Done> {
 fn switch(c: &Client, name: &str, role: Option<Role>) -> Result<Done> {
     let (config, _) = c.config()?;
     let j = &config.junction[edit::find(&config, name)?];
-    let role = role.map_or_else(
-        || match j.default {
+    let role = role.map_or(
+        match j.default {
             junc_core::model::DefaultRole::Output => "output",
             _ => "input",
         },
