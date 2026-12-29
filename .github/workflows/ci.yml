@@ -26,24 +26,28 @@ jobs:
       - name: Commit messages
         run: scripts/ci/check-commits.sh "origin/${{ github.base_ref }}" HEAD
 
-  check:
+  part:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - arch: x86_64
-            runner: ubuntu-24.04
-          - arch: aarch64
-            runner: ubuntu-24.04-arm
-    name: check (${{ matrix.arch }})
-    runs-on: ${{ matrix.runner }}
+        arch: [x86_64, aarch64]
+        part: [lint, test, release]
+    name: ${{ matrix.part }} (${{ matrix.arch }})
+    runs-on: ${{ matrix.arch == 'x86_64' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/cache@v6
+      # Only main saves (below): GitHub keeps 10 GB for the repository and
+      # drops the oldest, and a branch can read what main saved.
+      - uses: actions/cache/restore@v6
+        id: cache
         with:
-          path: .ci-cache
-          key: cargo-${{ matrix.arch }}-${{ hashFiles('Cargo.lock') }}
-          restore-keys: cargo-${{ matrix.arch }}-
+          path: |
+            .ci-cache/cargo
+            .ci-cache/target
+          key: ${{ matrix.part }}-${{ matrix.arch }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            ${{ matrix.part }}-${{ matrix.arch }}-${{ hashFiles('Cargo.lock') }}-
+            ${{ matrix.part }}-${{ matrix.arch }}-
       - name: Container image
         id: image
         run: |
@@ -54,13 +58,19 @@ jobs:
             echo "name=junc-ci-alarm" >> "$GITHUB_OUTPUT"
           fi
       - name: Checks in Arch container
-        # ~20 min warm; a hang must not hold the runner for six hours.
-        timeout-minutes: 90
-        run: docker run --rm -v "$PWD:/src" -w /src "${{ steps.image.outputs.name }}" scripts/ci/in-container.sh
+        # A hang must not hold the runner for six hours.
+        timeout-minutes: 60
+        # Line tables are enough for a backtrace, and nothing here builds a
+        # crate twice: full debug info and incremental state made the cache
+        # 7.5 GB per architecture, so the two pushed each other out.
+        run: >-
+          docker run --rm -e CARGO_INCREMENTAL=0 -e CARGO_PROFILE_DEV_DEBUG=line-tables-only -e JUNC_CI_PRUNE=1
+          -v "$PWD:/src" -w /src "${{ steps.image.outputs.name }}" scripts/ci/in-container.sh ${{ matrix.part }}
       - name: systemd user session (A15)
+        if: matrix.part == 'release'
         run: scripts/ci/systemd-user.sh "${{ steps.image.outputs.name }}"
       - name: Bench results
-        if: always()
+        if: always() && matrix.part == 'release'
         uses: actions/upload-artifact@v7
         with:
           name: bench-${{ matrix.arch }}
@@ -68,9 +78,37 @@ jobs:
             .ci-cache/target/bench-results.json
             .ci-cache/target/gui-bench-results.json
           if-no-files-found: ignore
-      - name: Restore cache ownership
-        if: always()
-        run: sudo chown -R "$(id -u):$(id -g)" .ci-cache || true
+      - name: Cache name
+        id: key
+        if: github.ref == 'refs/heads/main'
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" .ci-cache
+          echo "key=${{ matrix.part }}-${{ matrix.arch }}-${{ hashFiles('Cargo.lock') }}-$(cat .ci-cache/rustc-version)" >>"$GITHUB_OUTPUT"
+      - uses: actions/cache/save@v6
+        if: github.ref == 'refs/heads/main' && steps.key.outputs.key != steps.cache.outputs.cache-matched-key
+        with:
+          path: |
+            .ci-cache/cargo
+            .ci-cache/target
+          key: ${{ steps.key.outputs.key }}
+
+  # The names main's ruleset requires. Runs even when a part failed: a
+  # skipped job would count as passed.
+  check:
+    needs: part
+    if: always()
+    strategy:
+      matrix:
+        arch: [x86_64, aarch64]
+    name: check (${{ matrix.arch }})
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Every part passed
+        env:
+          PARTS: ${{ needs.part.result }}
+        run: |
+          echo "parts: $PARTS"
+          [ "$PARTS" = success ]
 
   package:
     strategy:

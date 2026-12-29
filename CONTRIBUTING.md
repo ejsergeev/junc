@@ -86,11 +86,12 @@ cargo xtask skill-check            # skill/junc/reference.md matches the CLI
 ```
 
 `scripts/ci/check.sh` is the full per-PR set (GUI scenarios, accessibility
-checks, dependency audit, release size budget); CI runs it in an Arch Linux
-container. Generated files are refreshed with `cargo xtask i18n extract`
-(translation templates), `cargo xtask man` (the `junc` man page) and
-`cargo xtask skill-ref` (the skill's CLI reference); commit them on their
-own.
+checks, dependency audit, release size budget); CI runs its parts (`lint`,
+`test`, `release`) next to each other, each in an Arch Linux container, and
+`check.sh lint` runs one of them. Generated files are refreshed with `cargo
+xtask i18n extract` (translation templates), `cargo xtask man` (the `junc` man
+page) and `cargo xtask skill-ref` (the skill's CLI reference); commit them on
+their own.
 
 ## Translations
 
