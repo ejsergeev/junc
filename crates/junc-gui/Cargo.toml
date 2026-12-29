@@ -28,7 +28,7 @@ serde = { version = "1.0.229", features = ["derive"], optional = true }
 png = { version = "0.18.1", optional = true }
 # Reads JText's `overflows` for `--overflow` (scenarios only).
 i-slint-backend-testing = { version = "1.19.1", optional = true }
-zbus = "6.5"
+zbus = "6.9"
 toml = "1.2.3"
 
 [build-dependencies]
