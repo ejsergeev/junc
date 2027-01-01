@@ -20,7 +20,7 @@ junc-ipc.workspace = true
 junc-l10n = { workspace = true, features = ["numbers"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
-zbus = "6.9"
+zbus = "6.12"
 
 [[bin]]
 name = "junc"
